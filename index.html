@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Astra · Living atlas</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffce86;--mint:#8bdfbc;--dim:#abbbb9;--line:#d6efea22;--bg:#101f25ed;--bar:70px;--gap:22px;--side:306px}
+body{margin:0;background:#163e51;color:#faf6e9;font:14px/1.42 system-ui,sans-serif;overflow:hidden;user-select:none}
+#map{position:fixed;inset:0;touch-action:none;cursor:grab}
+#map:active{cursor:grabbing}
+button,input{font:inherit;color:inherit;border:none;background:transparent;border-radius:9px}
+button{padding:9px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-height:36px}
+button:hover,button.on{background:#ffffff12;color:var(--gold)}
+button:disabled{opacity:.35;cursor:default}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+header,.row,nav,.bar,#zoom,#layers,.logo,.stat{display:flex;align-items:center}
+header{height:var(--bar);position:fixed;inset:0 0 auto;justify-content:space-between;padding:0 26px;background:#101e24;border-bottom:1px solid var(--line);gap:15px}
+.logo{font:30px Georgia,serif;letter-spacing:1px;gap:11px}
+.logo svg{width:35px;height:38px;stroke:none;fill:var(--gold)}
+.row,.stat{gap:10px}
+.stat{gap:7px;font-size:13px}
+.stat svg{color:var(--gold)}
+.sep{width:1px;height:22px;background:var(--line);margin:0 10px}
+#saved,small,.muted,time{color:var(--dim);font-size:12px}
+#saved svg{width:15px;color:var(--mint);margin-right:6px}
+.panel,dialog{background:var(--bg);border:1px solid #cedfdb30;border-radius:17px;box-shadow:0 6px 26px #08151c32;backdrop-filter:blur(16px)}
+aside{position:fixed;right:var(--gap);top:calc(var(--bar) + var(--gap));width:var(--side);max-height:calc(100dvh - var(--bar) - 2 * var(--gap));display:flex;flex-direction:column;overflow:hidden}
+nav{border-bottom:1px solid var(--line);padding:4px 13px 0;justify-content:space-between}
+nav button{padding:12px 5px;font-size:13px;color:var(--dim);border-radius:0;border-bottom:2px solid transparent}
+nav button.on{color:var(--gold);border-color:var(--gold);background:none}
+nav svg{width:16px}
+#info{padding:19px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+h1,h2,h3,p{margin:0}
+h1,h2{font:26px Georgia,serif}
+h2{font-size:21px}
+h3,.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:var(--dim);font-weight:600}
+strong{font:38px Georgia,serif}
+.between{justify-content:space-between}
+.live{color:var(--mint);font-size:11px;display:flex;align-items:center;gap:6px}
+.live:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+#graph{width:100%;height:76px;display:block;margin:8px 0 2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 0}
+.grid div+div{padding-left:14px;border-left:1px solid var(--line)}
+.grid b{display:block;font-weight:500;font-size:19px}
+hr{border:none;border-bottom:1px solid var(--line);margin:19px 0}
+.log{display:flex;gap:11px;margin-top:16px;align-items:start;font-size:13px}
+.log i{display:grid;place-items:center;width:29px;height:29px;flex:none;border-radius:50%;background:#8cdfba19;color:var(--mint)}
+.log i.loss{color:#d0b9f7;background:#bf9cea19}
+.log i.other{color:var(--gold);background:#ffd99818}
+.log svg{width:16px}
+time{display:block;margin-top:2px;font-size:11px}
+.hint{font-size:12px;color:#bacac7;margin-top:18px;line-height:1.6}
+.bar,#zoom,#layers,#status,#open,#tip{position:fixed}
+.bar{bottom:var(--gap);left:calc((100% - var(--side) - var(--gap))/2);transform:translateX(-50%);padding:7px;gap:3px}
+.bar button{font-weight:550;font-size:13px;padding:9px 12px}
+button.gold,.bar button.on{background:var(--gold);color:#192429}
+#zoom{left:var(--gap);bottom:var(--gap);padding:5px;flex-direction:column}
+#zoom button{width:36px;height:38px}
+#layers{left:var(--gap);top:calc(var(--bar) + var(--gap));padding:4px;font-size:13px}
+#layers button{padding:8px 12px}
+#status{top:calc(var(--bar) + var(--gap));left:45%;transform:translateX(-50%);padding:10px 14px;font-size:13px}
+#tip{pointer-events:none;font-size:12px;padding:7px 12px}
+dialog{color:inherit;width:min(414px,92vw);padding:22px;background:#13262b}
+dialog::backdrop{background:#08151d91}
+dialog p,#info p{margin:12px 0;color:#c4d2ce;font-size:13px;line-height:1.65}
+dialog button:not(#close){background:#ffffff0f}
+input{background:#0003;padding:9px;width:100%;min-width:0;user-select:text}
+button.wide{width:100%;margin-top:12px;background:#ffffff0c;font-size:13px}
+.meter{height:5px;background:#ffffff16;margin:6px 0 12px;border-radius:3px;overflow:hidden}
+.meter div{height:100%;background:var(--mint)}
+.call{color:var(--gold);letter-spacing:2px;font:20px monospace}
+#open,#fold{display:none}
+[hidden]{display:none!important}
+@media(max-width:960px){.optional{display:none}:root{--gap:12px;--side:280px}header{padding:0 13px}}
+@media(max-width:760px){
+:root{--bar:57px;--side:0px}
+.logo{font-size:22px;gap:5px}.logo svg{width:25px}
+header,.row{gap:6px}header{padding:0 9px}header button{padding:6px}
+.stat{font-size:11px;gap:4px}.stat svg{width:16px}
+.smallhide,#saved,.sep{display:none}
+aside{inset:auto 8px 8px;width:auto;max-height:70dvh;z-index:4}
+aside:not(.show){display:none}#fold,#open{display:flex}
+#open{top:calc(var(--bar) + var(--gap));right:var(--gap);gap:8px;font-size:13px;padding:12px 15px}
+.bar{left:50%;bottom:max(12px,env(safe-area-inset-bottom));gap:1px}
+.bar button{padding:9px 11px}
+#zoom{bottom:calc(68px + max(12px,env(safe-area-inset-bottom)))}
+#status{top:calc(var(--bar) + 68px);left:50%;white-space:nowrap}
+#tip{display:none}
+}
+</style>
+<canvas id="map" aria-label="Living world. Drag to pan, pinch or scroll to zoom, select a being to inspect."></canvas>
+<header>
+<div class="row"><div class="logo"><svg viewBox="0 0 40 40"><path d="M20 0 24 15 40 20 24 24 20 40 16 24 0 20 16 15Z"/><path d="m5 5 12 7-4 4zm30 0-8 11-4-4zM5 35l8-11 4 4zm30 0-12-7 4-4Z" opacity=".66"/><circle cx="20" cy="20" r="3" fill="#14252a"/></svg>Astra</div><div class="sep optional"></div><span class="eyebrow optional">Living atlas</span></div>
+<div class="row"><div class="stat" id="date"></div><div class="sep"></div><div class="stat" id="weather"></div></div>
+<div class="row"><span id="saved">Local world</span><div class="sep optional"></div><button id="guide" title="Field guide" data-i="book"></button><button id="options" title="World & saves" data-i="settings"></button></div>
+</header>
+<div class="panel" id="layers"><button id="layer"></button></div>
+<div class="panel" id="zoom"><button id="plus" title="Zoom in" data-i="plus"></button><button id="minus" title="Zoom out" data-i="minus"></button><button id="fit" title="Fit world" data-i="fit"></button></div>
+<div class="bar panel">
+<button class="gold" id="pause" title="Pause"></button>
+<button data-speed="1">1×</button><button data-speed="4">4×</button><button data-speed="16">16×</button><button data-speed="64">64×</button>
+<div class="sep"></div><button id="skip" title="Advance one day" data-i="skip">1 day</button>
+</div>
+<button id="open" class="panel"></button>
+<div id="tip" class="panel" hidden></div><div id="status" class="panel" hidden></div>
+<aside class="panel"><nav><button data-tab="world" class="on" data-i="globe">World</button><button data-tab="life" data-i="being">Beings</button><button data-tab="calls" data-i="wave">Signals</button><button id="fold" title="Close panel" data-i="down"></button></nav><div id="info"></div></aside>
+<dialog><div class="row between"><h1 id="title"></h1><button id="close" data-i="x" title="Close"></button></div><div id="body"></div></dialog>
+<script>
+'use strict'
+// Astra • deterministic model. No clocks, DOM, rendering or external randomness.
+const W=112,H=80,N=W*H,DAY=20,YEAR=80*DAY
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
+const ix=(x,y)=>Math.floor(y)*W+Math.floor(x)
+const names=['Spring','Summer','Autumn','Winter']
+const acts=['Wander','Approach food','Approach another','Seek cover','Gather','Eat','Rest','Share','Bear young','Strike stone','Carry ember','Set down ember','Approach heat','Approach mineral','Wait by heat']
+const traits=['Learning','Foresight','Curiosity','Imitation','Kin care','Social need','Mind growth','Foraging','Appetite','Fertility','Voice','Heat seeking']
+const inputs=20, outputs=acts.length+10
+function hash(x,y,z){
+ let n=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(z,1442695041)|0
+ n=Math.imul(n^n>>>13,1274126177)
+ return ((n^n>>>16)>>>0)/4294967296
+}
+function noise(x,y,z){
+ let i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j
+ a*=a*(3-2*a); b*=b*(3-2*b)
+ return (1-b)*((1-a)*hash(i,j,z)+a*hash(i+1,j,z))+b*((1-a)*hash(i,j+1,z)+a*hash(i+1,j+1,z))
+}
+function terrain(seed){
+ let land=[],sources=[]
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  let d=Math.hypot((x-W/2)/55,(y-H/2)/39)
+  let v=(s,k=0)=>noise(x/s,y/s,seed+k)-.5
+  let h=.47-d*.59+v(23)*.65+v(10,1)*.31+v(4,2)*.14+v(2,3)*.055
+  let m=.52+v(19,4)*.83+v(6,5)*.36
+  let t={h,m,water:h<=0,river:false,cave:h>.27&&hash(x,y,seed+6)<.046,ore:h>.18&&hash(x,y,seed+7)<.026}
+  land.push(t)
+  if(h>.26&&hash(x,y,seed+8)<.009)sources.push(ix(x,y))
+ }
+ // Priority flood from sea and map edges. Each tile drains to an earlier
+ // tile via its lowest spill level. Depressions collect standing water.
+ let down=new Int32Array(N).fill(-2),front=[]
+ function insert(i,level,parent){
+  down[i]=parent
+  let lo=0,hi=front.length
+  while(lo<hi){let mid=(lo+hi)>>1;if(front[mid][1]>level)lo=mid+1;else hi=mid}
+  front.splice(lo,0,[i,level])
+ }
+ for(let i=0;i<N;i++)if(land[i].water||i<W||i>=N-W||i%W===0||i%W===W-1)insert(i,Math.max(0,land[i].h),-1)
+ while(front.length){
+  let [i,level]=front.pop()
+  for(let j of [i-1,i+1,i-W,i+W])if(down[j]===-2&&Math.abs(j%W-i%W)<=1){
+   let t=land[j]
+   if(level-t.h>.012)t.water=true
+   insert(j,Math.max(t.h,level),i)
+  }
+ }
+ for(let i of sources)while(i>=0&&land[i].h>0&&!land[i].river){
+  if(!land[i].water)land[i].river=true
+  land[i].water=true;i=down[i]
+ }
+ for(let i=0;i<N;i++){
+  let t=land[i]
+  t.cave&&=!t.water;t.ore&&=!t.water
+  t.biome=t.water?(t.river?'River':t.h>0?'Lake':'Water'):t.cave?'Cave':t.h<.04?'Beach':t.h>.4?'Alpine':t.h>.29?'Highlands':t.m>.58?'Forest':t.m<.34?'Steppe':'Meadow'
+  t.fert=t.water?0:t.cave?0:t.h<.04?.12:t.h>.4?.06:clamp(t.m*1.5+.18-t.h*.8)
+ }
+ return land
+}
+class World {
+ constructor(seed,saved){
+  this.land=terrain(seed)
+  if(saved){Object.assign(this,saved);return}
+  Object.assign(this,{seed,rng:seed,t:0,serial:0,deaths:0,beings:[],logs:[],history:[],signals:{},rainfall:1,weather:'Clear',temp:17})
+  this.cells=this.land.map(t=>({food:t.water?0:this.rand()<.155*t.fert?1:0,fish:t.water&&this.rand()<.24?2:0,fire:0,fuel:t.water?0:Math.floor(120*t.fert),wet:0}))
+  let sites=this.land.flatMap((t,i)=>t.water?[]:[i])
+  for(let k=0;k<72&&sites.length;k++){
+   let i=sites[Math.floor(this.rand()*sites.length)]
+   this.spawn(i%W+.5,Math.floor(i/W)+.5)
+  }
+  this.note('World formed · '+this.beings.length+' founders')
+  this.founders=this.serial;this.climate();this.record()
+ }
+ save(){let {land,...state}=this;return state}
+ rand(){this.rng=(Math.imul(this.rng,1664525)+1013904223)>>>0;return this.rng/4294967296}
+ note(msg){this.logs.unshift([this.t,msg]);this.logs.length=Math.min(60,this.logs.length)}
+ neuron(b){
+  let r=()=>this.rand()-.5
+  b.net.push({w:Array.from({length:inputs},r),elig:Array(outputs).fill(0),out:Array.from({length:outputs},()=>r()*.32),v:0})
+ }
+ spawn(x,y,p){
+  let g=traits.map((_,i)=>p?clamp(p.g[i]+(this.rand()-.5)*.19):.12+this.rand()*.76)
+  let b={x,y,g,id:++this.serial,parent:p?.id||0,root:p?.root||this.serial,gen:p?p.gen+1:0,
+   age:p?0:Math.floor(this.rand()*500)+100,life:1700+Math.floor(this.rand()*1300),
+   e:p?42:55+this.rand()*32,hp:100,cold:0,wet:0,alone:0,food:null,ember:0,lastBirth:-500,
+   dir:this.rand()*6.283,action:0,tone:-1,callKey:-1,net:[],base:0,gain:0}
+  for(let j=0;j<3+Math.floor(g[6]*6);j++)this.neuron(b)
+  this.beings.push(b)
+  if(p)this.note('#'+p.id+' welcomed #'+b.id+' · generation '+b.gen)
+ }
+ record(){
+  this.history.push([this.t,this.beings.length,this.serial,this.deaths])
+  if(this.history.length>320)this.history.shift()
+ }
+ climate(){
+  let s=Math.sin(this.t/YEAR*6.283185-.72)
+  if(this.t%YEAR===0)this.rainfall=.36+this.rand()*1.2
+  if(this.t%40===0){
+   let r=this.rand()
+   this.weather=r<.31*this.rainfall?(s<-.48?'Snow':r<.052?'Storm':'Rain'):this.rainfall<.66?'Drought':'Clear'
+  }
+  this.precip=['Rain','Snow','Storm'].includes(this.weather)
+  this.temp=15+13*s+(this.precip?-2:0)+3*Math.sin(this.t/DAY*6.283)
+  this.growth=(.75+.25*s)*Math.sqrt(this.rainfall)
+ }
+ ecology(){
+  // Stagger passive updates. Fire advances every tick, from a single ignition frontier.
+  let sparks=[]
+  for(let i=this.t%8;i<N;i+=8){
+   let c=this.cells[i],l=this.land[i]
+   if(l.water){
+    if(c.fish<4&&this.rand()<.012*this.growth){
+     let j=i+[1,-1,W,-W][Math.floor(this.rand()*4)]
+     if(c.fish||Math.abs(i%W-j%W)<=1&&this.cells[j]?.fish)c.fish++
+    }
+    continue
+   }
+   c.wet=clamp(c.wet+(this.precip?.38:-.09))
+   if(c.fire)continue
+   if(!c.food&&this.rand()<.014*l.fert*this.growth)c.food=1
+   else if(c.food&&this.rand()<.005)c.food=0
+   if(c.fuel<120*l.fert&&this.rand()<.15)c.fuel++
+  }
+  if(this.weather==='Storm'&&this.rand()<.12){
+   let i=Math.floor(this.rand()*N)
+   if(this.cells[i].fuel>10){this.cells[i].fire=45;this.note('Lightning ignited a fire')}
+  }
+  for(let i=0;i<N;i++){
+   let c=this.cells[i]
+   if(!c.fire)continue
+   let burn=c.fuel>0&&c.wet<.65
+   c.fire=burn?48:Math.max(0,c.fire-(this.precip?3:1))
+   if(burn){
+    c.fuel--;c.food=0
+    if(this.rand()<.045){let j=i+[1,-1,W,-W][Math.floor(this.rand()*4)];if(Math.abs(i%W-j%W)<=1)sparks.push(j)}
+   }
+  }
+  for(let j of sparks)if(this.cells[j]?.fuel&&this.cells[j].wet<.45)this.cells[j].fire=24
+ }
+ visible(x,y,u,v){
+  let steps=Math.ceil(Math.max(Math.abs(x-u),Math.abs(y-v))*1.45)
+  for(let i=1;i<steps;i++){
+   let l=this.land[ix(x+(u-x)*i/steps,y+(v-y)*i/steps)]
+   if(l.h>.48||l.cave)return false
+  }
+  return true
+ }
+ sense(b){
+  let {x,y}=b,range=this.precip?4:6,near=[],dist=[99,99,99,99,99],other=null
+  const see=(k,u,v,d,o)=>{
+   if(d<dist[k]&&d<=range*range&&this.visible(x,y,u,v)){
+    dist[k]=d;near[k]=[u,v];if(k===1)other=o
+   }
+  }
+  for(let j=Math.max(0,Math.floor(y)-range);j<=Math.min(H-1,y+range);j++)
+  for(let i=Math.max(0,Math.floor(x)-range);i<=Math.min(W-1,x+range);i++){
+   let n=j*W+i,c=this.cells[n],l=this.land[n],u=i+.5,v=j+.5,d=(x-u)**2+(y-v)**2
+   if(c.food||c.fish)see(0,u,v,d)
+   if(l.cave)see(2,u,v,d)
+   if(c.fire)see(3,u,v,d)
+   if(l.ore)see(4,u,v,d)
+  }
+  for(let o of this.view)if(o.id!==b.id)see(1,o.x,o.y,(o.x-x)**2+(o.y-y)**2,o)
+  return {near,dist,other}
+ }
+ pick(scores,start,end,heat){
+  let max=-Infinity,sum=0
+  for(let i=start;i<end;i++)max=Math.max(max,scores[i])
+  for(let i=start;i<end;i++)sum+=scores[i]=Math.exp((scores[i]-max)/heat)
+  let r=this.rand()*sum,choice=-1
+  for(let i=start;i<end;i++){
+   r-=scores[i];scores[i]/=sum
+   if(r<=0&&choice<0&&scores[i])choice=i
+  }
+  return choice<0?end-1:choice
+ }
+ stepBeing(b){
+  let {near,dist:d,other:o}=this.sense(b),g=b.g,i=ix(b.x,b.y),l=this.land[i],c=this.cells[i]
+  let kin=o&&o.root===b.root, hungry=1-b.e/110, tone=o?.tone??-1
+  let input=[1,hungry,b.cold,b.wet,b.alone,b.hp/100,Number(!!b.food),Number(!!b.ember),
+   ...d.map(v=>1/(1+v)),Number(!!kin),Number(this.precip),tone<0?0:1,tone<0?0:(tone>>2)/1.5-1,tone<0?0:(tone%4)/1.5-1,
+   b.tone<0?0:(b.tone>>2)/1.5-1,b.tone<0?0:(b.tone%4)/1.5-1]
+  let scores=Array(outputs).fill(0)
+  for(let n of b.net){
+   let v=.27*n.v
+   for(let j=0;j<inputs;j++)v+=n.w[j]*input[j]
+   n.v=Math.tanh(v)
+   for(let j=0;j<outputs;j++)scores[j]+=n.out[j]*n.v
+  }
+  let food=b.food,heat=d[3]<3||b.ember,canBirth=b.age>260&&b.e>68&&b.hp>65&&b.age-b.lastBirth>185
+  // Inherited motor biases and physical affordances. All permitted choices compete.
+  let bias=[.6+g[2],!food&&d[0]<99&&d[0]>1.35?1+g[7]*2+hungry*2:null,
+   o&&d[1]>1?g[5]*1.3+b.alone*2:null,d[2]<99&&!l.cave?b.cold*3:null,
+   !food&&d[0]<=1.35?3+g[7]*2:null,food?1+hungry*4+g[8]*1.8:null,
+   .1+(1-b.hp/100)*1.7,food&&o&&d[1]<2&&o.frail?1+(kin?g[4]*2:0):null,
+   canBirth?g[9]*2+.65:null,l.ore&&!c.fire?.8+b.cold*3:null,c.fire&&!b.ember?1:null,
+   b.ember&&!l.water&&!c.fire?.8:null,d[3]<99&&!heat?b.cold*4*g[11]:null,
+   d[4]<99&&!l.ore?b.cold*2*g[11]:null,heat?b.cold*3+(food?1:0):null]
+  for(let j=0;j<acts.length;j++)scores[j]=bias[j]===null?-Infinity:scores[j]+bias[j]
+  if(o&&o.gain>0){
+   scores[o.action]+=g[3]*1.4
+   // Retain a local association with the witnessed action.
+   for(let n of b.net)n.out[o.action]=clamp(n.out[o.action]+.009*g[3]*n.v,-1.5,1.5)
+  }
+  if(tone>=0){scores[15+(tone>>2)]+=g[3];scores[19+tone%4]+=g[3]}
+  let a=b.action=this.pick(scores,0,15,.56+g[2]*.44)
+  // Silence and vocalization compete too. Consecutive calls have no fixed length.
+  scores[24]+=g[10]*1.6+(o?0:-1.5)+(b.tone<0?0:.7)-2
+  let vocal=this.pick(scores,23,25,.85)
+  b.tone=-1;b.callKey=-1
+  if(vocal===24){
+   b.tone=4*(this.pick(scores,15,19,.72)-15)+this.pick(scores,19,23,.72)-19
+   this.signal(b,d)
+  }
+  if(tone>=0){
+   let heard=this.signals[o.callKey]
+   if(heard){heard.heard++;if(b.tone===tone)heard.echo++}
+  }
+  let oldE=b.e,oldHP=b.hp,oldCold=b.cold,oldAlone=b.alone,credit=0
+  let target=({1:0,2:1,3:2,12:3,13:4})[a]
+  if(a===0||target!==undefined){
+   if(a===0)b.dir+=(this.rand()-.5)*1.84
+   else {let [u,v]=near[target];b.dir=Math.atan2(v-b.y,u-b.x)}
+   let speed=(l.water?.18:.46)*(1-.5*l.h)*(b.hp/200+.5)
+   b.x=clamp(b.x+Math.cos(b.dir)*speed,.01,W-.01);b.y=clamp(b.y+Math.sin(b.dir)*speed,.01,H-.01)
+   b.e-=.14
+  }else if(a===4){
+   let n=ix(...near[0]),f=this.cells[n],fish=!!f.fish
+   if(fish)f.fish--;else f.food--
+   b.food={fish,age:0,cook:0,toxic:this.rand()<(fish?.24:.075)}
+  }else if(a===5){
+   let bad=food.age>85||(food.toxic&&food.cook<3)
+   b.hp-=bad?14:0;b.e=Math.min(110,b.e+(bad?3:food.fish?19:13)+(food.cook>=3?4:0))
+   b.food=null
+  }else if(a===7){
+   let recipient=this.byId.get(o.id)
+   if(!recipient.food){recipient.food=food;b.food=null;credit=kin?g[4]:.12}
+  }else if(a===8){
+   b.e-=48;b.lastBirth=b.age;this.spawn(b.x,b.y,b);credit=g[9]
+  }else if(a===9&&c.wet<.5){c.fire=28;this.note('#'+b.id+' struck pyrite')}
+  else if(a===10)b.ember=65
+  else if(a===11){c.fire=b.ember;b.ember=0}
+  if(b.food){b.food.age++;if(heat)b.food.cook++}
+  if(b.ember)b.ember=Math.max(0,b.ember-(this.precip?4:1))
+  b.wet=l.water?1:clamp(b.wet+(this.precip&&!l.cave?.12:heat?-.25:-.035))
+  let exposure=clamp((16-this.temp+24*l.h)/30+b.wet*.55-(l.cave?.55:0)-(heat?1.2:0))
+  b.cold=clamp(b.cold*.87+.13*exposure)
+  b.alone=clamp(b.alone+(o?-.12:.016*g[5]))
+  b.e=Math.max(0,b.e-(a===6?.14:.24)-b.cold*.34-.004*b.net.length)
+  b.hp=Math.min(100,b.hp+(b.e>15?.48:0)-(b.e<=0?2:0)-(b.cold>.94?.85:0)-(c.fire&&c.fuel?4:0)-(l.water?1.2:0))
+  b.age++
+  b.gain=b.e-oldE
+  // Policy gradient, eligibility decay inherited. No external score for a specific behavior.
+  let reward=clamp((b.gain+(a===8?48:0))/9+(b.hp-oldHP)/8+oldCold-b.cold+(oldAlone-b.alone)*g[5]+credit,-2,2)
+  let advantage=reward-b.base;b.base+=.035*advantage
+  for(let j=0;j<outputs;j++){
+   let firing=j<15?j===a:j<19?j-15===(b.tone>>2):j<23?j-19===b.tone%4:j===vocal
+   let delta=j>=15&&j<23&&b.tone<0?0:Number(firing)-scores[j]
+   for(let n of b.net){
+    n.elig[j]=n.elig[j]*(.36+.6*g[1])+delta*n.v
+    n.out[j]=clamp(n.out[j]*.9998+(.006+.032*g[0])*advantage*n.elig[j],-1.5,1.5)
+   }
+  }
+  if(b.age%240===0&&this.rand()<g[6])this.neuron(b)
+ }
+ signal(b,d){
+  let region=(b.x<W/2?0:1)+(b.y<H/2?0:2),key=region*16+b.tone
+  b.callKey=key
+  let s=this.signals[key]??={n:0,ctx:[0,0,0,0,0],first:b.id,shared:false,last:0,heard:0,echo:0}
+  s.n++;s.last=this.t;s.shared||=s.first!==b.id
+  ;[d[0]<5,d[1]<5,b.e<35,b.cold>.5,d[3]<5].forEach((v,i)=>{if(v)s.ctx[i]++})
+ }
+ tick(){
+  this.t++;this.climate();this.ecology()
+  this.view=this.beings.map(({x,y,id,e,root,gain,action,tone,callKey})=>({x,y,id,frail:e<35,root,gain,action,tone,callKey}))
+  this.byId=new Map(this.beings.map(b=>[b.id,b]))
+  // Randomize resource priority each tick, independently of identity.
+  for(let i=this.beings.length-1;i>0;i--){
+   let j=Math.floor(this.rand()*(i+1)),b=this.beings[i];this.beings[i]=this.beings[j];this.beings[j]=b
+  }
+  let count=this.beings.length
+  for(let i=0;i<count;i++)this.stepBeing(this.beings[i])
+  this.beings=this.beings.filter(b=>{
+   if(b.hp>0&&b.age<b.life)return true
+   this.deaths++;this.note('#'+b.id+' died · '+(b.age>=b.life?'old age':!b.e?'starvation':'exposure or injury'));return false
+  })
+  delete this.view;delete this.byId
+  if(count&&!this.beings.length)this.note('The last being died')
+  if(this.t%DAY===0)this.record()
+ }
+}
+const $=s=>document.querySelector(s), all=s=>document.querySelectorAll(s)
+const canvas=$('#map'),ctx=canvas.getContext('2d'),paper=document.createElement('canvas'),pen=paper.getContext('2d')
+const P=12
+paper.width=W*P;paper.height=H*P
+let world,zoom=1,cx=W/2,cy=H/2,scale,ox,oy,layer=0,selected=0,following=false,painted=-1,ratio
+const season=()=>Math.floor(world.t%YEAR/(YEAR/4))
+function paint(){
+ painted=season()
+ let winter=painted===3,fall=painted===2
+ const box=(x,y,w,h,col)=>{pen.fillStyle=col;pen.fillRect(Math.round(x),Math.round(y),w,h)}
+ function stripe(x,y,w,col){box(x-w,y,w*2+1,1,col)}
+ let sea=['#153e54','#19485e','#1b5065','#20596c','#236475','#267384','#358c91','#4da7a2','#77c6b2','#b4e1c6']
+ let grass=winter?['#83a7a1','#95b9ac','#a9c8b9','#bed6c9','#d5dfd1']:fall?['#476e54','#69854f','#8e994e','#aca556','#c6ae63']:['#326c54','#448258','#5b9658','#79a957','#96ba63']
+ function hAt(x,y){return world.land[clamp(y,0,H-1)*W+clamp(x,0,W-1)].h}
+ for(let y=0;y<H*P;y++)for(let x=0;x<W*P;x++){
+  let u=x/P-.5,v=y/P-.5,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j
+  let r=hash(x,y,3),l=world.land[ix(x/P,y/P)]
+  let h=(1-b)*((1-a)*hAt(i,j)+a*hAt(i+1,j))+b*((1-a)*hAt(i,j+1)+a*hAt(i+1,j+1))
+  let n=noise(x/6,y/5,9),z=noise(x/23,y/22,4)
+  h+=(n-.5)*.021+(r-.5)*.005
+  let col
+  if(h<0){
+   col=sea[clamp(Math.floor(9.5+Math.min(h,-.03)*35+(n-.5)*.45+(z-.5)*.9),0,8)]
+   if(h>-.014)col=h<0?'#d1f2d6':'#62bdb1'
+
+  }else if(h<.033)col=['#dec489','#f0d393','#e2c882','#cbb775'][Math.floor(h*114)]
+  else{
+   let k=clamp(Math.floor(3.45+(z-.5)*2.7+(n-.5)*1.7+(r-.5)*1.25+(hAt(i+1,j+1)-hAt(i,j))*11-(l.m-.45)*3),0,4)
+   col=grass[k]
+   if(h>.3)col=['#486959','#618164','#7e946c','#949e76','#aca97c'][k]
+   if(h>.4)col=['#607067','#758079','#869188','#9fa599','#b9b9a3'][k]
+   if(h>(winter?.26:.51)+(n-.5)*.06)col=['#93afb0','#a5c2bf','#b6cdca','#c6d9cc','#e5ebdb'][k]
+  }
+  box(x,y,1,1,col)
+ }
+ // Round the visible banks without changing the underlying hydrology.
+ for(let pass=0;pass<3;pass++)for(let i=0;i<N;i++){
+  let t=world.land[i]
+  if(!t.water||t.h<=0)continue
+  let point=j=>[j%W*P+6+hash(j,1,8)*5-2,Math.floor(j/W)*P+6+hash(j,3,8)*5-2]
+  let [x,y]=point(i)
+  pen.strokeStyle=['#abc280','#8cceaf','#4196a0'][pass]
+  pen.lineWidth=[13,10,7][pass]+(t.river?0:4)
+  pen.lineCap='round'
+  for(let j of [i+1,i-1,i+W,i-W,i])if(world.land[j]?.water){
+   pen.beginPath();pen.moveTo(x,y);pen.lineTo(...point(j));pen.stroke()
+  }
+ }
+ function pine(x,y,s,q){
+  box(x-s,y-1,2*s+4,2,'#163d344d');box(x-1,y-5,2,6,'#594d36')
+  let colors=winter?['#224d48','#387166','#8ab3a0','#d4e6ce']:fall&&q>.5?['#6d4a30','#b86933','#d7923f','#efbf5b']:q>.46?['#194c3c','#23634a','#357750','#65984e']:['#17493f','#1f604c','#32825b','#5a9e5b']
+  for(let j=0;j<3;j++){
+   let w=s-j,t=y-3-j*Math.floor(s*.8)
+   for(let k=0;k<=w+1;k++){
+    let a=Math.floor(k*w/(w+1))
+    stripe(x,t+k-w,a,colors[0]);box(x-a,t+k-w,a+1,1,colors[1])
+    if(k<w)box(x-a,t+k-w,Math.ceil(a*.75)+1,1,colors[k===0?3:2])
+   }
+   box(x-1,t-w,1,2,colors[3])
+  }
+ }
+ function peak(x,y,s){
+  box(x,y-3,s+3,4,'#162f353d')
+  for(let k=0;k<=s;k++){
+   let w=Math.floor(k*(.57+hash(x,y,9)*.33)+noise(x,k/4,y)*2),v=y-s+k,d=Math.floor(k*.18+noise(x/7,k/4,x)*3)
+   stripe(x,v,w,'#485f59')
+   box(x-w,v,w+1,1,'#878b79');box(x-w,v,Math.floor(w*.63),1,'#b6b194')
+   box(x,v,d+1,1,'#65746a')
+   if(k<s*.46||winter){
+    box(x-w,v,w+1,1,'#f2edcf');box(x,v,w+1,1,'#afc8bf')
+    if(k>s*.28){box(x-w+1,v,Math.floor(k*.23),1,'#cacfb8');box(x+1,v,d,1,'#7e948e')}
+   }
+  }
+ }
+ for(let i=0;i<N;i++){
+  let t=world.land[i],rng=j=>hash(i,j,world.seed),x=i%W*P+6,y=Math.floor(i/W)*P+6
+  if(t.water){
+   if(t.h<-.024&&rng(2)<.18)box(x-4,y,2+Math.floor(7*rng(5)),1,'#c6f5e52e')
+   continue
+  }
+  if(t.h>.048)for(let j=0;j<4;j++){
+   let u=x+Math.floor(rng(10+j)*11)-5,v=y+Math.floor(rng(15+j)*11)-5
+   box(u,v,2,1,'#284c373b');box(u,v-1,1,1,rng(20+j)>.95?'#f8df8c':'#f3f9a53b')
+  }
+  if(t.cave){peak(x,y+4,13);box(x-4,y-1,8,6,'#202f31');box(x-2,y-3,4,3,'#202f31')}
+  else if(t.h>.31&&rng(1)<.115)peak(x,y+4,Math.floor(10+19*(t.h-.25)+rng(4)*9))
+  else if(t.h>.052&&t.h<.36&&rng(1)<clamp((t.m-.32)*1.32+.03,0,.75)){
+   pine(x-3,y,Math.floor(3+rng(7)*4),rng(6))
+   if(rng(3)>.48)pine(x+3,y+5,Math.floor(3+rng(8)*3),rng(9))
+  }else if(rng(3)<.055){box(x-3,y,6,2,'#52695a');box(x-2,y-2,4,3,'#a5a688');box(x-2,y-2,3,1,'#d2c8a4')}
+  if(t.ore){box(x,y,4,4,'#604d39');box(x+1,y,2,3,'#ffce55')}
+ }
+}
+function resize(){
+ ratio=Math.min(2,devicePixelRatio||1)
+ canvas.width=innerWidth*ratio;canvas.height=innerHeight*ratio
+ canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px'
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.imageSmoothingEnabled=false
+}
+function camera(){
+ let side=innerWidth>960?326:innerWidth>760?292:0,top=innerWidth>760?70:57
+ let w=innerWidth-side,h=innerHeight-top
+ scale=Math.max(w/W,h/H)*zoom
+ ox=w/2-cx*scale;oy=top+h/2-cy*scale
+}
+function draw(now){
+ if(painted!==season())paint()
+ let focus=world.beings.find(b=>b.id===selected)
+ if(following&&focus){cx=focus.x;cy=focus.y}
+ camera()
+ ctx.fillStyle='#153e54';ctx.fillRect(0,0,innerWidth,innerHeight)
+ ctx.drawImage(paper,ox,oy,W*scale,H*scale)
+ const dot=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h))}
+ let unit=scale/P
+ if(layer)dot(0,0,innerWidth,innerHeight,'#07192d66')
+ for(let i=0;i<N;i++){
+  let c=world.cells[i],x=ox+(i%W+.5)*scale,y=oy+(Math.floor(i/W)+.5)*scale
+  if(x<-scale||x>innerWidth||y<0||y>innerHeight)continue
+  if(layer===1&&(c.food||c.fish))dot(x-scale*.26,y-scale*.26,scale*.52,scale*.52,c.food?'#ffdc65':'#70f8ff')
+  else if(layer===2){
+   let l=world.land[i]
+   if(l.cave||l.ore)dot(x-3,y-3,7,7,l.cave?'#fcfcf4':'#ffc042')
+  }else if(c.food){
+   dot(x-unit*2,y,4*unit,2*unit,'#344d36');dot(x-unit,y-unit,2*unit,2*unit,'#ff9b54')
+  }else if(world.land[i].water&&i%17===0){
+   let a=Math.sin(now*.001+i)
+   if(a>0)dot(x+a*3,y,5*unit,unit,'rgba(190,247,241,'+a*.44+')')
+  }
+  if(c.fire){
+   dot(x-3,y-4,7,7,'#e45423');dot(x-1,y-6+Math.sin(now*.02+i)*2,3,7,'#ffdf6e')
+  }
+ }
+ if(world.precip){
+  let snow=world.weather==='Snow'
+  dot(0,0,innerWidth,innerHeight,'#13314925')
+  for(let j=0;j<200;j++){
+   let x=(hash(j,2,8)*innerWidth+now*.025)%innerWidth,y=(hash(j,4,6)*innerHeight+now*(snow?.045:.36))%innerHeight
+   dot(x,y,snow?2:1,snow?2:6,'#f3ffff83')
+  }
+ }
+ for(let b of world.beings){
+  let x=ox+b.x*scale,y=oy+b.y*scale,s=clamp(scale/9,1.34,4)*(b.age<160?.8:1)
+  if(x<-30||y<-30||x>innerWidth+30||y>innerHeight+30)continue
+  if(b===focus){
+   ctx.beginPath();ctx.arc(x,y-4*s,8*s,0,Math.PI*2);ctx.strokeStyle='#ffdd83';ctx.lineWidth=2;ctx.stroke()
+  }
+  ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.scale(s,s)
+  ctx.fillStyle='#14272466';ctx.beginPath();ctx.ellipse(0,0,5,1.6,0,0,Math.PI*2);ctx.fill()
+  let bob=Math.sin(now*.008+b.id)*.5
+  ctx.translate(0,bob)
+  let ink='#263338',scarf=['#f38b55','#5ad1ca','#efaac0','#f1c459','#b69ae5'][b.root%5]
+  dot(-3,-6,6,6,ink);dot(-4,-9,8,6,ink);dot(-3,-10,6,2,ink)
+  dot(-3,-8,6,4,'#fff3c9');dot(-2,-9,4,1,'#fffae1')
+  dot(-2,-7,1,2,ink);dot(1,-7,1,2,ink);dot(-3,-4,6,2,scarf);dot(-4,-3,2,2,scarf)
+  dot(-2,-2,4,1,'#f8e4aa')
+  if(b.ember)dot(4,-4,2,3,'#ff963d')
+  if(b.tone>=0){dot(4,-12,2,2,'#fff6c8');dot(6,-14,1,1,'white')}
+  ctx.restore()
+ }
+}
+const paths={
+ book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
+ settings:'M3 7H7M11 7H21M3 17H13M17 17H21M7 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+ globe:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M2 12H22M12 2Q3 12 12 22Q21 12 12 2',
+ being:'M5 18v-7a7 7 0 1 1 14 0v7l-3 2-4-2-4 2-3-2ZM10 10v2m4-2v2',
+ wave:'M2 10v4m4-8v12m4-15v18m4-13v8m4-11v14m4-9v4',
+ plus:'M5 12h14M12 5v14',minus:'M5 12h14',fit:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',
+ pause:'M8 5v14M16 5v14',play:'M6 4l13 8-13 8Z',skip:'M4 5l11 7-11 7ZM19 5v14',
+ down:'M5 9l7 7 7-7',x:'M6 6l12 12M18 6 6 18',check:'M4 12l5 5L20 6',
+ sun:'M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+ rain:'M6 15a4 4 0 0 1 0-8a6 6 0 0 1 12 1a4 4 0 0 1 0 8M9 15l-2 5m6-5-2 5m6-5-2 5',
+ sprout:'M12 21V12Q12 4 22 4Q22 14 12 14Q12 6 2 6Q2 16 12 16',
+ layers:'M2 8l10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5',
+ moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',
+ star:'M12 2l2 8 8 2-8 2-2 8-2-8-8-2 8-2Z'}
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+all('[data-i]').forEach(b=>b.innerHTML=icon(b.dataset.i)+b.innerHTML)
+let tab='world',paused=false,speed=1,owed=0,last=Date.now(),db,dirty=true,lastUpdate=0,region=-1,notice='',until=0
+const stamp=t=>'Y'+(1+Math.floor(t/YEAR))+' · Day '+(Math.floor(t/DAY)%80+1)
+const percent=x=>Math.round(x*100)+'%'
+const find=id=>world.beings.find(b=>b.id===id)
+const stat=(label,num)=>'<div><small>'+label+'</small><b>'+num+'</b></div>'
+const pair=(a,b)=>'<div class="row between">'+a+'<span>'+b+'</span></div>'
+const meter=(name,x)=>pair(name,percent(x))+'<div class="meter"><div style="width:'+percent(clamp(x))+'"></div></div>'
+const regions=['Northwest','Northeast','Southwest','Southeast']
+function chart(){
+ let data=world.history.map(r=>r[1]).concat(world.beings.length),n=data.length,high=Math.max(5,...data)*1.1
+ let points=data.map((v,i)=>[i*250/(n-1),75-73*v/high].join(',')).join(' ')
+ return '<svg id="graph" viewBox="0 0 255 77" preserveAspectRatio="none"><defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#80dfb7" stop-opacity=".32"/><stop offset="1" stop-color="#80dfb7" stop-opacity=".01"/></linearGradient></defs><path d="M0 20H250M0 46H250M0 74H250" stroke="#def5ed23" stroke-width="1" stroke-dasharray="3 5"/><polygon points="0,76 '+points+' 250,76" fill="url(#fill)" stroke="none"/><polyline points="'+points+'" stroke="#8bdfbc" stroke-width="2"/><circle cx="250" cy="'+(75-data[n-1]*73/high)+'" r="3" fill="#8bdfbc" stroke="none"/></svg>'
+}
+function summary(){
+ let w=world,n=w.beings.length
+ let out=pair('<h3>Population</h3>','<span class="live">'+(paused?'Paused':n?'Live':'Extinct')+'</span>')+
+ '<strong>'+n+'</strong> <span class="muted">living beings</span>'+chart()+
+ pair('<small>'+stamp(w.history[0][0])+'</small>','<small>Now</small>')+
+ '<div class="grid">'+stat('Births',w.serial-w.founders)+stat('Deaths',w.deaths)+stat('Lineages',new Set(w.beings.map(b=>b.root)).size)+'</div>'+
+ '<hr>'+pair('<h2>Field notes</h2>','<small>'+icon('book')+'</small>')
+ for(let [t,msg] of w.logs.slice(0,5)){
+  let k=msg.includes('died')?'moon':msg.includes('welcomed')?'sprout':'star'
+  out+='<div class="log"><i class="'+(k==='moon'?'loss':k==='star'?'other':'')+'">'+icon(k)+'</i><div>'+msg+'<time>'+stamp(t)+'</time></div></div>'
+ }
+ return out+'<div class="hint">Select a being on the map to follow its life.</div>'
+}
+function life(){
+ let b=find(selected)
+ if(!b)return '<h2>'+(selected?'#'+selected+' has died':'Individual lives')+'</h2><p>Tap a being on the map or choose one below.</p>'+world.beings.slice().sort((a,b)=>a.id-b.id).slice(0,12).map(o=>'<button class="wide" data-id="'+o.id+'">#'+o.id+' · '+acts[o.action]+'</button>').join('')
+ return pair('<h2>Being #'+b.id+'</h2>','<small>Gen '+b.gen+'</small>')+
+ '<p>'+acts[b.action]+' · '+world.land[ix(b.x,b.y)].biome+'<br>Age '+Math.floor(b.age/DAY)+' days · '+(b.parent?'Parent #'+b.parent:'Founder')+'<br>Carrying '+[b.food?(b.food.cook>=3?'cooked ':'')+(b.food.fish?'fish':'fruit'):'',b.ember?'ember':''].filter(Boolean).join(' ').replace(/^$/,'nothing')+'</p>'+
+ '<button class="wide" id="track">'+icon('fit')+(following?'Stop following':'Follow on map')+'</button><hr>'+
+ meter('Energy',b.e/110)+meter('Health',b.hp/100)+meter('Cold',b.cold)+meter('Wetness',b.wet)+meter('Loneliness',b.alone)+
+ '<hr>'+pair('<h2>Mind & genes</h2>','<small>'+b.net.length+' neurons</small>')+
+ '<p>Inherited tendencies at birth</p>'+traits.map((k,i)=>meter(k,b.g[i])).join('')
+}
+function signals(){
+ let list=Object.entries(world.signals).filter(([k])=>region===-1||Math.floor(k/16)===region).sort((a,b)=>b[1].n-a[1].n)
+ let out='<h2>Signal notebook</h2><p>Each mark records two pitches. These are observed associations, not confirmed translations.</p><button id="region" class="wide">'+icon('globe')+(regions[region]||'All regions')+' ›</button>'
+ if(!list.length)return out+'<p>No calls heard yet.</p>'
+ for(let [k,s] of list){
+  let label=['food nearby','company nearby','low energy','cold','fire nearby'],j=s.ctx.indexOf(Math.max(...s.ctx))
+  let group=list.filter(([key])=>(key>>4)===(k>>4)).map(([,v])=>v)
+  let total=group.reduce((a,v)=>a+v.n,0)
+  let rates=label.map((_,i)=>group.reduce((a,v)=>a+v.ctx[i],0)/total)
+  let lift=rates.map((r,i)=>s.ctx[i]/s.n-r)
+  j=lift.indexOf(Math.max(...lift))
+  let hint=s.n<20?'Too few observations':lift[j]<.06?'No clear association':percent(s.ctx[j]/s.n)+' with '+label[j]+' · '+percent(rates[j])+' across regional calls'
+  let glyph='▂▄▆█'
+  out+='<hr>'+pair('<span class="call">'+glyph[(k>>2)%4]+glyph[k%4]+'</span>','<small>'+regions[k>>4]+' · '+s.n+' calls</small>')+
+   '<p>'+hint+'<br>'+(s.shared?'Multiple callers':'One caller')+' · '+s.echo+' echoes in '+s.heard+' hearings</p>'
+ }
+ return out
+}
+function update(){
+ dirty=false
+ $('#date').innerHTML=icon('sprout')+names[season()]+' <span class="smallhide">· Year '+(1+Math.floor(world.t/YEAR))+'</span> · Day '+(Math.floor(world.t/DAY)%80+1)
+ $('#weather').innerHTML=icon(world.precip?'rain':'sun')+'<span class="smallhide">'+world.weather+'</span> '+Math.round(world.temp)+'°C'
+ $('#layer').innerHTML=icon('layers')+['Terrain','Food & fish','Caves & pyrite'][layer]+icon('down')
+ $('#open').innerHTML=icon('being')+world.beings.length+icon('book')
+ let info=$('#info')
+ if(innerWidth>760||$('aside').classList.contains('show')){
+  let scroll=info.scrollTop
+  info.innerHTML=tab==='world'?summary():tab==='life'?life():signals()
+  info.scrollTop=scroll
+ }
+ let text=Date.now()<until?notice:owed>=20?'Replaying '+Math.floor(owed)+' ticks':paused?'Time paused':''
+ $('#status').hidden=!text;$('#status').textContent=text
+}
+function controls(){
+ $('#pause').innerHTML=icon(paused?'play':'pause')
+ $('#pause').title=paused?'Resume':'Pause'
+ all('[data-speed]').forEach(b=>b.classList.toggle('on',+b.dataset.speed===speed))
+ dirty=true
+}
+function show(k){
+ tab=k;$('aside').classList.add('show')
+ all('[data-tab]').forEach(b=>b.classList.toggle('on',k===tab))
+ $('#info').scrollTop=0;update()
+}
+function follow(id){
+ selected=id;following=true;zoom=Math.max(zoom,1.8);show('life')
+}
+$('#info').onpointerdown=()=>{lastUpdate=performance.now()+650}
+$('#info').onclick=e=>{
+ let b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.id)follow(+b.dataset.id)
+ if(b.id==='track'){following=!following;if(following)zoom=Math.max(zoom,1.8)}
+ if(b.id==='region'){region=region===3?-1:region+1;$('#info').scrollTop=0}
+ dirty=true
+}
+all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab))
+$('#fold').onclick=()=>$('aside').classList.remove('show')
+$('#open').onclick=()=>show(tab)
+$('#layer').onclick=()=>{layer=(layer+1)%3;dirty=true}
+let wasHidden=document.hidden
+function account(){
+ let now=Date.now()
+ if(!paused)owed+=Math.max(0,now-last)*(wasHidden?1:speed)/250
+ wasHidden=document.hidden;last=now
+}
+$('#pause').onclick=()=>{account();paused=!paused;controls();save()}
+all('[data-speed]').forEach(b=>b.onclick=()=>{account();speed=+b.dataset.speed;paused=false;controls();save()})
+
+$('#fit').onclick=()=>{cx=W/2;cy=H/2;following=false;zoom=Math.min((innerWidth-(innerWidth>960?326:innerWidth>760?292:0))/W,(innerHeight-130)/H)/Math.max((innerWidth-(innerWidth>960?326:innerWidth>760?292:0))/W,(innerHeight-(innerWidth>760?70:57))/H);dirty=true}
+function adjust(f,x,y){
+ camera();let u=(x-ox)/scale,v=(y-oy)/scale
+ zoom=clamp(zoom*f,.26,6)
+ camera()
+ if(!following){cx=clamp(cx+u-(x-ox)/scale,0,W);cy=clamp(cy+v-(y-oy)/scale,0,H)}
+}
+$('#plus').onclick=()=>{zoom=Math.min(6,zoom*1.3)}
+$('#minus').onclick=()=>{zoom=Math.max(.26,zoom/1.3)}
+canvas.onwheel=e=>{e.preventDefault();adjust(Math.exp(-e.deltaY*.001),e.clientX,e.clientY)}
+let pointers=new Map(),dragStart=null
+const span=()=>{let [a,b]=pointers.values();return Math.hypot(a[0]-b[0],a[1]-b[1])}
+canvas.onpointerdown=e=>{
+ canvas.setPointerCapture(e.pointerId)
+ pointers.set(e.pointerId,[e.clientX,e.clientY]);dragStart=pointers.size===1?[e.clientX,e.clientY]:null;$('#tip').hidden=true
+}
+canvas.onpointermove=e=>{
+ let x=e.clientX,y=e.clientY,p=pointers.get(e.pointerId)
+ if(!p){
+  let u=(x-ox)/scale,v=(y-oy)/scale,t=$('#tip')
+  t.hidden=!(u>=0&&u<W&&v>=0&&v<H)
+  if(!t.hidden){
+   let l=world.land[ix(u,v)]
+   t.textContent=l.biome+' · '+Math.floor(u)+', '+Math.floor(v)
+   t.style.left=Math.min(x+15,innerWidth-160)+'px';t.style.top=Math.min(y+16,innerHeight-45)+'px'
+  }
+  return
+ }
+ let d=pointers.size===2?span():0
+ pointers.set(e.pointerId,[x,y])
+ if(dragStart&&Math.hypot(dragStart[0]-x,dragStart[1]-y)>5)dragStart=null
+ if(d){let [a,b]=pointers.values();adjust(span()/d,(a[0]+b[0])/2,(a[1]+b[1])/2)}
+ else if(!dragStart){following=false;cx=clamp(cx-(x-p[0])/scale,0,W);cy=clamp(cy-(y-p[1])/scale,0,H)}
+}
+canvas.onpointerup=e=>{
+ pointers.delete(e.pointerId)
+ if(dragStart){
+  let best=24,id=0
+  for(let b of world.beings){
+   let d=Math.hypot(e.clientX-ox-b.x*scale,e.clientY-oy-b.y*scale+5)
+   if(d<best){best=d;id=b.id}
+  }
+  if(id)follow(id)
+  else{$('aside').classList.remove('show');following=false}
+ }
+ dragStart=null
+}
+canvas.onpointercancel=e=>{pointers.delete(e.pointerId);dragStart=null}
+canvas.onpointerleave=()=>$('#tip').hidden=true
+window.onresize=()=>{resize();dirty=true}
+window.onkeydown=e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();$('#pause').click()}}
+const modal=$('dialog')
+function dialog(title,html){
+ $('#title').textContent=title;$('#body').innerHTML=html;modal.showModal()
+}
+$('#close').onclick=()=>modal.close()
+$('#guide').onclick=()=>dialog('Field guide',`
+<p>Drag to explore, pinch or scroll to zoom. Tap a little scarfed being to follow it. Scarf colors run in families.</p>
+<h3>Reading the land</h3><p>Orange fruit grows on land. Switch Terrain to Food & fish for yellow fruit and blue fish, or to Caves & pyrite for white shelters and gold minerals.</p>
+<h3>Time</h3><p>One day takes five seconds at 1×. Each season lasts 20 days. Speed controls run the same ticks. Pause before closing to leave time still. Otherwise this browser replays time away at 1× when you return. Long absences can take a while.</p>
+<h3>Listening</h3><p>Two pitch controls produce calls. Beings can hear a visible neighbor and learn responses. An echo means a listener made the same call one tick later. Chance matches are possible.</p>
+<h3>Life and loss</h3><p>Young inherit mutated traits and start with new minds. No one returns after death. An empty world stays empty. Use world settings to export a copy or start a different seed.</p>`)
+function alertFor(text){notice=text;until=Date.now()+3500;dirty=true}
+function snapshot(){
+ account()
+ return {version:1,runId,manual,state:world.save(),at:last,paused,speed,owed}
+}
+let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32Array(2)).join('-')
+// A tab may close before an IndexedDB transaction finishes. Journal the small
+// replay target synchronously so the last durable checkpoint can catch up.
+function journal(){
+ if(!world||!db)return
+ account()
+ try{localStorage.setItem('astra-clock',JSON.stringify({runId,target:world.t+owed+manual,manual,at:last,speed,paused}))}catch{}
+}
+function recover(s){
+ try{
+  let j=JSON.parse(localStorage.getItem('astra-clock'))
+  if(j&&s.runId===j.runId&&j.at>=s.at&&j.target>=s.state.t){
+   s.at=j.at;s.speed=j.speed;s.paused=j.paused
+   let gap=j.target-s.state.t
+   s.manual=s.paused?Math.floor(gap):0
+   s.owed=gap-s.manual
+  }
+ }catch{}
+ load(s)
+}
+function save(){
+ if(!db||!world)return
+ journal()
+ if(saving){pending=true;return}
+ try{
+  saving=true
+  let tx=db.transaction('atlas','readwrite')
+  tx.oncomplete=()=>{saving=false;$('#saved').innerHTML=icon('check')+'Saved locally';if(pending){pending=false;save()}}
+  tx.onabort=()=>{saving=false;failed()}
+  tx.objectStore('atlas').put(snapshot(),'world')
+ }catch{saving=false;failed()}
+}
+function failed(){db=null;$('#saved').textContent='Save unavailable';alertFor('Local save unavailable · export a copy')}
+function load(s){
+ let w=new World(s.state.seed,s.state)
+ world=w;paused=s.paused;speed=s.speed;owed=s.owed+(paused?0:Math.max(0,Date.now()-s.at)/250);last=Date.now()
+ selected=0;following=false;painted=-1;manual=s.manual||0
+ runId=s.runId||crypto.getRandomValues(new Uint32Array(2)).join('-')
+ controls()
+}
+$('#options').onclick=()=>{
+ dialog('World & saves','<p>Seed '+world.seed+' · Tick '+world.t+'<br>'+(db?'Autosaving in this browser':'Storage unavailable · export to keep this world')+'</p>'+ `
+ <div class="row"><button id="export">Export save</button><button id="import">Import save</button></div>
+ <input type="file" hidden id="file" accept=".json">
+ <hr><h3>New world</h3><p>Starting or importing replaces this local world. Export first to keep a copy.</p>
+ <div class="row"><input type="number" min="0" max="4294967295" aria-label="Seed" id="seed"><button id="new">Start fresh</button></div><p id="problem"></p>`)
+ $('#seed').value=crypto.getRandomValues(new Uint32Array(1))[0]
+ $('#export').onclick=()=>{
+  let a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'}))
+  a.download='astra-'+world.seed+'-'+world.t+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ $('#new').onclick=()=>{
+  let seed=$('#seed').valueAsNumber
+  if(!Number.isInteger(seed)||seed<0||seed>4294967295){$('#problem').textContent='Choose a whole number from 0 to 4294967295.';return}
+  if(!confirm('Replace this world with a new one?'))return
+  load({state:new World(seed).save(),paused:false,speed:1,owed:0,at:Date.now()});resetUI()
+ }
+ $('#import').onclick=()=>$('#file').click()
+ $('#file').onchange=async e=>{
+  try{
+   let s=JSON.parse(await e.target.files[0].text()),w=s.state
+   if(s.version!==1||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
+   if(/[<>&]/.test(JSON.stringify(w))||['__proto__','tick','save','rand','land'].some(k=>Object.hasOwn(w,k)))throw Error()
+   let test=new World(w.seed,structuredClone(w));test.tick()
+   if(!confirm('Replace this world with the imported save?'))return
+   delete s.runId
+   load(s);resetUI()
+  }catch{$('#problem').textContent='This file is not a valid Astra v1 save.'}
+ }
+}
+function resetUI(){
+ cx=W/2;cy=H/2;zoom=1;tab='world';show(tab);$('aside').classList.remove('show');modal.close();save()
+}
+function frame(now){
+ account()
+ let end=performance.now()+11
+ while((manual>0||!paused&&owed>=1)&&performance.now()<end){
+  world.tick()
+  if(manual>0)manual--;else owed--
+ }
+ if(dirty||now-lastUpdate>400){update();lastUpdate=now}
+ draw(now);requestAnimationFrame(frame)
+}
+function start(s){
+ if(s)recover(s)
+ else {world=new World(73421);last=Date.now();controls()}
+ resize();update();requestAnimationFrame(frame)
+ if(!s)save()
+ setInterval(save,6000);setInterval(journal,1000)
+ document.addEventListener('visibilitychange',()=>{account();if(document.hidden)save()})
+ window.addEventListener('pagehide',save)
+}
+function boot(){
+ try{
+  let r=indexedDB.open('astra-atlas-v1',1)
+  r.onupgradeneeded=()=>r.result.createObjectStore('atlas')
+  r.onerror=()=>{failed();start()}
+  r.onsuccess=()=>{
+   db=r.result
+   let get=db.transaction('atlas').objectStore('atlas').get('world')
+   get.onsuccess=()=>start(get.result)
+   get.onerror=()=>{failed();start()}
+  }
+ }catch{failed();start()}
+}
+$('#skip').onclick=()=>{account();manual+=DAY;dirty=true;journal()}
+if(navigator.locks)navigator.locks.request('astra-atlas-v1',{ifAvailable:true},lock=>{
+ if(!lock){dialog('World already open','<p>Close the other Astra tab and reload this page to resume.</p>');$('#close').hidden=true;return}
+ boot();return new Promise(()=>{})
+})
+else boot()
+</script>
+</html>
