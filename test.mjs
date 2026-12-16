@@ -10,8 +10,11 @@ const copy=w=>JSON.parse(JSON.stringify(w.save()))
 class WithoutDemonstrations extends World {
  observe(){}
 }
-if(process.argv.includes('--survey')||process.argv.includes('--control')){
- const Model=process.argv.includes('--control')?WithoutDemonstrations:World
+class WithoutCallLearning extends World {
+ learnSound(b,seq){if(seq)for(const key of seq.active)b.sounds[key].n++}
+}
+if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
+ const Model=process.argv.includes("--silent-memory")?WithoutCallLearning:process.argv.includes('--control')?WithoutDemonstrations:World
  for(let seed of (process.argv.length>3?process.argv.slice(3).map(Number):[17,343,1234,6891,52780,73421])){
   let w=new Model(seed),pop=[],peak=0
   for(let i=1;i<=5*YEAR;i++){
@@ -22,7 +25,9 @@ if(process.argv.includes('--survey')||process.argv.includes('--control')){
   const {seen,changed,later,after,relays,counts}=w.study
   const calls=Object.values(w.signals)
   const sum=f=>calls.reduce((n,s)=>n+f(s),0)
-  console.log(JSON.stringify({seed,peak,pop,births:w.serial-w.founders,seen,changed,later,after,relays,counts,heard:sum(s=>s.probes||0),flips:sum(s=>s.flips?.reduce((a,b)=>a+b,0)||0)}))
+  const pairs=Object.values(w.listening.pairs)
+  const totals=Object.fromEntries(['n','repeat','trials','known','changes','strict'].map(k=>[k,pairs.reduce((sum,r)=>sum+r[k],0)]))
+  console.log(JSON.stringify({seed,...totals,longer:w.listening.longer,maxRun:w.listening.longest?.stream.length,peak,pop,births:w.serial-w.founders,seen,changed,later,after,relays,counts,heard:sum(s=>s.probes||0),flips:sum(s=>s.flips?.reduce((a,b)=>a+b,0)||0)}))
  }
 }else{
  const a=new World(73421)
@@ -41,6 +46,42 @@ if(process.argv.includes('--survey')||process.argv.includes('--control')){
   assert.ok(o.g.every(g=>g>=0&&g<=1))
   assert.ok(o.net.every(n=>n.out.every(Number.isFinite)))
  }
+ const listener=new World(42)
+ const b0=listener.beings[0]
+ const call=(id,tone)=>listener.listen(b0,{id,tone,callKey:tone})
+ assert.equal(call(1,0),null)
+ assert.equal(call(2,1),null,'switching speakers ends a run')
+ assert.equal(call(2,-1),null)
+ assert.equal(call(2,0),null,'a gap ends a run')
+ let seq=call(2,1)
+ assert.equal(seq.key,'01')
+ b0.action=4
+ listener.learnSound(b0,seq,1)
+ assert.ok(b0.sounds['01'].w[4]>0)
+ assert.equal(call(2,0).key,'10')
+ seq=call(2,1)
+ assert.equal(seq.longest,2)
+ assert.ok(seq.active.includes('101'))
+ const raw=Array(25).fill(0)
+ listener.applySound(b0,seq,raw)
+ assert.ok(raw[4]>0)
+ assert.deepEqual(seq.bare,seq.swapped)
+ assert.equal(seq.bare[4],0)
+ listener.spawn(b0.x,b0.y,b0)
+ assert.ok(!listener.beings.at(-1).sounds)
+ // Disable the update alone. With no pair weights every swapped choice
+ // must match the original even though visible imitation remains enabled.
+ let zero=new WithoutCallLearning(73421)
+ advance(zero,180)
+ const rows=Object.values(zero.listening.pairs)
+ assert.ok(rows.some(r=>r.trials))
+ assert.ok(rows.every(r=>r.changes===0))
+ for(const r of Object.values(a.listening.pairs)){
+  assert.equal(r.n,r.local.reduce((x,y)=>x+y,0))
+  assert.ok(r.known<=r.trials&&r.strict<=r.known&&r.strict<=r.changes)
+  if(r.strict)assert.ok(r.example.prior&&r.example.opposite&&r.example.a!==r.example.bare)
+ }
+ console.log('Passed: speaker continuity, learned order, inheritance and zero-weight control.')
  const z=new World(17)
  z.beings=[]
  for(let c of z.cells){c.fire=c.fish=0}

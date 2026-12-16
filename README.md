@@ -2,13 +2,25 @@
 
 A browser-based experiment in artificial life. Follow one being through a winter, compare signals across regions, or leave the world alone. Extinction is permanent in that run.
 
-## Version 2 · Learning journal
+## Version 3 · Listening room
+
+Open **Signals → Listening room**. Choose **Runs** for stretches of calls from one visible speaker. **Changes** shows examples where a listener chose differently in a comparison. **Both familiar** narrows this to cases where the listener had previously heard both orders and removing the learned pair also changed the choice. Refresh updates the snapshot. Each column is a call, with the green note followed by the gold note. Audio is an optional rendering for observers. It never enters the simulation.
+
+The nearest visible neighbor must remain the speaker on consecutive ticks. Silence or losing the speaker ends the run. Each being starts with no sound associations. When it hears a pair it can store an action weight, updated from its own immediate and delayed rewards. Repeated suffixes allow longer associations. There is no assigned meaning, fixed phrase length or inherited vocabulary.
+
+The order comparison substitutes the reversed pair's learned weights for the last pair's weights in a single decision. A second comparison removes those weights. Both preserve the sensory input, recurrent state, longer associations, action availability, demonstrations and random draw. The audible swap is for inspection only. The experiment does not replay a lifetime with the sounds reversed. Counts represent listener decisions, so one speaker may reach multiple listeners and consecutive pairs may overlap.
+
+In five years per seed across the six default seeds, 468 of 179,655 unequal-pair trials changed the sampled decision after substitution. Of 6,928 trials with both orders familiar, 62 also met the removal criterion and changed under substitution. This is a test of memory influence. It cannot show whether a speaker intended to communicate or two listeners agreed on meaning.
+
+Version 1 and 2 saves start with empty sound memories. Export a backup before upgrading. Earlier versions cannot load newer exports. Past benchmark tables below describe version 2.
+
+## Learning journal
 
 Choose **World → Learning journal** to inspect a snapshot of decisions. Expand an action to see a recorded example. **View place** marks the location in the present world. Select the label to clear the marker. **Beings** shows each individual's current memories. Nothing in these views changes a being's decisions.
 
 In seed 73421, being #166 saw #156 set down an ember. At tick 1396, 333 ticks after the observation, #166 set one down. By then #156 had died. Repeating that choice without the example selected Rest. Both actions were already possible. The experiment measures whether an observation influenced the choice.
 
-Version 1 saves load with empty observation records. Future decisions follow version 2 rules. Export a backup before switching versions. The old release cannot import a version 2 export.
+Version 1 saves load with empty observation records.
 
 ## Open the world
 
@@ -54,11 +66,12 @@ Run with Node 20 or newer. No packages are required.
 ```sh
 node test.mjs
 node test.mjs --survey
+node test.mjs --silent-memory
 node test.mjs --survey 106 207 308 409 510 611
 node test.mjs --control 106 207 308 409 510 611
 ```
 
-The tests cover neural updates, occlusion, attribution, save migration, population accounting, extinction and complete serialized state after 1,617 ticks with and without save/restore and batching. The survey runs five simulated years per seed. The control suppresses demonstration memory only in a test subclass. It keeps individual learning and calls active. The browser has no experiment switches.
+The tests cover neural updates, occlusion, attribution, save migration, population accounting, extinction and complete serialized state after 1,617 ticks with and without save/restore and batching. The survey runs five simulated years per seed. The --control option suppresses demonstration memory in a test subclass. The --silent-memory option keeps counting sounds while disabling sequence weight updates. It keeps individual learning and calls active. The browser has no experiment switches.
 
 ### Original six seeds under version 2
 
@@ -71,7 +84,7 @@ The tests cover neural updates, occlusion, attribution, save migration, populati
 | 52780 | 132 | 35 | 26 | 21 | 8 | 19 |
 | 73421 | 120 | 15 | 21 | 26 | 13 | 28 |
 
-### Six additional seeds
+### Six additional seeds under version 2
 
 Both population columns show living beings at the end of year five. Event counts come from the runs with observation memory.
 

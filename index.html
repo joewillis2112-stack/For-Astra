@@ -88,7 +88,7 @@ aside:not(.show){display:none}#fold,#open{display:flex}
 #status{top:calc(var(--bar) + 68px);left:50%;white-space:nowrap}
 #tip{display:none}
 }
-#study{background:#8bdfbc18;color:var(--mint);border:1px solid #8bdfbc35;justify-content:space-between;padding:11px}
+#room,#study{background:#8bdfbc18;color:var(--mint);border:1px solid #8bdfbc35;justify-content:space-between;padding:11px}
 .lesson,.breakdown{margin-top:12px;font-size:13px}
 .lesson b,.chain b{color:var(--gold);font-weight:550}
 article{border:1px solid var(--line);padding:15px;border-radius:14px;background:#0d1f24;margin:16px 0}
@@ -99,6 +99,22 @@ article button,#refreshStudy{font-size:12px;padding:8px}
 summary{color:var(--mint);cursor:pointer;font-size:13px}
 #pin{position:fixed;bottom:calc(80px + var(--gap));left:calc((100% - var(--side) - var(--gap))/2);transform:translateX(-50%);padding:9px 12px;font-size:12px;white-space:normal}
 @media(max-width:760px){#pin{width:245px;bottom:110px}}
+#player article{padding:13px}
+#player h3{margin:13px 0}
+#player .between{font-size:13px;line-height:1.85}
+#player .between span{color:var(--gold)}
+#player .row{margin:0}
+#player .row button{padding:7px 9px}
+.switches{display:flex;gap:4px}
+.switches button{font-size:12px;flex:1;padding:6px}
+.switches .on{box-shadow:inset 0 -2px var(--gold);color:var(--gold)}
+.phrase{display:flex;gap:3px;height:90px;background:repeating-linear-gradient(0deg,#d0fff515 0px,transparent 1px,transparent 24%);margin:12px 0}
+.phrase span{flex:1;position:relative;border-radius:6px;background:#b5ffec0c}
+.phrase .playing{background:#99eacc3a}
+.phrase i{display:block;width:38%;height:7px;position:absolute;left:9%;background:var(--mint);border-radius:5px}
+.phrase i+i{background:var(--gold);left:53%}
+#caption{display:block;margin-top:10px}
+@media(max-width:420px){dialog{padding:14px}#player .row button{font-size:11px;padding:6px}}
 </style>
 <canvas id="map" aria-label="Living world. Drag to pan, pinch or scroll to zoom, select a being to inspect."></canvas>
 <header>
@@ -181,6 +197,7 @@ function terrain(seed){
 class World {
  constructor(seed,saved){
   this.land=terrain(seed)
+  this.listening={since:saved?.t||0,pairs:{},recent:[],longest:null,longer:0}
   this.study={since:saved?.t||0,seen:0,changed:0,later:0,after:0,relays:0,
    counts:Array(acts.length).fill(0),longest:null,oldest:null,recent:[],examples:{}}
   if(saved){
@@ -315,7 +332,86 @@ class World {
   b.memory[a]={context,at:this.t,source:o.id,path:o.path||[o.id]}
   this.study.seen++
  }
- choose(b,scores,context,muted){
+ // Hearing is local. Gaps and changes of speaker break the stream.
+ listen(b,o){
+  if(!o||o.tone<0){
+   b.stream='';b.speaker=0
+   return null
+  }
+  b.stream=(b.speaker===o.id?b.stream||'':'')+o.tone.toString(16)
+  b.speaker=o.id
+  let stream=b.stream
+  if(stream.length<2)return null
+  let key=stream.slice(-2),reverse=key[1]+key[0]
+  let bank=b.sounds??={}
+  let prior=bank[key],opposite=bank[reverse]
+  let seq={key,reverse,region:o.callKey>>4,speaker:o.id,prior:prior?.n||0,opposite:opposite?.n||0,
+   active:[],longest:0,forward:prior?.w,backward:opposite?.w}
+  // Extend through familiar suffixes, adding just the first novel suffix.
+  // A new entry has zero influence. Its first update follows the action.
+  for(let k=2;k<=stream.length;k++){
+   let code=stream.slice(-k),m=bank[code]
+   if(!m){
+    bank[code]={n:0,w:{}}
+    seq.active.push(code)
+    break
+   }
+   seq.active.push(code)
+   seq.longest=k
+  }
+  return seq
+ }
+ applySound(b,seq,scores){
+  // Compare only the final pair's learned weights. Longer patterns,
+  // direct auditory input and the neural state stay fixed in both probes.
+  for(let key of seq.active.slice(1)){
+   let weights=b.sounds[key].w
+   for(let j in weights)scores[j]+=weights[j]
+  }
+  seq.bare=scores.slice(0,15)
+  seq.swapped=seq.bare.slice()
+  for(let j in seq.forward)scores[j]+=seq.forward[j]
+  for(let j in seq.backward)seq.swapped[j]+=seq.backward[j]
+ }
+ learnSound(b,seq,advantage){
+  if(!seq&&!b.traces?.length)return
+  let traces=b.traces??=[]
+  if(seq)for(let key of seq.active){
+   b.sounds[key].n++
+   traces.push({key,a:b.action,credit:1})
+  }
+  // Delayed outcomes can reinforce or weaken actions tied to earlier calls.
+  for(let trace of traces){
+   let weights=b.sounds[trace.key].w,j=trace.a
+   weights[j]=clamp((weights[j]||0)+.6*b.g[0]*trace.credit*advantage,-2,2)
+   trace.credit*=.3+.58*b.g[1]
+  }
+  b.traces=traces.filter(t=>t.credit>.04)
+ }
+ recordSound(b,seq,choice){
+  let log=this.listening,{key,region,speaker,prior,opposite,longest}=seq
+  let row=log.pairs[key]??={n:0,local:[0,0,0,0],repeat:0,trials:0,known:0,changes:0,strict:0}
+  row.n++;row.local[region]++
+  if(prior)row.repeat++
+  if(longest>2)log.longer++
+  let entry={at:this.t,id:b.id,speaker,region,stream:b.stream,a:choice.a,bare:choice.bare,
+   swapped:choice.swapped,prior,opposite,longest}
+  if(!log.longest||entry.stream.length>log.longest.stream.length)log.longest=entry
+  if(entry.stream.length>=3){
+   log.recent.unshift(entry)
+   if(log.recent.length>24)log.recent.pop()
+  }
+  if(key===seq.reverse)return
+  row.trials++
+  if(prior&&opposite)row.known++
+  if(choice.a===choice.swapped)return
+  row.changes++
+  if(prior&&opposite&&choice.a!==choice.bare){
+   row.strict++
+   row.example=entry
+  }else if(!row.example||!row.strict)row.example=entry
+ }
+ choose(b,scores,context,muted,seq){
   let draw=this.rand(),temp=.56+b.g[2]*.44
   let trial=s=>this.pick(s,0,15,temp,draw)
   let base=scores.slice(0,15)
@@ -332,6 +428,7 @@ class World {
    boost[j]=1.65*b.g[3]*match*Math.exp(-age/retention)
    scores[j]+=boost[j]
    if(muted)muted[j]+=boost[j]
+   if(seq){seq.bare[j]+=boost[j];seq.swapped[j]+=boost[j]}
   }
   let adjusted=scores.slice(0,15),a=trial(scores)
   let alternative=muted?trial(muted):a
@@ -343,7 +440,7 @@ class World {
    let without=trial(adjusted)
    if(without!==a&&trial(base)!==a)recall={...b.memory[a],without}
   }
-  return {a,recall,alternative}
+  return {a,recall,alternative,bare:seq?trial(seq.bare):a,swapped:seq?trial(seq.swapped):a}
  }
  document(b,recall){
   b.path=null
@@ -404,7 +501,11 @@ class World {
   for(let j=0;j<acts.length;j++)scores[j]=bias[j]===null?-Infinity:scores[j]+bias[j]
   if(muted)for(let j=0;j<15;j++)muted[j]=bias[j]===null?-Infinity:muted[j]+bias[j]
   if(tone>=0){scores[15+(tone>>2)]+=g[3];scores[19+tone%4]+=g[3]}
-  let {a,recall,alternative}=this.choose(b,scores,context,muted)
+  let seq=this.listen(b,o)
+  if(seq)this.applySound(b,seq,scores)
+  let choice=this.choose(b,scores,context,muted,seq)
+  let {a,recall,alternative}=choice
+  if(seq)this.recordSound(b,seq,choice)
   b.action=a
   // Silence and vocalization compete too. Consecutive calls have no fixed length.
   scores[24]+=g[10]*1.6+(o?0:-1.5)+(b.tone<0?0:.7)-2
@@ -464,6 +565,7 @@ class World {
   // Policy gradient, eligibility decay inherited. No external score for a specific behavior.
   let reward=clamp((b.gain+(a===8?48:0))/9+(b.hp-oldHP)/8+oldCold-b.cold+(oldAlone-b.alone)*g[5]+credit,-2,2)
   let advantage=reward-b.base;b.base+=.035*advantage
+  this.learnSound(b,seq,advantage)
   for(let j=0;j<outputs;j++){
    let firing=j<15?j===a:j<19?j-15===(b.tone>>2):j<23?j-19===b.tone%4:j===vocal
    let delta=j>=15&&j<23&&b.tone<0?0:Number(firing)-scores[j]
@@ -784,9 +886,97 @@ function life(){
  '<hr>'+pair('<h2>Mind & genes</h2>','<small>'+b.net.length+' neurons</small>')+
  '<p>Inherited tendencies at birth</p>'+traits.map((k,i)=>meter(k,b.g[i])).join('')
 }
+// Audio is an optional rendering of the two pitch coordinates. It never
+// feeds back into the world or consumes simulation randomness.
+let audioBus,voices=[],playToken=0
+function stopAudio(){
+ playToken++
+ for(let voice of voices)voice.stop()
+ voices=[]
+ all('.phrase .playing').forEach(el=>el.classList.remove('playing'))
+}
+function pitches(c){let n=parseInt(c,16);return [n>>2,n%4]}
+function notes(code){
+ return '<div class="phrase" aria-label="'+code.length+' two-note calls">'+Array.from(code,c=>
+  '<span>'+pitches(c).map(n=>'<i style="bottom:'+(10+n*24)+'%"></i>').join('')+'</span>').join('')+'</div>'
+}
+async function sing(code,strip){
+ stopAudio()
+ let token=playToken
+ try{
+  audioBus??=new (window.AudioContext||window.webkitAudioContext)()
+  await audioBus.resume()
+  if(token!==playToken)return
+  let start=audioBus.currentTime+.045
+  for(let i=0;i<code.length;i++){
+   for(let [j,p] of pitches(code[i]).entries()){
+    let at=start+i*.38+j*.14,v=audioBus.createOscillator(),amp=audioBus.createGain()
+    v.frequency.value=330*Math.pow(2,p/4)
+    amp.gain.setValueAtTime(0,at)
+    amp.gain.linearRampToValueAtTime(.105,at+.018)
+    amp.gain.exponentialRampToValueAtTime(.0001,at+.21)
+    v.connect(amp).connect(audioBus.destination);v.start(at);v.stop(at+.23);voices.push(v)
+   }
+  }
+  function cursor(){
+   if(token!==playToken)return
+   let i=Math.floor((audioBus.currentTime-start)/.38)
+   for(let j=0;j<strip.children.length;j++)strip.children[j].classList.toggle('playing',j===i)
+   if(i<code.length)requestAnimationFrame(cursor)
+  }
+  cursor()
+ }catch{let status=$('#soundStatus');if(status)status.textContent='Audio unavailable here. The pitch diagram is still available.'}
+}
+function room(){
+ stopAudio()
+ let log=structuredClone(world.listening),pairs=Object.entries(log.pairs)
+ let total=k=>pairs.reduce((n,[,r])=>n+r[k],0)
+ let examples=pairs.map(([,r])=>r.example).filter(Boolean).sort((a,b)=>b.at-a.at)
+ let strict=e=>e.prior&&e.opposite&&e.a!==e.bare
+ let pages=[examples.filter(strict),examples,[log.longest,...log.recent].filter(Boolean)]
+ let mode=pages.findIndex(p=>p.length),index=0
+ dialog('Listening room',
+  '<div class="row between"><small>'+stamp(log.since)+' – '+stamp(world.t)+'</small><button id="reloadRoom">Refresh</button></div>'+
+  '<div class="grid">'+stat('Pairs',total('n'))+stat('Swaps',total('trials'))+stat('Changed',total('changes'))+'</div>'+
+  '<p>We swap the last two calls in learned pair memory only. The raw sound, other memories and random draw stay fixed.</p>'+
+  '<div class="switches"><button>Both familiar</button><button>Changes</button><button>Runs</button></div>'+
+  '<section id="player"></section><small id="soundStatus"></small>'+
+  '<details><summary>How to read the evidence</summary><p>Pairs count consecutive calls heard from one visible speaker. Swaps exclude identical pitches across the two calls. A change means the sampled action differed after the swap.</p>'+
+  '<p>Both orders were familiar in '+total('known')+' trials. In '+total('strict')+' of those, both swapping and removing the pair changed the choice. The gallery keeps one example per pair and prioritizes these cases.</p>'+
+  '<p>Runs shows the longest and recent stretches of three or more calls, including overlapping stretches. Playback maps each call to two notes. The beings hear numbers. These tests cannot establish shared meaning.</p></details>')
+ modal.scrollTop=0
+ $('#reloadRoom').onclick=room
+ function render(){
+  stopAudio()
+  all('.switches button').forEach((btn,k)=>{
+   btn.disabled=!pages[k].length;btn.classList.toggle('on',mode===k)
+   btn.onclick=()=>{mode=k;index=0;render()}
+  })
+  let el=$('#player')
+  if(mode<0){el.innerHTML='<p>Waiting for a run of three calls or a choice that changes in the swap test. Refresh for a new snapshot.</p>';return}
+  let list=pages[mode],e=list[index],code=e.stream,key=code.slice(-2),r=log.pairs[key]
+  el.innerHTML='<article><div class="row between"><button id="prev" aria-label="Previous example">‹</button><small>'+ (index+1)+' / '+list.length+' · '+stamp(e.at)+'</small><button id="next" aria-label="Next example">›</button></div>'+
+   '<h3>'+regions[e.region]+' · #'+e.speaker+' → #'+e.id+'</h3>'+
+   notes(code)+'<div class="row between"><button id="playNotes">'+icon('play')+'Hear '+code.length+' calls</button><button id="swapNotes" '+(key[0]===key[1]?'disabled':'')+'>Swap last two</button></div>'+
+   '<small id="caption">Recorded order · each column is one call</small><hr>'+
+   pair('Observed',acts[e.a])+pair('Pair swapped',acts[e.swapped])+pair('Pair removed',acts[e.bare])+
+   '<p>#'+e.id+' previously heard the last pair '+e.prior+' times'+(key[0]!==key[1]?' and its reverse '+e.opposite+' times':'')+'.</p>'+
+   '<h3>Hearings of this pair</h3>'+regions.map((label,i)=>'<div class="lesson">'+pair(label,r.local[i])+'<div class="meter"><div style="width:'+percent(r.local[i]/r.n)+'"></div></div></div>').join('')+'</article>'
+  let move=d=>{index=(index+d+list.length)%list.length;render()}
+  $('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1)
+  function audition(s,swapped){
+   $('.phrase').outerHTML=notes(s)
+   $('#caption').textContent=swapped?'Audition only · last two reversed':'Recorded order · each column is one call'
+   sing(s,$('.phrase'))
+  }
+  $('#playNotes').onclick=()=>audition(code,false)
+  $('#swapNotes').onclick=()=>audition(code.slice(0,-2)+key[1]+key[0],true)
+ }
+ render()
+}
 function signals(){
  let list=Object.entries(world.signals).filter(([k])=>region===-1||Math.floor(k/16)===region).sort((a,b)=>b[1].n-a[1].n)
- let out='<h2>Signal notebook</h2><p>Each mark records two pitches. The silence test holds sight and the random draw fixed. A changed choice alone cannot tell us what a call means.</p><button id="region" class="wide">'+icon('globe')+(regions[region]||'All regions')+' ›</button>'
+ let out='<h2>Signal notebook</h2><button class="wide" id="room">'+icon('wave')+'Listening room ›</button><p>Each mark records two pitches. The silence test holds sight and the random draw fixed. A changed choice alone cannot tell us what a call means.</p><button id="region" class="wide">'+icon('globe')+(regions[region]||'All regions')+' ›</button>'
  if(!list.length)return out+'<p>No calls heard yet.</p>'
  for(let [k,s] of list){
   let label=['food nearby','company nearby','low energy','cold','fire nearby'],j=s.ctx.indexOf(Math.max(...s.ctx))
@@ -837,6 +1027,7 @@ $('#info').onpointerdown=()=>{lastUpdate=performance.now()+650}
 $('#info').onclick=e=>{
  let b=e.target.closest('button')
  if(!b)return
+ if(b.id==='room')room()
  if(b.hasAttribute('data-study'))openStudy()
  if(b.dataset.id)follow(+b.dataset.id)
  if(b.id==='track'){following=!following;if(following)zoom=Math.max(zoom,1.8)}
@@ -912,6 +1103,7 @@ function dialog(title,html){
  $('#title').textContent=title;$('#body').innerHTML=html;modal.showModal()
 }
 $('#close').onclick=()=>modal.close()
+modal.addEventListener('close',stopAudio)
 $('#guide').onclick=()=>dialog('Field guide',`
 <p>Drag to explore, pinch or scroll to zoom. Tap a little scarfed being to follow it. Scarf colors run in families.</p>
 <h3>Reading the land</h3><p>Orange fruit grows on land. Switch Terrain to Food & fish for yellow fruit and blue fish, or to Caves & pyrite for white shelters and gold minerals.</p>
@@ -922,7 +1114,7 @@ $('#guide').onclick=()=>dialog('Field guide',`
 function alertFor(text){notice=text;until=Date.now()+3500;dirty=true}
 function snapshot(){
  account()
- return {version:2,runId,manual,state:world.save(),at:last,paused,speed,owed}
+ return {version:3,runId,manual,state:world.save(),at:last,paused,speed,owed}
 }
 let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32Array(2)).join('-')
 // A tab may close before an IndexedDB transaction finishes. Journal the small
@@ -993,7 +1185,7 @@ $('#options').onclick=()=>{
  $('#file').onchange=async e=>{
   try{
    let s=JSON.parse(await e.target.files[0].text()),w=s.state
-   if(![1,2].includes(s.version)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
+   if(![1,2,3].includes(s.version)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
    if(/[<>&]/.test(JSON.stringify(w))||['__proto__','tick','save','rand','land'].some(k=>Object.hasOwn(w,k)))throw Error()
    let test=new World(w.seed,structuredClone(w));test.tick()
    if(!confirm('Replace this world with the imported save?'))return
