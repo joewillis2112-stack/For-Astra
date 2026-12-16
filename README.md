@@ -2,7 +2,41 @@
 
 A browser-based experiment in artificial life. Follow one being through a winter, compare signals across regions, or leave the world alone. Extinction is permanent in that run.
 
-## Version 3 · Listening room
+## Version 4 · Regional atlas
+
+Open **Signals → Regional atlas**. Select a quadrant, browse current or completed years, and play a pair to hear its two calls. The atlas counts each emission once even if nobody heard it. The listening room counts each listener separately. The two views answer different questions.
+
+**After turnover** compares years 1 and 4, then 2 and 5, and so on. Two complete intervening years span 3,200 ticks, longer than the maximum natural lifespan of 2,999 ticks. Original callers cannot appear in the later sample. The archive never feeds any information to a being.
+
+### Counting a recurring pattern
+
+- A pair consists of two calls from the same speaker on consecutive ticks in one year. The second call determines its region. Longer runs produce overlapping pairs.
+- For a pair to qualify locally, at least three different beings must emit it at least five times in total. Its share of local pairs must be at least 1.5 times its share elsewhere. Both local and outside counts must reach 250 total pairs. These are exploratory thresholds chosen for the observer.
+- At least two regions must each have 250 pairs in both years. We count the same pair qualifying in the same eligible region twice. A pair can qualify in multiple regions.
+- For each pair, multiply the number of eligible regions where it qualified earlier by the number where it qualified later, then divide by the number of eligible regions. The result is the average overlap under every permutation of the later region labels. Sum over pairs to get the baseline. This is a descriptive comparison. It does not account for terrain, ancestry, repeated observations or unequal regional activity.
+
+**Export observations** saves a standalone JSON dataset with an incomplete year, up to four complete years, up to twelve comparisons and cumulative totals. Each two-character hexadecimal key encodes a pair of calls. Divide each digit's value by four to get the first pitch as the integer quotient and the second pitch as the remainder. Region arrays follow northwest, northeast, southwest, southeast. Each entry in a yearly pair array contains the number of emissions and number of distinct speakers. Use **World & saves** for a resumable checkpoint.
+
+The current build imports save versions 1–4. Back up older saves first. Earlier versions cannot open version 4 exports. Importing an older save partway through a year excludes that incomplete year from comparisons.
+
+### Five-year survey
+
+Run the following commands with Node 20 or newer to reproduce both groups.
+
+```sh
+node test.mjs --survey
+node test.mjs --survey 106 207 308 409 510 611
+```
+
+| Seeds | Eligible year comparisons | Earlier patterns | Repeated | Shuffled baseline |
+| --- | ---: | ---: | ---: | ---: |
+| Original six | 11 of 12 | 1,564 | 212 | 209.00 |
+| Additional six | 12 of 12 | 1,636 | 231 | 234.75 |
+| Combined | 23 of 24 | 3,200 | 443 | 443.75 |
+
+All twelve populations survived this window. Recurrence was close to the shuffled baseline. These results give no clear evidence of persistent regional dialects. They leave open shorter-lived conventions and patterns that do not follow these geographic boundaries.
+
+## Listening room
 
 Open **Signals → Listening room**. Choose **Runs** for stretches of calls from one visible speaker. **Changes** shows examples where a listener chose differently in a comparison. **Both familiar** narrows this to cases where the listener had previously heard both orders and removing the learned pair also changed the choice. Refresh updates the snapshot. Each column is a call, with the green note followed by the gold note. Audio is an optional rendering for observers. It never enters the simulation.
 
@@ -12,7 +46,7 @@ The order comparison substitutes the reversed pair's learned weights for the las
 
 In five years per seed across the six default seeds, 468 of 179,655 unequal-pair trials changed the sampled decision after substitution. Of 6,928 trials with both orders familiar, 62 also met the removal criterion and changed under substitution. This is a test of memory influence. It cannot show whether a speaker intended to communicate or two listeners agreed on meaning.
 
-Version 1 and 2 saves start with empty sound memories. Export a backup before upgrading. Earlier versions cannot load newer exports. Past benchmark tables below describe version 2.
+Version 1 and 2 saves start with empty sound memories. With sound weight updates disabled, the six default seeds yielded zero changed choices in 180,755 swap trials. The population benchmark tables at the end describe version 2.
 
 ## Learning journal
 

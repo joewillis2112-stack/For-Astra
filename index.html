@@ -115,6 +115,18 @@ summary{color:var(--mint);cursor:pointer;font-size:13px}
 .phrase i+i{background:var(--gold);left:53%}
 #caption{display:block;margin-top:10px}
 @media(max-width:420px){dialog{padding:14px}#player .row button{font-size:11px;padding:6px}}
+#atlasView{margin:14px 0}
+.quadrants{position:relative;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;aspect-ratio:1.4;margin-top:10px;gap:1px}
+.quadrants canvas{position:absolute;width:100%;height:100%;inset:0}
+dialog .quadrants button:not(#close){position:relative;flex-direction:column;background:#071923a8;border-radius:0;gap:2px;font-size:12px;text-shadow:0 1px 3px #031014}
+.quadrants b{font-size:19px;font-weight:550}
+dialog .quadrants button.active:not(#close){background:#142b2e60;box-shadow:inset 0 0 0 2px var(--gold);color:#fff6d8}
+dialog button.clip:not(#close){background:none;width:100%;display:grid;grid-template-columns:20px 28% 1fr;text-align:left;border-bottom:1px solid var(--line);border-radius:0;padding:7px 0;font-size:13px;white-space:normal}
+.clip .phrase{height:42px;width:100%;margin:0}
+.clip .phrase i{height:4px}
+.clip small{display:block}
+.period{margin:12px 0}
+#atlasView .grid b{font-size:16px}
 </style>
 <canvas id="map" aria-label="Living world. Drag to pan, pinch or scroll to zoom, select a being to inspect."></canvas>
 <header>
@@ -194,9 +206,44 @@ function terrain(seed){
  }
  return land
 }
+// Calendar windows use ticks 1..YEAR. Two whole intervening years
+// exceed every natural lifespan. Count emissions once per speaker.
+function emptyYear(year,complete=true){
+ return {year,complete,totals:[0,0,0,0],pairs:{}}
+}
+function newArchive(t){
+ return {current:emptyYear(1+Math.floor(t/YEAR),t%YEAR===0),years:[],comparisons:[],
+  totals:{windows:0,tested:0,early:0,same:0,expected:0}}
+}
+function marked(year,key,i){
+ let [count,voices]=year.pairs[key]?.[i]||[0,0]
+ let total=year.totals[i],other=year.totals.reduce((a,b)=>a+b,0)-total
+ let outside=year.pairs[key]?.reduce((n,row)=>n+row[0],0)-count
+ return voices>=3&&count>=5&&total>=250&&other>=250&&2*count*other>=3*outside*total
+}
+function compareYears(first,last){
+ let active=[0,1,2,3].filter(i=>first.totals[i]>=250&&last.totals[i]>=250)
+ let result={from:first.year,to:last.year,eligible:active,early:0,same:0,expected:0,hits:[]}
+ if(active.length<2)return result
+ for(let key of Object.keys(first.pairs)){
+  let before=active.filter(i=>marked(first,key,i))
+  if(!before.length)continue
+  let after=active.filter(i=>marked(last,key,i))
+  result.early+=before.length
+  // Mean overlap under every permutation of later eligible region labels.
+  result.expected+=before.length*after.length/active.length
+  for(let i of before)if(after.includes(i)){
+   result.same++
+   result.hits.push({key,i,before:first.pairs[key][i],after:last.pairs[key][i],
+    totals:[first.totals[i],last.totals[i]]})
+  }
+ }
+ return result
+}
 class World {
  constructor(seed,saved){
   this.land=terrain(seed)
+  this.archive=newArchive(saved?.t||0)
   this.listening={since:saved?.t||0,pairs:{},recent:[],longest:null,longer:0}
   this.study={since:saved?.t||0,seen:0,changed:0,later:0,after:0,relays:0,
    counts:Array(acts.length).fill(0),longest:null,oldest:null,recent:[],examples:{}}
@@ -510,10 +557,12 @@ class World {
   // Silence and vocalization compete too. Consecutive calls have no fixed length.
   scores[24]+=g[10]*1.6+(o?0:-1.5)+(b.tone<0?0:.7)-2
   let vocal=this.pick(scores,23,25,.85)
+  let previous=b.tone
   b.tone=-1;b.callKey=-1
   if(vocal===24){
    b.tone=4*(this.pick(scores,15,19,.72)-15)+this.pick(scores,19,23,.72)-19
    this.signal(b,d)
+   this.emission(b,previous,b.callKey>>4)
   }
   if(tone>=0){
    let heard=this.signals[o.callKey]
@@ -576,6 +625,36 @@ class World {
   }
   if(b.age%240===0&&this.rand()<g[6])this.neuron(b)
  }
+ emission(b,previous,region){
+  if(previous<0||this.t%YEAR===1)return
+  let yr=this.archive.current
+  let key=previous.toString(16)+b.tone.toString(16)
+  let data=yr.pairs[key]??=Array.from({length:4},()=>[0,0])
+  yr.totals[region]++;data[region][0]++
+  if(b.callYear!==yr.year){b.callYear=yr.year;b.emitted={}}
+  let flag=1<<region
+  if(!(b.emitted[key]&flag)){
+   data[region][1]++
+   b.emitted[key]=(b.emitted[key]||0)|flag
+  }
+ }
+ closeYear(){
+  let ar=this.archive,yr=ar.current
+  ar.current=emptyYear(yr.year+1)
+  if(!yr.complete)return
+  let earlier=ar.years.find(v=>v.year===yr.year-3)
+  if(earlier){
+   let row=compareYears(earlier,yr)
+   ar.comparisons.unshift(row)
+   if(ar.comparisons.length>12)ar.comparisons.pop()
+   let t=ar.totals
+   t.windows++
+   if(row.eligible.length>=2)t.tested++
+   t.same+=row.same;t.expected+=row.expected;t.early+=row.early
+  }
+  ar.years.unshift(yr)
+  if(ar.years.length>4)ar.years.pop()
+ }
  signal(b,d){
   let region=(b.x<W/2?0:1)+(b.y<H/2?0:2),key=region*16+b.tone
   b.callKey=key
@@ -600,6 +679,7 @@ class World {
   delete this.view;delete this.byId
   if(count&&!this.beings.length)this.note('The last being died')
   if(this.t%DAY===0)this.record()
+  if(this.t%YEAR===0)this.closeYear()
  }
 }
 const $=s=>document.querySelector(s), all=s=>document.querySelectorAll(s)
@@ -974,9 +1054,69 @@ function room(){
  }
  render()
 }
+function regionalAtlas(){
+ stopAudio()
+ const ar=structuredClone(world.archive),t=ar.totals
+ let area=region>=0?region:ar.current.totals.indexOf(Math.max(...ar.current.totals)),year=0,view=0
+ let years=[ar.current,...ar.years]
+ dialog('Regional atlas',
+  '<div class="row between"><small>'+stamp(world.t)+' · Emitted pairs</small><button id="newAtlas">Refresh</button></div>'+
+  '<div class="switches"><button>By region</button><button>After turnover</button></div>'+
+  '<section id="atlasView"></section><small id="soundStatus"></small>'+
+  '<details><summary>What counts as a local pattern?</summary><p>We count two consecutive calls from the same being once, wherever the second call occurred. Each repeating pair needs at least five uses by three beings in a year, at least 250 pairs here and elsewhere, and a local rate at least 1.5 times the rate elsewhere.</p>'+
+  '<p>We compare year 1 with 4, year 2 with 5, and so on. The gap exceeds a lifespan. We skip incomplete years and compare regions with at least 250 pairs in both years. The baseline averages all rearrangements of the later region labels. This cannot distinguish teaching from shared terrain, ancestry or chance.</p></details>'+
+  '<button id="downloadAtlas" class="wide">Export observations · JSON</button>')
+ modal.scrollTop=0
+ $('#newAtlas').onclick=regionalAtlas
+ let at=world.t,seed=world.seed
+ $('#downloadAtlas').onclick=()=>{
+  let a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({seed,at,regions,archive:ar})],{type:'application/json'}))
+  a.download='astra-observations-'+seed+'-'+at+'.json'
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ function render(){
+  stopAudio()
+  all('.switches button').forEach((btn,i)=>{
+   btn.classList.toggle('on',view===i)
+   btn.onclick=()=>{view=i;render()}
+  })
+  let el=$('#atlasView'),yr=years[year],clips=[]
+  function clip(key,label,detail){
+   let i=clips.push(key)-1
+   return '<button class="clip" data-clip="'+i+'">'+icon('play')+notes(key)+'<span>'+label+'<small>'+detail+'</small></span></button>'
+  }
+  if(!view){
+   let order=Object.keys(yr.pairs).filter(k=>yr.pairs[k][area][0]).sort((a,b)=>yr.pairs[b][area][0]-yr.pairs[a][area][0])
+   let local=order.filter(k=>marked(yr,k,area))
+   el.innerHTML='<div class="row between"><button id="older" aria-label="Previous year">‹</button>Year '+yr.year+(year===0?' · partial':'')+'<button id="newer" aria-label="Next year">›</button></div>'+
+    '<div class="quadrants"><canvas width="448" height="320"></canvas>'+regions.map((label,i)=>'<button class="'+(area===i?'active':'')+'">'+label+'<b>'+yr.totals[i].toLocaleString()+'</b></button>').join('')+'</div>'+
+    '<p>'+regions[area]+' · '+order.length+' distinct pairs · '+local.length+' local patterns'+(year===0?' so far':'')+'</p>'+
+    '<h3>Most frequent pairs</h3>'+
+    (order.slice(0,6).map(k=>{
+     let [n,v]=yr.pairs[k][area]
+     return clip(k,n+' uses · '+v+' caller'+(v===1?'':'s'),(100*n/yr.totals[area]).toFixed(1)+'% of pairs'+(marked(yr,k,area)?' · local':''))
+    }).join('')||'<p>No pairs recorded here yet.</p>')
+   $('.quadrants canvas').getContext('2d').drawImage(paper,0,0,448,320)
+   all('.quadrants button').forEach((btn,i)=>btn.onclick=()=>{area=i;render()})
+   $('#older').disabled=year>=years.length-1;$('#newer').disabled=year===0
+   $('#older').onclick=()=>{year++;render()}
+   $('#newer').onclick=()=>{year--;render()}
+  }else{
+   el.innerHTML='<div class="grid">'+stat('Earlier',t.early)+stat('Repeated',t.same)+stat('Baseline',t.expected.toFixed(1))+'</div>'+
+    '<p>Of '+t.early+' earlier local patterns, '+t.same+' qualified again in the same region after all original callers had died. The shuffled baseline is '+t.expected.toFixed(1)+' across '+t.tested+' eligible comparisons.</p>'+
+    (ar.comparisons.map(row=>'<details class="period"><summary>Years '+row.from+' and '+row.to+' · '+(row.eligible.length<2?'low coverage':row.same+' repeats')+'</summary>'+
+      '<p>'+row.eligible.length+' eligible regions · '+row.early+' earlier patterns · '+row.expected.toFixed(1)+' expected</p>'+
+      row.hits.map(h=>clip(h.key,regions[h.i]+' · '+h.before[0]+' → '+h.after[0]+' uses',h.before[1]+' → '+h.after[1]+' callers')).join('')+'</details>').join('')||
+      '<p>Waiting for four full years of records. An earlier save starts with the first complete year after the upgrade.</p>')
+  }
+  all('[data-clip]').forEach(btn=>btn.onclick=()=>sing(clips[+btn.dataset.clip],btn.querySelector('.phrase')))
+ }
+ render()
+}
 function signals(){
  let list=Object.entries(world.signals).filter(([k])=>region===-1||Math.floor(k/16)===region).sort((a,b)=>b[1].n-a[1].n)
- let out='<h2>Signal notebook</h2><button class="wide" id="room">'+icon('wave')+'Listening room ›</button><p>Each mark records two pitches. The silence test holds sight and the random draw fixed. A changed choice alone cannot tell us what a call means.</p><button id="region" class="wide">'+icon('globe')+(regions[region]||'All regions')+' ›</button>'
+ let out='<h2>Signal notebook</h2><button class="wide" id="room">'+icon('wave')+'Listening room ›</button><button class="wide" id="regional">Regional atlas ›</button><p>Each mark records two pitches. The silence test holds sight and the random draw fixed. A changed choice alone cannot tell us what a call means.</p><button id="region" class="wide">'+icon('globe')+(regions[region]||'All regions')+' ›</button>'
  if(!list.length)return out+'<p>No calls heard yet.</p>'
  for(let [k,s] of list){
   let label=['food nearby','company nearby','low energy','cold','fire nearby'],j=s.ctx.indexOf(Math.max(...s.ctx))
@@ -1028,6 +1168,7 @@ $('#info').onclick=e=>{
  let b=e.target.closest('button')
  if(!b)return
  if(b.id==='room')room()
+ if(b.id==='regional')regionalAtlas()
  if(b.hasAttribute('data-study'))openStudy()
  if(b.dataset.id)follow(+b.dataset.id)
  if(b.id==='track'){following=!following;if(following)zoom=Math.max(zoom,1.8)}
@@ -1109,12 +1250,12 @@ $('#guide').onclick=()=>dialog('Field guide',`
 <h3>Reading the land</h3><p>Orange fruit grows on land. Switch Terrain to Food & fish for yellow fruit and blue fish, or to Caves & pyrite for white shelters and gold minerals.</p>
 <h3>Time</h3><p>One day takes five seconds at 1×. Each season lasts 20 days. Speed controls run the same ticks. Pause before closing to leave time still. Otherwise this browser replays time away at 1× when you return. Long absences can take a while.</p>
 <h3>Learning journal</h3><p>Open World → Learning journal for a snapshot of choices influenced by older observations. Refresh to see new examples. View place marks a past event on the present map. Tap its label to clear it.</p>
-<h3>Listening</h3><p>Two pitch controls produce calls. Beings can hear a visible neighbor and learn responses. An echo means a listener made the same call one tick later. Chance matches are possible.</p>
+<h3>Signals</h3><p>Open the listening room to hear observed sequences or the regional atlas to compare calls across years. Playback never affects the world. Two pitch controls produce calls. Beings can hear a visible neighbor and learn responses. An echo means a listener made the same call one tick later. Chance matches are possible.</p>
 <h3>Life and loss</h3><p>Young inherit mutated traits and start with new minds. No one returns after death. An empty world stays empty. Use world settings to export a copy or start a different seed.</p>`)
 function alertFor(text){notice=text;until=Date.now()+3500;dirty=true}
 function snapshot(){
  account()
- return {version:3,runId,manual,state:world.save(),at:last,paused,speed,owed}
+ return {version:4,runId,manual,state:world.save(),at:last,paused,speed,owed}
 }
 let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32Array(2)).join('-')
 // A tab may close before an IndexedDB transaction finishes. Journal the small
@@ -1185,7 +1326,7 @@ $('#options').onclick=()=>{
  $('#file').onchange=async e=>{
   try{
    let s=JSON.parse(await e.target.files[0].text()),w=s.state
-   if(![1,2,3].includes(s.version)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
+   if(![1,2,3,4].includes(s.version)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
    if(/[<>&]/.test(JSON.stringify(w))||['__proto__','tick','save','rand','land'].some(k=>Object.hasOwn(w,k)))throw Error()
    let test=new World(w.seed,structuredClone(w));test.tick()
    if(!confirm('Replace this world with the imported save?'))return

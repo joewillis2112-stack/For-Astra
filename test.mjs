@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const source = readFileSync(new URL('index.html',import.meta.url),'utf8').split('<script>')[1].split('</script>')[0]
 new Function(source)
-const {World,YEAR} = new Function(source.split('const $=')[0]+'; return {World,YEAR}')()
+const {World,YEAR,compareYears,emptyYear} = new Function(source.split('const $=')[0]+'; return {World,YEAR,compareYears,emptyYear}')()
 const advance=(w,n)=>{for(let i=0;i<n;i++)w.tick()}
 const copy=w=>JSON.parse(JSON.stringify(w.save()))
 // This control exists only in this headless test. No switches affect a browser world.
@@ -27,7 +27,7 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
   const sum=f=>calls.reduce((n,s)=>n+f(s),0)
   const pairs=Object.values(w.listening.pairs)
   const totals=Object.fromEntries(['n','repeat','trials','known','changes','strict'].map(k=>[k,pairs.reduce((sum,r)=>sum+r[k],0)]))
-  console.log(JSON.stringify({seed,...totals,longer:w.listening.longer,maxRun:w.listening.longest?.stream.length,peak,pop,births:w.serial-w.founders,seen,changed,later,after,relays,counts,heard:sum(s=>s.probes||0),flips:sum(s=>s.flips?.reduce((a,b)=>a+b,0)||0)}))
+  console.log(JSON.stringify({seed,archive:w.archive.totals,...totals,longer:w.listening.longer,maxRun:w.listening.longest?.stream.length,peak,pop,births:w.serial-w.founders,seen,changed,later,after,relays,counts,heard:sum(s=>s.probes||0),flips:sum(s=>s.flips?.reduce((a,b)=>a+b,0)||0)}))
  }
 }else{
  const a=new World(73421)
@@ -46,6 +46,56 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
   assert.ok(o.g.every(g=>g>=0&&g<=1))
   assert.ok(o.net.every(n=>n.out.every(Number.isFinite)))
  }
+ // The same speaker can repeat a pair without increasing the distinct count.
+ const atlas=new World(300)
+ const caller=atlas.beings[0]
+ caller.tone=13
+ atlas.t=1
+ atlas.emission(caller,2,0)
+ assert.equal(atlas.archive.current.totals[0],0,'no cross-year pair')
+ atlas.t=2
+ atlas.emission(caller,2,0)
+ atlas.t++
+ atlas.emission(caller,2,0)
+ atlas.emission(caller,2,1)
+ assert.deepEqual(atlas.archive.current.pairs['2d'],[[2,1],[1,1],[0,0],[0,0]])
+ const year=(n,region)=>{
+  let yr=emptyYear(n)
+  yr.totals=[300,300,300,300]
+  yr.pairs.ab=yr.totals.map((_,i)=>i===region?[12,4]:[1,1])
+  return yr
+ }
+ let overlap=compareYears(year(1,0),year(4,0))
+ assert.equal(overlap.same,1)
+ assert.equal(overlap.expected,.25)
+ const rotated=compareYears(year(1,0),year(4,3))
+ assert.equal(rotated.same,0)
+ assert.equal(rotated.expected,.25)
+ const thin=year(4,0)
+ thin.totals=[300,249,249,249]
+ assert.equal(compareYears(year(1,0),thin).early,0)
+ let solo=year(1,0)
+ solo.pairs.ab[0][1]=1
+ assert.equal(compareYears(solo,year(4,0)).early,0)
+ for(let i=1;i<=4;i++){
+  atlas.archive.current=year(i,0)
+  atlas.closeYear()
+ }
+ assert.equal(atlas.archive.totals.same,1)
+ assert.equal(atlas.archive.comparisons[0].from,1)
+ assert.equal(atlas.archive.comparisons[0].to,4)
+ // Disabling the entire observer archive must leave the simulation unchanged.
+ class NoArchive extends World {emission(){} closeYear(){}}
+ let untracked=new NoArchive(73421)
+ advance(untracked,YEAR+17)
+ const plain=w=>{
+  let s=copy(w)
+  delete s.archive
+  for(let b of s.beings){delete b.emitted;delete b.callYear}
+  return s
+ }
+ assert.deepEqual(plain(a),plain(untracked))
+ console.log('Passed: unique speakers, year boundaries, turnover baseline and observer independence.')
  const listener=new World(42)
  const b0=listener.beings[0]
  const call=(id,tone)=>listener.listen(b0,{id,tone,callKey:tone})
@@ -143,8 +193,11 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
  }
  // Old worlds have no observational history. Start recording at migration.
  const legacy=copy(a)
+ delete legacy.archive
+ delete legacy.listening
  delete legacy.study
  for(const o of legacy.beings){
+  for(let k of ["stream","speaker","traces","sounds","emitted","callYear"])delete o[k]
   delete o.memory
   delete o.shown
   delete o.path
@@ -155,6 +208,8 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
   delete s.flips
  }
  const upgraded=new World(legacy.seed,legacy)
+ assert.equal(upgraded.archive.current.complete,false)
+ assert.equal(upgraded.listening.since,a.t)
  assert.equal(upgraded.study.since,a.t)
  assert.equal(upgraded.study.seen,0)
  advance(upgraded,50)
