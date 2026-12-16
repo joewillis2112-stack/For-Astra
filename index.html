@@ -127,6 +127,20 @@ dialog button.clip:not(#close){background:none;width:100%;display:grid;grid-temp
 .clip small{display:block}
 .period{margin:12px 0}
 #atlasView .grid b{font-size:16px}
+progress,input[type=range]{width:100%;accent-color:var(--mint);padding:0}
+#amount{font:24px Georgia;color:var(--gold);min-width:38px;text-align:center}
+#records,#cohorts{max-height:36dvh;overflow:auto;scrollbar-width:thin}
+#cohorts,#instant{font-size:13px;line-height:1.8;padding:10px 0}
+#instant span,button[data-lives],.warning{color:var(--gold)}
+#records button{margin-top:5px;padding:11px}
+#route{display:block;width:100%;border-radius:12px;max-height:35dvh;object-fit:contain;background:#102127}
+#scrub{margin-top:10px}
+#instant{border-bottom:1px solid var(--line)}
+#interaction{min-height:40px}
+.verified{color:var(--mint)}
+#portrait .chain button{font-size:12px}
+@media(max-width:420px){.bar button{padding:8px}.bar{max-width:98vw}#instant{font-size:12px}}
+@media(max-width:360px){.bar button{padding:6px;font-size:12px}#skip svg{display:none}}
 </style>
 <canvas id="map" aria-label="Living world. Drag to pan, pinch or scroll to zoom, select a being to inspect."></canvas>
 <header>
@@ -139,7 +153,7 @@ dialog button.clip:not(#close){background:none;width:100%;display:grid;grid-temp
 <div class="bar panel">
 <button class="gold" id="pause" title="Pause"></button>
 <button data-speed="1">1×</button><button data-speed="4">4×</button><button data-speed="16">16×</button><button data-speed="64">64×</button>
-<div class="sep"></div><button id="skip" title="Advance one day" data-i="skip">1 day</button>
+<div class="sep"></div><button id="skip" title="Advance time" data-i="skip">Advance</button>
 </div>
 <button id="open" class="panel"></button>
 <div id="tip" class="panel" hidden></div><div id="status" class="panel" hidden></div>
@@ -571,7 +585,7 @@ class World {
   s.recent.unshift(event)
   if(s.recent.length>40)s.recent.pop()
  }
- stepBeing(b){
+ stepBeing(b,observer){
   let {near,dist:d,other:o,site}=this.sense(b),g=b.g,l=this.location(b.x,b.y)
   let i=d[3]<.42?near[3][2]:l.ore&&d[4]<.42?near[4][2]:site
   let c=this.cells[i]||{wet:1,fire:0,fuel:0}
@@ -613,6 +627,9 @@ class World {
   let choice=this.choose(b,scores,context,muted,seq)
   let {a,recall,alternative}=choice
   if(seq)this.recordSound(b,seq,choice)
+  if(observer&&seq?.fragment)observer.lives[b.id].fragments.push({
+   tick:this.t,known:seq.fragment,next:seq.key[1],novel:seq.newTone,without:choice.noFragment,actual:a
+  })
   b.action=a
   // Silence and vocalization compete too. Consecutive calls have no fixed length.
   scores[24]+=g[10]*1.6+(o?0:-1.5)+(b.tone<0?0:.7)-2
@@ -723,7 +740,7 @@ class World {
   s.n++;s.last=this.t;s.shared||=s.first!==b.id
   ;[d[0]<5,d[1]<5,b.e<35,b.cold>.5,d[3]<5].forEach((v,i)=>{if(v)s.ctx[i]++})
  }
- tick(){
+ tick(observer){
   this.t++;this.climate();this.ecology()
   this.view=this.beings.map(({x,y,id,e,root,shown,path,action,tone,callKey})=>({x,y,id,frail:e<35,root,shown,path,action,tone,callKey}))
   this.byId=new Map(this.beings.map(b=>[b.id,b]))
@@ -732,10 +749,11 @@ class World {
    let j=Math.floor(this.rand()*(i+1)),b=this.beings[i];this.beings[i]=this.beings[j];this.beings[j]=b
   }
   let count=this.beings.length
-  for(let i=0;i<count;i++)this.stepBeing(this.beings[i])
+  for(let i=0;i<count;i++)this.stepBeing(this.beings[i],observer)
+  if(observer)observeLives(this,observer)
   this.beings=this.beings.filter(b=>{
    if(b.hp>0&&b.age<b.life)return true
-   this.deaths++;this.note('#'+b.id+' died · '+(b.age>=b.life?'old age':!b.e?'starvation':'exposure or injury'));return false
+   this.deaths++;this.note('#'+b.id+' died · '+causeOfDeath(b));return false
   })
   delete this.view;delete this.byId
   if(count&&!this.beings.length)this.note('The last being died')
@@ -743,11 +761,88 @@ class World {
   if(this.t%YEAR===0)this.closeYear()
  }
 }
+// Lives belong to the observer. No code inside the model reads these records.
+// Fixed-width samples support random access without decoding a whole lifetime.
+const digits='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
+const stride=15
+function enc(n,width){
+ let s=''
+ while(width--){s=digits[n%64]+s;n=Math.floor(n/64)}
+ return s
+}
+function dec(s){
+ let n=0
+ for(let c of s)n=n*64+digits.indexOf(c)
+ return n
+}
+function sampleAt(r,i){
+ let s=r.data.slice(i*stride,(i+1)*stride)
+ if(s.length!==stride)throw Error('Missing observation')
+ return {tick:r.start+i,age:r.age+i,x:dec(s.slice(0,3))/1000,y:dec(s.slice(3,6))/1000,
+  energy:dec(s.slice(6,8))/10,health:dec(s.slice(8,10))/10,action:s[10]==='.'?null:acts[dec(s[10])],
+  sent:s[11],heard:s[12],speaker:r.voices[dec(s.slice(13))]}
+}
+function census(w,since=w.t){
+ const book={since,high:0,lives:{},lost:[],generations:{}}
+ if(since===w.t)observeLives(w,book,true)
+ return book
+}
+function observeLives(w,book,initial=false){
+ for(let b of w.beings){
+  let r=book.lives[b.id]
+  if(!r){
+   r=book.lives[b.id]={id:b.id,parent:b.parent,root:b.root,gen:b.gen,start:w.t,age:b.age,
+    data:'',voices:[0],children:[],fragments:[],end:null}
+   book.high=Math.max(book.high,b.gen)
+   let cohort=book.generations[b.gen]??={first:w.t,count:0,deaths:0}
+   cohort.count++
+   if(!initial&&book.lives[b.parent])book.lives[b.parent].children.push(b.id)
+  }
+  let acted=!initial&&b.age>0,heard=acted&&b.stream?b.stream.at(-1):'.'
+  let voice=heard==='.'?0:r.voices.indexOf(b.speaker)
+  if(voice<0)voice=r.voices.push(b.speaker)-1
+  r.data+=enc(Math.round(b.x*1000),3)+enc(Math.round(b.y*1000),3)+
+   enc(Math.round(b.e*10),2)+enc(Math.round(Math.max(0,b.hp)*10),2)+
+   (acted?digits[b.action]:'.')+(b.tone>=0?digits[b.tone]:'.')+heard+enc(voice,2)
+  if(b.hp<=0||b.age>=b.life){
+   r.end=w.t;r.cause=causeOfDeath(b)
+   book.generations[r.gen].deaths++
+   book.lost.push(b.id)
+  }
+ }
+ // Keep every living track, plus the last 128 deaths. Trim only after births.
+ while(book.lost.length>128)delete book.lives[book.lost.shift()]
+}
+function causeOfDeath(b){return b.age>=b.life?'old age':!b.e?'starvation':'exposure or injury'}
+function passage(w,book,n,unit){
+ let limit=n*({days:DAY,years:YEAR,generations:10*YEAR})[unit]
+ if(!Number.isSafeInteger(n)||n<1||!Number.isSafeInteger(w.t+limit))throw Error('Invalid passage')
+ return {from:w.t,until:w.t+limit,goal:unit==='generations'?book.high+n:null,
+  high:book.high,serial:w.serial,deaths:w.deaths,initial:w.beings.length,peak:w.beings.length}
+}
+function progress(w,book,p){
+ p.peak=Math.max(p.peak,w.beings.length)
+ if(!w.beings.length)return 'Extinction'
+ if(p.goal!==null&&book.high>=p.goal)return 'Generation reached'
+ if(w.t>=p.until)return p.goal===null?'Complete':'Time limit reached'
+ return ''
+}
+// A second world starts from the seed. Its observer starts at the same tick
+// as the original archive, including on upgrades from unrecorded saves.
+function replay(seed,since){
+ let copy=new World(seed),book=census(copy,since)
+ return {copy,book,step(){
+  if(copy.t>=since)copy.tick(book)
+  else {copy.tick();if(copy.t===since)observeLives(copy,book,true)}
+ },matches(state,records){
+  return JSON.stringify(copy.save())===state&&JSON.stringify(book)===records
+ }}
+}
 const $=s=>document.querySelector(s), all=s=>document.querySelectorAll(s)
 const canvas=$('#map'),ctx=canvas.getContext('2d'),paper=document.createElement('canvas'),pen=paper.getContext('2d')
 const P=24
 paper.width=W*P;paper.height=H*P
-let world,zoom=1,cx=W/2,cy=H/2,scale,ox,oy,layer=0,selected=0,following=false,painted=-1,ratio
+let book,journey=null,report=null,world,zoom=1,cx=W/2,cy=H/2,scale,ox,oy,layer=0,selected=0,following=false,painted=-1,ratio
 const season=()=>Math.floor(world.t%YEAR/(YEAR/4))
 function paint(){
  painted=season()
@@ -1025,6 +1120,8 @@ function summary(){
  '<strong>'+n+'</strong> <span class="muted">living beings</span>'+chart()+
  pair('<small>'+stamp(w.history[0][0])+'</small>','<small>Now</small>')+
  '<div class="grid">'+stat('Births',w.serial-w.founders)+stat('Deaths',w.deaths)+stat('Lineages',new Set(w.beings.map(b=>b.root)).size)+'</div>'+
+ '<button class="wide" data-lives>'+icon('being')+'Life archive <span>Gen '+book.high+' ›</span></button>'+
+ (report?'<button class="wide" data-report>Last passage · '+(report.to-report.from)+' ticks ›</button>':'')+
  '<button class="wide" id="study" data-study>'+icon('book')+'Learning journal <span>'+w.study.later+' ›</span></button>'+
  '<hr>'+pair('<h2>Field notes</h2>','<small>'+icon('book')+'</small>')
  for(let [t,msg] of w.logs.slice(0,5)){
@@ -1035,10 +1132,11 @@ function summary(){
 }
 function life(){
  let b=find(selected)
- if(!b)return '<h2>'+(selected?'#'+selected+' has died':'Individual lives')+'</h2><p>Tap a being on the map or choose one below.</p>'+world.beings.slice().sort((a,b)=>a.id-b.id).slice(0,12).map(o=>'<button class="wide" data-id="'+o.id+'">#'+o.id+' · '+acts[o.action]+'</button>').join('')
+ if(!b)return '<button data-lives class="wide">Life archive ›</button><hr><h2>'+(selected?'#'+selected+' has died':'Individual lives')+'</h2><p>Tap a being on the map or choose one below.</p>'+world.beings.slice().sort((a,b)=>a.id-b.id).slice(0,12).map(o=>'<button class="wide" data-id="'+o.id+'">#'+o.id+' · '+acts[o.action]+'</button>').join('')
  return pair('<h2>Being #'+b.id+'</h2>','<small>Gen '+b.gen+'</small>')+
  '<p>'+acts[b.action]+' · '+world.location(b.x,b.y).biome+'<br>Age '+Math.floor(b.age/DAY)+' days · '+(b.parent?'Parent #'+b.parent:'Founder')+'<br>Carrying '+[b.food?(b.food.cook>=3?'cooked ':'')+(b.food.fish?'fish':'fruit'):'',b.ember?'ember':''].filter(Boolean).join(' ').replace(/^$/,'nothing')+'</p>'+
- '<button class="wide" id="track">'+icon('fit')+(following?'Stop following':'Follow on map')+'</button><hr>'+
+ '<button class="wide" id="track">'+icon('fit')+(following?'Stop following':'Follow on map')+'</button>'+
+ '<button class="wide" data-lives>Explore this life ›</button><hr>'+
  meter('Energy',b.e/110)+meter('Health',b.hp/100)+meter('Cold',b.cold)+meter('Wetness',b.wet)+meter('Loneliness',b.alone)+
  memoryCard(b)+
  '<hr>'+pair('<h2>Mind & genes</h2>','<small>'+b.net.length+' neurons</small>')+
@@ -1121,6 +1219,12 @@ function room(){
    '<p>Recognized '+e.fragment.length+' calls, then '+(e.newTone?'heard a new sound.':'heard a familiar sound in a new pairing.')+'</p>':pair('Pair swapped',acts[e.swapped])+pair('Pair removed',acts[e.bare]))+
    (e.fragment?'':'<p>#'+e.id+' previously heard the last pair '+e.prior+' times'+(key[0]!==key[1]?' and its reverse '+e.opposite+' times':'')+'.</p>')+
    '<h3>Hearings of this pair</h3>'+regions.map((label,i)=>'<div class="lesson">'+pair(label,r.local[i])+'<div class="meter"><div style="width:'+percent(r.local[i]/r.n)+'"></div></div></div>').join('')+'</article>'
+  if(e.at>book.since){
+   let inspect=document.createElement('button')
+   inspect.className='wide';inspect.textContent='See listener #'+e.id+' at tick '+e.at
+   inspect.onclick=()=>{stopAudio();if(book.lives[e.id])lives(e.id,e.at);else verify(e.id,e.at)}
+   el.querySelector('article').append(inspect)
+  }
   function markKnown(){
    if(!e.fragment)return
    let pieces=all('.phrase span')
@@ -1254,6 +1358,8 @@ $('#info').onpointerdown=()=>{lastUpdate=performance.now()+650}
 $('#info').onclick=e=>{
  let b=e.target.closest('button')
  if(!b)return
+ if(b.hasAttribute('data-lives'))lives(tab==='life'?selected:0)
+ if(b.hasAttribute('data-report'))showReport()
  if(b.id==='room')room()
  if(b.id==='regional')regionalAtlas()
  if(b.hasAttribute('data-study'))openStudy()
@@ -1336,13 +1442,14 @@ $('#guide').onclick=()=>dialog('Field guide',`
 <p>Drag to explore, pinch or scroll to zoom. Tap a being to follow it. A gold line traces up to two days of movement since selection. Scarf colors run in families.</p>
 <h3>Reading the land</h3><p>Orange fruit grows on land. Switch Terrain to Food & fish for yellow fruit and blue fish, or to Caves & pyrite for white shelters and gold minerals.</p>
 <h3>Time</h3><p>One day takes five seconds at 1×. Each season lasts 20 days. Speed controls run the same ticks. Pause before closing to leave time still. Otherwise this browser replays time away at 1× when you return. Long absences can take a while.</p>
+<h3>Life archive</h3><p>Advance and the life archive pause the clock. Drag the timeline to inspect any tick. Gold traces the path so far on today’s terrain. Pale blue shows the rest of the recorded route. Select a caller to see the previous tick when it made that sound. Replay from seed checks your current world and its stored records independently.</p>
 <h3>Learning journal</h3><p>Open World → Learning journal for a snapshot of choices influenced by older observations. Refresh to see new examples. View place marks a past event on the present map. Tap its label to clear it.</p>
 <h3>Signals</h3><p>Open the listening room to hear observed sequences or the regional atlas to compare calls across years. Playback never affects the world. Two pitch controls produce calls. Beings can hear a visible neighbor and learn responses. An echo means a listener made the same call one tick later. Chance matches are possible.</p>
 <h3>Life and loss</h3><p>Young inherit mutated traits and start with new minds. No one returns after death. An empty world stays empty. Use world settings to export a copy or start a different seed.</p>`)
 function alertFor(text){notice=text;until=Date.now()+3500;dirty=true}
 function snapshot(){
  account()
- return {version:5,runId,manual,state:world.save(),at:last,paused,speed,owed}
+ return {version:6,book,journey,report,runId,manual,state:world.save(),at:last,paused,speed,owed}
 }
 let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32Array(2)).join('-')
 // A tab may close before an IndexedDB transaction finishes. Journal the small
@@ -1350,13 +1457,13 @@ let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32A
 function journal(){
  if(!world||!db)return
  account()
- try{localStorage.setItem('inlet-clock',JSON.stringify({runId,target:world.t+owed+manual,tick:world.t,owed,manual,at:last,speed,paused}))}catch{}
+ try{localStorage.setItem('inlet-clock',JSON.stringify({runId,journey,report,target:world.t+owed+manual,tick:world.t,owed,manual,at:last,speed,paused}))}catch{}
 }
 function recover(s){
  try{
   let j=JSON.parse(localStorage.getItem('inlet-clock'))
   if(j&&s.runId===j.runId&&j.at>=s.at&&j.target>=s.state.t){
-   s.at=j.at;s.speed=j.speed;s.paused=j.paused
+   s.at=j.at;s.speed=j.speed;s.paused=j.paused;s.journey=j.journey;s.report=j.report
    // Only replay ticks already rendered or explicitly requested while paused.
    // Acceleration debt remains frozen until resume, even after a reload.
    if(Number.isSafeInteger(j.tick)&&j.tick>=s.state.t){
@@ -1386,6 +1493,7 @@ function save(){
 function failed(){db=null;$('#saved').textContent='Save unavailable';alertFor('Local save unavailable · export a copy')}
 function load(s){
  let w=new World(s.state.seed,s.state)
+ book=s.book||census(w);journey=s.journey||null;report=s.report||null
  world=w;paused=s.paused;speed=s.speed;owed=s.owed+(paused?0:Math.max(0,Date.now()-s.at)/250);last=Date.now()
  selected=0;trail=[];following=false;painted=-1;manual=s.manual||0
  runId=s.runId||crypto.getRandomValues(new Uint32Array(2)).join('-')
@@ -1413,12 +1521,25 @@ $('#options').onclick=()=>{
  $('#file').onchange=async e=>{
   try{
    let s=JSON.parse(await e.target.files[0].text()),w=s.state
-   if(s.version!==5||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
-   if(/[<>&]/.test(JSON.stringify(w))||['__proto__','tick','save','rand','land'].some(k=>Object.hasOwn(w,k)))throw Error()
-   let test=new World(w.seed,structuredClone(w));test.tick()
+   if(![5,6].includes(s.version)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
+   if(/[<>&]/.test(JSON.stringify(s))||['__proto__','tick','save','rand','land'].some(k=>Object.hasOwn(w,k)))throw Error()
+   let test=new World(w.seed,structuredClone(w))
+   if(s.version===5){delete s.book;delete s.journey;delete s.report}
+   if(s.version===6){
+    let book=s.book
+    if(!book||!Number.isSafeInteger(book.since)||book.since<0||book.since>w.t)throw Error()
+    for(let r of Object.values(book.lives)){
+     if(!/^[a-zA-Z0-9._-]+$/.test(r.data)||r.data.length!==stride*((r.end??w.t)-r.start+1))throw Error()
+     if(!Array.isArray(r.fragments)||!Array.isArray(r.voices)||!Array.isArray(r.children))throw Error()
+     sampleAt(r,0)
+    }
+    for(let b of w.beings)if(book.lives[b.id].end!==null)throw Error()
+   }
+   test.tick(structuredClone(s.book))
+   if(s.journey&&(!s.paused||s.journey.until-w.t!==s.manual||!s.manual))throw Error()
    if(!confirm('Replace this world with the imported save?'))return
    delete s.runId
-   load(s);resetUI()
+   load(s);resetUI();if(journey)travelDialog()
   }catch{$('#problem').textContent='Use an Inlet save here. Earlier worlds open in the v4 release.'}
  }
 }
@@ -1435,16 +1556,24 @@ function frame(now){
    trail.push([tracked.x,tracked.y])
    if(trail.length>DAY*2)trail.shift()
   }
-  world.tick()
+  world.tick(book)
   if(manual>0)manual--;else owed--
+  if(journey){
+   let reason=progress(world,book,journey)
+   if(reason){finishPassage(reason);break}
+  }
  }
+ if(journey&&$('#travel'))travelStatus()
  if(dirty||now-lastUpdate>400){update();lastUpdate=now}
- draw(now);requestAnimationFrame(frame)
+ if(!journey)draw(now)
+ requestAnimationFrame(frame)
 }
 function start(s){
  if(s)recover(s)
- else {world=new World(73421);last=Date.now();controls()}
- resize();update();requestAnimationFrame(frame)
+ else {world=new World(73421);book=census(world);last=Date.now();controls()}
+ resize();update()
+ if(journey){draw(performance.now());travelDialog()}
+ requestAnimationFrame(frame)
  if(!s)save()
  setInterval(save,6000);setInterval(journal,1000)
  document.addEventListener('visibilitychange',()=>{account();if(document.hidden)save()})
@@ -1463,7 +1592,211 @@ function boot(){
   }
  }catch{failed();start()}
 }
-$('#skip').onclick=()=>{account();manual+=DAY;dirty=true;journal()}
+// Advance and replay are observer controls. Opening either pauses the clock.
+function freeze(){
+ account();paused=true;controls();save()
+}
+function verify(id=0,at=null){
+ let recovered=null
+ freeze()
+ const t=world.t,state=JSON.stringify(world.save()),records=JSON.stringify(book)
+ const trial=replay(world.seed,book.since)
+ dialog('Replay from seed','<p>Rebuilding seed '+world.seed+' independently. Your world stays paused.</p><progress id="checkProgress"></progress><p id="checkInfo" role="status"></p>')
+ let bar=$('#checkProgress'),info=$('#checkInfo')
+ if(id)recovered=trial.book.lives[id]
+ bar.max=Math.max(1,t)
+ function run(){
+  if(!modal.open||!bar.isConnected)return
+  let end=performance.now()+12
+  while(trial.copy.t<t&&performance.now()<end){
+   trial.step()
+   if(id&&!recovered)recovered=trial.book.lives[id]
+  }
+  bar.value=trial.copy.t
+  info.textContent='Tick '+trial.copy.t+' of '+t+' · Close to cancel'
+  if(trial.copy.t<t){requestAnimationFrame(run);return}
+  let ok=trial.matches(state,records)
+  if(ok&&recovered&&(at===null||at>=recovered.start)){lives(id,at,recovered);return}
+  if(ok&&id){info.textContent='This life predates the first retained observation at tick '+book.since+'.';return}
+  info.textContent=ok?'Exact match at tick '+t+'. World, minds, random state and retained life records all agree.':
+   'Mismatch at tick '+t+'. The seed replay differs from the save or its observations. Your world is unchanged.'
+  info.className=ok?'verified':'warning'
+  if(book.since)info.textContent+=' Life records begin at tick '+book.since+'.'
+  let back=document.createElement('button')
+  back.className='wide';back.textContent='Open life archive';back.onclick=()=>lives()
+  info.after(back)
+ }
+ run()
+}
+function travelDialog(){
+ dialog('Advancing time','<p id="travel"></p><progress id="distance"></progress><p id="reading"></p><button id="halt" class="wide">Stop here</button>')
+ $('#halt').onclick=()=>finishPassage('Stopped')
+ travelStatus()
+}
+function travelStatus(){
+ let j=journey
+ $('#travel').textContent=(j.goal?'Toward generation '+j.goal+' · Time limit':'Destination')+' · '+stamp(j.until)
+ $('#distance').max=j.until-j.from;$('#distance').value=world.t-j.from
+ $('#reading').textContent=stamp(world.t)+' · '+(world.t-j.from)+' ticks processed · '+world.beings.length+' living · Gen '+book.high
+}
+function finishPassage(reason,show=true){
+ report={...journey,to:world.t,reason,living:world.beings.length,gen:book.high,born:world.serial-journey.serial,lost:world.deaths-journey.deaths}
+ journey=null;manual=0;dirty=true;save()
+ if(show)showReport()
+}
+function showReport(){
+ let j=report
+ dialog('Passage record','<p>'+j.reason+' · Ticks '+j.from+' → '+j.to+'<br>'+stamp(j.from)+' → '+stamp(j.to)+'</p>'+
+  '<div class="grid">'+stat('Living',j.initial+' → '+j.living)+stat('Born',j.born)+stat('Died',j.lost)+'</div>'+
+  '<p>Peak population '+j.peak+' · Generation '+j.high+' → '+j.gen+'<br>'+(j.to-j.from)+' ticks processed.</p>'+
+  '<button class="wide" id="inspect">Browse lives</button><button class="wide" id="verify">Replay from seed</button>')
+ $('#inspect').onclick=()=>lives()
+ $('#verify').onclick=()=>verify()
+}
+modal.addEventListener('close',()=>{if(journey&&!modal.open)finishPassage('Stopped',false)})
+$('#skip').onclick=()=>{
+ if(manual){alertFor('Finishing queued ticks');return}
+ freeze()
+ dialog('Advance time','<p>'+stamp(world.t)+' · Tick '+world.t+' · Paused</p>'+
+ '<div class="switches" id="units"><button class="on">Days</button><button>Years</button><button>Generations</button></div>'+
+ '<div class="row between period"><input id="length" type="range" min="1" max="80" value="1" aria-label="Duration"><output for="length" id="amount"></output></div>'+
+ '<p id="target"></p><button id="go" class="wide">Advance</button>'+
+ '<p>Every tick runs. The clock pauses on arrival, on extinction or when you stop. Any earlier clock backlog waits for Resume.</p><button class="wide" id="verify">Replay from seed</button>')
+ let unit='days',range=$('#length')
+ function preview(){
+  let n=+range.value,j=passage(world,book,n,unit)
+  $('#amount').textContent=n
+  $('#target').textContent=j.goal?'First birth reaching generation '+j.goal+'. Stops after '+(10*n)+' years if unreached.':stamp(j.until)+' · '+(j.until-j.from)+' ticks'
+  $('#go').disabled=!world.beings.length
+  if(!world.beings.length)$('#target').textContent='Extinct. No new beings will appear.'
+ }
+ all('#units button').forEach((b,i)=>b.onclick=()=>{
+  all('#units button').forEach(x=>x.classList.toggle('on',x===b))
+  unit=b.textContent.toLowerCase();range.max=[80,50,10][i];range.value=1;preview()
+ })
+ range.oninput=preview;preview()
+ $('#go').onclick=()=>{
+  journey=passage(world,book,+range.value,unit);manual=journey.until-world.t
+  travelDialog();save()
+ }
+ $('#verify').onclick=()=>verify()
+}
+function lives(id=0,at=null,reconstructed=null){
+ freeze();stopAudio()
+ let r=reconstructed||book.lives[id]
+ if(!r){
+  dialog('Life archive','<p>Paused at tick '+world.t+' · Seed '+world.seed+'<br>Recording since tick '+book.since+'. All living beings and the last 128 deaths are stored. Earlier lives can be rebuilt from the seed.</p>'+
+   '<div class="row"><input id="lookup" type="number" min="1" max="'+world.serial+'" aria-label="Being ID" placeholder="Being ID"><button id="look">Find life</button></div>'+
+   '<details class="period"><summary>Generations observed</summary><div id="cohorts"></div></details>'+
+   '<div class="switches" id="groups"><button class="on">Living · '+world.beings.length+'</button><button>Deceased · '+book.lost.length+'</button></div>'+
+   '<section id="records"></section><button class="wide" id="verify">Replay from seed</button>')
+  modal.scrollTop=0
+  $('#verify').onclick=()=>verify()
+  $('#cohorts').innerHTML=Object.entries(book.generations).reverse().map(([g,c])=>
+   pair('Gen '+g+' · '+c.count+' seen',c.count-c.deaths+' alive')).join('')
+  let list=dead=>{
+   all('#groups button').forEach((b,i)=>b.classList.toggle('on',!!i===dead))
+   $('#records').innerHTML=Object.values(book.lives).filter(x=>!!x.end===dead)
+    .sort((a,b)=>dead?b.end-a.end:b.id-a.id).map(x=>
+     '<button class="wide between" data-life="'+x.id+'"><b>#'+x.id+' · Gen '+x.gen+'</b><small>'+(x.cause||days(x.age+world.t-x.start)+' old')+' ›</small></button>').join('')||'<p>No records in this group.</p>'
+   $('#records').scrollTop=0
+  }
+  $('#records').onclick=e=>{let btn=e.target.closest('[data-life]');if(btn)lives(+btn.dataset.life)}
+  all('#groups button').forEach((b,i)=>b.onclick=()=>list(!!i))
+  list(!world.beings.length)
+  $('#look').onclick=()=>{
+   let field=$('#lookup'),n=field.valueAsNumber
+   if(!Number.isSafeInteger(n)||n<1||n>world.serial){field.value='';field.placeholder='Choose 1 to '+world.serial;return}
+   if(book.lives[n])lives(n)
+   else verify(n)
+  }
+  $('#lookup').onkeydown=e=>{if(e.key==='Enter')$('#look').click()}
+  return
+ }
+ let data=Array.from({length:r.data.length/stride},(_,i)=>sampleAt(r,i)),last=data.length-1
+ let link=(n,t='')=>'<button data-link="'+n+'" data-at="'+t+'">#'+n+' ›</button>'
+ let partial=r.start>0&&r.age>0
+ dialog('Being #'+r.id,'<div id="portrait"><div class="row between"><button id="allLives">‹ All lives</button><small>Gen '+r.gen+' · Line #'+r.root+'</small></div>'+
+ '<p>'+(reconstructed?'Rebuilt from seed · ':'')+(partial?'First seen':r.parent?'Born':'Founder')+' at tick '+r.start+' · '+
+ (r.end?'Died at '+r.end+' · '+r.cause:'Alive at '+world.t)+'<br>'+data.length+(data.length===1?' sample':' continuous samples')+' · Time paused</p>'+
+ '<canvas id="route" width="780" height="570" aria-label="Recorded route on today’s terrain"></canvas>'+
+ '<div class="row" id="scrub"><button id="prev" title="One tick earlier">−</button><input id="moment" type="range" min="0" max="'+last+'" aria-label="Life tick"><button id="next" title="One tick later">+</button></div>'+
+ '<div id="instant"></div><div id="interaction"></div><hr>'+
+ '<h3>Family</h3><div class="chain">'+(r.parent?'Parent '+link(r.parent):'Founder')+
+ (r.children.length?' · Children '+r.children.map(n=>link(n)).join(''):'')+'</div>'+
+ '<hr><h2>Voice & hearing</h2><div id="voice"></div><small id="soundStatus"></small>'+
+ '<p>Each symbol is a two-note call. Counts span the recorded life. Hearing a sequence alone tells us nothing about comprehension.</p>'+
+ '<button id="saveTrace" class="wide">Export life · JSON</button>'+
+ (!r.end?'<button id="followLife" class="wide">Follow on map</button>':'')+'</div>')
+ modal.scrollTop=0
+ let range=$('#moment'),map=$('#route'),g=map.getContext('2d')
+ range.value=at===null?last:clamp(at-r.start,0,last)
+ let base=document.createElement('canvas');base.width=780;base.height=570
+ let bg=base.getContext('2d');bg.drawImage(paper,0,0,780,570)
+ bg.fillStyle='#08171c69';bg.fillRect(0,0,780,570)
+ function drawRoute(c,end,color,width){
+  c.beginPath()
+  for(let i=0;i<=end;i++)c.lineTo(15*data[i].x,15*data[i].y)
+  c.strokeStyle=color;c.lineWidth=width;c.lineJoin='round';c.stroke()
+ }
+ drawRoute(bg,last,'#cbf7f87a',3)
+ function render(){
+  let i=+range.value,v=data[i]
+  $('#prev').disabled=!i;$('#next').disabled=i===last
+  g.drawImage(base,0,0)
+  drawRoute(g,i,'#30251e',7);drawRoute(g,i,'#ffd891',4)
+  g.beginPath();g.arc(v.x*15,v.y*15,10,0,Math.PI*2);g.strokeStyle='#10272d';g.lineWidth=5;g.stroke()
+  g.fillStyle='#fff3c2';g.fill()
+  $('#instant').innerHTML=pair('<b>Tick '+v.tick+'</b>',stamp(v.tick)+' · '+days(v.age)+' old')+
+   pair(v.action||'Initial observation','('+v.x.toFixed(2)+', '+v.y.toFixed(2)+')')+
+   pair('Energy '+v.energy,'Health '+v.health)
+  let fragment=r.fragments.find(f=>f.tick===v.tick)
+  $('#interaction').innerHTML='<div class="chain">'+(v.sent==='.'?'Silent':'Called <b>'+v.sent+'</b>')+
+   (v.speaker?' · Heard <b>'+v.heard+'</b> from '+link(v.speaker,v.tick-1):' · No call heard')+'</div>'+
+   (fragment?'<p>Recognized <b>'+fragment.known+'</b>, then heard <b>'+fragment.next+'</b> '+(fragment.novel?'for the first time':'in a new pairing')+'. With the familiar fragment removed and the same random draw, the choice would be <b>'+acts[fragment.without]+'</b>.</p>':'')
+ }
+ range.oninput=render
+ $('#prev').onclick=()=>{range.stepDown();render()}
+ $('#next').onclick=()=>{range.stepUp();render()}
+ render()
+ $('#portrait').onclick=e=>{
+  let b=e.target.closest('[data-link]')
+  if(b){
+   let id=+b.dataset.link,t=b.dataset.at===''?null:+b.dataset.at
+   if(book.lives[id]&&(t===null||t>=book.lives[id].start))lives(id,t)
+   else verify(id,t)
+  }
+ }
+ $('#allLives').onclick=()=>lives()
+ if(!r.end)$('#followLife').onclick=()=>{modal.close();follow(r.id)}
+ let heard=data.filter(v=>v.speaker),sent=data.filter(v=>v.sent!=='.')
+ let pairs=new Map()
+ for(let i=1;i<=last;i++){
+  let v=data[i],u=data[i-1]
+  if(!v.speaker||u.speaker!==v.speaker)continue
+  let key=u.heard+v.heard
+  if(!pairs.has(key))pairs.set(key,[])
+  pairs.get(key).push(i)
+ }
+ let clips=[...pairs].sort((a,b)=>b[1].length-a[1].length).slice(0,5)
+ $('#voice').innerHTML='<div class="grid">'+stat('Calls sent',sent.length)+stat('Heard',heard.length)+stat('Voices',r.voices.length-1)+'</div>'+
+  '<p>'+new Set(sent.map(v=>v.sent)).size+' distinct calls sent · '+pairs.size+' distinct pairs heard from a continuous speaker.</p>'+
+  (r.fragments.length?'<details id="fragments"><summary>'+r.fragments.length+' partial matches · '+r.fragments.filter(f=>f.without!==f.actual).length+' choices changed</summary>'+
+    r.fragments.map(f=>'<button class="wide" data-frag="'+f.tick+'">Tick '+f.tick+' · '+(f.novel?'New sound':'New pair')+(f.without!==f.actual?' · Changed':'')+'</button>').join('')+'</details>':'')+
+  clips.map(([k,idx])=>'<button class="clip" data-pair="'+k+'">'+icon('play')+notes(k)+'<span>'+k+' · '+idx.length+' heard<small>Play & find last use</small></span></button>').join('')
+ all('[data-frag]').forEach(b=>b.onclick=()=>{
+  range.value=+b.dataset.frag-r.start;render();modal.scrollTop=0
+ })
+ all('#voice [data-pair]').forEach(b=>b.onclick=()=>{
+  let key=b.dataset.pair;range.value=pairs.get(key).at(-1);render();sing(key,b.querySelector('.phrase'));modal.scrollTop=0
+ })
+ $('#saveTrace').onclick=()=>{
+  let a=document.createElement('a'),{data:packed,voices,...meta}=r
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({seed:world.seed,reconstructed:!!reconstructed,...meta,samples:data})],{type:'application/json'}))
+  a.download='astra-'+world.seed+'-life-'+r.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+}
+
 if(navigator.locks)navigator.locks.request('astra-inlet-v5',{ifAvailable:true},lock=>{
  if(!lock){dialog('World already open','<p>Close the other Astra tab and reload this page to resume.</p>');$('#close').hidden=true;return}
  boot();return new Promise(()=>{})

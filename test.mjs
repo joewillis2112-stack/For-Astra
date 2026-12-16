@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const source = readFileSync(new URL('index.html',import.meta.url),'utf8').split('<script>')[1].split('</script>')[0]
 new Function(source)
-const {World,YEAR,compareYears,emptyYear} = new Function(source.split('const $=')[0]+'; return {World,YEAR,compareYears,emptyYear}')()
+const {World,YEAR,compareYears,emptyYear,census,passage,progress,replay,sampleAt,stride} = new Function(source.split('const $=')[0]+'; return {World,YEAR,compareYears,emptyYear,census,passage,progress,replay,sampleAt,stride}')()
 const advance=(w,n)=>{for(let i=0;i<n;i++)w.tick()}
 const copy=w=>JSON.parse(JSON.stringify(w.save()))
 // This control exists only in this headless test. No switches affect a browser world.
@@ -45,6 +45,76 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
  for(let o of a.beings){
   assert.ok(o.g.every(g=>g>=0&&g<=1))
   assert.ok(o.net.every(n=>n.out.every(Number.isFinite)))
+ }
+ {
+  const check=replay(a.seed,0)
+  const p=passage(check.copy,check.book,1,'generations')
+  let first
+  while(check.copy.t<a.t){
+   check.step()
+   if(!first)first=progress(check.copy,check.book,p)
+  }
+  assert.equal(first,'Generation reached')
+  assert.deepEqual(copy(check.copy),copy(a),'observer must never alter the world')
+  const records=JSON.stringify(check.book),state=JSON.stringify(a.save())
+  assert.ok(check.matches(state,records))
+  assert.ok(!check.matches(state,records+' '))
+  const resumed=JSON.parse(records)
+  for(let r of Object.values(resumed.lives)){
+   assert.equal(r.data.length/stride,(r.end??a.t)-r.start+1)
+   let last=sampleAt(r,r.data.length/stride-1),live=a.beings.find(b=>b.id===r.id)
+   if(live){
+    assert.equal(last.age,live.age)
+    assert.ok(Math.abs(live.x-last.x)<=.000501&&Math.abs(live.y-last.y)<=.000501)
+   }else assert.ok(r.cause&&last.tick===r.end)
+   if(r.parent)assert.ok(resumed.lives[r.parent].children.includes(r.id))
+  }
+  // An observed call must resolve to a real emission from this particular
+  // speaker one tick earlier. Partial matches refer back to that same sample.
+  const lives=Object.values(resumed.lives)
+  const fragments=lives.flatMap(r=>r.fragments)
+  assert.equal(fragments.length,a.listening.partial)
+  assert.equal(fragments.filter(f=>f.without!==f.actual).length,a.listening.retained)
+  for(let r of lives){
+   for(let i=1;i<r.data.length/stride;i++){
+    let v=sampleAt(r,i)
+    if(!v.speaker)continue
+    let source=resumed.lives[v.speaker]
+    assert.equal(sampleAt(source,v.tick-1-source.start).sent,v.heard)
+   }
+   for(let f of r.fragments)assert.equal(sampleAt(r,f.tick-r.start).heard,f.next)
+  }
+  let old=new World(31)
+  advance(old,40)
+  let book=census(old),repeat=replay(old.seed,40)
+  for(let b of old.beings)assert.equal(sampleAt(book.lives[b.id],0).sent,b.tone<0?'.':b.tone.toString(16))
+  let target=passage(old,book,2,'days')
+  while(!progress(old,book,target))old.tick(book)
+  assert.equal(old.t,80)
+  while(repeat.copy.t<old.t)repeat.step()
+  assert.ok(repeat.matches(JSON.stringify(old.save()),JSON.stringify(book)))
+  let before=JSON.parse(JSON.stringify(book)),reloaded=new World(old.seed,copy(old))
+  for(let i=0;i<50;i++){old.tick(book);reloaded.tick(before)}
+  assert.deepEqual(before,book)
+  assert.deepEqual(copy(old),copy(reloaded))
+  let final=new World(65),ledger=census(final),limit=passage(final,ledger,1,'years')
+  for(let b of final.beings){b.life=b.age+1;b.lastBirth=b.age}
+  final.tick(ledger)
+  assert.equal(progress(final,ledger,limit),'Extinction')
+  assert.equal(ledger.lost.length,final.founders)
+  assert.ok(ledger.lost.every(id=>ledger.lives[id].end===1))
+  for(let i=0;i<12;i++)final.tick(ledger)
+  assert.equal(final.serial,final.founders)
+  assert.equal(final.beings.length,0)
+  const many=new World(39)
+  while(many.beings.length<131)many.spawn(many.beings[0].x,many.beings[0].y)
+  let recent=census(many)
+  for(let b of many.beings){b.life=b.age+1;b.lastBirth=b.age}
+  many.tick(recent)
+  assert.equal(recent.lost.length,128)
+  assert.equal(Object.keys(recent.lives).length,128)
+  assert.equal(recent.generations[0].deaths,131)
+  console.log('Passed: generation stop, full observer replay, timeline continuity, resumed archives and final deaths.')
  }
  // The same speaker can repeat a pair without increasing the distinct count.
  const atlas=new World(300)

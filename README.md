@@ -2,13 +2,50 @@
 
 Eighteen founders on a wooded island. A stream bends around a ridge, opens into a pool and meets the sea. Select a being to watch its route form in gold. That trace holds up to two simulated days since selection. It belongs to the observer and never guides a being.
 
-## Version 5
+## Design commitments
+
+Astra is an independent world. The Plot was an earlier experiment that raised useful questions about time, disappearance and language. Design each feature around what the beings can actually perceive and do. Aim to go beyond that experiment in every area, with an original interface, mechanics and evidence.
+
+- The beings are themselves. Give them room to learn, observe, inherit, vary and surprise us. Prescribe no destination for their development. Do not intervene to rescue a population or engineer a collapse.
+- Begin small. Use continuous space and the same procedural rules for every seed. Keep terrain, resources, weather and physical consequences consistent. Expand the habitat as the simulation warrants it.
+- Respect the limits of each body and the information available to it. Let minds grow and evolve. Do not supply words, a grammar or a correct interpretation. Preserve enough evidence for an observer to investigate what sounds may mean. Track uncertainty when speakers recognize only part of a sequence.
+- Every elapsed tick counts. Speed, skipping and time away must preserve the 1× trajectory. A life outside the camera still costs time, food and energy. Any future travel beyond the island requires a continuously simulated, inspectable history. Death is final. No arrivals from an unmodeled world.
+
+These are ongoing design constraints. Shared meaning, lasting culture and long-term survival remain open questions.
+
+## Version 6 · Life archive
+
+**World → Life archive** pauses the clock. Choose a living or deceased being, or enter a numerical ID. Drag the time slider or step one tick at a time. Gold shows the recorded path up to the selected moment. The remaining route is pale blue. The background uses present-day terrain. The archive records positions to 0.001 world units and energy and health to 0.1. It includes the first observation and the final tick of a death. An action is the motor choice, which can fail. Family links follow actual births.
+
+**Voice & hearing** shows counts across the recorded life. Play a pair to jump to its last hearing. Choose a caller’s ID to visit the previous tick, when the caller made the sound. Open partial matches to inspect an unfamiliar continuation. The comparison holds the decision draw fixed and removes the retained fragment. **Signals → Listening room** links back to the listener at the moment of the choice. These observations measure behavior. They do not demonstrate shared meanings.
+
+**Export life** writes a human-readable JSON trace. A period in a call field represents silence or no incoming call. Hex digits encode the two pitches described below. Speaker zero means no call was heard. The full save keeps all living tracks and the latest 128 deaths. Look up an older ID to reconstruct its history by replaying from the seed. A match is required before displaying a reconstructed track. A version 5 save begins recording at upgrade and lacks observations for earlier ticks.
+
+**Advance** pauses the clock. Choose days, years or a generation gain. A generation target refers to the highest generation observed since recording began, including deceased beings. Founders are generation zero. The search stops after ten simulated years per requested generation if the target remains unreached. This bounds the duration of a search only. Every tick runs normally. Stop at any tick, or wait for the target or extinction. Earlier playback debt waits until resume. **Last passage** shows the tick range, births, deaths, peak population and generations.
+
+**Replay from seed** runs a second world from tick zero with the same engine. It compares the serialized simulation, including minds and random state, and the complete retained observer archive at the chosen tick. It leaves the original world paused. This checks reproducibility within a runtime. It cannot detect a bug shared by both runs or authenticate a file against deliberate tampering. Long runs may take substantial time to verify. Closing the dialog cancels a verification.
+
+### A five-year observation
+
+In a fresh run with seed 73421, population peaked at 58. The census at tick 8,000 had 13 living beings, 441 lives including founders, one surviving founder line and a deepest generation of 19. Generation depth and the typical lifespan measure different things.
+
+| End of year | Living | Surviving lines | Deepest generation | Partial matches to date |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 10 | 4 | 4 | 167 |
+| 2 | 15 | 2 | 7 | 186 |
+| 3 | 19 | 2 | 12 | 205 |
+| 4 | 14 | 1 | 15 | 239 |
+| 5 | 13 | 1 | 19 | 282 |
+
+At tick 8,000, search for **#377**. This being lived from tick 6,761 to 7,701 and heard 183 calls from 19 distinct speakers. Its child **#431** heard 68 calls from six speakers by tick 8,000. The next child in this line, **#441**, was four ticks old and had neither called nor heard a call. Counts alone cannot tell us which sounds, if any, carried between generations.
+
+## The Inlet · Version 5 landscape
 
 The Inlet uses a 52 by 38 coordinate range, about 22% of the area of the previous landscape. The 18 founders replace the earlier 72. There is no population target or rescue spawn. The same rules generate every seed. Quadrants are only a way for observers to compare locations.
 
 Positions, headings, velocity, shorelines and elevation are continuous. Beings turn toward visible locations, retaining some momentum and steering apart at close range. A being can stop anywhere. Resource patches, caves and minerals occupy irregular points. Fishing and gathering use physical distance. Fish recruitment and flames can travel between nearby patches in any direction. Simulation time still advances in discrete ticks. A smooth display interpolates positions between ticks.
 
-**Save compatibility.** The new landscape uses separate browser storage and accepts version 5 saves. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
+**Save compatibility.** The new landscape uses separate browser storage and accepts version 5 and version 6 saves. Version 6 writes version 6 checkpoints. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
 
 ## When part of a call is unfamiliar
 
@@ -39,7 +76,7 @@ For a consistent browser storage origin, serve the repository locally with `pyth
 - **World** — living population, surviving founder lines, births, deaths and recent events. The curve samples daily for up to four years.
 - **Beings** — select a scarfed figure or choose an ID. Follow a life, inspect body condition, parent, genes and current neural size. Five scarf colors repeat across families.
 - **Signals** — compare two-pitch calls by quadrant. The most elevated of five contexts appears after 20 calls if it exceeds the regional average by six percentage points. These are exploratory associations. Repeated calls and echoes can happen by chance.
-- **Time** — 20 ticks per day, 80 days per year. One second advances four ticks at 1×. The speed buttons resume time. Pause and press 1 day for a single day. On slow hardware, a backlog can accumulate.
+- **Time** — 20 ticks per day, 80 days per year. One second advances four ticks at 1×. The speed buttons resume time. Choose Advance to move by days, years or generation gains. On slow hardware, a backlog can accumulate.
 - **World settings** — export a full JSON checkpoint before replacing the current world. Import only trusted Astra saves. The first seed is 73421. Choose another unsigned 32-bit seed for a different world.
 
 ## Persistence
@@ -78,7 +115,7 @@ node test.mjs --survey 106 207 308 409 510 611
 node test.mjs --control 106 207 308 409 510 611
 ```
 
-The tests cover neural updates, occlusion, attribution, save migration, population accounting, extinction and complete serialized state after 1,617 ticks with and without save/restore and batching. The survey runs five simulated years per seed. The partial, novel and retained fields count partial matches, unheard final sounds and decisions changed by keeping the fragment. The --control option suppresses demonstration memory in a test subclass. The --silent-memory option keeps counting sounds while disabling sequence weight updates. It keeps individual learning and calls active. The browser has no experiment switches.
+The tests check observer independence, continuous life samples, speaker attribution against actual emissions, partial matches, generation stops, final deaths and replay after upgrading a live world. They also cover neural updates, occlusion, attribution, save migration, population accounting, extinction and complete serialized state after 1,617 ticks with and without save/restore and batching. The survey runs five simulated years per seed. The partial, novel and retained fields count partial matches, unheard final sounds and decisions changed by keeping the fragment. The --control option suppresses demonstration memory in a test subclass. The --silent-memory option keeps counting sounds while disabling sequence weight updates. It keeps individual learning and calls active. The browser has no experiment switches.
 
 ## Regional atlas
 
