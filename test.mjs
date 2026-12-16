@@ -6,15 +6,23 @@ new Function(source)
 const {World,YEAR} = new Function(source.split('const $=')[0]+'; return {World,YEAR}')()
 const advance=(w,n)=>{for(let i=0;i<n;i++)w.tick()}
 const copy=w=>JSON.parse(JSON.stringify(w.save()))
-if(process.argv.includes('--survey')){
- for(let seed of [17,343,1234,6891,52780,73421]){
-  let w=new World(seed),pop=[],peak=0
+// This control exists only in this headless test. No switches affect a browser world.
+class WithoutDemonstrations extends World {
+ observe(){}
+}
+if(process.argv.includes('--survey')||process.argv.includes('--control')){
+ const Model=process.argv.includes('--control')?WithoutDemonstrations:World
+ for(let seed of (process.argv.length>3?process.argv.slice(3).map(Number):[17,343,1234,6891,52780,73421])){
+  let w=new Model(seed),pop=[],peak=0
   for(let i=1;i<=5*YEAR;i++){
    w.tick()
    peak=Math.max(peak,w.beings.length)
    if(i%YEAR===0)pop.push(w.beings.length)
   }
-  console.log({seed,peak,pop,births:w.serial-w.founders})
+  const {seen,changed,later,after,relays,counts}=w.study
+  const calls=Object.values(w.signals)
+  const sum=f=>calls.reduce((n,s)=>n+f(s),0)
+  console.log(JSON.stringify({seed,peak,pop,births:w.serial-w.founders,seen,changed,later,after,relays,counts,heard:sum(s=>s.probes||0),flips:sum(s=>s.flips?.reduce((a,b)=>a+b,0)||0)}))
  }
 }else{
  const a=new World(73421)
@@ -51,5 +59,64 @@ if(process.argv.includes('--survey')){
  z.land[11*112+14].cave=false
  z.land[11*112+14].h=.1
  assert.equal(z.sense(pupil).other.id,44)
+ // Require an uninterrupted view. Neither a late arrival nor an intervening
+ // occlusion should teach a gesture. Zero imitation suppresses copying.
+ const lab=new World(51)
+ const learner=lab.beings[0]
+ const example={id:9999,action:10,shown:true,path:[9998,9999]}
+ lab.observe(learner,example,0)
+ lab.observe(learner,null,0)
+ lab.observe(learner,example,0)
+ assert.deepEqual(learner.memory,{})
+ const gene=learner.g[3]
+ learner.g[3]=0
+ lab.observe(learner,example,0)
+ assert.deepEqual(learner.memory,{})
+ learner.g[3]=gene
+ lab.observe(learner,example,0)
+ assert.equal(learner.memory[10].source,9999)
+ assert.equal(lab.study.seen,1)
+ lab.spawn(learner.x,learner.y,learner)
+ assert.deepEqual(lab.beings.at(-1).memory,{})
+ // Identical scores in the silent comparison must never produce a flip.
+ // The entire comparison must take exactly one random draw.
+ const scores=Array(15).fill(0)
+ const before=lab.rng
+ lab.rand()
+ const expected=lab.rng
+ lab.rng=before
+ const choice=lab.choose(learner,scores.slice(),0,scores.slice())
+ assert.equal(choice.a,choice.alternative)
+ assert.equal(lab.rng,expected)
+ lab.t=2000
+ lab.choose(learner,scores.slice(),0,null)
+ assert.deepEqual(learner.memory,{})
+ assert.ok(a.study.later>0&&a.study.after>0&&a.study.relays>0)
+ assert.equal(a.study.later,a.study.counts.reduce((x,y)=>x+y,0))
+ for(const event of [...a.study.recent,a.study.longest,a.study.oldest]){
+  assert.ok(event.delay>=20)
+  assert.notEqual(event.a,event.without)
+  assert.equal(event.id,event.chain.at(-1))
+  assert.equal(event.source,event.chain.at(-2))
+  assert.equal(new Set(event.chain).size,event.chain.length)
+ }
+ // Old worlds have no observational history. Start recording at migration.
+ const legacy=copy(a)
+ delete legacy.study
+ for(const o of legacy.beings){
+  delete o.memory
+  delete o.shown
+  delete o.path
+  delete o.attention
+ }
+ for(const s of Object.values(legacy.signals)){
+  delete s.probes
+  delete s.flips
+ }
+ const upgraded=new World(legacy.seed,legacy)
+ assert.equal(upgraded.study.since,a.t)
+ assert.equal(upgraded.study.seen,0)
+ advance(upgraded,50)
+ console.log('Passed: delayed imitation, occlusion, relay provenance, silent comparisons and legacy migration.')
  console.log('Passed: learning, visibility, replay, population accounting, extinction, finite weights, fish and fire.')
 }

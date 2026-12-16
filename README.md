@@ -2,6 +2,14 @@
 
 A browser-based experiment in artificial life. Follow one being through a winter, compare signals across regions, or leave the world alone. Extinction is permanent in that run.
 
+## Version 2 · Learning journal
+
+Choose **World → Learning journal** to inspect a snapshot of decisions. Expand an action to see a recorded example. **View place** marks the location in the present world. Select the label to clear the marker. **Beings** shows each individual's current memories. Nothing in these views changes a being's decisions.
+
+In seed 73421, being #166 saw #156 set down an ember. At tick 1396, 333 ticks after the observation, #166 set one down. By then #156 had died. Repeating that choice without the example selected Rest. Both actions were already possible. The experiment measures whether an observation influenced the choice.
+
+Version 1 saves load with empty observation records. Future decisions follow version 2 rules. Export a backup before switching versions. The old release cannot import a version 2 export.
+
 ## Open the world
 
 Open **index.html** in a current browser with JavaScript enabled. Everything is inside the file. No build, network requests, API keys, subscriptions or account sign-in are required. GitHub's file viewer shows the source. Download the file first.
@@ -23,11 +31,17 @@ Closing the browser stops computation. Reopening an unpaused save adds elapsed t
 
 ## What is learned
 
-Each being has a recurrent reservoir with random input weights, plastic output weights and an inherited tendency to add neurons. Action, silence and pitch choices use stochastic policies. Eligibility traces assign recent activity credit using changes in energy, health, cold and company, plus inherited sharing and reproductive incentives. Observing a successful neighbor can reinforce the observed action. Children are asexual, inherit mutated traits and start with new networks.
+Each being has a recurrent reservoir with random input weights, plastic output weights and an inherited tendency to add neurons. Action, silence and pitch choices use stochastic policies. Eligibility traces assign recent activity credit using changes in energy, health, cold and company, plus inherited sharing and reproductive incentives. A separate memory of demonstrations can bias later choices. Children are asexual, inherit mutated traits and start with new networks.
 
 The simulation supplies motor primitives, including approaching visible resources and gathering, along with inherited biases. It does not supply a sequence of goals, a vocabulary, a desired population or rescue spawns. Each tick samples a snapshot of neighbors and shuffles resource priority. Vision uses local range, weather and terrain occlusion. A being attends to the nearest visible neighbor.
 
-The two vocal controls each have four pitch levels. Calls can form longer sequences. There is no built-in meaning. The observer tracks individual calls and immediate echoes, not syntax. Shared language, persistent culture and intergenerational knowledge transfer have not been established.
+### Observations and comparisons
+
+A learner must attend to the same visible neighbor across two snapshots. Gathering, eating, sharing, igniting pyrite, picking up an ember and setting one down can leave a visible example. Each replaces the previous example of that action. Memory strength depends on inherited imitation, elapsed time, foresight and similarity to the learner’s surroundings. Beings have no access to a neighbor’s energy gain or private reward. Source IDs, deaths and transmission paths are observer records and never affect memory strength.
+
+For a recorded use, the action must succeed visibly and differ in two comparisons with the same random draw. One removes the selected example. The other removes all demonstration biases. The network and prior experiences stay fixed. Delayed uses require at least 20 ticks since observation. A relay links three or more distinct beings through delayed uses of the same action. A loop restarts the chain. Multiple uses can come from one memory. The journal keeps counts, the latest 40 delayed uses, the longest chain, the longest delay and one example per action favoring uses after a source died.
+
+The two vocal controls each have four pitch levels. Calls can form longer sequences. There is no built-in meaning. The observer tracks individual calls and immediate echoes, not syntax. The Signals tab also recalculates a listener’s immediate motor choice with the incoming call silenced, keeping sight, prior neural state, memory and sampling draw fixed. This includes sensitivity from random initial weights. A changed choice alone cannot establish a learned meaning, shared language or persistent culture.
 
 ## Ecology
 
@@ -40,17 +54,34 @@ Run with Node 20 or newer. No packages are required.
 ```sh
 node test.mjs
 node test.mjs --survey
+node test.mjs --survey 106 207 308 409 510 611
+node test.mjs --control 106 207 308 409 510 611
 ```
 
-The first command checks parsing, neural updates, line of sight, conservation of population, extinction and complete serialized state after 1,617 ticks with and without save/restore and batching. The survey runs the same engine for five years per seed. These six initial runs informed development and are not an independent estimate of survival.
+The tests cover neural updates, occlusion, attribution, save migration, population accounting, extinction and complete serialized state after 1,617 ticks with and without save/restore and batching. The survey runs five simulated years per seed. The control suppresses demonstration memory only in a test subclass. It keeps individual learning and calls active. The browser has no experiment switches.
+
+### Original six seeds under version 2
 
 | Seed | Peak | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 17 | 127 | 12 | 25 | 21 | 36 | 19 |
-| 343 | 124 | 9 | 21 | 10 | 11 | 24 |
-| 1234 | 146 | 16 | 36 | 38 | 19 | 21 |
-| 6891 | 130 | 22 | 18 | 19 | 21 | 22 |
-| 52780 | 123 | 29 | 6 | 14 | 34 | 15 |
-| 73421 | 120 | 27 | 23 | 19 | 16 | 18 |
+| 17 | 148 | 29 | 29 | 34 | 22 | 38 |
+| 343 | 124 | 9 | 19 | 8 | 19 | 13 |
+| 1234 | 160 | 31 | 18 | 31 | 25 | 40 |
+| 6891 | 128 | 23 | 18 | 13 | 17 | 27 |
+| 52780 | 132 | 35 | 26 | 21 | 8 | 19 |
+| 73421 | 120 | 15 | 21 | 26 | 13 | 28 |
 
-The boom and bust cycle remains visible. The survey measures survival only. To investigate cultural transmission, future experiments should compare new seeds and measure whether a call predicts a listener's behavior beyond local conditions and whether the association persists after the original callers die.
+### Six additional seeds
+
+Both population columns show living beings at the end of year five. Event counts come from the runs with observation memory.
+
+| Seed | Memory | Control | Delayed uses | After source died | Relays |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 106 | 5 | 13 | 870 | 83 | 10 |
+| 207 | 11 | 19 | 1572 | 160 | 28 |
+| 308 | 31 | 25 | 1015 | 103 | 19 |
+| 409 | 16 | 27 | 1151 | 161 | 16 |
+| 510 | 7 | 38 | 667 | 87 | 7 |
+| 611 | 22 | 21 | 828 | 125 | 12 |
+
+Across these six seeds, 6,103 delayed uses included 719 after the source died and 92 relay events. Eating accounted for 4,490 uses. The silence comparison changed 9,547 of 498,026 immediate listener decisions. All twelve runs retained living populations. Three seeds ended with a larger population under observation memory and three with a smaller one. These small samples do not establish a survival benefit. The shared random stream can diverge after the first different choice, so even subsequent weather can differ across paired runs.

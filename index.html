@@ -88,6 +88,17 @@ aside:not(.show){display:none}#fold,#open{display:flex}
 #status{top:calc(var(--bar) + 68px);left:50%;white-space:nowrap}
 #tip{display:none}
 }
+#study{background:#8bdfbc18;color:var(--mint);border:1px solid #8bdfbc35;justify-content:space-between;padding:11px}
+.lesson,.breakdown{margin-top:12px;font-size:13px}
+.lesson b,.chain b{color:var(--gold);font-weight:550}
+article{border:1px solid var(--line);padding:15px;border-radius:14px;background:#0d1f24;margin:16px 0}
+article .row{flex-wrap:wrap;margin-top:9px}
+article button,#refreshStudy{font-size:12px;padding:8px}
+.chain{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:#99b8ac;margin:12px 0}
+.chain b{border-radius:6px;background:#ffce8614;padding:4px 7px}
+summary{color:var(--mint);cursor:pointer;font-size:13px}
+#pin{position:fixed;bottom:calc(80px + var(--gap));left:calc((100% - var(--side) - var(--gap))/2);transform:translateX(-50%);padding:9px 12px;font-size:12px;white-space:normal}
+@media(max-width:760px){#pin{width:245px;bottom:110px}}
 </style>
 <canvas id="map" aria-label="Living world. Drag to pan, pinch or scroll to zoom, select a being to inspect."></canvas>
 <header>
@@ -104,7 +115,7 @@ aside:not(.show){display:none}#fold,#open{display:flex}
 </div>
 <button id="open" class="panel"></button>
 <div id="tip" class="panel" hidden></div><div id="status" class="panel" hidden></div>
-<aside class="panel"><nav><button data-tab="world" class="on" data-i="globe">World</button><button data-tab="life" data-i="being">Beings</button><button data-tab="calls" data-i="wave">Signals</button><button id="fold" title="Close panel" data-i="down"></button></nav><div id="info"></div></aside>
+<button id="pin" class="panel" hidden></button><aside class="panel"><nav><button data-tab="world" class="on" data-i="globe">World</button><button data-tab="life" data-i="being">Beings</button><button data-tab="calls" data-i="wave">Signals</button><button id="fold" title="Close panel" data-i="down"></button></nav><div id="info"></div></aside>
 <dialog><div class="row between"><h1 id="title"></h1><button id="close" data-i="x" title="Close"></button></div><div id="body"></div></dialog>
 <script>
 'use strict'
@@ -170,7 +181,13 @@ function terrain(seed){
 class World {
  constructor(seed,saved){
   this.land=terrain(seed)
-  if(saved){Object.assign(this,saved);return}
+  this.study={since:saved?.t||0,seen:0,changed:0,later:0,after:0,relays:0,
+   counts:Array(acts.length).fill(0),longest:null,oldest:null,recent:[],examples:{}}
+  if(saved){
+   Object.assign(this,saved)
+   for(let b of this.beings)b.memory??={}
+   return
+  }
   Object.assign(this,{seed,rng:seed,t:0,serial:0,deaths:0,beings:[],logs:[],history:[],signals:{},rainfall:1,weather:'Clear',temp:17})
   this.cells=this.land.map(t=>({food:t.water?0:this.rand()<.155*t.fert?1:0,fish:t.water&&this.rand()<.24?2:0,fire:0,fuel:t.water?0:Math.floor(120*t.fert),wet:0}))
   let sites=this.land.flatMap((t,i)=>t.water?[]:[i])
@@ -193,7 +210,7 @@ class World {
   let b={x,y,g,id:++this.serial,parent:p?.id||0,root:p?.root||this.serial,gen:p?p.gen+1:0,
    age:p?0:Math.floor(this.rand()*500)+100,life:1700+Math.floor(this.rand()*1300),
    e:p?42:55+this.rand()*32,hp:100,cold:0,wet:0,alone:0,food:null,ember:0,lastBirth:-500,
-   dir:this.rand()*6.283,action:0,tone:-1,callKey:-1,net:[],base:0,gain:0}
+   dir:this.rand()*6.283,action:0,tone:-1,memory:{},callKey:-1,net:[],base:0,gain:0}
   for(let j=0;j<3+Math.floor(g[6]*6);j++)this.neuron(b)
   this.beings.push(b)
   if(p)this.note('#'+p.id+' welcomed #'+b.id+' · generation '+b.gen)
@@ -273,16 +290,84 @@ class World {
   for(let o of this.view)if(o.id!==b.id)see(1,o.x,o.y,(o.x-x)**2+(o.y-y)**2,o)
   return {near,dist,other}
  }
- pick(scores,start,end,heat){
+ // Compare a choice with the same random draw under alternative scores.
+ // No extra randomness or neural updates enter the simulation.
+ pick(scores,start,end,heat,draw=this.rand()){
   let max=-Infinity,sum=0
   for(let i=start;i<end;i++)max=Math.max(max,scores[i])
   for(let i=start;i<end;i++)sum+=scores[i]=Math.exp((scores[i]-max)/heat)
-  let r=this.rand()*sum,choice=-1
+  let r=draw*sum,choice=-1
   for(let i=start;i<end;i++){
    r-=scores[i];scores[i]/=sum
    if(r<=0&&choice<0&&scores[i])choice=i
   }
   return choice<0?end-1:choice
+ }
+ observe(b,o,context){
+  // Attend across two consecutive snapshots. A glimpse after the gesture
+  // or a blocked sight line provides no demonstration.
+  let saw=o&&b.attention===o.id&&o.shown
+  b.attention=o?.id||0
+  if(!saw||!b.g[3])return
+  let a=o.action
+  // Only the motor act and the learner's local cues affect the policy.
+  // Source and path are observer metadata, never used to weight a choice.
+  b.memory[a]={context,at:this.t,source:o.id,path:o.path||[o.id]}
+  this.study.seen++
+ }
+ choose(b,scores,context,muted){
+  let draw=this.rand(),temp=.56+b.g[2]*.44
+  let trial=s=>this.pick(s,0,15,temp,draw)
+  let base=scores.slice(0,15)
+  let boost=[]
+  for(let j=0;j<15;j++){
+   let m=b.memory[j]
+   if(!m)continue
+   let age=this.t-m.at
+   let retention=DAY*(3+12*b.g[1])
+   if(age>retention*4){delete b.memory[j];continue}
+   if(!Number.isFinite(scores[j]))continue
+   let diff=m.context^context,match=1
+   while(diff){match*=.64;diff&=diff-1}
+   boost[j]=1.65*b.g[3]*match*Math.exp(-age/retention)
+   scores[j]+=boost[j]
+   if(muted)muted[j]+=boost[j]
+  }
+  let adjusted=scores.slice(0,15),a=trial(scores)
+  let alternative=muted?trial(muted):a
+  let recall=null
+  // Require both removing all observed examples and removing this one
+  // to change the selected action. Never count an incidental match.
+  if(boost[a]){
+   adjusted[a]=base[a]
+   let without=trial(adjusted)
+   if(without!==a&&trial(base)!==a)recall={...b.memory[a],without}
+  }
+  return {a,recall,alternative}
+ }
+ document(b,recall){
+  b.path=null
+  if(!recall||!b.shown)return
+  let {at,source,path,without}=recall,delay=this.t-at
+  let s=this.study
+  s.changed++
+  if(delay<DAY)return
+  // Never extend a recorded chain through a loop.
+  let chain=path.includes(b.id)?[source,b.id]:[...path,b.id]
+  b.path=chain
+  let event={t:this.t,a:b.action,id:b.id,source,chain,delay,without,
+    gone:!this.byId.has(source),x:b.x,y:b.y}
+  b.lastRecall=event
+  s.later++;s.counts[b.action]++
+  if(event.gone)s.after++
+  let previous=s.examples[b.action]
+  if(!previous||Number(event.gone)>Number(previous.gone)||
+     (event.gone===previous.gone&&delay>previous.delay))s.examples[b.action]=event
+  if(chain.length>=3)s.relays++
+  if(!s.longest||chain.length>s.longest.chain.length)s.longest=event
+  if(!s.oldest||delay>s.oldest.delay)s.oldest=event
+  s.recent.unshift(event)
+  if(s.recent.length>40)s.recent.pop()
  }
  stepBeing(b){
   let {near,dist:d,other:o}=this.sense(b),g=b.g,i=ix(b.x,b.y),l=this.land[i],c=this.cells[i]
@@ -290,10 +375,20 @@ class World {
   let input=[1,hungry,b.cold,b.wet,b.alone,b.hp/100,Number(!!b.food),Number(!!b.ember),
    ...d.map(v=>1/(1+v)),Number(!!kin),Number(this.precip),tone<0?0:1,tone<0?0:(tone>>2)/1.5-1,tone<0?0:(tone%4)/1.5-1,
    b.tone<0?0:(b.tone>>2)/1.5-1,b.tone<0?0:(b.tone%4)/1.5-1]
+  let context=Number(this.precip)+2*Number(d[0]<5)+4*Number(d[3]<5)+8*Number(l.water)+16*Number(l.cave)+32*Number(b.cold>.5)
+  this.observe(b,o,context)
   let scores=Array(outputs).fill(0)
+  // Recompute just this decision with the auditory channels silent.
+  let muted=tone<0?null:Array(15).fill(0)
   for(let n of b.net){
    let v=.27*n.v
    for(let j=0;j<inputs;j++)v+=n.w[j]*input[j]
+   if(muted){
+    let silent=.27*n.v
+    for(let j=0;j<inputs;j++)if(j<15||j>17)silent+=n.w[j]*input[j]
+    silent=Math.tanh(silent)
+    for(let j=0;j<15;j++)muted[j]+=n.out[j]*silent
+   }
    n.v=Math.tanh(v)
    for(let j=0;j<outputs;j++)scores[j]+=n.out[j]*n.v
   }
@@ -307,13 +402,10 @@ class World {
    b.ember&&!l.water&&!c.fire?.8:null,d[3]<99&&!heat?b.cold*4*g[11]:null,
    d[4]<99&&!l.ore?b.cold*2*g[11]:null,heat?b.cold*3+(food?1:0):null]
   for(let j=0;j<acts.length;j++)scores[j]=bias[j]===null?-Infinity:scores[j]+bias[j]
-  if(o&&o.gain>0){
-   scores[o.action]+=g[3]*1.4
-   // Retain a local association with the witnessed action.
-   for(let n of b.net)n.out[o.action]=clamp(n.out[o.action]+.009*g[3]*n.v,-1.5,1.5)
-  }
+  if(muted)for(let j=0;j<15;j++)muted[j]=bias[j]===null?-Infinity:muted[j]+bias[j]
   if(tone>=0){scores[15+(tone>>2)]+=g[3];scores[19+tone%4]+=g[3]}
-  let a=b.action=this.pick(scores,0,15,.56+g[2]*.44)
+  let {a,recall,alternative}=this.choose(b,scores,context,muted)
+  b.action=a
   // Silence and vocalization compete too. Consecutive calls have no fixed length.
   scores[24]+=g[10]*1.6+(o?0:-1.5)+(b.tone<0?0:.7)-2
   let vocal=this.pick(scores,23,25,.85)
@@ -324,7 +416,12 @@ class World {
   }
   if(tone>=0){
    let heard=this.signals[o.callKey]
-   if(heard){heard.heard++;if(b.tone===tone)heard.echo++}
+   if(heard){
+    heard.heard++;if(b.tone===tone)heard.echo++
+    heard.probes=(heard.probes||0)+1
+    heard.flips??=Array(15).fill(0)
+    if(a!==alternative)heard.flips[a]++
+   }
   }
   let oldE=b.e,oldHP=b.hp,oldCold=b.cold,oldAlone=b.alone,credit=0
   let target=({1:0,2:1,3:2,12:3,13:4})[a]
@@ -359,6 +456,10 @@ class World {
   b.e=Math.max(0,b.e-(a===6?.14:.24)-b.cold*.34-.004*b.net.length)
   b.hp=Math.min(100,b.hp+(b.e>15?.48:0)-(b.e<=0?2:0)-(b.cold>.94?.85:0)-(c.fire&&c.fuel?4:0)-(l.water?1.2:0))
   b.age++
+  // Objects change hands, food disappears, a spark lights, or an ember moves.
+  // These outcomes are visible. A neighbor never gets the learner's reward.
+  b.shown=a===4||a===5||(a===7&&!b.food)||(a===9&&c.fire===28)||a===10||a===11
+  this.document(b,recall)
   b.gain=b.e-oldE
   // Policy gradient, eligibility decay inherited. No external score for a specific behavior.
   let reward=clamp((b.gain+(a===8?48:0))/9+(b.hp-oldHP)/8+oldCold-b.cold+(oldAlone-b.alone)*g[5]+credit,-2,2)
@@ -382,7 +483,7 @@ class World {
  }
  tick(){
   this.t++;this.climate();this.ecology()
-  this.view=this.beings.map(({x,y,id,e,root,gain,action,tone,callKey})=>({x,y,id,frail:e<35,root,gain,action,tone,callKey}))
+  this.view=this.beings.map(({x,y,id,e,root,shown,path,action,tone,callKey})=>({x,y,id,frail:e<35,root,shown,path,action,tone,callKey}))
   this.byId=new Map(this.beings.map(b=>[b.id,b]))
   // Randomize resource priority each tick, independently of identity.
   for(let i=this.beings.length-1;i>0;i--){
@@ -504,6 +605,8 @@ function camera(){
  scale=Math.max(w/W,h/H)*zoom
  ox=w/2-cx*scale;oy=top+h/2-cy*scale
 }
+let marker=null
+$('#pin').onclick=()=>{marker=null;dirty=true}
 function draw(now){
  if(painted!==season())paint()
  let focus=world.beings.find(b=>b.id===selected)
@@ -530,6 +633,16 @@ function draw(now){
   if(c.fire){
    dot(x-3,y-4,7,7,'#e45423');dot(x-1,y-6+Math.sin(now*.02+i)*2,3,7,'#ffdf6e')
   }
+ }
+ if(marker){
+  let x=ox+marker.x*scale,y=oy+marker.y*scale
+  ctx.save();ctx.translate(x,y);ctx.lineWidth=2
+  ctx.strokeStyle='#ffda89';ctx.shadowColor='#14232a';ctx.shadowBlur=3
+  ctx.beginPath();ctx.arc(0,0,24,0,Math.PI*2);ctx.stroke()
+  for(let i=0;i<4;i++){
+   ctx.rotate(Math.PI/2);ctx.beginPath();ctx.moveTo(0,17);ctx.lineTo(0,31);ctx.stroke()
+  }
+  ctx.restore()
  }
  if(world.precip){
   let snow=world.weather==='Snow'
@@ -589,12 +702,70 @@ function chart(){
  let points=data.map((v,i)=>[i*250/(n-1),75-73*v/high].join(',')).join(' ')
  return '<svg id="graph" viewBox="0 0 255 77" preserveAspectRatio="none"><defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#80dfb7" stop-opacity=".32"/><stop offset="1" stop-color="#80dfb7" stop-opacity=".01"/></linearGradient></defs><path d="M0 20H250M0 46H250M0 74H250" stroke="#def5ed23" stroke-width="1" stroke-dasharray="3 5"/><polygon points="0,76 '+points+' 250,76" fill="url(#fill)" stroke="none"/><polyline points="'+points+'" stroke="#8bdfbc" stroke-width="2"/><circle cx="250" cy="'+(75-data[n-1]*73/high)+'" r="3" fill="#8bdfbc" stroke="none"/></svg>'
 }
+function days(t){return (t/DAY).toFixed(1)+' days'}
+function memoryCard(b){
+ let list=Object.entries(b.memory).sort((a,b)=>b[1].at-a[1].at)
+ return '<hr>'+pair('<h2>Seen & remembered</h2>',icon('book'))+
+ (list.length?list.map(([a,m])=>'<div class="lesson">'+pair(acts[a],'<b>#'+m.source+'</b>')+
+ '<small>'+days(world.t-m.at)+' ago · '+(find(m.source)?'source alive':'source died')+'</small></div>').join(''):'<p>No demonstrations in memory.</p>')+
+ (b.lastRecall?'<p>Last delayed use · '+acts[b.lastRecall.a]+' at '+stamp(b.lastRecall.t)+'</p>':'')+
+ '<button class="wide" data-study>Learning journal '+icon('book')+'</button>'
+}
+function hearing(s){
+ if(!s.probes)return 'No listener comparisons yet'
+ let changed=s.flips.reduce((x,y)=>x+y,0),most=s.flips.indexOf(Math.max(...s.flips))
+ return changed+' of '+s.probes+' choices differed with silence'+(changed?' · most often chose '+acts[most]+' with the call':'')
+}
+function openStudy(){
+ let s=world.study
+ let ranked=s.counts.map((n,a)=>({n,a})).filter(x=>x.n).sort((a,b)=>b.n-a.n)
+
+ let cases=[]
+ function card(e,title){
+  if(!e)return ''
+  let idx=cases.push(e)-1
+  return '<article><h3>'+title+'</h3><div class="chain">'+e.chain.map(id=>'<b>#'+id+'</b>').join(' → ')+'</div>'+
+   pair('<h2>'+acts[e.a]+'</h2>','<small>'+stamp(e.t)+'</small>')+
+   '<p>#'+e.id+' observed #'+e.source+' performing this action '+days(e.delay)+' earlier. Without that memory, the same draw selected <em>'+acts[e.without]+'</em>.</p>'+
+   '<small>'+(e.gone?'Source had died':'Source was alive')+' at the time of use.</small>'+
+   '<div class="row"><button data-locate="'+idx+'">'+icon('fit')+'View place</button>'+(find(e.id)?'<button data-watch="'+e.id+'">Follow #'+e.id+'</button>':'')+'</div></article>'
+ }
+ let bars=ranked.map(({n,a})=>'<details class="breakdown"><summary>'+acts[a]+'<span style="float:right">'+n+'</span></summary>'+
+  card(s.examples[a],'Recorded example')+'</details><div class="meter"><div style="width:'+percent(n/s.later)+'"></div></div>').join('')
+ let highlights=card(s.longest,'Longest observed chain')
+ if(s.oldest&&(s.oldest.id!==s.longest.id||s.oldest.t!==s.longest.t))highlights+=card(s.oldest,'Longest delay')
+ let readings=s.recent.map(e=>card(e,'Recent use')).join('')
+ dialog('Learning journal',
+  '<div class="row between"><small>'+stamp(s.since)+' – '+stamp(world.t)+'</small><button id="refreshStudy">Refresh</button></div>'+
+  '<div class="grid">'+stat('Delayed',s.later)+stat('After loss',s.after)+stat('Relays',s.relays)+'</div>'+
+  '<p>Delayed uses happen at least a day after observation. After loss counts uses after the source died. Relays pass through at least three different beings. Counts can overlap.</p>'+
+  '<details><summary>How the comparison works</summary><p>Each choice is checked again with the same random draw. We count a visible result only if removing that example changes the action and removing all examples also changes it. This tests one choice. It cannot establish intent or a survival benefit.</p>'+
+  '<p>'+s.seen+' observations · '+s.changed+' changed actions including same-day uses.</p></details><hr>'+
+  (bars?'<h3>Delayed uses by action</h3><small>Select an action to see an example.</small>'+bars+highlights+'<details><summary>Browse recent uses ('+s.recent.length+')</summary>'+readings+'</details>':
+  '<h2>Watching for a first use</h2><p>'+s.seen+' observations so far. A match alone does not count. Keep watching at 1× or advance time.</p>'))
+ modal.scrollTop=0
+ $('#refreshStudy').onclick=openStudy
+ all('[data-watch]').forEach(button=>button.onclick=()=>{
+  let id=+button.dataset.watch
+  if(!find(id)){button.textContent='Life ended';button.disabled=true;return}
+  modal.close();follow(id)
+  if(innerWidth<=760)$('aside').classList.remove('show')
+ })
+ all('[data-locate]').forEach(button=>button.onclick=()=>{
+  let e=cases[+button.dataset.locate]
+  modal.close();following=false;selected=0
+  cx=e.x;cy=e.y;zoom=2.6;layer=0
+  marker=e;dirty=true
+  $('aside').classList.remove('show')
+ })
+}
 function summary(){
  let w=world,n=w.beings.length
  let out=pair('<h3>Population</h3>','<span class="live">'+(paused?'Paused':n?'Live':'Extinct')+'</span>')+
  '<strong>'+n+'</strong> <span class="muted">living beings</span>'+chart()+
  pair('<small>'+stamp(w.history[0][0])+'</small>','<small>Now</small>')+
  '<div class="grid">'+stat('Births',w.serial-w.founders)+stat('Deaths',w.deaths)+stat('Lineages',new Set(w.beings.map(b=>b.root)).size)+'</div>'+
+ '<button class="wide" id="study" data-study>'+icon('book')+'Learning journal <span>'+w.study.later+' ›</span></button>'+
  '<hr>'+pair('<h2>Field notes</h2>','<small>'+icon('book')+'</small>')
  for(let [t,msg] of w.logs.slice(0,5)){
   let k=msg.includes('died')?'moon':msg.includes('welcomed')?'sprout':'star'
@@ -609,12 +780,13 @@ function life(){
  '<p>'+acts[b.action]+' · '+world.land[ix(b.x,b.y)].biome+'<br>Age '+Math.floor(b.age/DAY)+' days · '+(b.parent?'Parent #'+b.parent:'Founder')+'<br>Carrying '+[b.food?(b.food.cook>=3?'cooked ':'')+(b.food.fish?'fish':'fruit'):'',b.ember?'ember':''].filter(Boolean).join(' ').replace(/^$/,'nothing')+'</p>'+
  '<button class="wide" id="track">'+icon('fit')+(following?'Stop following':'Follow on map')+'</button><hr>'+
  meter('Energy',b.e/110)+meter('Health',b.hp/100)+meter('Cold',b.cold)+meter('Wetness',b.wet)+meter('Loneliness',b.alone)+
+ memoryCard(b)+
  '<hr>'+pair('<h2>Mind & genes</h2>','<small>'+b.net.length+' neurons</small>')+
  '<p>Inherited tendencies at birth</p>'+traits.map((k,i)=>meter(k,b.g[i])).join('')
 }
 function signals(){
  let list=Object.entries(world.signals).filter(([k])=>region===-1||Math.floor(k/16)===region).sort((a,b)=>b[1].n-a[1].n)
- let out='<h2>Signal notebook</h2><p>Each mark records two pitches. These are observed associations, not confirmed translations.</p><button id="region" class="wide">'+icon('globe')+(regions[region]||'All regions')+' ›</button>'
+ let out='<h2>Signal notebook</h2><p>Each mark records two pitches. The silence test holds sight and the random draw fixed. A changed choice alone cannot tell us what a call means.</p><button id="region" class="wide">'+icon('globe')+(regions[region]||'All regions')+' ›</button>'
  if(!list.length)return out+'<p>No calls heard yet.</p>'
  for(let [k,s] of list){
   let label=['food nearby','company nearby','low energy','cold','fire nearby'],j=s.ctx.indexOf(Math.max(...s.ctx))
@@ -626,7 +798,7 @@ function signals(){
   let hint=s.n<20?'Too few observations':lift[j]<.06?'No clear association':percent(s.ctx[j]/s.n)+' with '+label[j]+' · '+percent(rates[j])+' across regional calls'
   let glyph='▂▄▆█'
   out+='<hr>'+pair('<span class="call">'+glyph[(k>>2)%4]+glyph[k%4]+'</span>','<small>'+regions[k>>4]+' · '+s.n+' calls</small>')+
-   '<p>'+hint+'<br>'+(s.shared?'Multiple callers':'One caller')+' · '+s.echo+' echoes in '+s.heard+' hearings</p>'
+   '<p>'+hint+'<br>'+(s.shared?'Multiple callers':'One caller')+' · '+s.echo+' echoes in '+s.heard+' hearings</p><small>'+hearing(s)+'</small>'
  }
  return out
 }
@@ -635,6 +807,8 @@ function update(){
  $('#date').innerHTML=icon('sprout')+names[season()]+' <span class="smallhide">· Year '+(1+Math.floor(world.t/YEAR))+'</span> · Day '+(Math.floor(world.t/DAY)%80+1)
  $('#weather').innerHTML=icon(world.precip?'rain':'sun')+'<span class="smallhide">'+world.weather+'</span> '+Math.round(world.temp)+'°C'
  $('#layer').innerHTML=icon('layers')+['Terrain','Food & fish','Caves & pyrite'][layer]+icon('down')
+ $('#pin').hidden=!marker
+ if(marker)$('#pin').innerHTML=icon('fit')+'#'+marker.id+' · '+acts[marker.a]+' · '+stamp(marker.t)+icon('x')
  $('#open').innerHTML=icon('being')+world.beings.length+icon('book')
  let info=$('#info')
  if(innerWidth>760||$('aside').classList.contains('show')){
@@ -642,7 +816,7 @@ function update(){
   info.innerHTML=tab==='world'?summary():tab==='life'?life():signals()
   info.scrollTop=scroll
  }
- let text=Date.now()<until?notice:owed>=20?'Replaying '+Math.floor(owed)+' ticks':paused?'Time paused':''
+ let text=Date.now()<until?notice:paused?'Time paused':owed>=20?'Replaying '+Math.floor(owed)+' ticks':''
  $('#status').hidden=!text;$('#status').textContent=text
 }
 function controls(){
@@ -657,12 +831,13 @@ function show(k){
  $('#info').scrollTop=0;update()
 }
 function follow(id){
- selected=id;following=true;zoom=Math.max(zoom,1.8);show('life')
+ marker=null;selected=id;following=true;zoom=Math.max(zoom,1.8);show('life')
 }
 $('#info').onpointerdown=()=>{lastUpdate=performance.now()+650}
 $('#info').onclick=e=>{
  let b=e.target.closest('button')
  if(!b)return
+ if(b.hasAttribute('data-study'))openStudy()
  if(b.dataset.id)follow(+b.dataset.id)
  if(b.id==='track'){following=!following;if(following)zoom=Math.max(zoom,1.8)}
  if(b.id==='region'){region=region===3?-1:region+1;$('#info').scrollTop=0}
@@ -681,7 +856,7 @@ function account(){
 $('#pause').onclick=()=>{account();paused=!paused;controls();save()}
 all('[data-speed]').forEach(b=>b.onclick=()=>{account();speed=+b.dataset.speed;paused=false;controls();save()})
 
-$('#fit').onclick=()=>{cx=W/2;cy=H/2;following=false;zoom=Math.min((innerWidth-(innerWidth>960?326:innerWidth>760?292:0))/W,(innerHeight-130)/H)/Math.max((innerWidth-(innerWidth>960?326:innerWidth>760?292:0))/W,(innerHeight-(innerWidth>760?70:57))/H);dirty=true}
+$('#fit').onclick=()=>{marker=null;cx=W/2;cy=H/2;following=false;zoom=Math.min((innerWidth-(innerWidth>960?326:innerWidth>760?292:0))/W,(innerHeight-130)/H)/Math.max((innerWidth-(innerWidth>960?326:innerWidth>760?292:0))/W,(innerHeight-(innerWidth>760?70:57))/H);dirty=true}
 function adjust(f,x,y){
  camera();let u=(x-ox)/scale,v=(y-oy)/scale
  zoom=clamp(zoom*f,.26,6)
@@ -741,12 +916,13 @@ $('#guide').onclick=()=>dialog('Field guide',`
 <p>Drag to explore, pinch or scroll to zoom. Tap a little scarfed being to follow it. Scarf colors run in families.</p>
 <h3>Reading the land</h3><p>Orange fruit grows on land. Switch Terrain to Food & fish for yellow fruit and blue fish, or to Caves & pyrite for white shelters and gold minerals.</p>
 <h3>Time</h3><p>One day takes five seconds at 1×. Each season lasts 20 days. Speed controls run the same ticks. Pause before closing to leave time still. Otherwise this browser replays time away at 1× when you return. Long absences can take a while.</p>
+<h3>Learning journal</h3><p>Open World → Learning journal for a snapshot of choices influenced by older observations. Refresh to see new examples. View place marks a past event on the present map. Tap its label to clear it.</p>
 <h3>Listening</h3><p>Two pitch controls produce calls. Beings can hear a visible neighbor and learn responses. An echo means a listener made the same call one tick later. Chance matches are possible.</p>
 <h3>Life and loss</h3><p>Young inherit mutated traits and start with new minds. No one returns after death. An empty world stays empty. Use world settings to export a copy or start a different seed.</p>`)
 function alertFor(text){notice=text;until=Date.now()+3500;dirty=true}
 function snapshot(){
  account()
- return {version:1,runId,manual,state:world.save(),at:last,paused,speed,owed}
+ return {version:2,runId,manual,state:world.save(),at:last,paused,speed,owed}
 }
 let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32Array(2)).join('-')
 // A tab may close before an IndexedDB transaction finishes. Journal the small
@@ -754,16 +930,23 @@ let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32A
 function journal(){
  if(!world||!db)return
  account()
- try{localStorage.setItem('astra-clock',JSON.stringify({runId,target:world.t+owed+manual,manual,at:last,speed,paused}))}catch{}
+ try{localStorage.setItem('astra-clock',JSON.stringify({runId,target:world.t+owed+manual,tick:world.t,owed,manual,at:last,speed,paused}))}catch{}
 }
 function recover(s){
  try{
   let j=JSON.parse(localStorage.getItem('astra-clock'))
   if(j&&s.runId===j.runId&&j.at>=s.at&&j.target>=s.state.t){
    s.at=j.at;s.speed=j.speed;s.paused=j.paused
-   let gap=j.target-s.state.t
-   s.manual=s.paused?Math.floor(gap):0
-   s.owed=gap-s.manual
+   // Only replay ticks already rendered or explicitly requested while paused.
+   // Acceleration debt remains frozen until resume, even after a reload.
+   if(Number.isSafeInteger(j.tick)&&j.tick>=s.state.t){
+    s.manual=j.tick-s.state.t+j.manual
+    s.owed=j.owed
+   }else{
+    let gap=j.target-s.state.t
+    s.manual=s.paused?Math.max(0,Math.round(gap-s.owed)):0
+    s.owed=Math.max(0,gap-s.manual)
+   }
   }
  }catch{}
  load(s)
@@ -810,17 +993,17 @@ $('#options').onclick=()=>{
  $('#file').onchange=async e=>{
   try{
    let s=JSON.parse(await e.target.files[0].text()),w=s.state
-   if(s.version!==1||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
+   if(![1,2].includes(s.version)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
    if(/[<>&]/.test(JSON.stringify(w))||['__proto__','tick','save','rand','land'].some(k=>Object.hasOwn(w,k)))throw Error()
    let test=new World(w.seed,structuredClone(w));test.tick()
    if(!confirm('Replace this world with the imported save?'))return
    delete s.runId
    load(s);resetUI()
-  }catch{$('#problem').textContent='This file is not a valid Astra v1 save.'}
+  }catch{$('#problem').textContent='This file is not a valid Astra save.'}
  }
 }
 function resetUI(){
- cx=W/2;cy=H/2;zoom=1;tab='world';show(tab);$('aside').classList.remove('show');modal.close();save()
+ marker=null;cx=W/2;cy=H/2;zoom=1;tab='world';show(tab);$('aside').classList.remove('show');modal.close();save()
 }
 function frame(now){
  account()
