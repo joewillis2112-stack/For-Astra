@@ -27,7 +27,7 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
   const sum=f=>calls.reduce((n,s)=>n+f(s),0)
   const pairs=Object.values(w.listening.pairs)
   const totals=Object.fromEntries(['n','repeat','trials','known','changes','strict'].map(k=>[k,pairs.reduce((sum,r)=>sum+r[k],0)]))
-  console.log(JSON.stringify({seed,archive:w.archive.totals,...totals,longer:w.listening.longer,maxRun:w.listening.longest?.stream.length,peak,pop,births:w.serial-w.founders,seen,changed,later,after,relays,counts,heard:sum(s=>s.probes||0),flips:sum(s=>s.flips?.reduce((a,b)=>a+b,0)||0)}))
+  console.log(JSON.stringify({seed,partial:w.listening.partial,novel:w.listening.novel,retained:w.listening.retained,archive:w.archive.totals,...totals,longer:w.listening.longer,maxRun:w.listening.longest?.stream.length,peak,pop,births:w.serial-w.founders,seen,changed,later,after,relays,counts,heard:sum(s=>s.probes||0),flips:sum(s=>s.flips?.reduce((a,b)=>a+b,0)||0)}))
  }
 }else{
  const a=new World(73421)
@@ -139,17 +139,46 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
  advance(z,30)
  assert.equal(z.beings.length,0)
  assert.ok(z.cells.every(c=>!c.fish&&!c.fire))
- const pupil={x:12.5,y:11.5}
- z.view=[{id:44,x:14.5,y:11.5}]
- z.land[11*112+13].cave=true
- assert.equal(z.sense(pupil).other,null)
- z.land[11*112+13].cave=false
- z.land[11*112+13].h=.1
- z.land[11*112+12].cave=false
- z.land[11*112+12].h=.1
- z.land[11*112+14].cave=false
- z.land[11*112+14].h=.1
- assert.equal(z.sense(pupil).other.id,44)
+ // A familiar pair followed by a completely new third sound must
+ // neither erase the old pair nor acquire its weights automatically.
+ const pupil=listener.beings.at(-1)
+ pupil.sounds={'12':{w:{4:.8},n:3}}
+ listener.listen(pupil,{id:7,tone:1,callKey:1})
+ listener.listen(pupil,{id:7,tone:2,callKey:2})
+ const novel=listener.listen(pupil,{id:7,tone:3,callKey:3})
+ assert.equal(novel.fragment,'12')
+ assert.equal(novel.newTone,true)
+ const mixedScores=Array(25).fill(0)
+ listener.applySound(pupil,novel,mixedScores)
+ assert.ok(mixedScores[4]>0&&mixedScores[4]<.8)
+ assert.equal(novel.noFragment[4],0)
+ assert.deepEqual(pupil.sounds['23'].w,{})
+ assert.equal(pupil.sounds['12'].w[4],.8)
+ assert.ok(!listener.listen(pupil,{id:7,tone:4,callKey:4}).fragment)
+ listener.listen(pupil,{id:7,tone:1,callKey:1})
+ listener.listen(pupil,{id:7,tone:2,callKey:2})
+ assert.equal(listener.listen(pupil,{id:8,tone:3,callKey:3}),null)
+ assert.equal(pupil.recognized,null)
+ // Resource locations are irregular. Physical contact uses distance.
+ assert.equal(z.founders,18)
+ assert.ok(z.land.every(p=>p.x>0&&p.x<52&&p.y>0&&p.y<38))
+ assert.ok(z.land.some(p=>p.links.length>4))
+ for(let [i,p] of z.land.entries())for(let j of p.links){
+  let q=z.land[j]
+  assert.ok(q.links.includes(i)&&Math.hypot(p.x-q.x,p.y-q.y)<=Math.SQRT2)
+ }
+ const walker={id:300,x:13.173,y:16.235}
+ z.view=[]
+ const direction=.371
+ z.move(walker,direction,.4)
+ assert.ok(Math.abs(Math.atan2(walker.y-16.235,walker.x-13.173)-direction)<1e-10)
+ const p=z.land.find(t=>!t.water&&t.h<.19)
+ z.view=[{id:10,x:p.x+.03,y:p.y+.02}]
+ assert.equal(z.sense({id:3,x:p.x,y:p.y}).other.id,10)
+ z.view[0].x=p.x+7
+ assert.equal(z.sense({id:3,x:p.x,y:p.y}).other,null)
+ assert.equal(z.location(p.x,p.y).water,p.water)
+ console.log('Passed: partial familiarity, unfamiliar continuation, free steering, spatial links and range.')
  // Require an uninterrupted view. Neither a late arrival nor an intervening
  // occlusion should teach a gesture. Zero imitation suppresses copying.
  const lab=new World(51)
@@ -182,7 +211,17 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
  lab.t=2000
  lab.choose(learner,scores.slice(),0,null)
  assert.deepEqual(learner.memory,{})
- assert.ok(a.study.later>0&&a.study.after>0&&a.study.relays>0)
+ // A fixed scenario checks relays independent of whether one happens
+ // to emerge in this seed during the first year.
+ const traceWorld=new World(44)
+ traceWorld.t=60;traceWorld.byId=new Map()
+ const witness={id:3,action:4,shown:true,x:3.1,y:5.2}
+ traceWorld.document(witness,{at:15,source:2,path:[1,2],without:0})
+ assert.deepEqual(witness.path,[1,2,3])
+ assert.equal(traceWorld.study.later,1)
+ assert.equal(traceWorld.study.after,1)
+ assert.equal(traceWorld.study.relays,1)
+ assert.ok(a.study.later>0)
  assert.equal(a.study.later,a.study.counts.reduce((x,y)=>x+y,0))
  for(const event of [...a.study.recent,a.study.longest,a.study.oldest]){
   assert.ok(event.delay>=20)
@@ -191,7 +230,7 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
   assert.equal(event.source,event.chain.at(-2))
   assert.equal(new Set(event.chain).size,event.chain.length)
  }
- // Old worlds have no observational history. Start recording at migration.
+ // An incomplete Inlet checkpoint must start new observation records.
  const legacy=copy(a)
  delete legacy.archive
  delete legacy.listening
@@ -213,6 +252,6 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
  assert.equal(upgraded.study.since,a.t)
  assert.equal(upgraded.study.seen,0)
  advance(upgraded,50)
- console.log('Passed: delayed imitation, occlusion, relay provenance, silent comparisons and legacy migration.')
+ console.log('Passed: delayed imitation, attention, relay provenance, silent comparisons and checkpoint recovery.')
  console.log('Passed: learning, visibility, replay, population accounting, extinction, finite weights, fish and fire.')
 }

@@ -1,60 +1,33 @@
-# Astra · Living atlas
+# Astra · The Inlet
 
-A browser-based experiment in artificial life. Follow one being through a winter, compare signals across regions, or leave the world alone. Extinction is permanent in that run.
+Eighteen founders on a wooded island. A stream bends around a ridge, opens into a pool and meets the sea. Select a being to watch its route form in gold. That trace holds up to two simulated days since selection. It belongs to the observer and never guides a being.
 
-## Version 4 · Regional atlas
+## Version 5
 
-Open **Signals → Regional atlas**. Select a quadrant, browse current or completed years, and play a pair to hear its two calls. The atlas counts each emission once even if nobody heard it. The listening room counts each listener separately. The two views answer different questions.
+The Inlet uses a 52 by 38 coordinate range, about 22% of the area of the previous landscape. The 18 founders replace the earlier 72. There is no population target or rescue spawn. The same rules generate every seed. Quadrants are only a way for observers to compare locations.
 
-**After turnover** compares years 1 and 4, then 2 and 5, and so on. Two complete intervening years span 3,200 ticks, longer than the maximum natural lifespan of 2,999 ticks. Original callers cannot appear in the later sample. The archive never feeds any information to a being.
+Positions, headings, velocity, shorelines and elevation are continuous. Beings turn toward visible locations, retaining some momentum and steering apart at close range. A being can stop anywhere. Resource patches, caves and minerals occupy irregular points. Fishing and gathering use physical distance. Fish recruitment and flames can travel between nearby patches in any direction. Simulation time still advances in discrete ticks. A smooth display interpolates positions between ticks.
 
-### Counting a recurring pattern
+**Save compatibility.** The new landscape uses separate browser storage and accepts version 5 saves. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
 
-- A pair consists of two calls from the same speaker on consecutive ticks in one year. The second call determines its region. Longer runs produce overlapping pairs.
-- For a pair to qualify locally, at least three different beings must emit it at least five times in total. Its share of local pairs must be at least 1.5 times its share elsewhere. Both local and outside counts must reach 250 total pairs. These are exploratory thresholds chosen for the observer.
-- At least two regions must each have 250 pairs in both years. We count the same pair qualifying in the same eligible region twice. A pair can qualify in multiple regions.
-- For each pair, multiply the number of eligible regions where it qualified earlier by the number where it qualified later, then divide by the number of eligible regions. The result is the average overlap under every permutation of the later region labels. Sum over pairs to get the baseline. This is a descriptive comparison. It does not account for terrain, ancestry, repeated observations or unequal regional activity.
+## When part of a call is unfamiliar
 
-**Export observations** saves a standalone JSON dataset with an incomplete year, up to four complete years, up to twelve comparisons and cumulative totals. Each two-character hexadecimal key encodes a pair of calls. Divide each digit's value by four to get the first pitch as the integer quotient and the second pitch as the remainder. Region arrays follow northwest, northeast, southwest, southeast. Each entry in a yearly pair array contains the number of emissions and number of distinct speakers. Use **World & saves** for a resumable checkpoint.
+Open **Signals → Listening room → Partial**. The underline shows the last familiar fragment before a new pairing. The listener can retain a fraction of that fragment’s learned influence for one more decision. The fraction varies with inherited foresight. The unfamiliar pair starts with zero learned weight. The new sound can still affect the raw neural input. A gap or change of speaker clears the fragment. This mechanism models recognition of sounds, without assigning words or translations.
 
-The current build imports save versions 1–4. Back up older saves first. Earlier versions cannot open version 4 exports. Importing an older save partway through a year excludes that incomplete year from comparisons.
+The panel samples the same choice with and without that retained influence, holding the random draw and other inputs fixed. It distinguishes a new combination of familiar sounds from a sound this listener has never heard.
 
-### Five-year survey
+### First five simulated years
 
-Run the following commands with Node 20 or newer to reproduce both groups.
+| Seed | Peak population | Year 5 | Partial matches | New final sound | Changed choices |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 73421 | 58 | 13 | 282 | 13 | 4 |
+| 17 | 60 | 13 | 332 | 15 | 1 |
+| 343 | 46 | 6 | 156 | 8 | 0 |
+| 1234 | 55 | 13 | 425 | 16 | 0 |
+| 6891 | 66 | 17 | 184 | 5 | 1 |
+| 52780 | 64 | 20 | 990 | 23 | 4 |
 
-```sh
-node test.mjs --survey
-node test.mjs --survey 106 207 308 409 510 611
-```
-
-| Seeds | Eligible year comparisons | Earlier patterns | Repeated | Shuffled baseline |
-| --- | ---: | ---: | ---: | ---: |
-| Original six | 11 of 12 | 1,564 | 212 | 209.00 |
-| Additional six | 12 of 12 | 1,636 | 231 | 234.75 |
-| Combined | 23 of 24 | 3,200 | 443 | 443.75 |
-
-All twelve populations survived this window. Recurrence was close to the shuffled baseline. These results give no clear evidence of persistent regional dialects. They leave open shorter-lived conventions and patterns that do not follow these geographic boundaries.
-
-## Listening room
-
-Open **Signals → Listening room**. Choose **Runs** for stretches of calls from one visible speaker. **Changes** shows examples where a listener chose differently in a comparison. **Both familiar** narrows this to cases where the listener had previously heard both orders and removing the learned pair also changed the choice. Refresh updates the snapshot. Each column is a call, with the green note followed by the gold note. Audio is an optional rendering for observers. It never enters the simulation.
-
-The nearest visible neighbor must remain the speaker on consecutive ticks. Silence or losing the speaker ends the run. Each being starts with no sound associations. When it hears a pair it can store an action weight, updated from its own immediate and delayed rewards. Repeated suffixes allow longer associations. There is no assigned meaning, fixed phrase length or inherited vocabulary.
-
-The order comparison substitutes the reversed pair's learned weights for the last pair's weights in a single decision. A second comparison removes those weights. Both preserve the sensory input, recurrent state, longer associations, action availability, demonstrations and random draw. The audible swap is for inspection only. The experiment does not replay a lifetime with the sounds reversed. Counts represent listener decisions, so one speaker may reach multiple listeners and consecutive pairs may overlap.
-
-In five years per seed across the six default seeds, 468 of 179,655 unequal-pair trials changed the sampled decision after substitution. Of 6,928 trials with both orders familiar, 62 also met the removal criterion and changed under substitution. This is a test of memory influence. It cannot show whether a speaker intended to communicate or two listeners agreed on meaning.
-
-Version 1 and 2 saves start with empty sound memories. With sound weight updates disabled, the six default seeds yielded zero changed choices in 180,755 swap trials. The population benchmark tables at the end describe version 2.
-
-## Learning journal
-
-Choose **World → Learning journal** to inspect a snapshot of decisions. Expand an action to see a recorded example. **View place** marks the location in the present world. Select the label to clear the marker. **Beings** shows each individual's current memories. Nothing in these views changes a being's decisions.
-
-In seed 73421, being #166 saw #156 set down an ember. At tick 1396, 333 ticks after the observation, #166 set one down. By then #156 had died. Repeating that choice without the example selected Rest. Both actions were already possible. The experiment measures whether an observation influenced the choice.
-
-Version 1 saves load with empty observation records.
+Among 2,369 partial matches, 80 ended with an entirely new sound. The retained fragment changed 10 choices across all partial matches. This small effect gives no evidence that the beings understand a shared language.
 
 ## Open the world
 
@@ -91,7 +64,7 @@ The two vocal controls each have four pitch levels. Calls can form longer sequen
 
 ## Ecology
 
-A seeded elevation field, moisture and drainage generate land, forests, steppe, caves, rivers and lakes. Yearly rainfall, seasonal temperatures and precipitation affect resources and bodies. Fish require a remaining stock to replenish. Heat dries bodies and cooks carried food. Age spoils it. Lightning, pyrite strikes and carried or spreading embers can ignite fuel. Terrain drawings interpolate the underlying cell grid. These are simplified ecological rules.
+Elevation, moisture and a winding watercourse define the physical landscape. Yearly rainfall, seasonal temperatures and precipitation affect resources and bodies. Fish require a remaining stock to replenish. Heat dries bodies and cooks carried food. Age spoils it. Lightning, pyrite strikes and carried or spreading embers can ignite fuel. These are simplified ecological rules.
 
 ## Reproduce the checks
 
@@ -105,30 +78,31 @@ node test.mjs --survey 106 207 308 409 510 611
 node test.mjs --control 106 207 308 409 510 611
 ```
 
-The tests cover neural updates, occlusion, attribution, save migration, population accounting, extinction and complete serialized state after 1,617 ticks with and without save/restore and batching. The survey runs five simulated years per seed. The --control option suppresses demonstration memory in a test subclass. The --silent-memory option keeps counting sounds while disabling sequence weight updates. It keeps individual learning and calls active. The browser has no experiment switches.
+The tests cover neural updates, occlusion, attribution, save migration, population accounting, extinction and complete serialized state after 1,617 ticks with and without save/restore and batching. The survey runs five simulated years per seed. The partial, novel and retained fields count partial matches, unheard final sounds and decisions changed by keeping the fragment. The --control option suppresses demonstration memory in a test subclass. The --silent-memory option keeps counting sounds while disabling sequence weight updates. It keeps individual learning and calls active. The browser has no experiment switches.
 
-### Original six seeds under version 2
+## Regional atlas
 
-| Seed | Peak | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 17 | 148 | 29 | 29 | 34 | 22 | 38 |
-| 343 | 124 | 9 | 19 | 8 | 19 | 13 |
-| 1234 | 160 | 31 | 18 | 31 | 25 | 40 |
-| 6891 | 128 | 23 | 18 | 13 | 17 | 27 |
-| 52780 | 132 | 35 | 26 | 21 | 8 | 19 |
-| 73421 | 120 | 15 | 21 | 26 | 13 | 28 |
+Open **Signals → Regional atlas**. Select a quadrant, browse current or completed years, and play a pair to hear its two calls. The atlas counts each emission once even if nobody heard it. The listening room counts each listener separately. The two views answer different questions.
 
-### Six additional seeds under version 2
+**After turnover** compares years 1 and 4, then 2 and 5, and so on. Two complete intervening years span 3,200 ticks, longer than the maximum natural lifespan of 2,999 ticks. Original callers cannot appear in the later sample. The archive never feeds any information to a being.
 
-Both population columns show living beings at the end of year five. Event counts come from the runs with observation memory.
+### Counting a recurring pattern
 
-| Seed | Memory | Control | Delayed uses | After source died | Relays |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 106 | 5 | 13 | 870 | 83 | 10 |
-| 207 | 11 | 19 | 1572 | 160 | 28 |
-| 308 | 31 | 25 | 1015 | 103 | 19 |
-| 409 | 16 | 27 | 1151 | 161 | 16 |
-| 510 | 7 | 38 | 667 | 87 | 7 |
-| 611 | 22 | 21 | 828 | 125 | 12 |
+- A pair consists of two calls from the same speaker on consecutive ticks in one year. The second call determines its region. Longer runs produce overlapping pairs.
+- For a pair to qualify locally, at least three different beings must emit it at least five times in total. Its share of local pairs must be at least 1.5 times its share elsewhere. Both local and outside counts must reach 250 total pairs. These are exploratory thresholds chosen for the observer.
+- At least two regions must each have 250 pairs in both years. We count the same pair qualifying in the same eligible region twice. A pair can qualify in multiple regions.
+- For each pair, multiply the number of eligible regions where it qualified earlier by the number where it qualified later, then divide by the number of eligible regions. The result is the average overlap under every permutation of the later region labels. Sum over pairs to get the baseline. This is a descriptive comparison. It does not account for terrain, ancestry, repeated observations or unequal regional activity.
 
-Across these six seeds, 6,103 delayed uses included 719 after the source died and 92 relay events. Eating accounted for 4,490 uses. The silence comparison changed 9,547 of 498,026 immediate listener decisions. All twelve runs retained living populations. Three seeds ended with a larger population under observation memory and three with a smaller one. These small samples do not establish a survival benefit. The shared random stream can diverge after the first different choice, so even subsequent weather can differ across paired runs.
+**Export observations** saves a standalone JSON dataset with an incomplete year, up to four complete years, up to twelve comparisons and cumulative totals. Each two-character hexadecimal key encodes a pair of calls. Divide each digit's value by four to get the first pitch as the integer quotient and the second pitch as the remainder. Region arrays follow northwest, northeast, southwest, southeast. Each entry in a yearly pair array contains the number of emissions and number of distinct speakers. Use **World & saves** for a resumable checkpoint.
+
+## Listening room
+
+Open **Signals → Listening room**. Choose **Runs** for stretches of calls from one visible speaker. **Swaps** shows examples where a listener chose differently in a comparison. **Familiar** narrows this to cases where the listener had previously heard both orders and removing the learned pair also changed the choice. Refresh updates the snapshot. Each column is a call, with the green note followed by the gold note. Audio is an optional rendering for observers. It never enters the simulation.
+
+The nearest visible neighbor must remain the speaker on consecutive ticks. Silence or losing the speaker ends the run. Each being starts with no sound associations. When it hears a pair it can store an action weight, updated from its own immediate and delayed rewards. Repeated suffixes allow longer associations. There is no assigned meaning, fixed phrase length or inherited vocabulary.
+
+The order comparison substitutes the reversed pair's learned weights for the last pair's weights in a single decision. A second comparison removes those weights. Both preserve the sensory input, recurrent state, longer associations, action availability, demonstrations and random draw. The audible swap is for inspection only. The experiment does not replay a lifetime with the sounds reversed. Counts represent listener decisions, so one speaker may reach multiple listeners and consecutive pairs may overlap.
+
+## Learning journal
+
+Choose **World → Learning journal** to inspect a snapshot of decisions. Expand an action to see a recorded example. **View place** marks the location in the present world. Select the label to clear the marker. **Beings** shows each individual's current memories. Nothing in these views changes a being's decisions.
