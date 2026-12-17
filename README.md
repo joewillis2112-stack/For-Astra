@@ -13,6 +13,36 @@ Astra is an independent world. The Plot was an earlier experiment that raised us
 
 These are ongoing design constraints. Shared meaning, lasting culture and long-term survival remain open questions.
 
+## Version 8 · Embers
+
+A fire now has a history. Take a coal from a hearth with 40 heat units and the hearth has 20 left. A being that carries the coal through rain may lose it before reaching dry fuel. A glowing site can fade, catch fire or rekindle after a shower. The beings receive no reward for any of these outcomes.
+
+**Try it.** On a new installation, open **Advance → Years**, select **Pause early if a carried ember ignites fuel**, then advance. If it happens, choose **Trace the ember**. The search runs every tick until an ignition, the selected limit, a manual stop or extinction. If you're returning to an older world, open **World & saves → Open Embers · v8** to use the new rules in a separate slot.
+
+**World → Fire journal** pauses the clock. Open a record to scrub through the carrier's positions and remaining heat. **See #** opens the being at the selected tick. **Trace back** visits the previous fire. **Export** saves the ancestry and world heat balance as JSON. Cycle the terrain button to **Heat** and tap a hot location to inspect it. Bright flames are burning fuel. Dim coals still hold heat. The map uses today's terrain.
+
+### Physical rules
+
+Heat is a simplified model quantity. The units do not represent degrees of temperature.
+
+- A lightning strike can add 42 units at a site with more than 10 units of fuel. A successful strike at a nearby dry pyrite site with fuel adds 14. These are the two independent sources of ignition.
+- A site holding at least six units with fuel and wetness below 0.6 burns one unit of fuel to release five units of heat per tick. Heat above 64 dissipates. A damp fuel bed shields coals from direct precipitation. Hot fuel dries faster between showers. A site with no remaining heat cannot rekindle on its own.
+- A spreading fire pays nine units to seed a linked dry site. The recipient waits until the next tick to burn. A being can take half of a nearby site's heat, rounded down, up to 24 units, when at least four units remain there.
+- A carried ember loses one unit per tick, or four during unsheltered precipitation. Entering water or dying extinguishes it. Setting it down transfers its remaining heat. A placement counts as a successful ignition only when the receiving site burns fuel.
+- **Heat balance** accounts for external inputs and fuel burned, less dissipation, heat still on the ground and heat in transit. The simulation tracks these transfers independently of whether the journal is open. Older records are pruned every day, keeping active sites and carriers, the latest 160 records, the longest successful carry, the last rekindling and all their ancestors. Cumulative counts persist.
+
+### Five years across three seeds
+
+| Seed | Pickups | Lost in hand | Set down | Ignited fuel | Still held | Heat unaccounted for |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 73421 | 772 | 486 | 286 | 127 | 0 | 0 |
+| 17 | 849 | 515 | 332 | 185 | 2 | 0 |
+| 343 | 652 | 375 | 277 | 113 | 0 | 0 |
+
+The last column stayed zero at every tick. The runs establish that heat can pass through multiple sites and survive transport. They leave open whether beings have learned to maintain a fire deliberately.
+
+On seed 73421, #410 struck pyrite at tick 7,066. Fire spread through 13 transfers. At tick 7,437, #409 took 24 units, delivered six at tick 7,455 and the receiving site burned fuel at 7,456. In the five-year run this was the longest carry that led to ignition. Run `node test.mjs --fire 73421` to see the full chain.
+
 ## Version 7 · Place memory
 
 A being can now take a step toward a remembered place. The memory can come from its own actions or from watching a neighbor. The neural policy decides whether to take that step. The location may be dangerous or empty when the being gets there.
@@ -31,7 +61,7 @@ A memory’s influence fades with age at a rate determined by inherited foresigh
 
 A route starts with a return step. It ends on entry into the circle, a change of target, an interruption of more than 20 ticks between return steps, or death. Other actions can move the being into the circle. A recorded entry alone is weak evidence. On a final return step, Astra repeats the choice with that motor disabled and the same random draw. It projects the alternative position with the same momentum and neighbors. This comparison preserves memory inputs. It tests one movement and cannot show a traveler’s intent or the eventual outcome of a different life.
 
-**After loss** means the actor had died before the traveler began the route. In three five-year runs, 65 routes began after loss, 26 entered the circle, and 13 entered on a return step whose alternative would have stayed outside. No after-loss entry ended on a return step after both starting out of sight and taking at least two return steps.
+**After loss** means the actor had died before the traveler began the route. In three five-year runs under v7 rules, 65 routes began after loss, 26 entered the circle, and 13 entered on a return step whose alternative would have stayed outside. No after-loss entry ended on a return step after both starting out of sight and taking at least two return steps.
 
 | Seed | Alive at year 5 | Deepest generation | Routes after loss | Entered | Alternative stayed outside |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -73,7 +103,7 @@ The Inlet uses a 52 by 38 coordinate range, about 22% of the area of the previou
 
 Positions, headings, velocity, shorelines and elevation are continuous. Beings turn toward visible locations, retaining some momentum and steering apart at close range. A being can stop anywhere. Resource patches, caves and minerals occupy irregular points. Fishing and gathering use physical distance. Fish recruitment and flames can travel between nearby patches in any direction. Simulation time still advances in discrete ticks. A smooth display interpolates positions between ticks.
 
-**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
+**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. The Embers slot includes place memory and writes v8 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
 
 ## When part of a call is unfamiliar
 
@@ -109,7 +139,7 @@ For a consistent browser storage origin, serve the repository locally with `pyth
 
 ## Persistence
 
-The browser stores two independent worlds in IndexedDB. The classic slot uses the original storage key so existing saves keep their rules. New installations open the place memory slot. Use **World & saves** to switch. Each world has its own clock. Pause before switching to hold a world still. Unpaused worlds replay elapsed time at 1× when reopened. A small localStorage record helps recover progress if a tab closes during a write. Keep backups. Private browsing, clearing storage, an abrupt crash, or moving a file may lose local progress. There is no cloud synchronization.
+The browser stores three independent worlds in IndexedDB. The classic slot uses the original storage key so existing saves keep their rules. New installations open Embers. The other slots keep their original physics. Use **World & saves** to switch. Each world has its own clock. Pause before switching to hold a world still. Unpaused worlds replay elapsed time at 1× when reopened. A small localStorage record helps recover progress if a tab closes during a write. Keep backups. Private browsing, clearing storage, an abrupt crash, or moving a file may lose local progress. There is no cloud synchronization.
 
 Closing the browser stops computation. Reopening an unpaused save adds elapsed time at 1× to the queue. Importing an unpaused export also includes elapsed time. Pause before exporting to preserve a particular moment. Acceleration and catch-up both call the same tick function. Long absences may take substantial time to replay. Determinism is tested within one JavaScript runtime and version. Cross-engine floating point equivalence is unverified.
 
@@ -137,6 +167,7 @@ Run with Node 20 or newer. No packages are required.
 
 ```sh
 node test.mjs
+node test.mjs --fire
 node test.mjs --places
 node test.mjs --survey
 node test.mjs --silent-memory
@@ -144,7 +175,7 @@ node test.mjs --survey 106 207 308 409 510 611
 node test.mjs --control 106 207 308 409 510 611
 ```
 
-The --places option reproduces the three runs above. In each output row, afterDeath counts delayed imitation events. The counts object measures routes. Its after, afterArrivals and afterDistinct fields correspond to the final three table columns. The distant field counts the stricter out-of-sight cases.
+The --fire option checks world heat accounting every tick and individual records every simulated day for three five-year runs under v8. The --places option reproduces the three v7 runs. In each output row, afterDeath counts delayed imitation events. The counts object measures routes. Its after, afterArrivals and afterDistinct fields correspond to the final three table columns. The distant field counts the stricter out-of-sight cases.
 
 The tests check classic continuity, place memory decay, route positions, projected movement, observer independence, continuous life samples, speaker attribution against actual emissions, partial matches, generation stops, final deaths and replay after upgrading a live world. They also cover neural updates, occlusion, attribution, save migration, population accounting, extinction and complete serialized state after 1,617 ticks with and without save/restore and batching. The survey runs five simulated years per seed. The partial, novel and retained fields count partial matches, unheard final sounds and decisions changed by keeping the fragment. The --control option suppresses demonstration memory in a test subclass. The --silent-memory option keeps counting sounds while disabling sequence weight updates. It keeps individual learning and calls active. These experimental controls are only available in the Node test harness.
 

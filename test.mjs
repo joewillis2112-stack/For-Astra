@@ -13,9 +13,60 @@ class WithoutDemonstrations extends World {
 class WithoutCallLearning extends World {
  learnSound(b,seq){if(seq)for(const key of seq.active)b.sounds[key].n++}
 }
-if(process.argv[2]==='--places'){
+function auditHeat(w){
+ const h=w.thermal,balance=w.heatBalance(),live=new Map()
+ assert.equal(balance.difference,0,'energy balance at tick '+w.t)
+ assert.equal(h.carried,h.placed+h.failed+w.beings.filter(b=>b.ember).length)
+ assert.equal(h.serial,h.lightning+h.pyrite+h.spread+h.carried)
+ assert.equal(h.input,h.lightning*42+h.pyrite*14)
+ for(let i=0;i<w.cells.length;i++){
+  const c=w.cells[i]
+  if(!c.fire)continue
+  assert.ok(!w.land[i].water&&c.fire<=64&&c.fire>0)
+  assert.equal(h.nodes[c.hot].site,i)
+  assert.ok(!live.has(c.hot));live.set(c.hot,c.fire)
+ }
+ for(let b of w.beings)if(b.ember){
+  assert.ok(!live.has(b.coal));live.set(b.coal,b.ember)
+  let n=h.nodes[b.coal]
+  assert.equal(n.who,b.id);assert.equal(n.site,null)
+  assert.equal(n.track.at(-1)[3],b.ember)
+ }
+ for(let n of Object.values(h.nodes)){
+  assert.equal(n.initial+5*n.spent-n.sent-n.lost,live.get(n.id)||0)
+  assert.equal(live.has(n.id),n.end===undefined)
+  if(!n.parent){
+   assert.ok(n.kind==='lightning'||n.kind==='pyrite')
+   if(n.kind==='pyrite')assert.ok(w.land[n.site].ore)
+  }else{
+   const parent=h.nodes[n.parent]
+   assert.ok(n.parent<n.id&&parent.at<=n.at)
+   if(n.kind==='spread')assert.ok(w.land[parent.site].links.includes(n.site))
+   else{
+    assert.equal(n.from,parent.site)
+    assert.equal(n.initial,Math.min(24,Math.floor(n.before/2)))
+    assert.ok(n.track.every(([t,x,y,heat],i)=>t===n.at+i&&heat>=0&&heat<=(i?n.track[i-1][3]:n.initial)))
+    if(n.placed)assert.equal(n.delivered,n.track.at(-1)[3])
+   }
+  }
+ }
+}
+if(process.argv[2]==='--fire'){
  for(let seed of (process.argv.length>3?process.argv.slice(3).map(Number):[73421,17,343])){
-  let w=new World(seed),ledger=census(w),pop=[],peak=0
+  let w=new World(seed),ledger=census(w),pop=[]
+  for(let i=1;i<=5*YEAR;i++){
+   w.tick(ledger)
+   assert.equal(w.heatBalance().difference,0)
+   if(i%20===0)auditHeat(w)
+   if(i%YEAR===0)pop.push(w.beings.length)
+  }
+  let {nodes,...stats}=w.thermal
+  console.log(JSON.stringify({seed,pop,gen:ledger.high,...stats,balance:w.heatBalance(),
+   example:w.fireLine(stats.longest).map(({id,kind,at,who,initial,placed,delivered,ignited,spent})=>({id,kind,at,who,initial,placed,delivered,ignited,spent}))}))
+ }
+}else if(process.argv[2]==='--places'){
+ for(let seed of (process.argv.length>3?process.argv.slice(3).map(Number):[73421,17,343])){
+  let w=new World(seed,null,7),ledger=census(w),pop=[],peak=0
   for(let i=1;i<=5*YEAR;i++){
    w.tick(ledger)
    peak=Math.max(peak,w.beings.length)
@@ -43,9 +94,67 @@ if(process.argv[2]==='--places'){
   console.log(JSON.stringify({seed,partial:w.listening.partial,novel:w.listening.novel,retained:w.listening.retained,archive:w.archive.totals,...totals,longer:w.listening.longer,maxRun:w.listening.longest?.stream.length,peak,pop,births:w.serial-w.founders,seen,changed,later,after,relays,counts,heard:sum(s=>s.probes||0),flips:sum(s=>s.flips?.reduce((a,b)=>a+b,0)||0)}))
  }
 }else{
+ // Known fixtures test extinguishing, rekindling, finite transfer and causal ancestry.
+ {
+  const lab=new World(17)
+  let i=lab.land.findIndex((p,i)=>p.ore&&lab.cells[i].fuel>8&&p.links.some(j=>lab.cells[j].fuel))
+  let j=lab.land[i].links.find(k=>lab.cells[k].fuel)
+  let c=lab.cells[i],d=lab.cells[j],b=lab.beings[0],p=lab.land[i]
+  lab.weather='Clear';lab.precip=false;lab.t=1
+  b.x=p.x;b.y=p.y
+  c.wet=.8;assert.equal(lab.strike(i,b),false)
+  c.wet=0;assert.ok(lab.strike(i,b));assert.ok(!lab.strike(i,b))
+  c.wet=.8;lab.heatTick()
+  assert.equal(c.burning,false)
+  c.wet=0;lab.heatTick();assert.ok(c.burning)
+  c.wet=.9;lab.heatTick();assert.ok(!c.burning)
+  c.wet=0;lab.heatTick();assert.equal(lab.thermal.relit,1)
+  let total=lab.heatBalance().ground
+  lab.transfer(i,j)
+  assert.equal(d.fire,9)
+  assert.equal(lab.heatBalance().ground,total)
+  b.x=lab.land[j].x;b.y=lab.land[j].y
+  assert.ok(lab.lift(j,b));assert.ok(!lab.lift(j,b))
+  assert.equal(d.fire,5);assert.equal(b.ember,4)
+  assert.deepEqual(lab.fireLine(b.coal).map(n=>n.kind),['pyrite','spread','carried'])
+  assert.equal(lab.put(j,b),false)
+  let water=lab.land.find(p=>p.water)
+  b.x=water.x;b.y=water.y;lab.coolHand(b)
+  assert.equal(b.ember,0);assert.equal(lab.thermal.failed,1)
+  auditHeat(lab)
+  let w=new World(73421),ledger=census(w),resumed
+  let watch=passage(w,ledger,1,'years'),stopped=0
+  watch.watchFire=0
+  for(let t=1;t<=1617;t++){
+   w.tick(ledger)
+   if(!stopped&&progress(w,ledger,watch)){
+    stopped=t
+    assert.equal(w.thermal.nodes[watch.fireId].ignited,t)
+    assert.equal(w.thermal.nodes[watch.fireId].kind,'carried')
+   }
+   if(t===275){
+    assert.ok(w.beings.some(b=>b.ember))
+    resumed=new World(w.seed,copy(w))
+   }else if(resumed)resumed.tick()
+   if(t%10===0)auditHeat(w)
+  }
+  assert.ok(stopped>0&&stopped<500)
+  assert.deepEqual(copy(w),copy(resumed))
+  let proof=replay(w.seed,0)
+  while(proof.copy.t<w.t)proof.step()
+  assert.ok(proof.matches(JSON.stringify(w.save()),JSON.stringify(ledger)))
+  assert.ok(w.thermal.failed&&w.thermal.caught&&w.thermal.lightning&&w.thermal.pyrite)
+  for(let n of Object.values(w.thermal.nodes))if(n.kind==='carried'){
+   let r=ledger.lives[n.who]
+   if(!r)continue
+   assert.equal(sampleAt(r,n.at-r.start).action,acts[10])
+   if(n.placed)assert.equal(sampleAt(r,n.placed-r.start).action,acts[11])
+  }
+  console.log('Passed: energy accounting, heat sources, rain, smoulders, transport, loss, replay and in-flight recovery.')
+ }
  let testBook
- const a=new World(73421)
- let b=new World(a.seed)
+ const a=new World(73421,null,7)
+ let b=new World(a.seed,null,7)
  const weights=JSON.stringify(b.beings[0].net[0].out)
  advance(a,YEAR+17)
  advance(b,1)
@@ -61,7 +170,7 @@ if(process.argv[2]==='--places'){
   assert.ok(o.net.every(n=>n.out.every(Number.isFinite)))
  }
  {
-  const check=replay(a.seed,0)
+  const check=replay(a.seed,0,7)
   const p=passage(check.copy,check.book,1,'generations')
   let first
   while(check.copy.t<a.t){
@@ -133,14 +242,14 @@ if(process.argv[2]==='--places'){
  }
  {
   // The old slot must retain its original trajectory and its replay format.
-  const classic=replay(73421,0,true)
+  const classic=replay(73421,0,6)
   for(let i=0;i<YEAR;i++)classic.step()
   assert.equal(classic.copy.beings.length,10)
   assert.equal(classic.copy.serial,113)
   assert.equal(classic.copy.listening.partial,167)
   assert.equal(classic.copy.motors,15)
   assert.equal(classic.copy.places,undefined)
-  let fresh=new World(21),old=new World(21,null,true)
+  let fresh=new World(21),old=new World(21,null,6)
   assert.deepEqual(fresh.cells,old.cells)
   assert.equal(fresh.rng,old.rng)
   for(let i=0;i<fresh.beings.length;i++){
@@ -246,7 +355,7 @@ if(process.argv[2]==='--places'){
  assert.equal(atlas.archive.comparisons[0].to,4)
  // Disabling the entire observer archive must leave the simulation unchanged.
  class NoArchive extends World {emission(){} closeYear(){}}
- let untracked=new NoArchive(73421)
+ let untracked=new NoArchive(73421,null,7)
  advance(untracked,YEAR+17)
  const plain=w=>{
   let s=copy(w)

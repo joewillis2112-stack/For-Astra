@@ -156,6 +156,16 @@ dialog #magnify:not(#close){position:absolute;right:6px;top:6px;font-size:11px;m
 #visitDetail p{line-height:1.5}
 #visitTabs{margin-top:12px}
 @media(max-width:360px){#visitDetail .switches{flex-wrap:wrap}#visitKey small{font-size:10px}}
+.fireStop{display:flex;gap:9px;align-items:center;color:var(--gold);font-size:13px;cursor:pointer;padding:6px 0}
+#watchFire{accent-color:var(--gold);margin:0;width:18px;height:18px;flex:none}
+#fireMap{display:block;width:100%;border-radius:12px;margin-bottom:6px}
+#fireRead{display:block;text-align:center;color:var(--gold)}
+#fireStep{padding:0;min-height:26px}
+#fireDetail b,button[data-fire]{color:#ffbb80}
+#fireDetail .row{margin:9px 0;font-size:13px}
+#fireDetail details,#energy,#energy+details{margin-top:12px;font-size:13px}
+#fireDetail .chain button{padding:6px;min-height:28px}
+#fireDetail p{line-height:1.5}
 </style>
 <canvas id="map" aria-label="Living world. Drag to pan, pinch or scroll to zoom, select a being to inspect."></canvas>
 <header>
@@ -278,7 +288,8 @@ function compareYears(first,last){
 }
 class World {
  get motors(){return this.places?acts.length:oldMotors}
- constructor(seed,saved,classic=false){
+ constructor(seed,saved,version=8){
+  let classic=version===6
   this.land=terrain(seed)
   this.archive=newArchive(saved?.t||0)
   this.listening={partial:0,novel:0,retained:0,mixed:[],since:saved?.t||0,pairs:{},recent:[],longest:null,longer:0}
@@ -292,6 +303,8 @@ class World {
   Object.assign(this,{seed,rng:seed,t:0,serial:0,deaths:0,beings:[],logs:[],history:[],signals:{},rainfall:1,weather:'Clear',temp:17})
   if(!classic)this.places={started:0,social:0,after:0,arrived:0,socialArrivals:0,afterArrivals:0,
    distant:0,ended:0,steered:0,distinct:0,afterDistinct:0,multiple:0,examples:[],recent:[],afterLoss:[]}
+  if(version===8)this.thermal={serial:0,input:0,fuel:0,lost:0,pyrite:0,lightning:0,spread:0,
+   lit:0,relit:0,carried:0,placed:0,failed:0,caught:0,nodes:{}}
   this.cells=this.land.map(t=>({food:t.water?0:this.rand()<.155*t.fert?1:0,fish:t.water&&this.rand()<.24?2:0,fire:0,fuel:t.water?0:Math.floor(120*t.fert),wet:0}))
   let sites=this.land.flatMap((t,i)=>t.water?[]:[i])
   for(let k=0;k<18&&sites.length;k++){
@@ -342,6 +355,130 @@ class World {
   this.temp=15+13*s+(this.precip?-2:0)+3*Math.sin(this.t/DAY*6.283)
   this.growth=(.75+.25*s)*Math.sqrt(this.rainfall)
  }
+ // The energy ledger is in model units. Moving heat never creates it.
+ startHeat(kind,i,amount,parent=0,who=0){
+  let h=this.thermal,c=this.cells[i]
+  if(!c||this.land[i].water||c.fire||amount<=0)return null
+  let n={id:++h.serial,parent,kind,who,site:i,at:this.t,initial:amount,spent:0,sent:0,lost:0}
+  h.nodes[n.id]=n
+  c.fire=amount;c.hot=n.id;c.burning=false
+  h[kind]++
+  if(!parent)h.input+=amount
+  return n
+ }
+ strike(i,b){
+  let l=this.land[i],c=this.cells[i]
+  if(!l?.ore||!c.fuel||c.fire||c.wet>=.5||(b.x-l.x)**2+(b.y-l.y)**2>=.42)return false
+  this.startHeat('pyrite',i,14,0,b.id)
+  this.note('#'+b.id+' struck pyrite')
+  return true
+ }
+ flash(i){
+  if(this.cells[i]?.fuel>10&&this.startHeat('lightning',i,42))this.note('Lightning ignited a fire')
+ }
+ transfer(i,j){
+  let from=this.cells[i],to=this.cells[j]
+  if(!from?.burning||from.fire<18||!to?.fuel||to.fire||to.wet>=.45||!this.land[i].links.includes(j))return
+  let child=this.startHeat('spread',j,9,from.hot)
+  if(child){from.fire-=9;this.thermal.nodes[from.hot].sent+=9}
+ }
+ heatTick(){
+  let h=this.thermal,front=[]
+  for(let i=0;i<N;i++){
+   let c=this.cells[i]
+   if(!c.fire)continue
+   let n=h.nodes[c.hot]
+   // Hot fuel dries between showers. A damp fuel bed shields its
+   // remaining coals from direct rain but cannot produce a flame.
+   if(!this.precip&&c.fuel)c.wet=clamp(c.wet-.02)
+   let burn=c.fuel>0&&c.wet<.6&&c.fire>=6
+   if(burn){
+    if(!n.spent){
+     n.ignited=this.t;h.lit++
+     if(n.kind==='carried'){
+      h.caught++
+      if(!h.longest||n.track.length>h.nodes[h.longest].track.length)h.longest=n.id
+     }
+    }else if(!c.burning){n.relit=(n.relit||0)+1;h.relit++;h.lastRelit=n.id}
+    c.fuel--;c.food=0;n.spent++;h.fuel++
+    c.fire+=5
+   }
+   c.burning=burn
+   let exposed=!c.fuel||c.wet<.6
+   let kept=clamp(c.fire-(this.precip&&exposed?3:1),0,64)
+   n.lost+=c.fire-kept;h.lost+=c.fire-kept;c.fire=kept
+   if(!kept){n.end=this.t;n.reason='Cooled';c.hot=0}
+   else if(burn&&kept>=18&&this.rand()<.045){
+    let links=this.land[i].links
+    if(links.length)front.push([i,links[Math.floor(this.rand()*links.length)]])
+   }
+  }
+  // A newly reached site cannot seed another wave until the next tick.
+  for(let [i,j] of front)this.transfer(i,j)
+ }
+ lift(i,b){
+  let c=this.cells[i],h=this.thermal,l=this.land[i]
+  if(b.ember||!c||c.fire<4||(b.x-l.x)**2+(b.y-l.y)**2>=.42)return false
+  let amount=Math.min(24,Math.floor(c.fire/2))
+  let n={id:++h.serial,parent:c.hot,kind:'carried',who:b.id,from:i,site:null,at:this.t,
+   initial:amount,before:c.fire,spent:0,sent:0,lost:0,track:[]}
+  h.nodes[n.id]=n;h.carried++
+  h.nodes[c.hot].sent+=amount
+  c.fire-=amount;b.ember=amount;b.coal=n.id
+  if(c.fire<6)c.burning=false
+  return true
+ }
+ put(i,b){
+  let c=this.cells[i],l=this.land[i],h=this.thermal
+  if(!b.ember||!c||l.water||c.fire||(b.x-l.x)**2+(b.y-l.y)**2>=.9)return false
+  let n=h.nodes[b.coal]
+  n.site=i;n.placed=this.t;n.delivered=b.ember
+  n.track.push([this.t,b.x,b.y,b.ember])
+  c.fire=b.ember;c.hot=b.coal;c.burning=false
+  b.ember=0;b.coal=0;h.placed++
+  return true
+ }
+ coolHand(b){
+  if(!b.ember)return
+  let h=this.thermal,n=h.nodes[b.coal],l=this.location(b.x,b.y)
+  let reason=l.water?'Water':b.hp<=0||b.age>=b.life?'Carrier died':null
+  let loss=reason?b.ember:Math.min(b.ember,this.precip&&!l.cave?4:1)
+  b.ember-=loss;h.lost+=loss;n.lost+=loss
+  n.track.push([this.t,b.x,b.y,b.ember])
+  if(!b.ember){
+   n.end=this.t;n.reason=reason||'Cooled in hand'
+   h.failed++;b.coal=0
+  }
+ }
+ pruneHeat(){
+  // Retain full ancestry of all active sites, all held embers, and recent
+  // branches. Counters survive pruning. Parent IDs never get recycled.
+  let h=this.thermal,keep=new Set()
+  for(let n of Object.values(h.nodes)){
+   if(n.end&&n.id<=h.serial-160&&n.id!==h.longest&&n.id!==h.lastRelit)continue
+   for(let p=n;p&&!keep.has(p.id);p=h.nodes[p.parent])keep.add(p.id)
+  }
+  for(let id in h.nodes)if(!keep.has(+id))delete h.nodes[id]
+ }
+ fireLine(id){
+  let chain=[],h=this.thermal
+  while(id){
+   let n=h.nodes[id]
+   if(!n||n.parent>=id)throw Error('Broken heat record')
+   chain.push(n);id=n.parent
+  }
+  return chain.reverse()
+ }
+ heatBalance(){
+  let h=this.thermal,ground=0,hand=0,burning=0,glowing=0
+  for(let c of this.cells)if(c.fire){
+   ground+=c.fire
+   if(c.burning)burning++;else glowing++
+  }
+  for(let b of this.beings)hand+=b.ember
+  let produced=h.input+5*h.fuel
+  return {ground,hand,burning,glowing,produced,lost:h.lost,difference:produced-h.lost-ground-hand}
+ }
  ecology(){
   // Stagger passive updates. Fire advances every tick, from a single ignition frontier.
   let sparks=[]
@@ -362,8 +499,10 @@ class World {
   }
   if(this.weather==='Storm'&&this.rand()<.12){
    let i=Math.floor(this.rand()*N)
-   if(this.cells[i].fuel>10){this.cells[i].fire=45;this.note('Lightning ignited a fire')}
+   if(this.thermal)this.flash(i)
+   else if(this.cells[i].fuel>10){this.cells[i].fire=45;this.note('Lightning ignited a fire')}
   }
+  if(this.thermal){this.heatTick();return}
   for(let i=0;i<N;i++){
    let c=this.cells[i]
    if(!c.fire)continue
@@ -747,14 +886,17 @@ class World {
    n.v=Math.tanh(v)
    for(let j=0;j<scores.length;j++)scores[j]+=n.out[j]*n.v
   }
-  let food=b.food,heat=d[3]<3||b.ember,canBirth=b.age>260&&b.e>68&&b.hp>65&&b.age-b.lastBirth>185
+  let canStrike=this.thermal?l.ore&&d[4]<.42&&!this.cells[near[4][2]].fire:l.ore&&!c.fire
+  let canLift=d[3]<.42&&!b.ember&&(!this.thermal||!l.water&&c.fire>=4)
+  let canPut=b.ember&&site>=0&&!l.water&&!(this.thermal?this.cells[site]:c).fire
+  let food=b.food,heat=(d[3]<3&&(!this.thermal||this.cells[near[3][2]].fire>=6))||b.ember,canBirth=b.age>260&&b.e>68&&b.hp>65&&b.age-b.lastBirth>185
   // Inherited motor biases and physical affordances. All permitted choices compete.
   let bias=[.6+g[2],!food&&d[0]<99&&d[0]>1.35?1+g[7]*2+hungry*2:null,
    o&&d[1]>1?g[5]*1.3+b.alone*2:null,d[2]<99&&!l.cave?b.cold*3:null,
    !food&&d[0]<=1.35?3+g[7]*2:null,food?1+hungry*4+g[8]*1.8:null,
    .1+(1-b.hp/100)*1.7,food&&o&&d[1]<2&&o.frail?1+(kin?g[4]*2:0):null,
-   canBirth?g[9]*2+.65:null,l.ore&&!c.fire?.8+b.cold*3:null,d[3]<.42&&!b.ember?1:null,
-   b.ember&&site>=0&&!l.water&&!c.fire?.8:null,d[3]<99&&!heat?b.cold*4*g[11]:null,
+   canBirth?g[9]*2+.65:null,canStrike?.8+b.cold*3:null,canLift?1:null,
+   canPut?.8:null,d[3]<99&&!heat?b.cold*4*g[11]:null,
    d[4]<99&&!l.ore?b.cold*2*g[11]:null,heat?b.cold*3+(food?1:0):null]
   // No bonus for returning. The neural policy competes for this action
   // with the other available movements and can learn to ignore it.
@@ -790,6 +932,7 @@ class World {
     if(a!==alternative)heard.flips[a]++
    }
   }
+  let fireAct=false
   let oldE=b.e,oldHP=b.hp,oldCold=b.cold,oldAlone=b.alone,credit=0
   b.px=b.x;b.py=b.y
   let target=targets[a]
@@ -814,21 +957,26 @@ class World {
    if(!recipient.food){recipient.food=food;b.food=null;credit=kin?g[4]:.12}
   }else if(a===8){
    b.e-=48;b.lastBirth=b.age;this.spawn(b.x,b.y,b);credit=g[9]
+  }else if(this.thermal){
+   if(a===9)fireAct=this.strike(near[4][2],b)
+   if(a===10)fireAct=this.lift(near[3][2],b)
+   if(a===11)fireAct=this.put(site,b)
   }else if(a===9&&c.wet<.5){c.fire=28;this.note('#'+b.id+' struck pyrite')}
   else if(a===10)b.ember=65
   else if(a===11){c.fire=b.ember;b.ember=0}
   if(b.food){b.food.age++;if(heat)b.food.cook++}
-  if(b.ember)b.ember=Math.max(0,b.ember-(this.precip?4:1))
+  if(!this.thermal&&b.ember)b.ember=Math.max(0,b.ember-(this.precip?4:1))
   b.wet=l.water?1:clamp(b.wet+(this.precip&&!l.cave?.12:heat?-.25:-.035))
   let exposure=clamp((16-this.temp+24*l.h)/30+b.wet*.55-(l.cave?.55:0)-(heat?1.2:0))
   b.cold=clamp(b.cold*.87+.13*exposure)
   b.alone=clamp(b.alone+(o?-.12:.016*g[5]))
   b.e=Math.max(0,b.e-(a===6?.14:.24)-b.cold*.34-.004*b.net.length)
-  b.hp=Math.min(100,b.hp+(b.e>15?.48:0)-(b.e<=0?2:0)-(b.cold>.94?.85:0)-(d[3]<.22&&c.fuel?4:0)-(l.water?1.2:0))
+  b.hp=Math.min(100,b.hp+(b.e>15?.48:0)-(b.e<=0?2:0)-(b.cold>.94?.85:0)-(d[3]<.22&&(this.thermal?c.burning:c.fuel)?4:0)-(l.water?1.2:0))
   b.age++
+  if(this.thermal)this.coolHand(b)
   // Objects change hands, food disappears, a spark lights, or an ember moves.
   // These outcomes are visible. A neighbor never gets the learner's reward.
-  b.shown=a===4||a===5||(a===7&&!b.food)||(a===9&&c.fire===28)||a===10||a===11
+  b.shown=a===4||a===5||(a===7&&!b.food)||(this.thermal?fireAct:(a===9&&c.fire===28)||a===10||a===11)
   if(this.places){
    if(b.shown)this.rememberPlace(b,b,false)
    this.tracePlace(b,place,choice,observer)
@@ -903,7 +1051,7 @@ class World {
   })
   delete this.view;delete this.byId
   if(count&&!this.beings.length)this.note('The last being died')
-  if(this.t%DAY===0)this.record()
+  if(this.t%DAY===0){this.record();if(this.thermal)this.pruneHeat()}
   if(this.t%YEAR===0)this.closeYear()
  }
 }
@@ -977,14 +1125,18 @@ function passage(w,book,n,unit){
 function progress(w,book,p){
  p.peak=Math.max(p.peak,w.beings.length)
  if(!w.beings.length)return 'Extinction'
+ if(p.watchFire!==undefined&&w.thermal.caught>p.watchFire){
+  let event=Object.values(w.thermal.nodes).find(n=>n.kind==='carried'&&n.ignited===w.t)
+  if(event){p.fireId=event.id;return 'A carried ember ignited fuel'}
+ }
  if(p.goal!==null&&book.high>=p.goal)return 'Generation reached'
  if(w.t>=p.until)return p.goal===null?'Complete':'Time limit reached'
  return ''
 }
 // A second world starts from the seed. Its observer starts at the same tick
 // as the original archive, including on upgrades from unrecorded saves.
-function replay(seed,since,classic=false){
- let copy=new World(seed,null,classic),book=census(copy,since)
+function replay(seed,since,version=8){
+ let copy=new World(seed,null,version),book=census(copy,since)
  return {copy,book,step(){
   if(copy.t>=since)copy.tick(book)
   else {copy.tick();if(copy.t===since)observeLives(copy,book,true)}
@@ -1110,6 +1262,7 @@ function draw(now){
  for(let i=0;i<N;i++){
   let c=world.cells[i],x=ox+world.land[i].x*scale,y=oy+world.land[i].y*scale
   if(x<-scale||x>innerWidth||y<0||y>innerHeight)continue
+  if(layer===3&&!c.fire)continue
   if(layer===1&&(c.food||c.fish)){ctx.fillStyle=c.food?'#ffdc65':'#70f8ff';ctx.beginPath();ctx.arc(x,y,scale*.19,0,Math.PI*2);ctx.fill()}
   else if(layer===2){
    let l=world.land[i]
@@ -1120,7 +1273,21 @@ function draw(now){
    let a=Math.sin(now*.001+i)
    if(a>0)dot(x+a*3,y,5*unit,unit,'rgba(190,247,241,'+a*.44+')')
   }
-  if(c.fire){
+  if(c.fire&&world.thermal){
+   let pulse=paused?0:Math.sin(now*.011+i*3)
+   let size=clamp(unit,1,4)*(layer===3?1.4:1)
+   let radius=(7+Math.sqrt(c.fire)*1.3)*size
+   let halo=ctx.createRadialGradient(x,y,0,x,y,radius)
+   halo.addColorStop(0,c.burning?'#ffad47bf':'#ff6c447e');halo.addColorStop(1,'#ff802400')
+   ctx.fillStyle=halo;ctx.fillRect(x-radius,y-radius,2*radius,2*radius)
+   let r=c.burning?3.3:2
+   ctx.fillStyle=c.burning?'#f96223':'#b33e22';ctx.beginPath();ctx.arc(x,y,r*size,0,Math.PI*2);ctx.fill()
+   if(c.burning){
+    ctx.fillStyle='#fff3a6';ctx.beginPath();ctx.moveTo(x-2*size,y)
+    ctx.quadraticCurveTo(x-3*size,y-2*size,x+size*pulse,y-(8+pulse)*size)
+    ctx.quadraticCurveTo(x+5*size,y+size,x-2*size,y);ctx.fill()
+   }else dot(x-size,y-size,size*2,size,'#ffb477')
+  }else if(c.fire){
    dot(x-3,y-4,7,7,'#e45423');dot(x-1,y-6+Math.sin(now*.02+i)*2,3,7,'#ffdf6e')
   }
  }
@@ -1350,6 +1517,108 @@ function placeGallery(person=null,chosen=null){
  }
  render()
 }
+const heatNames={carried:'Carried ember',lightning:'Lightning',pyrite:'Pyrite',spread:'Spread'}
+function fireMap(line,index){
+ const canvas=$('#fireMap'),g=canvas.getContext('2d'),tip=line.at(-1)
+ let positions=[]
+ for(let n of line){
+  for(let [,x,y] of n.track||[])positions.push({x,y})
+  if(n.site!==null)positions.push(world.land[n.site])
+ }
+ let xs=positions.map(p=>p.x),ys=positions.map(p=>p.y)
+ let left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys)
+ let z=Math.min(92,610/(right-left||1),261/(bottom-top||1))
+ let X=x=>360+(x-(left+right)/2)*z,Y=y=>165+(y-(top+bottom)/2)*z
+ g.fillStyle='#123240';g.fillRect(0,0,720,330)
+ g.drawImage(paper,X(0),Y(0),W*z,H*z)
+ g.fillStyle='#071e29a8';g.fillRect(0,0,720,330)
+ const dot=(x,y,c,r)=>{
+  g.beginPath();g.arc(X(x),Y(y),r,0,Math.PI*2);g.fillStyle=c;g.fill()
+  g.lineWidth=3;g.strokeStyle='#16252d';g.stroke()
+ }
+ g.lineJoin='round';g.lineCap='round'
+ g.beginPath()
+ for(let p of positions)g.lineTo(X(p.x),Y(p.y))
+ g.strokeStyle='#102126';g.lineWidth=10;g.stroke()
+ g.strokeStyle='#ffb45e';g.lineWidth=5;g.stroke()
+ for(let n of line)if(n.site!==null){
+  let p=world.land[n.site]
+  dot(p.x,p.y,n.parent?'#ffd58b':'#8bdfbc',n.parent?7:12)
+ }
+ if(tip.track){
+  let [t,x,y,remaining]=tip.track[index]
+  dot(x,y,'#fff8de',12)
+  $('#fireRead').textContent='Tick '+t+' · '+remaining+' heat'+(tip.placed===t?' delivered':remaining?' in hand':' left')
+ }
+}
+function fireJournal(id=0){
+ freeze();stopAudio()
+ let h=world.thermal,allNodes=Object.values(h.nodes).reverse(),bal=world.heatBalance()
+ let groups=[allNodes.filter(n=>n.kind==='carried'),allNodes.filter(n=>!n.end),allNodes.filter(n=>!n.parent),allNodes]
+ let group=Math.max(0,groups.findIndex(a=>id?a.some(n=>n.id===id):a.length))
+ let position=Math.max(0,groups[group].findIndex(n=>n.id===(id||h.longest)))
+ dialog('Fire journal',
+  '<div class="grid">'+stat('Carried',h.carried)+stat('Set down',h.placed)+stat('Caught fire',h.caught)+'</div>'+
+  '<p>'+h.failed+' lost in hand · '+h.relit+' rekindled<br>'+bal.burning+' burning · '+bal.glowing+' glowing</p>'+
+  '<div class="switches" id="fireTabs"><button>Carried</button><button>Active</button><button>Origins</button><button>All</button></div>'+
+  '<section id="fireDetail"></section>'+
+  '<details id="energy"><summary>Heat balance · '+(bal.difference?'Mismatch':'Balanced')+'</summary>'+
+  '<p>Model units at tick '+world.t+'. Each fuel unit burned releases five heat units.</p>'+
+  pair('Lightning & pyrite',h.input)+pair('From fuel',5*h.fuel)+pair('Dissipated',bal.lost)+pair('Ground',bal.ground)+pair('In hand',bal.hand)+pair('Unaccounted',bal.difference)+
+  '<p>Transfers move heat. A set-down only counts as a new fire when fuel actually burns. Damp coals may rekindle while they retain sufficient heat.</p></details>'+
+  '<details><summary>Reading the trace</summary><p>Mint marks the origin, gold follows transfers, and white tracks the selected carrier. The land shows current terrain. The gallery keeps active fires, the latest 160 records, the longest successful carry, the last rekindling and their ancestors. Counts cover the entire run.</p></details>')
+ modal.scrollTop=0
+ function render(){
+  all('#fireTabs button').forEach((btn,i)=>{
+   btn.disabled=!groups[i].length;btn.classList.toggle('on',i===group)
+   btn.onclick=()=>{group=i;position=0;render()}
+  })
+  let list=groups[group],n=list[position],el=$('#fireDetail')
+  if(!n){
+   el.innerHTML='<p>No ignition recorded yet. The journal pauses time. Close it and resume to continue observing.</p>'
+   return
+  }
+  let line=world.fireLine(n.id),root=line[0],left=n.initial+n.spent*5-n.sent-n.lost
+  let status=n.end?(n.reason||'Out'):n.site===null?'In hand':world.cells[n.site].burning?'Burning':'Glowing'
+  let summary=n.track?'#'+n.who+' took '+n.initial+' of '+n.before+' heat units at tick '+n.at+'. '+
+    (n.placed?'Delivered '+n.delivered+' at tick '+n.placed+'. ':n.end?n.reason+' at tick '+n.end+'. ':'Still carrying. '):
+    heatNames[n.kind]+(n.who?' by #'+n.who:'')+' at tick '+n.at+' supplied '+n.initial+' heat units. '
+  if(n.site!==null)summary+=n.ignited?'Fuel caught at tick '+n.ignited+'.':n.end?'No fuel caught.':'No fuel has caught yet.'
+  if(n.relit)summary+=' Rekindled '+n.relit+' times.'
+  el.innerHTML='<div class="row between visitPager"><button id="backFire" aria-label="Previous record">‹</button><b>'+heatNames[n.kind]+' · '+(position+1)+' / '+list.length+'</b><button id="nextFire" aria-label="Next record">›</button></div>'+
+   '<canvas id="fireMap" width="720" height="330" aria-label="Origin and transfers on present terrain"></canvas>'+
+   (n.track?'<input id="fireStep" aria-label="Carry tick" type="range" min="0" max="'+(n.track.length-1)+'" value="'+(n.track.length-1)+'"><small id="fireRead"></small>':'')+
+   '<div class="row between"><small>'+heatNames[root.kind]+' · '+(line.length-1)+(line.length===2?' transfer':' transfers')+'</small><b>'+status+'</b></div>'+
+   '<p>'+summary+'</p>'+
+   '<div class="switches">'+(n.who?'<button id="whoFire">See #'+n.who+'</button>':'')+
+    (n.parent?'<button id="sourceFire">Trace back</button>':'')+'<button id="exportFire">Export</button></div>'+
+   '<details><summary>Record '+n.id+' · Heat and ancestry</summary>'+
+    pair('Received',n.initial)+pair('Fuel heat',n.spent*5)+pair('Transferred',n.sent)+pair('Dissipated',n.lost)+pair('Remaining',left)+
+    '<div class="chain">'+line.map(m=>'<button data-node="'+m.id+'">'+heatNames[m.kind]+' · '+m.at+'</button>').join(' → ')+'</div></details>'
+  $('#backFire').disabled=!position;$('#nextFire').disabled=position===list.length-1
+  $('#backFire').onclick=()=>{position--;render()}
+  $('#nextFire').onclick=()=>{position++;render()}
+  if(n.parent)$('#sourceFire').onclick=()=>fireJournal(n.parent)
+  all('[data-node]').forEach(b=>b.onclick=()=>fireJournal(+b.dataset.node))
+  if(n.track)$('#fireStep').oninput=()=>fireMap(line,+$('#fireStep').value)
+  fireMap(line,n.track?.length-1)
+  if(n.who)$('#whoFire').onclick=()=>{
+   let t=n.track?n.track[+$('#fireStep').value][0]:n.at
+   if(book.lives[n.who])lives(n.who,t)
+   else verify(n.who,t)
+  }
+  $('#exportFire').onclick=()=>{
+   let chain=line.map(m=>{
+    let site=world.land[m.site]
+    return {...m,location:site&&[site.x,site.y],track:m.track?.map(([tick,x,y,heat])=>({tick,x,y,heat}))}
+   })
+   let a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([JSON.stringify({seed:world.seed,tick:world.t,balance:bal,chain})],{type:'application/json'}))
+   a.download='astra-'+world.seed+'-fire-'+n.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  }
+ }
+ render()
+}
 function openStudy(){
  let s=world.study
  let ranked=s.counts.map((n,a)=>({n,a})).filter(x=>x.n).sort((a,b)=>b.n-a.n)
@@ -1400,6 +1669,7 @@ function summary(){
  pair('<small>'+stamp(w.history[0][0])+'</small>','<small>Now</small>')+
  '<div class="grid">'+stat('Births',w.serial-w.founders)+stat('Deaths',w.deaths)+stat('Lineages',new Set(w.beings.map(b=>b.root)).size)+'</div>'+
  '<button class="wide" data-lives>'+icon('being')+'Life archive <span>Gen '+book.high+' ›</span></button>'+
+ (w.thermal?'<button class="wide" data-fire="0">'+icon('sun')+'Fire journal · '+w.thermal.caught+' caught ›</button>':'<p>Open Embers in World &amp; saves to trace fire.</p>')+
  (w.places?'<button class="wide" data-places>'+icon('fit')+'Place memory · '+w.places.arrived+' visits ›</button>':'<p>Classic world · Open World &amp; saves for the separate place memory world.</p>')+
  (report?'<button class="wide" data-report>Last passage · '+(report.to-report.from)+' ticks ›</button>':'')+
  '<button class="wide" id="study" data-study>'+icon('book')+'Learning journal <span>'+w.study.later+' ›</span></button>'+
@@ -1418,6 +1688,7 @@ function life(){
  '<button class="wide" id="track">'+icon('fit')+(following?'Stop following':'Follow on map')+'</button>'+
  '<button class="wide" data-lives>Explore this life ›</button><hr>'+
  meter('Energy',b.e/110)+meter('Health',b.hp/100)+meter('Cold',b.cold)+meter('Wetness',b.wet)+meter('Loneliness',b.alone)+
+ (world.thermal&&b.ember?'<button class="wide" data-fire="'+b.coal+'">Trace ember · '+b.ember+' heat ›</button>':'')+
  (world.places?'<hr><h2>Remembered places</h2><p>'+(b.sites||[]).filter(p=>p.source===b.id).length+' personal · '+(b.sites||[]).filter(p=>p.source!==b.id).length+' observed'+
   (b.trip?'<br>Last target · '+acts[b.trip.act]+' by #'+b.trip.source:'')+'</p>'+
   '<button class="wide" data-show-sites>'+(drawSites?'Hide':'Show')+' places on map</button>'+
@@ -1612,7 +1883,7 @@ function update(){
  dirty=false
  $('#date').innerHTML=icon('sprout')+names[season()]+' <span class="smallhide">· Year '+(1+Math.floor(world.t/YEAR))+'</span> · Day '+(Math.floor(world.t/DAY)%80+1)
  $('#weather').innerHTML=icon(world.precip?'rain':'sun')+'<span class="smallhide">'+world.weather+'</span> '+Math.round(world.temp)+'°C'
- $('#layer').innerHTML=icon('layers')+['Terrain','Food & fish','Caves & pyrite'][layer]+icon('down')
+ $('#layer').innerHTML=icon('layers')+['Terrain','Food & fish','Caves & pyrite','Heat'][layer]+icon('down')
  $('#pin').hidden=!marker
  if(marker)$('#pin').innerHTML=icon('fit')+'#'+marker.id+' · '+acts[marker.a]+' · '+stamp(marker.t)+icon('x')
  $('#open').innerHTML=icon('being')+world.beings.length+icon('book')
@@ -1649,6 +1920,7 @@ $('#info').onclick=e=>{
  if(b.id==='regional')regionalAtlas()
  if(b.hasAttribute('data-study'))openStudy()
  if(b.hasAttribute('data-places'))placeGallery()
+ if(b.hasAttribute('data-fire'))fireJournal(+b.dataset.fire)
  if(b.hasAttribute('data-personal'))placeGallery(book.lives[selected])
  if(b.hasAttribute('data-show-sites'))drawSites=!drawSites
  if(b.dataset.id)follow(+b.dataset.id)
@@ -1659,7 +1931,7 @@ $('#info').onclick=e=>{
 all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab))
 $('#fold').onclick=()=>$('aside').classList.remove('show')
 $('#open').onclick=()=>show(tab)
-$('#layer').onclick=()=>{layer=(layer+1)%3;dirty=true}
+$('#layer').onclick=()=>{layer=(layer+1)%(world.thermal?4:3);dirty=true}
 let wasHidden=document.hidden
 function account(){
  let now=Date.now()
@@ -1706,6 +1978,14 @@ canvas.onpointermove=e=>{
 canvas.onpointerup=e=>{
  pointers.delete(e.pointerId)
  if(dragStart){
+  if(layer===3){
+   let nearest=null,distance=19
+   for(let [i,c] of world.cells.entries())if(c.fire){
+    let p=world.land[i],d=Math.hypot(e.clientX-ox-p.x*scale,e.clientY-oy-p.y*scale)
+    if(d<distance){nearest=c.hot;distance=d}
+   }
+   if(nearest){dragStart=null;fireJournal(nearest);return}
+  }
   let best=24,id=0
   for(let b of world.beings){
    let [u,v]=screen(b),d=Math.hypot(e.clientX-u,e.clientY-v+clamp(scale/15,.94,3.8)*9)
@@ -1730,6 +2010,7 @@ $('#guide').onclick=()=>dialog('Field guide',`
 <p>Drag to explore, pinch or scroll to zoom. Tap a being to follow it. A gold line traces up to two days of movement since selection. Scarf colors run in families.</p>
 <h3>Reading the land</h3><p>Orange fruit grows on land. Switch Terrain to Food & fish for yellow fruit and blue fish, or to Caves & pyrite for white shelters and gold minerals.</p>
 <h3>Time</h3><p>One day takes five seconds at 1×. Each season lasts 20 days. Speed controls run the same ticks. Pause before closing to leave time still. Otherwise this browser replays time away at 1× when you return. Long absences can take a while.</p>
+<h3>Embers</h3><p>Version 8 adds finite heat. Tap a site on the Heat layer to trace a flame or a glowing coal. World → Fire journal opens recorded transfers and pauses the clock. Older slots keep their rules.</p>
 <h3>Place memory</h3><p>New worlds let beings remember places where they acted or saw a neighbor act. Select a being and show places on the map. Open World → Place memory to compare a recorded route with an alternative final step. The comparison cannot establish intent.</p>
 <h3>Life archive</h3><p>Advance and the life archive pause the clock. Drag the timeline to inspect any tick. Gold traces the path so far on today’s terrain. Pale blue shows the rest of the recorded route. Select a caller to see the previous tick when it made that sound. Replay from seed checks your current world and its stored records independently.</p>
 <h3>Learning journal</h3><p>Open World → Learning journal for a snapshot of choices influenced by older observations. Refresh to see new examples. View place marks a past event on the present map. Tap its label to clear it.</p>
@@ -1738,10 +2019,13 @@ $('#guide').onclick=()=>dialog('Field guide',`
 function alertFor(text){notice=text;until=Date.now()+3500;dirty=true}
 function snapshot(){
  account()
- return {version:world.places?7:6,book,journey,report,runId,manual,state:world.save(),at:last,paused,speed,owed}
+ return {version:modelVersion(world),book,journey,report,runId,manual,state:world.save(),at:last,paused,speed,owed}
 }
-const slot=w=>w.places?'places':'world'
-const clockKey=w=>w.places?'inlet-clock-7':'inlet-clock'
+const versions={hearth:8,places:7,world:6}
+const worlds={hearth:'Embers · v8',places:'Place memory · v7',world:'Classic · v6'}
+const slot=w=>w.thermal?'hearth':w.places?'places':'world'
+const modelVersion=w=>versions[slot(w)]
+const clockKey=w=>w.thermal?'inlet-clock-8':w.places?'inlet-clock-7':'inlet-clock'
 let switching=false
 let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32Array(2)).join('-')
 // A tab may close before an IndexedDB transaction finishes. Journal the small
@@ -1794,13 +2078,13 @@ function load(s){
 }
 // Keep the old storage key compatible with v6. A change of worlds first
 // commits the outgoing checkpoint, then restores the other world's clock.
-function switchWorld(replacement=null){
+function switchWorld(target,replacement=null){
  if(switching)return
  if(!db){
   if(replacement){load(replacement);resetUI();if(journey)travelDialog()}
   return
  }
- let target=slot(world)==='world'?'places':'world'
+ if(!Object.hasOwn(versions,target)||target===slot(world))return
  journal()
  switching=true
  try{
@@ -1810,8 +2094,8 @@ function switchWorld(replacement=null){
   next.onsuccess=()=>{
    let s=replacement||next.result
    if(!s){
-    let fresh=new World(world.seed,null,target==='world')
-    s={state:fresh.save(),book:census(fresh),version:fresh.places?7:6,at:Date.now(),paused:true,manual:0,owed:0,speed:1}
+    let fresh=new World(world.seed,null,versions[target])
+    s={state:fresh.save(),book:census(fresh),version:modelVersion(fresh),at:Date.now(),paused:true,manual:0,owed:0,speed:1}
    }
    if(!next.result||replacement)store.put(s,target)
    store.put(target,'active')
@@ -1826,15 +2110,16 @@ function switchWorld(replacement=null){
  }catch{switching=false;failed()}
 }
 $('#options').onclick=()=>{
- dialog('World & saves','<p>'+(world.places?'Place memory · v7':'Classic rules · v6')+'<br>Seed '+world.seed+' · Tick '+world.t+'<br>'+(db?'Autosaving in this browser':'Storage unavailable · export to keep this world')+'</p>'+ `
+ dialog('World & saves','<p>'+worlds[slot(world)]+'<br>Seed '+world.seed+' · Tick '+world.t+'<br>'+(db?'Autosaving in this browser':'Storage unavailable · export to keep this world')+'</p>'+ `
  <div class="row"><button id="export">Export save</button><button id="import">Import save</button></div>
  <input type="file" hidden id="file" accept=".json">
  <section id="otherWorld"></section>
  <hr><h3>New world</h3><p>Start fresh replaces only this slot, keeping its rules. An import replaces the slot for that save’s rules. Export first to keep a copy.</p>
  <div class="row"><input type="number" min="0" max="4294967295" aria-label="Seed" id="seed"><button id="new">Start fresh</button></div><p id="problem"></p>`)
  if(db){
-  $('#otherWorld').innerHTML='<hr><h3>Separate worlds</h3><p>Each keeps its own clock. Pause before switching to freeze this world. The first visit to an empty slot starts the same seed paused.</p><button class="wide" id="switchWorld">Open '+(world.places?'classic · v6':'place memory · v7')+'</button>'
-  $('#switchWorld').onclick=()=>switchWorld()
+  $('#otherWorld').innerHTML='<hr><h3>Separate worlds</h3><p>Each keeps its own clock. Pause before switching to freeze this world. The first visit to an empty slot starts the same seed paused.</p>'+
+   Object.keys(versions).filter(k=>k!==slot(world)).map(k=>'<button class="wide" data-slot="'+k+'">Open '+worlds[k]+'</button>').join('')
+  all('[data-slot]').forEach(b=>b.onclick=()=>switchWorld(b.dataset.slot))
  }
  $('#seed').value=crypto.getRandomValues(new Uint32Array(1))[0]
  $('#export').onclick=()=>{
@@ -1846,13 +2131,13 @@ $('#options').onclick=()=>{
   let seed=$('#seed').valueAsNumber
   if(!Number.isInteger(seed)||seed<0||seed>4294967295){$('#problem').textContent='Choose a whole number from 0 to 4294967295.';return}
   if(!confirm('Replace this world with a new one?'))return
-  load({state:new World(seed,null,!world.places).save(),paused:false,speed:1,owed:0,at:Date.now()});resetUI()
+  load({state:new World(seed,null,modelVersion(world)).save(),paused:false,speed:1,owed:0,at:Date.now()});resetUI()
  }
  $('#import').onclick=()=>$('#file').click()
  $('#file').onchange=async e=>{
   try{
    let s=JSON.parse(await e.target.files[0].text()),w=s.state
-   if(![5,6,7].includes(s.version)||(s.version===7)!==!!w.places||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
+   if(![5,6,7,8].includes(s.version)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
    if(/[<>&]/.test(JSON.stringify(s))||['__proto__','tick','save','rand','land'].some(k=>Object.hasOwn(w,k)))throw Error()
    let test=new World(w.seed,structuredClone(w))
    if(s.version===5){delete s.book;delete s.journey;delete s.report}
@@ -1866,17 +2151,18 @@ $('#options').onclick=()=>{
     }
     for(let b of w.beings)if(book.lives[b.id].end!==null)throw Error()
    }
+   if(w.thermal&&test.heatBalance().difference!==0)throw Error()
    test.tick(structuredClone(s.book))
    if(s.journey&&(!s.paused||s.journey.until-w.t!==s.manual||!s.manual))throw Error()
-   if(!confirm('Replace the '+(w.places?'place memory':'classic')+' slot with this save?'))return
+   if(!confirm('Replace the '+worlds[slot(w)]+' slot with this save?'))return
    delete s.runId
-   if(slot(w)!==slot(world)&&db){switchWorld(s);return}
+   if(slot(w)!==slot(world)&&db){switchWorld(slot(w),s);return}
    load(s);resetUI();if(journey)travelDialog()
   }catch{$('#problem').textContent='Use an Inlet save here. Earlier worlds open in the v4 release.'}
  }
 }
 function resetUI(){
- marker=null;cx=W/2;cy=H/2;zoom=1;tab='world';show(tab);$('aside').classList.remove('show');modal.close();save()
+ layer=0;marker=null;cx=W/2;cy=H/2;zoom=1;tab='world';show(tab);$('aside').classList.remove('show');modal.close();save()
 }
 function frame(now){
  if(switching){requestAnimationFrame(frame);return}
@@ -1921,7 +2207,7 @@ function boot(){
    db=r.result
    let store=db.transaction('atlas').objectStore('atlas'),active=store.get('active')
    active.onsuccess=()=>{
-    let get=store.get(active.result==='places'?'places':'world')
+    let get=store.get(Object.hasOwn(versions,active.result)?active.result:'world')
     get.onsuccess=()=>start(get.result)
     get.onerror=()=>{failed();start()}
    }
@@ -1937,7 +2223,7 @@ function verify(id=0,at=null){
  let recovered=null
  freeze()
  const t=world.t,state=JSON.stringify(world.save()),records=JSON.stringify(book)
- const trial=replay(world.seed,book.since,!world.places)
+ const trial=replay(world.seed,book.since,modelVersion(world))
  dialog('Replay from seed','<p>Rebuilding seed '+world.seed+' independently. Your world stays paused.</p><progress id="checkProgress"></progress><p id="checkInfo" role="status"></p>')
  let bar=$('#checkProgress'),info=$('#checkInfo')
  if(id)recovered=trial.book.lives[id]
@@ -1986,7 +2272,9 @@ function showReport(){
  dialog('Passage record','<p>'+j.reason+' · Ticks '+j.from+' → '+j.to+'<br>'+stamp(j.from)+' → '+stamp(j.to)+'</p>'+
   '<div class="grid">'+stat('Living',j.initial+' → '+j.living)+stat('Born',j.born)+stat('Died',j.lost)+'</div>'+
   '<p>Peak population '+j.peak+' · Generation '+j.high+' → '+j.gen+'<br>'+(j.to-j.from)+' ticks processed.</p>'+
+  (j.fireId&&world.thermal?.nodes[j.fireId]?'<button class="wide" id="showCatch">Trace the ember</button>':'')+
   '<button class="wide" id="inspect">Browse lives</button><button class="wide" id="verify">Replay from seed</button>')
+ if($('#showCatch'))$('#showCatch').onclick=()=>fireJournal(j.fireId)
  $('#inspect').onclick=()=>lives()
  $('#verify').onclick=()=>verify()
 }
@@ -1997,7 +2285,9 @@ $('#skip').onclick=()=>{
  dialog('Advance time','<p>'+stamp(world.t)+' · Tick '+world.t+' · Paused</p>'+
  '<div class="switches" id="units"><button class="on">Days</button><button>Years</button><button>Generations</button></div>'+
  '<div class="row between period"><input id="length" type="range" min="1" max="80" value="1" aria-label="Duration"><output for="length" id="amount"></output></div>'+
- '<p id="target"></p><button id="go" class="wide">Advance</button>'+
+ '<p id="target"></p>'+
+ (world.thermal?'<label class="fireStop"><input id="watchFire" type="checkbox">Pause early if a carried ember ignites fuel</label>':'')+
+ '<button id="go" class="wide">Advance</button>'+
  '<p>Every tick runs. The clock pauses on arrival, on extinction or when you stop. Any earlier clock backlog waits for Resume.</p><button class="wide" id="verify">Replay from seed</button>')
  let unit='days',range=$('#length')
  function preview(){
@@ -2014,6 +2304,7 @@ $('#skip').onclick=()=>{
  range.oninput=preview;preview()
  $('#go').onclick=()=>{
   journey=passage(world,book,+range.value,unit);manual=journey.until-world.t
+  if($('#watchFire')?.checked)journey.watchFire=world.thermal.caught
   travelDialog();save()
  }
  $('#verify').onclick=()=>verify()
