@@ -13,6 +13,38 @@ Astra is an independent world. The Plot was an earlier experiment that raised us
 
 These are ongoing design constraints. Shared meaning, lasting culture and long-term survival remain open questions.
 
+## Version 9 · Voices
+
+A listener can hear a caller beyond the edge of its view, follow the sound, move away or keep doing something else. When a nearer neighbor is silent, the listener can watch that neighbor and hear someone else. A ridge may block the view and still let a sound through.
+
+**Try it.** New installations open Voices. Returning to an earlier world? Choose **World & saves → Open Voices · v9** to start a separate world with the same seed, paused. In **Advance**, choose a duration and tick the option to pause after an unseen call. The clock runs every tick until the first qualifying observation finishes, the selected limit, a manual stop or extinction. Open **Replay the exchange** and drag the slider. Gold marks where the call began one tick before reception. Mint traces the listener’s next eight observations on today's terrain. Select either ID to open that life at the corresponding tick.
+
+**Signals → Sound field** stores up to 32 completed examples per tab. **Unseen** requires the call origin to be out of view and a forecast for at least one cue the caller saw and the listener did not. **Changed** collects decisions where removing just the learned forecasts changes the sampled action. **Recent** includes first encounters. The live **Sound** map layer shows emission rings, solid mint links for visible origins and dashed gold for hidden origins. The observer can inspect both views. A listener never gets a report of what the caller saw.
+
+**Look further back.** Find any listener in **Life archive**, scrub to a tick with an incoming call and choose **Replay this exchange from seed**. The replay keeps the selected observation even after it drops out of the galleries. It checks the full world and retained life records against the current save before showing the exchange. A listener who dies before the eighth observation leaves an incomplete record. No later observations are inferred. Replays can take time in old worlds.
+
+### How listening works
+
+- Calls travel one tick from the position of emission, even if the speaker moves or dies. Maximum range is 10 units in dry weather and 7 in precipitation. Sight extends 6 or 4. Power falls as 1 / (1 + distance²). A blocked line of sight leaves 45% of the power. A call below the power at maximum unblocked range drops out.
+- Listeners hear the strongest other caller. If a second call reaches at least 80% of its power, both are masked and the stream breaks. Direction has 16 sectors, reduced to 8 behind a ridge or with interference above half power. Listeners receive pitch, approximate bearing and loudness. Identity separates consecutive streams. Movement toward and away from sound competes with other actions without a bonus.
+- For each currently absent cue (food, cave, heat or pyrite), the listener tracks whether it sees that cue in its next eight observations. Each completed window updates its own experience for that cue across all calls, for the last sound and, when available, for the last consecutive pair. These memories start empty. Interrupted windows never train the listener.
+- A forecast uses a pair with at least three completed examples, falling back to a single sound with at least three. The personal rate is (hits + 1) / (observations + 2). The forecast is (pattern hits + 6 × personal rate) / (pattern observations + 6). The network receives the difference from the personal rate, or zero when evidence is missing. The longer sequence and partial-match learning systems remain active.
+- The two immediate comparisons reuse the action draw and prior neural state. One removes the four forecast inputs. The other silences the current call, including its direction, movement options and sequence effects. Neither predicts what the rest of the life would have been. **Export exchange** includes the original masks, estimates, path and choices. Mask bits 1, 2, 4 and 8 represent food, cave, heat and pyrite respectively.
+
+### What happened across five years
+
+Each run lasted 8,000 ticks. The last two columns give mean squared error for cues initially absent when the call came from out of sight. Both estimates use only earlier completed windows of that listener. Lower is better. Each eligible cue contributes a prediction. They can overlap within and across hearings.
+
+| Seed | Generation reached | Hearings | Out of sight | Choices changed by forecast¹ | Hidden predictions | Call error | Personal rate error |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 73421 | 17 | 118,725 | 31,591 | 126 | 35,749 | 0.1319 | 0.1273 |
+| 17 | 20 | 137,634 | 30,975 | 138 | 46,506 | 0.0915 | 0.0884 |
+| 343 | 13 | 92,072 | 24,408 | 89 | 36,141 | 0.0812 | 0.0789 |
+
+¹ Counts completed hearings at all distances. The personal rate did better on average in each run. These observations show that learned associations can affect decisions. They leave shared meaning and long-term benefit open.
+
+**One exchange to inspect.** With seed 73421, advance 27 days from the start. In **Life archive**, find #46 and scrub to tick 506. It heard the second call in sequence `90` from #52. It chose to approach the sound. Removing the forecasts switched that decision to moving away. The listener saw pyrite one tick later and food seven ticks later. Neither being saw either resource at the original exchange.
+
 ## Version 8 · Embers
 
 A fire now has a history. Take a coal from a hearth with 40 heat units and the hearth has 20 left. A being that carries the coal through rain may lose it before reaching dry fuel. A glowing site can fade, catch fire or rekindle after a shower. The beings receive no reward for any of these outcomes.
@@ -103,7 +135,7 @@ The Inlet uses a 52 by 38 coordinate range, about 22% of the area of the previou
 
 Positions, headings, velocity, shorelines and elevation are continuous. Beings turn toward visible locations, retaining some momentum and steering apart at close range. A being can stop anywhere. Resource patches, caves and minerals occupy irregular points. Fishing and gathering use physical distance. Fish recruitment and flames can travel between nearby patches in any direction. Simulation time still advances in discrete ticks. A smooth display interpolates positions between ticks.
 
-**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. The Embers slot includes place memory and writes v8 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
+**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. The Embers slot includes place memory and writes v8 checkpoints. Voices adds independent hearing and writes v9 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
 
 ## When part of a call is unfamiliar
 
@@ -130,7 +162,7 @@ Open **index.html** in a current browser with JavaScript enabled. Everything is 
 
 For a consistent browser storage origin, serve the repository locally with `python3 -m http.server 8080 --bind 127.0.0.1` and open http://127.0.0.1:8080. Keep using the same address and browser profile. File viewers on phones may disable JavaScript or storage.
 
-- **Map** — drag to pan, pinch or scroll to zoom. Use the framing button to see the entire world. Cycle Terrain for food and fish or caves and pyrite.
+- **Map** — drag to pan, pinch or scroll to zoom. Use the framing button to see the entire world. Cycle Terrain for food and fish, caves and pyrite, heat or sound, depending on the world.
 - **World** — living population, surviving founder lines, births, deaths and recent events. The curve samples daily for up to four years.
 - **Beings** — select a scarfed figure or choose an ID. Follow a life, inspect body condition, parent, genes and current neural size. Five scarf colors repeat across families.
 - **Signals** — compare two-pitch calls by quadrant. The most elevated of five contexts appears after 20 calls if it exceeds the regional average by six percentage points. These are exploratory associations. Repeated calls and echoes can happen by chance.
@@ -139,7 +171,7 @@ For a consistent browser storage origin, serve the repository locally with `pyth
 
 ## Persistence
 
-The browser stores three independent worlds in IndexedDB. The classic slot uses the original storage key so existing saves keep their rules. New installations open Embers. The other slots keep their original physics. Use **World & saves** to switch. Each world has its own clock. Pause before switching to hold a world still. Unpaused worlds replay elapsed time at 1× when reopened. A small localStorage record helps recover progress if a tab closes during a write. Keep backups. Private browsing, clearing storage, an abrupt crash, or moving a file may lose local progress. There is no cloud synchronization.
+The browser stores four independent worlds in IndexedDB. The classic slot uses the original storage key so existing saves keep their rules. New installations open Voices. The other slots keep their original physics. Use **World & saves** to switch. Each world has its own clock. Pause before switching to hold a world still. Unpaused worlds replay elapsed time at 1× when reopened. A small localStorage record helps recover progress if a tab closes during a write. Keep backups. Private browsing, clearing storage, an abrupt crash, or moving a file may lose local progress. There is no cloud synchronization.
 
 Closing the browser stops computation. Reopening an unpaused save adds elapsed time at 1× to the queue. Importing an unpaused export also includes elapsed time. Pause before exporting to preserve a particular moment. Acceleration and catch-up both call the same tick function. Long absences may take substantial time to replay. Determinism is tested within one JavaScript runtime and version. Cross-engine floating point equivalence is unverified.
 
@@ -147,7 +179,7 @@ Closing the browser stops computation. Reopening an unpaused save adds elapsed t
 
 Each being has a recurrent reservoir with random input weights, plastic output weights and an inherited tendency to add neurons. Action, silence and pitch choices use stochastic policies. Eligibility traces assign recent activity credit using changes in energy, health, cold and company, plus inherited sharing and reproductive incentives. A separate memory of demonstrations can bias later choices. Children are asexual, inherit mutated traits and start with new networks.
 
-The simulation supplies motor primitives, including approaching visible resources and gathering, along with inherited biases. It does not supply a sequence of goals, a vocabulary, a desired population or rescue spawns. Each tick samples a snapshot of neighbors and shuffles resource priority. Vision uses local range, weather and terrain occlusion. A being attends to the nearest visible neighbor.
+The simulation supplies motor primitives, including approaching visible resources and gathering, along with inherited biases. It does not supply a sequence of goals, a vocabulary, a desired population or rescue spawns. Each tick samples a snapshot of neighbors and shuffles resource priority. Vision uses local range, weather and terrain occlusion. Visual learning follows the nearest visible neighbor.
 
 ### Observations and comparisons
 
@@ -167,6 +199,7 @@ Run with Node 20 or newer. No packages are required.
 
 ```sh
 node test.mjs
+node test.mjs --voices
 node test.mjs --fire
 node test.mjs --places
 node test.mjs --survey
@@ -175,7 +208,7 @@ node test.mjs --survey 106 207 308 409 510 611
 node test.mjs --control 106 207 308 409 510 611
 ```
 
-The --fire option checks world heat accounting every tick and individual records every simulated day for three five-year runs under v8. The --places option reproduces the three v7 runs. In each output row, afterDeath counts delayed imitation events. The counts object measures routes. Its after, afterArrivals and afterDistinct fields correspond to the final three table columns. The distant field counts the stricter out-of-sight cases.
+The --voices option reproduces the v9 table. The hidden group includes predictions for unseen origins. The asymmetric subset further requires the caller to have seen the corresponding cue. The --fire option checks world heat accounting every tick and individual records every simulated day for three five-year runs under v8. The --places option reproduces the three v7 runs. In each output row, afterDeath counts delayed imitation events. The counts object measures routes. Its after, afterArrivals and afterDistinct fields correspond to the final three table columns. The distant field counts the stricter out-of-sight cases.
 
 The tests check classic continuity, place memory decay, route positions, projected movement, observer independence, continuous life samples, speaker attribution against actual emissions, partial matches, generation stops, final deaths and replay after upgrading a live world. They also cover neural updates, occlusion, attribution, save migration, population accounting, extinction and complete serialized state after 1,617 ticks with and without save/restore and batching. The survey runs five simulated years per seed. The partial, novel and retained fields count partial matches, unheard final sounds and decisions changed by keeping the fragment. The --control option suppresses demonstration memory in a test subclass. The --silent-memory option keeps counting sounds while disabling sequence weight updates. It keeps individual learning and calls active. These experimental controls are only available in the Node test harness.
 
@@ -196,9 +229,9 @@ Open **Signals → Regional atlas**. Select a quadrant, browse current or comple
 
 ## Listening room
 
-Open **Signals → Listening room**. Choose **Runs** for stretches of calls from one visible speaker. **Swaps** shows examples where a listener chose differently in a comparison. **Familiar** narrows this to cases where the listener had previously heard both orders and removing the learned pair also changed the choice. Refresh updates the snapshot. Each column is a call, with the green note followed by the gold note. Audio is an optional rendering for observers. It never enters the simulation.
+Open **Signals → Listening room**. Choose **Runs** for stretches of calls from one speaker. **Swaps** shows examples where a listener chose differently in a comparison. **Familiar** narrows this to cases where the listener had previously heard both orders and removing the learned pair also changed the choice. Refresh updates the snapshot. Each column is a call, with the green note followed by the gold note. Audio is an optional rendering for observers. It never enters the simulation.
 
-The nearest visible neighbor must remain the speaker on consecutive ticks. Silence or losing the speaker ends the run. Each being starts with no sound associations. When it hears a pair it can store an action weight, updated from its own immediate and delayed rewards. Repeated suffixes allow longer associations. There is no assigned meaning, fixed phrase length or inherited vocabulary.
+The same speaker must remain audible on consecutive ticks. Through v8 only the nearest visible neighbor could be heard. Silence or losing the speaker ends the run. Each being starts with no sound associations. When it hears a pair it can store an action weight, updated from its own immediate and delayed rewards. Repeated suffixes allow longer associations. There is no assigned meaning, fixed phrase length or inherited vocabulary.
 
 The order comparison substitutes the reversed pair's learned weights for the last pair's weights in a single decision. A second comparison removes those weights. Both preserve the sensory input, recurrent state, longer associations, action availability, demonstrations and random draw. The audible swap is for inspection only. The experiment does not replay a lifetime with the sounds reversed. Counts represent listener decisions, so one speaker may reach multiple listeners and consecutive pairs may overlap.
 

@@ -166,6 +166,20 @@ dialog #magnify:not(#close){position:absolute;right:6px;top:6px;font-size:11px;m
 #fireDetail details,#energy,#energy+details{margin-top:12px;font-size:13px}
 #fireDetail .chain button{padding:6px;min-height:28px}
 #fireDetail p{line-height:1.5}
+#watchVoice{accent-color:var(--mint);width:18px;height:18px;margin:0;flex:none}
+#voicesView{font-size:13px;font-variant-numeric:tabular-nums}
+#voicesView .grid{margin:12px 0}
+#voicesView .row{gap:6px;min-height:23px}
+#voicesView .row span{text-align:right}
+#voicesView details{margin:14px 0}
+#voicesView summary{cursor:pointer;color:var(--mint)}
+#earNav button{font-size:22px;min-width:42px;padding:2px}
+#earNav{margin:9px 0}
+#earTimebar{padding:2px 0;accent-color:var(--mint)}
+#acoustic{display:block;width:100%;margin:7px 0;border-radius:9px}
+#caller,#earTime,#guesses span{color:var(--gold)}
+#listener,#earSeen,button[data-hearing],.fireStop:has(#watchVoice){color:var(--mint)}
+@media(max-width:380px){#voicesView{font-size:11px}#voicesView .grid div+div{padding-left:6px}}
 </style>
 <canvas id="map" aria-label="Living world. Drag to pan, pinch or scroll to zoom, select a being to inspect."></canvas>
 <header>
@@ -191,7 +205,7 @@ const W=52,H=38,N=2380,DAY=20,YEAR=80*DAY
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
 
 const names=['Spring','Summer','Autumn','Winter']
-const acts=['Wander','Approach food','Approach another','Seek cover','Gather','Eat','Rest','Share','Bear young','Strike stone','Carry ember','Set down ember','Approach heat','Approach mineral','Wait by heat','Revisit a place']
+const acts=['Wander','Approach food','Approach another','Seek cover','Gather','Eat','Rest','Share','Bear young','Strike stone','Carry ember','Set down ember','Approach heat','Approach mineral','Wait by heat','Revisit a place','Approach sound','Move away from sound']
 const targets={1:0,2:1,3:2,12:3,13:4}
 const traits=['Learning','Foresight','Curiosity','Imitation','Kin care','Social need','Mind growth','Foraging','Appetite','Fertility','Voice','Heat seeking']
 const inputs=20, oldMotors=15, outputs=oldMotors+10
@@ -286,15 +300,17 @@ function compareYears(first,last){
  }
  return result
 }
+const forecastStats=()=>({n:0,hits:0,base:0,model:0})
+const perceptionMask=d=>[0,2,3,4].reduce((m,j,k)=>d[j]<99?m|(1<<k):m,0)
 class World {
- get motors(){return this.places?acts.length:oldMotors}
- constructor(seed,saved,version=8){
+ get motors(){return this.voices?acts.length:this.places?16:oldMotors}
+ constructor(seed,saved,version=9){
   let classic=version===6
   this.land=terrain(seed)
   this.archive=newArchive(saved?.t||0)
   this.listening={partial:0,novel:0,retained:0,mixed:[],since:saved?.t||0,pairs:{},recent:[],longest:null,longer:0}
   this.study={since:saved?.t||0,seen:0,changed:0,later:0,after:0,relays:0,
-   counts:Array(saved?.study?.counts?.length??(classic?oldMotors:acts.length)).fill(0),longest:null,oldest:null,recent:[],examples:{}}
+   counts:Array(saved?.study?.counts?.length??(classic?oldMotors:version===9?acts.length:16)).fill(0),longest:null,oldest:null,recent:[],examples:{}}
   if(saved){
    Object.assign(this,saved)
    for(let b of this.beings)b.memory??={}
@@ -303,7 +319,9 @@ class World {
   Object.assign(this,{seed,rng:seed,t:0,serial:0,deaths:0,beings:[],logs:[],history:[],signals:{},rainfall:1,weather:'Clear',temp:17})
   if(!classic)this.places={started:0,social:0,after:0,arrived:0,socialArrivals:0,afterArrivals:0,
    distant:0,ended:0,steered:0,distinct:0,afterDistinct:0,multiple:0,examples:[],recent:[],afterLoss:[]}
-  if(version===8)this.thermal={serial:0,input:0,fuel:0,lost:0,pyrite:0,lightning:0,spread:0,
+  if(version===9)this.voices={waves:[],heard:0,unseen:0,masked:0,turns:0,completed:0,lost:0,
+   different:0,changed:0,total:forecastStats(),hidden:forecastStats(),asymmetric:forecastStats(),recent:[],gaps:[],effects:[]}
+  if(version>=8)this.thermal={serial:0,input:0,fuel:0,lost:0,pyrite:0,lightning:0,spread:0,
    lit:0,relit:0,carried:0,placed:0,failed:0,caught:0,nodes:{}}
   this.cells=this.land.map(t=>({food:t.water?0:this.rand()<.155*t.fert?1:0,fish:t.water&&this.rand()<.24?2:0,fire:0,fuel:t.water?0:Math.floor(120*t.fert),wet:0}))
   let sites=this.land.flatMap((t,i)=>t.water?[]:[i])
@@ -327,6 +345,11 @@ class World {
    let coefficient=j=>hash(b.id,b.net.length*31+j,this.seed)-.5
    n.w.push(...Array.from({length:oldMotors+2},(_,j)=>coefficient(j)))
    n.elig.splice(oldMotors,0,0);n.out.splice(oldMotors,0,coefficient(19)*.32)
+  }
+  if(this.voices){
+   let coefficient=j=>hash(b.id,b.net.length*31+20+j,this.seed)-.5
+   n.w.push(...Array.from({length:7},(_,j)=>coefficient(j)))
+   n.elig.splice(16,0,0,0);n.out.splice(16,0,coefficient(7)*.32,coefficient(8)*.32)
   }
   b.net.push(n)
  }
@@ -627,10 +650,11 @@ class World {
  }
  // Project just this step with the return motor unavailable. For wandering,
  // peek at the next draw without advancing the world's random stream.
- alternateStep(b,a,near,speed){
+ alternateStep(b,a,near,speed,ear){
   let {x,y,vx,vy,id}=b,copy={x,y,vx,vy,id}
   let k=targets[a]
   if(a===0)this.move(copy,b.dir+(this.nextRandom()/4294967296-.5)*1.84,speed)
+  else if(a===16||a===17)this.move(copy,ear.direction+(a===17?Math.PI:0),speed)
   else if(k!==undefined)this.move(copy,Math.atan2(near[k][1]-y,near[k][0]-x),speed)
   return {x:copy.x,y:copy.y,a}
  }
@@ -694,6 +718,95 @@ class World {
   trip.trace+=enc(Math.round(b.x*1000),3)+enc(Math.round(b.y*1000),3)+digits[b.action]
   if((b.x-trip.tx)**2+(b.y-trip.ty)**2<=1.44)finish('arrived')
   else if(b.hp<=0||b.age>=b.life)finish('died')
+ }
+ // The previous tick's sound field is immutable during decisions. A caller
+ // can die after emitting. Vision, sharing and imitation still use the view.
+ hear(b){
+  let range=this.precip?7:10,first=0,second=0,source=null,blocked=false
+  for(let w of this.voices.waves){
+   if(w.id===b.id)continue
+   let d2=(b.x-w.x)**2+(b.y-w.y)**2
+   if(d2>range*range)continue
+   let occluded=!this.visible(b.x,b.y,w.x,w.y)
+   let power=(occluded?.45:1)/(1+d2)
+   if(power<1/(1+range*range))continue
+   if(power>first){
+    second=first;first=power;source=w;blocked=occluded
+   }else second=Math.max(second,power)
+  }
+  if(!source)return null
+  if(second>=first*.8)return {masked:true}
+  let direction=Math.atan2(source.y-b.y,source.x-b.x)
+  let step=Math.PI/(blocked||second>first*.5?4:8)
+  return {source,blocked,direction:Math.round(direction/step)*step,volume:Math.sqrt(first)}
+ }
+ // Predict only from this listener's completed windows. A prior observation
+ // of the speaker's environment is never an input to this calculation.
+ forecast(b,seen){
+  let bank=b.expectations??={},keys=[b.stream.slice(-1)]
+  if(b.stream.length>=2)keys.push(b.stream.slice(-2))
+  let guesses=[],inputs=[]
+  for(let k=0;k<4;k++){
+   let bit=1<<k
+   if(seen&bit){inputs.push(0);continue}
+   let [n,hits]=bank['*']?.[k]||[0,0]
+   let base=(hits+1)/(n+2),estimate=base,prior=0,key=''
+   for(let code of keys){
+    let row=bank[code]?.[k]
+    if(!row||row[0]<3)continue
+    key=code;prior=row[0];estimate=(row[1]+6*base)/(prior+6)
+   }
+   guesses.push({k,base,estimate,key,prior})
+   inputs.push(estimate-base)
+  }
+  return {keys,guesses,inputs}
+ }
+ finishHearing(b,seen){
+  if(!b.pendingCalls?.length)return
+  for(let e of b.pendingCalls){
+   e.path.push([b.x,b.y,seen])
+   e.found|=seen
+  }
+  let e=b.pendingCalls[0]
+  if(this.t-e.at<8)return
+  b.pendingCalls.shift()
+  let log=this.voices
+  for(let g of e.guesses){
+   let found=Number(!!(e.found&(1<<g.k)))
+   for(let key of ['*',...e.keys]){
+    let entries=b.expectations[key]??={}
+    let counts=entries[g.k]??=[0,0]
+    counts[0]++;counts[1]+=found
+   }
+   if(!g.prior)continue
+   for(let stat of [log.total,e.hidden&&log.hidden,e.hidden&&(e.callerSeen&(1<<g.k))&&log.asymmetric]){
+    if(!stat)continue
+    stat.n++;stat.hits+=found
+    stat.base+=(g.base-found)**2;stat.model+=(g.estimate-found)**2
+   }
+  }
+  log.completed++
+  let changed=e.a!==e.without
+  if(changed)log.changed++
+  let novel=e.hidden&&e.guesses.some(g=>g.prior&&(e.callerSeen&(1<<g.k)))
+  if(novel)log.different++
+  for(let group of [log.recent,novel&&log.gaps,changed&&log.effects]){
+   if(!group)continue
+   group.unshift(e)
+   if(group.length>32)group.pop()
+  }
+ }
+ heardEvent(b,ear,seen,f,choice){
+  let w=ear.source,log=this.voices
+  let hidden=ear.blocked||(b.x-w.x)**2+(b.y-w.y)**2>(this.precip?16:36)
+  let e={id:b.id,speaker:w.id,at:this.t,x:b.x,y:b.y,sx:w.x,sy:w.y,hidden,
+   blocked:ear.blocked,volume:ear.volume,direction:ear.direction,weather:this.weather,
+   stream:b.stream,keys:f.keys,guesses:f.guesses,seen,callerSeen:w.seen,
+   a:choice.a,without:choice.withoutPrediction,silent:choice.alternative,found:0,path:[]}
+  log.heard++
+  if(hidden)log.unseen++
+  if(choice.a===16||choice.a===17)log.turns++
+  ;(b.pendingCalls??=[]).push(e)
  }
  // Hearing is local. Gaps and changes of speaker break the stream.
  listen(b,o){
@@ -796,7 +909,7 @@ class World {
    row.example=entry
   }else if(!row.example||!row.strict)row.example=entry
  }
- choose(b,scores,context,muted,seq){
+ choose(b,scores,context,muted,seq,delta){
   let draw=this.rand(),temp=.56+b.g[2]*.44
   let trial=s=>this.pick(s,0,this.motors,temp,draw)
   let base=scores.slice(0,this.motors)
@@ -817,6 +930,7 @@ class World {
   }
   let adjusted=scores.slice(0,this.motors),a=trial(scores)
   let alternative=muted?trial(muted):a
+  let withoutPrediction=delta?trial(adjusted.map((v,j)=>v-delta[j])):a
   let withoutPlace=null
   if(a===15){
    let other=adjusted.slice();other[15]=-Infinity
@@ -830,7 +944,7 @@ class World {
    let without=trial(adjusted)
    if(without!==a&&trial(base)!==a)recall={...b.memory[a],without}
   }
-  return {a,recall,alternative,withoutPlace,noFragment:seq?.noFragment?trial(seq.noFragment):a,bare:seq?trial(seq.bare):a,swapped:seq?trial(seq.swapped):a}
+  return {a,recall,alternative,withoutPlace,withoutPrediction,noFragment:seq?.noFragment?trial(seq.noFragment):a,bare:seq?trial(seq.bare):a,swapped:seq?trial(seq.swapped):a}
  }
  document(b,recall){
   b.path=null
@@ -860,7 +974,19 @@ class World {
   let {near,dist:d,other:o,site}=this.sense(b),g=b.g,l=this.location(b.x,b.y)
   let i=d[3]<.42?near[3][2]:l.ore&&d[4]<.42?near[4][2]:site
   let c=this.cells[i]||{wet:1,fire:0,fuel:0}
-  let kin=o&&o.root===b.root, hungry=1-b.e/110, tone=o?.tone??-1
+  let ear=this.voices?this.hear(b):null,caller=this.voices?ear?.source:o
+  let kin=o&&o.root===b.root, hungry=1-b.e/110, tone=caller?.tone??-1
+  let seen,forecast,seq,delta
+  if(this.voices){
+   seen=perceptionMask(d)
+   this.finishHearing(b,seen)
+   seq=this.listen(b,caller)
+   if(ear?.masked)this.voices.masked++
+   if(caller){
+    forecast=this.forecast(b,seen)
+    if(forecast.inputs.some(Boolean))delta=Array(this.motors).fill(0)
+   }
+  }
   let input=[1,hungry,b.cold,b.wet,b.alone,b.hp/100,Number(!!b.food),Number(!!b.ember),
    ...d.map(v=>1/(1+v)),Number(!!kin),Number(this.precip),tone<0?0:1,tone<0?0:(tone>>2)/1.5-1,tone<0?0:(tone%4)/1.5-1,
    b.tone<0?0:(b.tone>>2)/1.5-1,b.tone<0?0:(b.tone%4)/1.5-1]
@@ -871,6 +997,10 @@ class World {
    input.push(place.strength,1/(1+place.distance))
    for(let j=0;j<oldMotors;j++)input.push(Number(place.p.act===j))
   }
+  if(forecast){
+   while(input.length<37)input.push(0)
+   input.push(Math.cos(ear.direction-b.dir),Math.sin(ear.direction-b.dir),ear.volume,...forecast.inputs)
+  }
   let scores=Array(M+10).fill(0)
   // Recompute just this decision with the auditory channels silent.
   let muted=tone<0?null:Array(M).fill(0)
@@ -879,9 +1009,15 @@ class World {
    for(let j=0;j<input.length;j++)v+=n.w[j]*input[j]
    if(muted){
     let silent=.27*n.v
-    for(let j=0;j<input.length;j++)if(j<15||j>17)silent+=n.w[j]*input[j]
+    for(let j=0;j<input.length;j++)if(j<15||j>17&&j<37)silent+=n.w[j]*input[j]
     silent=Math.tanh(silent)
     for(let j=0;j<this.motors;j++)muted[j]+=n.out[j]*silent
+   }
+   if(delta){
+    let neutral=.27*n.v
+    for(let j=0;j<40;j++)neutral+=n.w[j]*input[j]
+    let difference=Math.tanh(v)-Math.tanh(neutral)
+    for(let j=0;j<M;j++)delta[j]+=n.out[j]*difference
    }
    n.v=Math.tanh(v)
    for(let j=0;j<scores.length;j++)scores[j]+=n.out[j]*n.v
@@ -901,13 +1037,16 @@ class World {
   // No bonus for returning. The neural policy competes for this action
   // with the other available movements and can learn to ignore it.
   if(this.places)bias.push(place?0:null)
+  if(this.voices)bias.push(caller?0:null,caller?0:null)
   for(let j=0;j<M;j++)scores[j]=bias[j]===null?-Infinity:scores[j]+bias[j]
   if(muted)for(let j=0;j<this.motors;j++)muted[j]=bias[j]===null?-Infinity:muted[j]+bias[j]
   if(tone>=0){scores[M+(tone>>2)]+=g[3];scores[M+4+tone%4]+=g[3]}
-  let seq=this.listen(b,o)
+  if(this.voices&&muted)muted[16]=muted[17]=-Infinity
+  if(!this.voices)seq=this.listen(b,o)
   if(seq)this.applySound(b,seq,scores)
-  let choice=this.choose(b,scores,context,muted,seq)
+  let choice=this.choose(b,scores,context,muted,seq,delta)
   let {a,recall,alternative}=choice
+  if(forecast)this.heardEvent(b,ear,seen,forecast,choice)
   if(seq)this.recordSound(b,seq,choice)
   if(observer&&seq?.fragment)observer.lives[b.id].fragments.push({
    tick:this.t,known:seq.fragment,next:seq.key[1],novel:seq.newTone,without:choice.noFragment,actual:a
@@ -921,10 +1060,11 @@ class World {
   if(vocal===M+9){
    b.tone=4*(this.pick(scores,M,M+4,.72)-M)+this.pick(scores,M+4,M+8,.72)-(M+4)
    this.signal(b,d)
+   if(this.voices)this.outgoing.push({x:b.x,y:b.y,id:b.id,tone:b.tone,callKey:b.callKey,seen})
    this.emission(b,previous,b.callKey>>4)
   }
   if(tone>=0){
-   let heard=this.signals[o.callKey]
+   let heard=this.signals[caller.callKey]
    if(heard){
     heard.heard++;if(b.tone===tone)heard.echo++
     heard.probes=(heard.probes||0)+1
@@ -936,10 +1076,11 @@ class World {
   let oldE=b.e,oldHP=b.hp,oldCold=b.cold,oldAlone=b.alone,credit=0
   b.px=b.x;b.py=b.y
   let target=targets[a]
-  if(a===0||a===15||target!==undefined){
+  if(a===0||a>=15||target!==undefined){
    let speed=(l.water?.18:.46)*(1-.5*l.h)*(b.hp/200+.5)
-   if(a===15)choice.projected=this.alternateStep(b,choice.withoutPlace,near,speed)
+   if(a===15)choice.projected=this.alternateStep(b,choice.withoutPlace,near,speed,ear)
    if(a===0)b.dir+=(this.rand()-.5)*1.84
+   else if(a===16||a===17)b.dir=ear.direction+(a===17?Math.PI:0)
    else if(a===15)b.dir=Math.atan2(place.p.y-b.y,place.p.x-b.x)
    else {let [u,v]=near[target];b.dir=Math.atan2(v-b.y,u-b.x)}
    this.move(b,b.dir,speed)
@@ -1042,11 +1183,14 @@ class World {
   for(let i=this.beings.length-1;i>0;i--){
    let j=Math.floor(this.rand()*(i+1)),b=this.beings[i];this.beings[i]=this.beings[j];this.beings[j]=b
   }
+  if(this.voices)this.outgoing=[]
   let count=this.beings.length
   for(let i=0;i<count;i++)this.stepBeing(this.beings[i],observer)
+  if(this.voices){this.voices.waves=this.outgoing;delete this.outgoing}
   if(observer)observeLives(this,observer)
   this.beings=this.beings.filter(b=>{
    if(b.hp>0&&b.age<b.life)return true
+   if(this.voices)this.voices.lost+=b.pendingCalls?.length||0
    this.deaths++;this.note('#'+b.id+' died · '+causeOfDeath(b));return false
   })
   delete this.view;delete this.byId
@@ -1125,6 +1269,10 @@ function passage(w,book,n,unit){
 function progress(w,book,p){
  p.peak=Math.max(p.peak,w.beings.length)
  if(!w.beings.length)return 'Extinction'
+ if(p.watchVoice!==undefined&&w.voices.different>p.watchVoice){
+  p.voiceAt=w.voices.gaps[0].at
+  return 'An unseen call has eight ticks of follow-up'
+ }
  if(p.watchFire!==undefined&&w.thermal.caught>p.watchFire){
   let event=Object.values(w.thermal.nodes).find(n=>n.kind==='carried'&&n.ignited===w.t)
   if(event){p.fireId=event.id;return 'A carried ember ignited fuel'}
@@ -1135,7 +1283,7 @@ function progress(w,book,p){
 }
 // A second world starts from the seed. Its observer starts at the same tick
 // as the original archive, including on upgrades from unrecorded saves.
-function replay(seed,since,version=8){
+function replay(seed,since,version=9){
  let copy=new World(seed,null,version),book=census(copy,since)
  return {copy,book,step(){
   if(copy.t>=since)copy.tick(book)
@@ -1290,6 +1438,21 @@ function draw(now){
   }else if(c.fire){
    dot(x-3,y-4,7,7,'#e45423');dot(x-1,y-6+Math.sin(now*.02+i)*2,3,7,'#ffdf6e')
   }
+ }
+ if(layer===4&&world.voices){
+  ctx.save();ctx.lineWidth=1.8
+  for(let b of world.beings){
+   let e=b.pendingCalls?.at(-1)
+   if(!e||e.at!==world.t)continue
+   ctx.setLineDash(e.hidden?[5,4]:[])
+   ctx.strokeStyle=e.hidden?'#ffe695':'#9fffea'
+   ctx.beginPath();ctx.moveTo(ox+e.sx*scale,oy+e.sy*scale);ctx.lineTo(ox+e.x*scale,oy+e.y*scale);ctx.stroke()
+  }
+  ctx.setLineDash([]);ctx.strokeStyle='#ffda8e'
+  for(let w of world.voices.waves){
+   ctx.beginPath();ctx.arc(ox+w.x*scale,oy+w.y*scale,scale*.5+3,0,Math.PI*2);ctx.stroke()
+  }
+  ctx.restore()
  }
  if(focus&&drawSites&&world.places){
   ctx.save();ctx.lineWidth=1.8
@@ -1669,6 +1832,7 @@ function summary(){
  pair('<small>'+stamp(w.history[0][0])+'</small>','<small>Now</small>')+
  '<div class="grid">'+stat('Births',w.serial-w.founders)+stat('Deaths',w.deaths)+stat('Lineages',new Set(w.beings.map(b=>b.root)).size)+'</div>'+
  '<button class="wide" data-lives>'+icon('being')+'Life archive <span>Gen '+book.high+' ›</span></button>'+
+ hearingButton(w)+
  (w.thermal?'<button class="wide" data-fire="0">'+icon('sun')+'Fire journal · '+w.thermal.caught+' caught ›</button>':'<p>Open Embers in World &amp; saves to trace fire.</p>')+
  (w.places?'<button class="wide" data-places>'+icon('fit')+'Place memory · '+w.places.arrived+' visits ›</button>':'<p>Classic world · Open World &amp; saves for the separate place memory world.</p>')+
  (report?'<button class="wide" data-report>Last passage · '+(report.to-report.from)+' ticks ›</button>':'')+
@@ -1753,7 +1917,7 @@ function room(){
   '<p>On '+log.partial+' occasions a familiar fragment led into a new pair. In '+log.novel+' cases the final call itself was new to the listener. Keeping the fragment briefly changed '+log.retained+' choices.</p>'+
   '<div class="switches"><button>Partial</button><button>Familiar</button><button>Swaps</button><button>Runs</button></div>'+
   '<section id="player"></section><small id="soundStatus"></small>'+
-  '<details><summary>How to read the evidence</summary><p>Partial shows a previously heard fragment followed by an unfamiliar pair. The fragment can still influence one decision at reduced strength. Swaps change learned pair memory while holding the raw sound and random draw fixed. Pairs count consecutive calls heard from one visible speaker. Swaps exclude identical pitches across the two calls. A change means the sampled action differed after the swap.</p>'+
+  '<details><summary>How to read the evidence</summary><p>Partial shows a previously heard fragment followed by an unfamiliar pair. The fragment can still influence one decision at reduced strength. Swaps change learned pair memory while holding the raw sound and random draw fixed. Pairs count consecutive calls heard from one speaker. Swaps exclude identical pitches across the two calls. A change means the sampled action differed after the swap.</p>'+
   '<p>Both orders were familiar in '+total('known')+' trials. In '+total('strict')+' of those, both swapping and removing the pair changed the choice. The gallery keeps one example per pair and prioritizes these cases.</p>'+
   '<p>Runs shows the longest and recent stretches of three or more calls, including overlapping stretches. Playback maps each call to two notes. The beings hear numbers. These tests cannot establish shared meaning.</p></details>')
  modal.scrollTop=0
@@ -1861,9 +2025,103 @@ function regionalAtlas(){
  }
  render()
 }
+function soundMap(e,t){
+ let g=$('#acoustic').getContext('2d'),points=[[e.x,e.y,e.seen],...e.path]
+ let xs=points.map(p=>p[0]).concat(e.sx),ys=points.map(p=>p[1]).concat(e.sy)
+ let l=Math.min(...xs),r=Math.max(...xs),u=Math.min(...ys),d=Math.max(...ys)
+ let z=Math.min(108,600/(r-l),270/(d-u))
+ let x=v=>360+(v-(l+r)/2)*z,y=v=>192+(v-(u+d)/2)*z
+ g.fillStyle='#102939';g.fillRect(0,0,720,384)
+ g.drawImage(paper,x(0),y(0),W*z,H*z)
+ g.fillStyle='#08212966';g.fillRect(0,0,720,384)
+ function mark(a,b,r,fill,outline){
+  g.fillStyle=fill;g.strokeStyle=outline;g.lineWidth=4
+  g.beginPath();g.arc(x(a),y(b),r,0,Math.PI*2);g.fill();g.stroke()
+ }
+ let gold='#ffda8d',mint='#91ffdc',dark='#09222b'
+ mark(e.x,e.y,(['Clear','Drought'].includes(e.weather)?6:4)*z,'#91ffdc16','#91ffdc7a')
+ g.setLineDash([12,10]);g.strokeStyle=gold;g.beginPath();g.moveTo(x(e.x),y(e.y))
+ g.lineTo(x(e.x+16*Math.cos(e.direction)),y(e.y+16*Math.sin(e.direction)));g.stroke();g.setLineDash([])
+ for(let [color,width] of [[dark,12],[mint,6]]){
+  g.beginPath();g.lineWidth=width;g.lineJoin='round';g.strokeStyle=color
+  for(let [a,b] of points.slice(0,t+1))g.lineTo(x(a),y(b))
+  g.stroke()
+ }
+ for(let i=0;i<=t;i++)mark(...points[i].slice(0,2),i===t?12:5,mint,dark)
+ mark(e.sx,e.sy,23,'#ffda8d22',gold);mark(e.sx,e.sy,11,gold,dark)
+ return points[t][2]
+}
+function soundField(at=null,archived=null){
+ freeze();stopAudio()
+ let v=world.voices,groups=[['Unseen',v.gaps],['Changed',v.effects],['Recent',v.recent]]
+ let tab=v.gaps.length?0:2,i=Math.max(0,v.gaps.findIndex(e=>e.at===at))
+ if(archived){tab=groups.push(['Replay',[archived]])-1;i=0}
+ let rate=x=>x<.005?'&lt;1%':x>.995?'&gt;99%':percent(x)
+ let error=(label,s)=>s.n?pair(label+' · '+s.n,(s.model/s.n).toFixed(4)+' / '+(s.base/s.n).toFixed(4)):''
+ dialog('Sound field','<div id="voicesView"><div class="grid">'+stat('Heard',v.heard)+stat('Out of sight',v.unseen)+stat('Masked',v.masked)+'</div>'+
+  '<details id="accuracy"><summary>Forecast accuracy · '+v.total.n+' predictions</summary>'+
+  '<p>Mean squared error with the call pattern / with personal history alone. Lower is better. Each unseen cue counts separately. Windows can overlap.</p>'+
+  error('All',v.total)+error('Unseen origin',v.hidden)+error('Also seen by caller',v.asymmetric)+
+  '<p>'+v.completed+' completed hearings · '+v.lost+' cut short by death. '+v.turns+' choices to move toward or away from sound. '+v.changed+' decisions changed with forecasts in completed hearings. A change alone tells us nothing about shared meaning.</p></details>'+
+  '<div class="switches" id="earTabs">'+groups.map(([name])=>'<button>'+name+'</button>').join('')+'</div><section id="exchange"></section></div>')
+ modal.scrollTop=0
+ let cues=['Food','Cave','Heat','Pyrite']
+ let list=mask=>cues.filter((_,k)=>mask&(1<<k)).join(', ')||'None'
+ function render(){
+  stopAudio()
+  let rows=groups[tab][1],e=rows[i],box=$('#exchange')
+  all('#earTabs button').forEach((b,k)=>b.classList.toggle('on',tab===k))
+  let explanation=['The origin was out of sight. The caller saw something the listener could only predict.','Removing the learned forecast changed this choice.','The latest completed hearings, including first encounters.','Rebuilt from the seed and checked against the current world and life archive.'][tab]
+  if(!e){
+   box.innerHTML='<p>'+explanation+'</p><p>No matching records yet. Advance time to collect more observations. Each takes eight ticks after hearing.</p>'
+   return
+  }
+  let code=e.stream.slice(-12)
+  box.innerHTML='<div class="row between" id="earNav"><button id="newer" aria-label="Newer hearing">‹</button><span>Tick '+e.at+' · '+(tab===3?'Verified':(i+1)+' of '+rows.length)+'</span><button id="older" aria-label="Older hearing">›</button></div>'+
+   '<div class="switches"><button id="caller">Caller #'+e.speaker+' ›</button><button id="listener">Listener #'+e.id+' ›</button></div>'+
+   '<canvas id="acoustic" width="720" height="384" aria-label="Call origin, approximate bearing and listener route"></canvas>'+
+   '<div class="row between"><small>'+e.weather+' · '+(e.blocked?'Behind ridge':e.hidden?'Beyond sight':'In sight')+'</small><small id="earTime"></small></div>'+
+   '<input type="range" id="earTimebar" min="0" max="8" value="8" aria-label="Ticks since hearing">'+
+   pair('Caller at emission',list(e.callerSeen))+pair('Listener at receipt',list(e.seen))+pair('Listener now','<b id="earSeen"></b>')+
+   '<button id="earPlay" class="clip">'+icon('play')+notes(code)+'<span>Play '+(e.stream.length>12?'last 12 calls':'sequence')+'<small>'+code+'</small></span></button><small id="soundStatus"></small>'+
+   '<h3>Next eight ticks</h3><small>Personal rate → forecast · first sight</small><div id="guesses"></div>'+
+   '<p>Chose <b>'+acts[e.a]+'</b><br>Without the forecast · '+acts[e.without]+'<br>With this call silenced · '+acts[e.silent]+'</p>'+
+   '<details><summary>Reading this exchange</summary><p>'+explanation+' Each tab keeps up to 32 examples. The listener gets pitch, loudness and a rough bearing. The dashed line marks that bearing. Gold marks emission one tick earlier. Mint traces the listener on today’s terrain. The circle shows maximum sight range at receipt. Ridges can block the view.</p>'+
+   '<p>The listener uses its own past encounters with the last sound or pair. It needs three completed observations. Both comparisons reuse the original draw and change only this decision.</p></details>'+
+   '<button id="exportEar" class="wide">Export exchange</button>'
+  $('#newer').disabled=!i;$('#older').disabled=i===rows.length-1
+  $('#newer').onclick=()=>{i--;render()};$('#older').onclick=()=>{i++;render()}
+  function jump(id,t){stopAudio();if(book.lives[id])lives(id,t);else verify(id,t)}
+  $('#caller').onclick=()=>jump(e.speaker,e.at-1)
+  $('#listener').onclick=()=>jump(e.id,e.at)
+  $('#earPlay').onclick=()=>sing(code,$('#earPlay .phrase'))
+  $('#exportEar').onclick=()=>{
+   let a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([JSON.stringify({seed:world.seed,version:modelVersion(world),cues,
+    pathColumns:['x','y','seenMask'],action:acts[e.a],withoutForecast:acts[e.without],silentAction:acts[e.silent],...e})],{type:'application/json'}))
+   a.download='astra-'+world.seed+'-exchange-'+e.at+'-'+e.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  }
+  function scrub(){
+   let t=+$('#earTimebar').value
+   $('#earTime').textContent=t?'+'+t+' of 8':'At receipt'
+   $('#earSeen').textContent=list(soundMap(e,t))
+   $('#guesses').innerHTML=e.guesses.map(g=>{
+    let first=e.path.slice(0,t).findIndex(p=>p[2]&(1<<g.k))
+    return pair(cues[g.k]+(g.prior?' · '+g.key+' × '+g.prior:''),(g.prior?rate(g.base)+' → '+rate(g.estimate):'Learning')+' · '+(first>=0?'seen +'+(first+1):t===8?'unseen':'…'))
+   }).join('')||'<p>All four cues already visible.</p>'
+  }
+  $('#earTimebar').oninput=scrub;scrub()
+ }
+ all('#earTabs button').forEach((b,k)=>b.onclick=()=>{tab=k;i=0;render()})
+ render()
+}
+
+function hearingButton(w){
+ return w.voices?'<button class="wide" data-hearing>'+icon('wave')+'Sound field · '+w.voices.unseen+' out of sight ›</button>':''
+}
 function signals(){
  let list=Object.entries(world.signals).filter(([k])=>region===-1||Math.floor(k/16)===region).sort((a,b)=>b[1].n-a[1].n)
- let out='<h2>Signal notebook</h2><button class="wide" id="room">'+icon('wave')+'Listening room ›</button><button class="wide" id="regional">Regional atlas ›</button><p>Two pitches make one call. Previous exposure tells us that a sound is familiar. Its meaning remains open.</p><button id="region" class="wide">'+icon('globe')+(regions[region]||'All regions')+' ›</button>'
+ let out='<h2>Signal notebook</h2>'+hearingButton(world)+'<button class="wide" id="room">'+icon('wave')+'Listening room ›</button><button class="wide" id="regional">Regional atlas ›</button><p>Two pitches make one call. Previous exposure tells us that a sound is familiar. Its meaning remains open.</p><button id="region" class="wide">'+icon('globe')+(regions[region]||'All regions')+' ›</button>'
  if(!list.length)return out+'<p>No calls heard yet.</p>'
  for(let [k,s] of list){
   let label=['food nearby','company nearby','low energy','cold','fire nearby'],j=s.ctx.indexOf(Math.max(...s.ctx))
@@ -1883,7 +2141,7 @@ function update(){
  dirty=false
  $('#date').innerHTML=icon('sprout')+names[season()]+' <span class="smallhide">· Year '+(1+Math.floor(world.t/YEAR))+'</span> · Day '+(Math.floor(world.t/DAY)%80+1)
  $('#weather').innerHTML=icon(world.precip?'rain':'sun')+'<span class="smallhide">'+world.weather+'</span> '+Math.round(world.temp)+'°C'
- $('#layer').innerHTML=icon('layers')+['Terrain','Food & fish','Caves & pyrite','Heat'][layer]+icon('down')
+ $('#layer').innerHTML=icon('layers')+['Terrain','Food & fish','Caves & pyrite','Heat','Sound'][layer]+icon('down')
  $('#pin').hidden=!marker
  if(marker)$('#pin').innerHTML=icon('fit')+'#'+marker.id+' · '+acts[marker.a]+' · '+stamp(marker.t)+icon('x')
  $('#open').innerHTML=icon('being')+world.beings.length+icon('book')
@@ -1916,6 +2174,7 @@ $('#info').onclick=e=>{
  if(!b)return
  if(b.hasAttribute('data-lives'))lives(tab==='life'?selected:0)
  if(b.hasAttribute('data-report'))showReport()
+ if(b.hasAttribute('data-hearing'))soundField()
  if(b.id==='room')room()
  if(b.id==='regional')regionalAtlas()
  if(b.hasAttribute('data-study'))openStudy()
@@ -1931,7 +2190,7 @@ $('#info').onclick=e=>{
 all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab))
 $('#fold').onclick=()=>$('aside').classList.remove('show')
 $('#open').onclick=()=>show(tab)
-$('#layer').onclick=()=>{layer=(layer+1)%(world.thermal?4:3);dirty=true}
+$('#layer').onclick=()=>{layer=(layer+1)%(world.voices?5:world.thermal?4:3);dirty=true}
 let wasHidden=document.hidden
 function account(){
  let now=Date.now()
@@ -2014,18 +2273,18 @@ $('#guide').onclick=()=>dialog('Field guide',`
 <h3>Place memory</h3><p>New worlds let beings remember places where they acted or saw a neighbor act. Select a being and show places on the map. Open World → Place memory to compare a recorded route with an alternative final step. The comparison cannot establish intent.</p>
 <h3>Life archive</h3><p>Advance and the life archive pause the clock. Drag the timeline to inspect any tick. Gold traces the path so far on today’s terrain. Pale blue shows the rest of the recorded route. Select a caller to see the previous tick when it made that sound. Replay from seed checks your current world and its stored records independently.</p>
 <h3>Learning journal</h3><p>Open World → Learning journal for a snapshot of choices influenced by older observations. Refresh to see new examples. View place marks a past event on the present map. Tap its label to clear it.</p>
-<h3>Signals</h3><p>Open the listening room to hear observed sequences or the regional atlas to compare calls across years. Playback never affects the world. Two pitch controls produce calls. Beings can hear a visible neighbor and learn responses. An echo means a listener made the same call one tick later. Chance matches are possible.</p>
+<h3>Signals</h3><p>Open the listening room to hear observed sequences or the regional atlas to compare calls across years. Playback never affects the world. Two pitch controls produce calls. In Voices, the strongest clear call reaches the listener one tick later. Cycle Terrain to Sound. Rings mark new emissions. Lines connect the previous tick’s source to each listener at receipt. Dashed gold means the origin was out of sight. Signals → Sound field pauses the world to examine what listeners predicted and saw afterward. Earlier worlds use the nearest visible neighbor. An echo means a listener made the same call one tick later. Chance matches are possible.</p>
 <h3>Life and loss</h3><p>Young inherit mutated traits and start with new minds. No one returns after death. An empty world stays empty. Use world settings to export a copy or start a different seed.</p>`)
 function alertFor(text){notice=text;until=Date.now()+3500;dirty=true}
 function snapshot(){
  account()
  return {version:modelVersion(world),book,journey,report,runId,manual,state:world.save(),at:last,paused,speed,owed}
 }
-const versions={hearth:8,places:7,world:6}
-const worlds={hearth:'Embers · v8',places:'Place memory · v7',world:'Classic · v6'}
-const slot=w=>w.thermal?'hearth':w.places?'places':'world'
+const versions={voices:9,hearth:8,places:7,world:6}
+const worlds={voices:'Voices · v9',hearth:'Embers · v8',places:'Place memory · v7',world:'Classic · v6'}
+const slot=w=>w.voices?'voices':w.thermal?'hearth':w.places?'places':'world'
 const modelVersion=w=>versions[slot(w)]
-const clockKey=w=>w.thermal?'inlet-clock-8':w.places?'inlet-clock-7':'inlet-clock'
+const clockKey=w=>w.voices?'inlet-clock-9':w.thermal?'inlet-clock-8':w.places?'inlet-clock-7':'inlet-clock'
 let switching=false
 let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32Array(2)).join('-')
 // A tab may close before an IndexedDB transaction finishes. Journal the small
@@ -2137,7 +2396,7 @@ $('#options').onclick=()=>{
  $('#file').onchange=async e=>{
   try{
    let s=JSON.parse(await e.target.files[0].text()),w=s.state
-   if(![5,6,7,8].includes(s.version)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
+   if(![5,6,7,8,9].includes(s.version)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
    if(/[<>&]/.test(JSON.stringify(s))||['__proto__','tick','save','rand','land'].some(k=>Object.hasOwn(w,k)))throw Error()
    let test=new World(w.seed,structuredClone(w))
    if(s.version===5){delete s.book;delete s.journey;delete s.report}
@@ -2219,12 +2478,13 @@ function boot(){
 function freeze(){
  account();paused=true;controls();save()
 }
-function verify(id=0,at=null){
- let recovered=null
+function verify(id=0,at=null,exchange=false){
+ let recovered=null,hearing=null
  freeze()
  const t=world.t,state=JSON.stringify(world.save()),records=JSON.stringify(book)
  const trial=replay(world.seed,book.since,modelVersion(world))
  dialog('Replay from seed','<p>Rebuilding seed '+world.seed+' independently. Your world stays paused.</p><progress id="checkProgress"></progress><p id="checkInfo" role="status"></p>')
+ modal.scrollTop=0
  let bar=$('#checkProgress'),info=$('#checkInfo')
  if(id)recovered=trial.book.lives[id]
  bar.max=Math.max(1,t)
@@ -2234,11 +2494,21 @@ function verify(id=0,at=null){
   while(trial.copy.t<t&&performance.now()<end){
    trial.step()
    if(id&&!recovered)recovered=trial.book.lives[id]
+   // Keep the same window while the replay fills in all eight observations.
+   // It remains available even after the replay evicts the listener's life.
+   if(exchange&&trial.copy.t===at){
+    hearing=trial.copy.beings.find(b=>b.id===id)?.pendingCalls?.find(e=>e.at===at)
+   }
   }
   bar.value=trial.copy.t
   info.textContent='Tick '+trial.copy.t+' of '+t+' · Close to cancel'
   if(trial.copy.t<t){requestAnimationFrame(run);return}
   let ok=trial.matches(state,records)
+  if(ok&&exchange){
+   if(hearing?.path.length===8)soundField(null,hearing)
+   else info.textContent='Replay matched, but no completed hearing was found at this tick.'
+   return
+  }
   if(ok&&recovered&&(at===null||at>=recovered.start)){lives(id,at,recovered);return}
   if(ok&&id){info.textContent='This life predates the first retained observation at tick '+book.since+'.';return}
   info.textContent=ok?'Exact match at tick '+t+'. World, minds, random state and retained life records all agree.':
@@ -2272,8 +2542,10 @@ function showReport(){
  dialog('Passage record','<p>'+j.reason+' · Ticks '+j.from+' → '+j.to+'<br>'+stamp(j.from)+' → '+stamp(j.to)+'</p>'+
   '<div class="grid">'+stat('Living',j.initial+' → '+j.living)+stat('Born',j.born)+stat('Died',j.lost)+'</div>'+
   '<p>Peak population '+j.peak+' · Generation '+j.high+' → '+j.gen+'<br>'+(j.to-j.from)+' ticks processed.</p>'+
+  (j.voiceAt&&world.voices?.gaps.some(e=>e.at===j.voiceAt)?'<button class="wide" id="showVoice">Replay the exchange</button>':'')+
   (j.fireId&&world.thermal?.nodes[j.fireId]?'<button class="wide" id="showCatch">Trace the ember</button>':'')+
   '<button class="wide" id="inspect">Browse lives</button><button class="wide" id="verify">Replay from seed</button>')
+ if($('#showVoice'))$('#showVoice').onclick=()=>soundField(j.voiceAt)
  if($('#showCatch'))$('#showCatch').onclick=()=>fireJournal(j.fireId)
  $('#inspect').onclick=()=>lives()
  $('#verify').onclick=()=>verify()
@@ -2286,6 +2558,7 @@ $('#skip').onclick=()=>{
  '<div class="switches" id="units"><button class="on">Days</button><button>Years</button><button>Generations</button></div>'+
  '<div class="row between period"><input id="length" type="range" min="1" max="80" value="1" aria-label="Duration"><output for="length" id="amount"></output></div>'+
  '<p id="target"></p>'+
+ (world.voices?'<label class="fireStop"><input id="watchVoice" type="checkbox">Pause after an unseen call with a forecast for something only the caller saw</label>':'')+
  (world.thermal?'<label class="fireStop"><input id="watchFire" type="checkbox">Pause early if a carried ember ignites fuel</label>':'')+
  '<button id="go" class="wide">Advance</button>'+
  '<p>Every tick runs. The clock pauses on arrival, on extinction or when you stop. Any earlier clock backlog waits for Resume.</p><button class="wide" id="verify">Replay from seed</button>')
@@ -2304,6 +2577,7 @@ $('#skip').onclick=()=>{
  range.oninput=preview;preview()
  $('#go').onclick=()=>{
   journey=passage(world,book,+range.value,unit);manual=journey.until-world.t
+  if($('#watchVoice')?.checked)journey.watchVoice=world.voices.different
   if($('#watchFire')?.checked)journey.watchFire=world.thermal.caught
   travelDialog();save()
  }
@@ -2380,8 +2654,13 @@ function lives(id=0,at=null,reconstructed=null){
    pair(v.action||'Initial observation','('+v.x.toFixed(2)+', '+v.y.toFixed(2)+')')+
    pair('Energy '+v.energy,'Health '+v.health)
   let fragment=r.fragments.find(f=>f.tick===v.tick)
+  let hearing=''
+  if(v.speaker&&world.voices){
+   hearing=v.tick+8<=(r.end??world.t)?'<button class="wide" id="rebuildEar">Replay this exchange from seed ›</button>':
+    '<p>'+(r.end?'This listener died before the eight observations were complete.':'Follow-up in progress · '+(world.t-v.tick)+' of 8 ticks.')+'</p>'
+  }
   $('#interaction').innerHTML='<div class="chain">'+(v.sent==='.'?'Silent':'Called <b>'+v.sent+'</b>')+
-   (v.speaker?' · Heard <b>'+v.heard+'</b> from '+link(v.speaker,v.tick-1):' · No call heard')+'</div>'+
+   (v.speaker?' · Heard <b>'+v.heard+'</b> from '+link(v.speaker,v.tick-1) :' · No call heard')+'</div>'+hearing+
    (fragment?'<p>Recognized <b>'+fragment.known+'</b>, then heard <b>'+fragment.next+'</b> '+(fragment.novel?'for the first time':'in a new pairing')+'. With the familiar fragment removed and the same random draw, the choice would be <b>'+acts[fragment.without]+'</b>.</p>':'')
  }
  range.oninput=render
@@ -2389,6 +2668,7 @@ function lives(id=0,at=null,reconstructed=null){
  $('#next').onclick=()=>{range.stepUp();render()}
  render()
  $('#portrait').onclick=e=>{
+  if(e.target.closest('#rebuildEar')){stopAudio();verify(r.id,data[+range.value].tick,true);return}
   let b=e.target.closest('[data-link]')
   if(b){
    let id=+b.dataset.link,t=b.dataset.at===''?null:+b.dataset.at

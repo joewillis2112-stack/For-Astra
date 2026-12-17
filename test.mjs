@@ -51,9 +51,20 @@ function auditHeat(w){
   }
  }
 }
-if(process.argv[2]==='--fire'){
+if(process.argv[2]==='--voices'){
+ for(const seed of process.argv.length>3?process.argv.slice(3).map(Number):[73421,17,343]){
+  let w=new World(seed),book=census(w)
+  for(let i=0;i<5*YEAR&&w.beings.length;i++)w.tick(book)
+  let {waves,recent,gaps,effects,...stats}=w.voices
+  for(let k of ['total','hidden','asymmetric']){
+   let s=stats[k]
+   if(s.n){s.base/=s.n;s.model/=s.n}
+  }
+  console.log(JSON.stringify({seed,t:w.t,living:w.beings.length,generation:book.high,...stats}))
+ }
+}else if(process.argv[2]==='--fire'){
  for(let seed of (process.argv.length>3?process.argv.slice(3).map(Number):[73421,17,343])){
-  let w=new World(seed),ledger=census(w),pop=[]
+  let w=new World(seed,null,8),ledger=census(w),pop=[]
   for(let i=1;i<=5*YEAR;i++){
    w.tick(ledger)
    assert.equal(w.heatBalance().difference,0)
@@ -94,9 +105,95 @@ if(process.argv[2]==='--fire'){
   console.log(JSON.stringify({seed,partial:w.listening.partial,novel:w.listening.novel,retained:w.listening.retained,archive:w.archive.totals,...totals,longer:w.listening.longer,maxRun:w.listening.longest?.stream.length,peak,pop,births:w.serial-w.founders,seen,changed,later,after,relays,counts,heard:sum(s=>s.probes||0),flips:sum(s=>s.flips?.reduce((a,b)=>a+b,0)||0)}))
  }
 }else{
+ // The quiet visible neighbor remains the only source of demonstrations.
+ {
+  const w=new World(55),b=w.beings[0],neighbor={x:38,y:28,id:2,tone:-1}
+  Object.assign(b,{x:37,y:28})
+  w.view=[neighbor]
+  w.precip=false
+  w.voices.waves=[{id:3,x:45,y:28,tone:0,callKey:0,seen:15}]
+  let ear=w.hear(b)
+  assert.equal(w.sense(b).other,neighbor)
+  assert.equal(ear.source.id,3)
+  assert.equal(ear.direction,0)
+  w.precip=true
+  assert.equal(w.hear(b),null)
+  w.precip=false
+  w.voices.waves.push({id:4,x:37,y:36,tone:5})
+  assert.ok(w.hear(b).masked)
+  w.voices.waves[1].y=32
+  assert.equal(w.hear(b).source.id,4)
+  w.visible=()=>false
+  assert.ok(w.hear(b).blocked)
+  w.voices.waves.pop()
+  assert.equal(w.hear(b),null)
+  w.listen(b,ear.source)
+  let f=w.forecast(b,2)
+  assert.deepEqual(f.guesses.map(g=>g.k),[0,2,3])
+  assert.deepEqual(f.inputs,[0,0,0,0])
+  w.heardEvent(b,ear,2,f,{a:6,withoutPrediction:6,alternative:6})
+  for(w.t=1;w.t<=7;w.t++)w.finishHearing(b,w.t===3?1:0)
+  assert.deepEqual(b.expectations,{})
+  w.finishHearing(b,8)
+  assert.deepEqual(b.expectations['0'],{0:[1,1],2:[1,0],3:[1,1]})
+  assert.equal(w.voices.completed,1)
+  assert.equal(w.voices.total.n,0)
+  // A pair only supersedes a familiar single sound after three completions.
+  b.stream='a0'
+  b.expectations={'*':{0:[12,6]},'0':{0:[5,1]},a0:{0:[2,2]}}
+  assert.ok(w.forecast(b,0).inputs[0]<0)
+  b.expectations.a0[0]=[3,3]
+  assert.ok(w.forecast(b,0).inputs[0]>0)
+  assert.equal(w.forecast(b,1).inputs[0],0)
+  w.spawn(37,28,b)
+  assert.equal(w.beings.at(-1).expectations,undefined)
+  assert.ok(b.net.every(n=>n.w.length===44&&n.out.length===28&&n.elig.length===28))
+ }
+ {
+  const w=new World(73421),book=census(w),proof=replay(w.seed,0)
+  let restored,early,stop=passage(w,book,1,'years'),reason=''
+  stop.watchVoice=0
+  for(let i=1;i<=600;i++){
+   w.tick(book)
+   if(!reason)reason=progress(w,book,stop)
+   if(i===157)restored=new World(w.seed,copy(w))
+   else if(restored)restored.tick()
+   proof.step()
+   if(i===35)early=proof.copy.beings.find(b=>b.id===17).pendingCalls.at(-1)
+  }
+  assert.equal(early.at,35)
+  assert.equal(early.speaker,24)
+  assert.equal(early.path.length,8)
+  assert.ok(proof.matches(JSON.stringify(w.save()),JSON.stringify(book)))
+  assert.ok(JSON.stringify(restored.save())===JSON.stringify(w.save()))
+  const v=w.voices
+  assert.equal(stop.voiceAt,35)
+  let turn=v.effects.find(e=>e.id===46&&e.at===506)
+  assert.deepEqual([turn.speaker,turn.stream,turn.a,turn.without],[52,'90',16,17])
+  assert.ok(reason&&v.changed&&v.masked&&v.unseen&&v.lost&&v.asymmetric.n)
+  assert.equal(v.heard,v.completed+v.lost+w.beings.reduce((s,b)=>s+(b.pendingCalls?.length||0),0))
+  for(let e of [...v.gaps,...v.effects,...v.recent]){
+   let caller=book.lives[e.speaker],listener=book.lives[e.id]
+   let sent=sampleAt(caller,e.at-1-caller.start),heard=sampleAt(listener,e.at-listener.start)
+   assert.equal(sent.sent,e.stream.at(-1))
+   assert.equal(heard.heard,sent.sent)
+   assert.equal(heard.speaker,e.speaker)
+   assert.equal(heard.action,acts[e.a])
+   assert.equal(e.path.length,8)
+   assert.ok(e.guesses.every(g=>!(e.seen&(1<<g.k))))
+   assert.equal(e.found,e.path.reduce((m,p)=>m|p[2],0))
+   for(let [i,[x,y]] of e.path.entries()){
+    let p=sampleAt(listener,e.at+i-listener.start)
+    assert.ok(Math.abs(x-p.x)<.00051&&Math.abs(y-p.y)<.00051)
+   }
+  }
+  assert.ok(v.gaps.every(e=>e.hidden&&e.guesses.some(g=>g.prior&&(e.callerSeen&(1<<g.k)))))
+  assert.ok(v.effects.every(e=>e.a!==e.without))
+  console.log('Passed: acoustic masking, delayed learning, call attribution, movement, hearing stop and exact v9 replay.')
+ }
  // Known fixtures test extinguishing, rekindling, finite transfer and causal ancestry.
  {
-  const lab=new World(17)
+  const lab=new World(17,null,8)
   let i=lab.land.findIndex((p,i)=>p.ore&&lab.cells[i].fuel>8&&p.links.some(j=>lab.cells[j].fuel))
   let j=lab.land[i].links.find(k=>lab.cells[k].fuel)
   let c=lab.cells[i],d=lab.cells[j],b=lab.beings[0],p=lab.land[i]
@@ -122,7 +219,7 @@ if(process.argv[2]==='--fire'){
   b.x=water.x;b.y=water.y;lab.coolHand(b)
   assert.equal(b.ember,0);assert.equal(lab.thermal.failed,1)
   auditHeat(lab)
-  let w=new World(73421),ledger=census(w),resumed
+  let w=new World(73421,null,8),ledger=census(w),resumed
   let watch=passage(w,ledger,1,'years'),stopped=0
   watch.watchFire=0
   for(let t=1;t<=1617;t++){
@@ -140,7 +237,7 @@ if(process.argv[2]==='--fire'){
   }
   assert.ok(stopped>0&&stopped<500)
   assert.deepEqual(copy(w),copy(resumed))
-  let proof=replay(w.seed,0)
+  let proof=replay(w.seed,0,8)
   while(proof.copy.t<w.t)proof.step()
   assert.ok(proof.matches(JSON.stringify(w.save()),JSON.stringify(ledger)))
   assert.ok(w.thermal.failed&&w.thermal.caught&&w.thermal.lightning&&w.thermal.pyrite)
@@ -249,7 +346,7 @@ if(process.argv[2]==='--fire'){
   assert.equal(classic.copy.listening.partial,167)
   assert.equal(classic.copy.motors,15)
   assert.equal(classic.copy.places,undefined)
-  let fresh=new World(21),old=new World(21,null,6)
+  let fresh=new World(21,null,7),old=new World(21,null,6)
   assert.deepEqual(fresh.cells,old.cells)
   assert.equal(fresh.rng,old.rng)
   for(let i=0;i<fresh.beings.length;i++){
@@ -381,7 +478,7 @@ if(process.argv[2]==='--fire'){
  seq=call(2,1)
  assert.equal(seq.longest,2)
  assert.ok(seq.active.includes('101'))
- const raw=Array(26).fill(0)
+ const raw=Array(listener.motors+10).fill(0)
  listener.applySound(b0,seq,raw)
  assert.ok(raw[4]>0)
  assert.deepEqual(seq.bare,seq.swapped)
@@ -469,7 +566,7 @@ if(process.argv[2]==='--fire'){
  assert.deepEqual(lab.beings.at(-1).memory,{})
  // Identical scores in the silent comparison must never produce a flip.
  // The entire comparison must take exactly one random draw.
- const scores=Array(16).fill(0)
+ const scores=Array(lab.motors).fill(0)
  const before=lab.rng
  lab.rand()
  const expected=lab.rng
