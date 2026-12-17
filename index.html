@@ -141,6 +141,21 @@ progress,input[type=range]{width:100%;accent-color:var(--mint);padding:0}
 #portrait .chain button{font-size:12px}
 @media(max-width:420px){.bar button{padding:8px}.bar{max-width:98vw}#instant{font-size:12px}}
 @media(max-width:360px){.bar button{padding:6px;font-size:12px}#skip svg{display:none}}
+.routeFrame{position:relative}
+dialog #magnify:not(#close){position:absolute;right:6px;top:6px;font-size:11px;min-height:30px;padding:6px 9px;background:#08191cce;color:#fff}
+#visitMap{display:block;width:100%;border-radius:12px}
+.visitPager{margin:10px 0;font-size:13px}
+.visitPager button{font-size:21px;padding:2px 15px}
+#visitKey{margin:8px 0}
+#visitKey small:first-child,#visitAt span,button[data-places]{color:var(--mint)}
+#visitKey small:nth-child(2),.visitPager b{color:var(--gold)}
+#visitKey small:last-child{color:#ffa5b5}
+#visitAt{margin-top:4px;font-size:13px}
+#visitStep{min-height:26px}
+#visitDetail .switches button{font-size:11px}
+#visitDetail p{line-height:1.5}
+#visitTabs{margin-top:12px}
+@media(max-width:360px){#visitDetail .switches{flex-wrap:wrap}#visitKey small{font-size:10px}}
 </style>
 <canvas id="map" aria-label="Living world. Drag to pan, pinch or scroll to zoom, select a being to inspect."></canvas>
 <header>
@@ -166,9 +181,10 @@ const W=52,H=38,N=2380,DAY=20,YEAR=80*DAY
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
 
 const names=['Spring','Summer','Autumn','Winter']
-const acts=['Wander','Approach food','Approach another','Seek cover','Gather','Eat','Rest','Share','Bear young','Strike stone','Carry ember','Set down ember','Approach heat','Approach mineral','Wait by heat']
+const acts=['Wander','Approach food','Approach another','Seek cover','Gather','Eat','Rest','Share','Bear young','Strike stone','Carry ember','Set down ember','Approach heat','Approach mineral','Wait by heat','Revisit a place']
+const targets={1:0,2:1,3:2,12:3,13:4}
 const traits=['Learning','Foresight','Curiosity','Imitation','Kin care','Social need','Mind growth','Foraging','Appetite','Fertility','Voice','Heat seeking']
-const inputs=20, outputs=acts.length+10
+const inputs=20, oldMotors=15, outputs=oldMotors+10
 function hash(x,y,z){
  let n=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(z,1442695041)|0
  n=Math.imul(n^n>>>13,1274126177)
@@ -261,18 +277,21 @@ function compareYears(first,last){
  return result
 }
 class World {
- constructor(seed,saved){
+ get motors(){return this.places?acts.length:oldMotors}
+ constructor(seed,saved,classic=false){
   this.land=terrain(seed)
   this.archive=newArchive(saved?.t||0)
   this.listening={partial:0,novel:0,retained:0,mixed:[],since:saved?.t||0,pairs:{},recent:[],longest:null,longer:0}
   this.study={since:saved?.t||0,seen:0,changed:0,later:0,after:0,relays:0,
-   counts:Array(acts.length).fill(0),longest:null,oldest:null,recent:[],examples:{}}
+   counts:Array(saved?.study?.counts?.length??(classic?oldMotors:acts.length)).fill(0),longest:null,oldest:null,recent:[],examples:{}}
   if(saved){
    Object.assign(this,saved)
    for(let b of this.beings)b.memory??={}
    return
   }
   Object.assign(this,{seed,rng:seed,t:0,serial:0,deaths:0,beings:[],logs:[],history:[],signals:{},rainfall:1,weather:'Clear',temp:17})
+  if(!classic)this.places={started:0,social:0,after:0,arrived:0,socialArrivals:0,afterArrivals:0,
+   distant:0,ended:0,steered:0,distinct:0,afterDistinct:0,multiple:0,examples:[],recent:[],afterLoss:[]}
   this.cells=this.land.map(t=>({food:t.water?0:this.rand()<.155*t.fert?1:0,fish:t.water&&this.rand()<.24?2:0,fire:0,fuel:t.water?0:Math.floor(120*t.fert),wet:0}))
   let sites=this.land.flatMap((t,i)=>t.water?[]:[i])
   for(let k=0;k<18&&sites.length;k++){
@@ -283,11 +302,20 @@ class World {
   this.founders=this.serial;this.climate();this.record()
  }
  save(){let {land,...state}=this;return state}
- rand(){this.rng=(Math.imul(this.rng,1664525)+1013904223)>>>0;return this.rng/4294967296}
+ nextRandom(){return (Math.imul(this.rng,1664525)+1013904223)>>>0}
+ rand(){this.rng=this.nextRandom();return this.rng/4294967296}
  note(msg){this.logs.unshift([this.t,msg]);this.logs.length=Math.min(60,this.logs.length)}
  neuron(b){
   let r=()=>this.rand()-.5
-  b.net.push({w:Array.from({length:inputs},r),elig:Array(outputs).fill(0),out:Array.from({length:outputs},()=>r()*.32),v:0})
+  let n={w:Array.from({length:inputs},r),elig:Array(outputs).fill(0),out:Array.from({length:outputs},()=>r()*.32),v:0}
+  if(this.places){
+   // Private memory inputs and an extra motor output. Preserve the seed's
+   // original random stream, initial landscape, genes and founder locations.
+   let coefficient=j=>hash(b.id,b.net.length*31+j,this.seed)-.5
+   n.w.push(...Array.from({length:oldMotors+2},(_,j)=>coefficient(j)))
+   n.elig.splice(oldMotors,0,0);n.out.splice(oldMotors,0,coefficient(19)*.32)
+  }
+  b.net.push(n)
  }
  spawn(x,y,p){
   let g=traits.map((_,i)=>p?clamp(p.g[i]+(this.rand()-.5)*.19):.12+this.rand()*.76)
@@ -427,7 +455,106 @@ class World {
   // Only the motor act and the learner's local cues affect the policy.
   // Source and path are observer metadata, never used to weight a choice.
   b.memory[a]={context,at:this.t,source:o.id,path:o.path||[o.id]}
+  this.rememberPlace(b,o,true)
   this.study.seen++
+ }
+ // A remembered event is anchored to the actor's visible location. It never
+ // stores a patch index, the surroundings at the destination or a remote reward.
+ rememberPlace(b,actor,observed){
+  if(!this.places||!Number.isFinite(actor.x)||!Number.isFinite(actor.y))return
+  let strength=observed?b.g[3]:1
+  if(!strength)return
+  let sites=b.sites??=[]
+  let event={x:actor.x,y:actor.y,act:actor.action,at:this.t,source:actor.id,strength}
+  // Repeated examples of the same act nearby refresh a single association.
+  let i=sites.findIndex(p=>p.act===event.act&&(p.x-event.x)**2+(p.y-event.y)**2<1)
+  if(i<0)sites.push(event)
+  else sites[i]=event
+ }
+ recallPlace(b){
+  let best=null,score=0
+  if(!b.sites?.length)return null
+  let retention=DAY*(3+12*b.g[1])
+  for(let i=b.sites.length-1;i>=0;i--){
+   let p=b.sites[i],age=this.t-p.at
+   if(age>retention*4){b.sites.splice(i,1);continue}
+   let d2=(b.x-p.x)**2+(b.y-p.y)**2
+   if(d2<=1.44)continue
+   let strength=p.strength*Math.exp(-age/retention)
+   let priority=strength/(1+d2/36)
+   if(priority>score){score=priority;best={p,distance:Math.sqrt(d2),strength}}
+  }
+  return best
+ }
+ // Project just this step with the return motor unavailable. For wandering,
+ // peek at the next draw without advancing the world's random stream.
+ alternateStep(b,a,near,speed){
+  let {x,y,vx,vy,id}=b,copy={x,y,vx,vy,id}
+  let k=targets[a]
+  if(a===0)this.move(copy,b.dir+(this.nextRandom()/4294967296-.5)*1.84,speed)
+  else if(k!==undefined)this.move(copy,Math.atan2(near[k][1]-y,near[k][0]-x),speed)
+  return {x:copy.x,y:copy.y,a}
+ }
+ // Everything below measures movement after a decision. A route ends on
+ // arrival, a change of target, a full day without a step, or death.
+ tracePlace(b,place,choice,observer){
+  let s=this.places,trip=b.trip,steer=b.action===15
+  let record=observer?.lives[b.id]
+  const finish=reason=>{
+   let prior=reason==='faded'||reason==='redirected'
+   let e={...trip,end:this.t-Number(prior),reason,x:prior?b.px:b.x,y:prior?b.py:b.y}
+   if(reason==='arrived'){
+    s.arrived++
+    if(e.social)s.socialArrivals++
+    if(e.gone)s.afterArrivals++
+    if(e.gone&&steer&&e.steps>=2&&e.unseen)s.distant++
+   }
+   if(reason!=='arrived')s.ended++
+   e.finalStep=reason==='arrived'&&steer
+   if(e.finalStep){
+    s.steered++
+    let alt=choice.projected
+    e.alt=alt
+    e.distinct=(alt.x-e.tx)**2+(alt.y-e.ty)**2>1.44
+    if(e.distinct){
+     s.distinct++
+     if(e.gone)s.afterDistinct++
+     if(e.steps>=2)s.multiple++
+     if(e.social){
+      s.examples.push(e)
+      s.examples.sort((a,b)=>Number(b.gone)-Number(a.gone)||Number(b.unseen)-Number(a.unseen)||b.steps-a.steps||b.distance-a.distance)
+      if(s.examples.length>12)s.examples.pop()
+     }
+    }
+   }
+   if(record)(record.routes??=[]).push(e)
+   s.recent.unshift(e)
+   if(s.recent.length>64)s.recent.pop()
+   if(e.gone){
+    s.afterLoss.unshift(e)
+    if(s.afterLoss.length>32)s.afterLoss.pop()
+   }
+   trip=b.trip=null
+  }
+  if(trip&&this.t-trip.last>DAY)finish('faded')
+  if(steer){
+   let {p,distance}=place
+   if(trip&&(p.at!==trip.at||p.source!==trip.source))finish('redirected')
+   if(!trip){
+    let social=p.source!==b.id,gone=social&&!this.byId.has(p.source)
+    let unseen=distance>(this.precip?4:6)||!this.visible(b.px,b.py,p.x,p.y)
+    trip=b.trip={id:b.id,gen:b.gen,source:p.source,act:p.act,at:p.at,tx:p.x,ty:p.y,
+     start:this.t,fromX:b.px,fromY:b.py,steps:0,trace:'',social,gone,unseen,distance,without:choice.withoutPlace}
+    s.started++
+    if(social)s.social++
+    if(gone)s.after++
+   }
+   trip.steps++;trip.last=this.t
+  }
+  if(!trip)return
+  trip.trace+=enc(Math.round(b.x*1000),3)+enc(Math.round(b.y*1000),3)+digits[b.action]
+  if((b.x-trip.tx)**2+(b.y-trip.ty)**2<=1.44)finish('arrived')
+  else if(b.hp<=0||b.age>=b.life)finish('died')
  }
  // Hearing is local. Gaps and changes of speaker break the stream.
  listen(b,o){
@@ -476,11 +603,11 @@ class World {
    for(let j in weights)scores[j]+=weights[j]
   }
   if(seq.fragment){
-   seq.noFragment=scores.slice(0,15)
+   seq.noFragment=scores.slice(0,this.motors)
    let old=b.sounds[seq.fragment].w
    for(let j in old)scores[j]+=old[j]*(.15+.45*b.g[1])
   }
-  seq.bare=scores.slice(0,15)
+  seq.bare=scores.slice(0,this.motors)
   seq.swapped=seq.bare.slice()
   for(let j in seq.forward)scores[j]+=seq.forward[j]
   for(let j in seq.backward)seq.swapped[j]+=seq.backward[j]
@@ -532,10 +659,10 @@ class World {
  }
  choose(b,scores,context,muted,seq){
   let draw=this.rand(),temp=.56+b.g[2]*.44
-  let trial=s=>this.pick(s,0,15,temp,draw)
-  let base=scores.slice(0,15)
+  let trial=s=>this.pick(s,0,this.motors,temp,draw)
+  let base=scores.slice(0,this.motors)
   let boost=[]
-  for(let j=0;j<15;j++){
+  for(let j=0;j<this.motors;j++){
    let m=b.memory[j]
    if(!m)continue
    let age=this.t-m.at
@@ -549,8 +676,13 @@ class World {
    if(muted)muted[j]+=boost[j]
    if(seq){seq.bare[j]+=boost[j];seq.swapped[j]+=boost[j];if(seq.noFragment)seq.noFragment[j]+=boost[j]}
   }
-  let adjusted=scores.slice(0,15),a=trial(scores)
+  let adjusted=scores.slice(0,this.motors),a=trial(scores)
   let alternative=muted?trial(muted):a
+  let withoutPlace=null
+  if(a===15){
+   let other=adjusted.slice();other[15]=-Infinity
+   withoutPlace=trial(other)
+  }
   let recall=null
   // Require both removing all observed examples and removing this one
   // to change the selected action. Never count an incidental match.
@@ -559,7 +691,7 @@ class World {
    let without=trial(adjusted)
    if(without!==a&&trial(base)!==a)recall={...b.memory[a],without}
   }
-  return {a,recall,alternative,noFragment:seq?.noFragment?trial(seq.noFragment):a,bare:seq?trial(seq.bare):a,swapped:seq?trial(seq.swapped):a}
+  return {a,recall,alternative,withoutPlace,noFragment:seq?.noFragment?trial(seq.noFragment):a,bare:seq?trial(seq.bare):a,swapped:seq?trial(seq.swapped):a}
  }
  document(b,recall){
   b.path=null
@@ -595,20 +727,25 @@ class World {
    b.tone<0?0:(b.tone>>2)/1.5-1,b.tone<0?0:(b.tone%4)/1.5-1]
   let context=Number(this.precip)+2*Number(d[0]<5)+4*Number(d[3]<5)+8*Number(l.water)+16*Number(l.cave)+32*Number(b.cold>.5)
   this.observe(b,o,context)
-  let scores=Array(outputs).fill(0)
+  let place=this.recallPlace(b),M=this.motors
+  if(place){
+   input.push(place.strength,1/(1+place.distance))
+   for(let j=0;j<oldMotors;j++)input.push(Number(place.p.act===j))
+  }
+  let scores=Array(M+10).fill(0)
   // Recompute just this decision with the auditory channels silent.
-  let muted=tone<0?null:Array(15).fill(0)
+  let muted=tone<0?null:Array(M).fill(0)
   for(let n of b.net){
    let v=.27*n.v
-   for(let j=0;j<inputs;j++)v+=n.w[j]*input[j]
+   for(let j=0;j<input.length;j++)v+=n.w[j]*input[j]
    if(muted){
     let silent=.27*n.v
-    for(let j=0;j<inputs;j++)if(j<15||j>17)silent+=n.w[j]*input[j]
+    for(let j=0;j<input.length;j++)if(j<15||j>17)silent+=n.w[j]*input[j]
     silent=Math.tanh(silent)
-    for(let j=0;j<15;j++)muted[j]+=n.out[j]*silent
+    for(let j=0;j<this.motors;j++)muted[j]+=n.out[j]*silent
    }
    n.v=Math.tanh(v)
-   for(let j=0;j<outputs;j++)scores[j]+=n.out[j]*n.v
+   for(let j=0;j<scores.length;j++)scores[j]+=n.out[j]*n.v
   }
   let food=b.food,heat=d[3]<3||b.ember,canBirth=b.age>260&&b.e>68&&b.hp>65&&b.age-b.lastBirth>185
   // Inherited motor biases and physical affordances. All permitted choices compete.
@@ -619,9 +756,12 @@ class World {
    canBirth?g[9]*2+.65:null,l.ore&&!c.fire?.8+b.cold*3:null,d[3]<.42&&!b.ember?1:null,
    b.ember&&site>=0&&!l.water&&!c.fire?.8:null,d[3]<99&&!heat?b.cold*4*g[11]:null,
    d[4]<99&&!l.ore?b.cold*2*g[11]:null,heat?b.cold*3+(food?1:0):null]
-  for(let j=0;j<acts.length;j++)scores[j]=bias[j]===null?-Infinity:scores[j]+bias[j]
-  if(muted)for(let j=0;j<15;j++)muted[j]=bias[j]===null?-Infinity:muted[j]+bias[j]
-  if(tone>=0){scores[15+(tone>>2)]+=g[3];scores[19+tone%4]+=g[3]}
+  // No bonus for returning. The neural policy competes for this action
+  // with the other available movements and can learn to ignore it.
+  if(this.places)bias.push(place?0:null)
+  for(let j=0;j<M;j++)scores[j]=bias[j]===null?-Infinity:scores[j]+bias[j]
+  if(muted)for(let j=0;j<this.motors;j++)muted[j]=bias[j]===null?-Infinity:muted[j]+bias[j]
+  if(tone>=0){scores[M+(tone>>2)]+=g[3];scores[M+4+tone%4]+=g[3]}
   let seq=this.listen(b,o)
   if(seq)this.applySound(b,seq,scores)
   let choice=this.choose(b,scores,context,muted,seq)
@@ -632,12 +772,12 @@ class World {
   })
   b.action=a
   // Silence and vocalization compete too. Consecutive calls have no fixed length.
-  scores[24]+=g[10]*1.6+(o?0:-1.5)+(b.tone<0?0:.7)-2
-  let vocal=this.pick(scores,23,25,.85)
+  scores[M+9]+=g[10]*1.6+(o?0:-1.5)+(b.tone<0?0:.7)-2
+  let vocal=this.pick(scores,M+8,M+10,.85)
   let previous=b.tone
   b.tone=-1;b.callKey=-1
-  if(vocal===24){
-   b.tone=4*(this.pick(scores,15,19,.72)-15)+this.pick(scores,19,23,.72)-19
+  if(vocal===M+9){
+   b.tone=4*(this.pick(scores,M,M+4,.72)-M)+this.pick(scores,M+4,M+8,.72)-(M+4)
    this.signal(b,d)
    this.emission(b,previous,b.callKey>>4)
   }
@@ -646,17 +786,19 @@ class World {
    if(heard){
     heard.heard++;if(b.tone===tone)heard.echo++
     heard.probes=(heard.probes||0)+1
-    heard.flips??=Array(15).fill(0)
+    heard.flips??=Array(M).fill(0)
     if(a!==alternative)heard.flips[a]++
    }
   }
   let oldE=b.e,oldHP=b.hp,oldCold=b.cold,oldAlone=b.alone,credit=0
   b.px=b.x;b.py=b.y
-  let target=({1:0,2:1,3:2,12:3,13:4})[a]
-  if(a===0||target!==undefined){
-   if(a===0)b.dir+=(this.rand()-.5)*1.84
-   else {let [u,v]=near[target];b.dir=Math.atan2(v-b.y,u-b.x)}
+  let target=targets[a]
+  if(a===0||a===15||target!==undefined){
    let speed=(l.water?.18:.46)*(1-.5*l.h)*(b.hp/200+.5)
+   if(a===15)choice.projected=this.alternateStep(b,choice.withoutPlace,near,speed)
+   if(a===0)b.dir+=(this.rand()-.5)*1.84
+   else if(a===15)b.dir=Math.atan2(place.p.y-b.y,place.p.x-b.x)
+   else {let [u,v]=near[target];b.dir=Math.atan2(v-b.y,u-b.x)}
    this.move(b,b.dir,speed)
    b.e-=.14
   }else if(a===4){
@@ -687,15 +829,19 @@ class World {
   // Objects change hands, food disappears, a spark lights, or an ember moves.
   // These outcomes are visible. A neighbor never gets the learner's reward.
   b.shown=a===4||a===5||(a===7&&!b.food)||(a===9&&c.fire===28)||a===10||a===11
+  if(this.places){
+   if(b.shown)this.rememberPlace(b,b,false)
+   this.tracePlace(b,place,choice,observer)
+  }
   this.document(b,recall)
   b.gain=b.e-oldE
   // Policy gradient, eligibility decay inherited. No external score for a specific behavior.
   let reward=clamp((b.gain+(a===8?48:0))/9+(b.hp-oldHP)/8+oldCold-b.cold+(oldAlone-b.alone)*g[5]+credit,-2,2)
   let advantage=reward-b.base;b.base+=.035*advantage
   this.learnSound(b,seq,advantage)
-  for(let j=0;j<outputs;j++){
-   let firing=j<15?j===a:j<19?j-15===(b.tone>>2):j<23?j-19===b.tone%4:j===vocal
-   let delta=j>=15&&j<23&&b.tone<0?0:Number(firing)-scores[j]
+  for(let j=0;j<scores.length;j++){
+   let firing=j<M?j===a:j<M+4?j-M===(b.tone>>2):j<M+8?j-M-4===b.tone%4:j===vocal
+   let delta=j>=M&&j<M+8&&b.tone<0?0:Number(firing)-scores[j]
    for(let n of b.net){
     n.elig[j]=n.elig[j]*(.36+.6*g[1])+delta*n.v
     n.out[j]=clamp(n.out[j]*.9998+(.006+.032*g[0])*advantage*n.elig[j],-1.5,1.5)
@@ -775,6 +921,14 @@ function dec(s){
  for(let c of s)n=n*64+digits.indexOf(c)
  return n
 }
+function routeSamples(e){
+ let steps=[{tick:e.start-1,x:e.fromX,y:e.fromY,action:null}]
+ for(let i=0;i<e.trace.length;i+=7){
+  let d=e.trace.slice(i,i+7)
+  steps.push({tick:e.start+i/7,x:dec(d.slice(0,3))/1000,y:dec(d.slice(3,6))/1000,action:acts[dec(d[6])]})
+ }
+ return steps
+}
 function sampleAt(r,i){
  let s=r.data.slice(i*stride,(i+1)*stride)
  if(s.length!==stride)throw Error('Missing observation')
@@ -829,8 +983,8 @@ function progress(w,book,p){
 }
 // A second world starts from the seed. Its observer starts at the same tick
 // as the original archive, including on upgrades from unrecorded saves.
-function replay(seed,since){
- let copy=new World(seed),book=census(copy,since)
+function replay(seed,since,classic=false){
+ let copy=new World(seed,null,classic),book=census(copy,since)
  return {copy,book,step(){
   if(copy.t>=since)copy.tick(book)
   else {copy.tick();if(copy.t===since)observeLives(copy,book,true)}
@@ -932,7 +1086,7 @@ function camera(){
  scale=Math.max(w/W,h/H)*zoom
  ox=w/2-cx*scale;oy=top+h/2-cy*scale
 }
-let marker=null,trackId=0,trail=[]
+let marker=null,trackId=0,trail=[],drawSites=false
 $('#pin').onclick=()=>{marker=null;dirty=true}
 let blend=1
 function point(b){
@@ -969,6 +1123,22 @@ function draw(now){
   if(c.fire){
    dot(x-3,y-4,7,7,'#e45423');dot(x-1,y-6+Math.sin(now*.02+i)*2,3,7,'#ffdf6e')
   }
+ }
+ if(focus&&drawSites&&world.places){
+  ctx.save();ctx.lineWidth=1.8
+  for(let p of focus.sites||[]){
+   let x=ox+p.x*scale,y=oy+p.y*scale
+   ctx.strokeStyle=p.source===focus.id?'#ffdc8f':'#9fffea'
+   ctx.globalAlpha=.32+.68*Math.exp(-(world.t-p.at)/(DAY*(3+12*focus.g[1])))
+   ctx.fillStyle='#09222b9c';ctx.beginPath();ctx.arc(x,y,5.5,0,Math.PI*2);ctx.fill();ctx.stroke()
+  }
+  if(focus.trip){
+   let x=ox+focus.trip.tx*scale,y=oy+focus.trip.ty*scale
+   ctx.globalAlpha=1;ctx.strokeStyle='#fff5d2';ctx.setLineDash([5,4])
+   ctx.beginPath();ctx.moveTo(...screen(focus));ctx.lineTo(x,y);ctx.stroke()
+   ctx.beginPath();ctx.arc(x,y,1.2*scale,0,Math.PI*2);ctx.stroke()
+  }
+  ctx.restore()
  }
  if(focus&&trail.length>1){
   ctx.save();ctx.lineCap='round';ctx.lineJoin='round'
@@ -1071,6 +1241,115 @@ function hearing(s){
  let changed=s.flips.reduce((x,y)=>x+y,0),most=s.flips.indexOf(Math.max(...s.flips))
  return changed+' of '+s.probes+' choices differed with silence'+(changed?' · most often chose '+acts[most]+' with the call':'')
 }
+// The route is a record of actual positions. Only the pink point is a projection.
+function drawVisit(e,points,cursor,zoomed){
+ let canvas=$('#visitMap'),ctx=canvas.getContext('2d')
+ let left=Math.min(...points.map(p=>p.x),e.tx-1.2),right=Math.max(...points.map(p=>p.x),e.tx+1.2)
+ let top=Math.min(...points.map(p=>p.y),e.ty-1.2),bottom=Math.max(...points.map(p=>p.y),e.ty+1.2)
+ let z=Math.min(650/(right-left),330/(bottom-top),118)
+ if(zoomed){
+  let p=points[cursor],q=points[Math.max(0,cursor-1)],a=cursor===points.length-1&&e.alt||p
+  left=Math.min(p.x,q.x,a.x);right=Math.max(p.x,q.x,a.x)
+  top=Math.min(p.y,q.y,a.y);bottom=Math.max(p.y,q.y,a.y)
+  z=Math.min(590/Math.max(right-left,.1),300/Math.max(bottom-top,.1),770)
+ }
+ let x=v=>380+(v-(left+right)/2)*z,y=v=>210+(v-(top+bottom)/2)*z
+ function spot(p,r,color,ring){
+  ctx.beginPath();ctx.arc(x(p.x),y(p.y),r,0,Math.PI*2)
+  ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=ring;ctx.lineWidth=4;ctx.stroke()
+ }
+ ctx.fillStyle='#132f3a';ctx.fillRect(0,0,760,420)
+ ctx.drawImage(paper,x(0),y(0),W*z,H*z)
+ ctx.fillStyle='#092027a1';ctx.fillRect(0,0,760,420)
+ let site={x:e.tx,y:e.ty}
+ ctx.setLineDash([8,7]);spot(site,z*1.2,'#88e6c226','#8bdfbc');ctx.setLineDash([])
+ spot(site,7,'#8bdfbc','#0d3b38')
+ ctx.lineCap='round';ctx.lineJoin='round'
+ for(let i=1;i<points.length;i++){
+  let p=points[i],q=points[i-1]
+  ctx.beginPath();ctx.moveTo(x(q.x),y(q.y));ctx.lineTo(x(p.x),y(p.y))
+  ctx.lineWidth=10;ctx.strokeStyle='#11212ba6';ctx.stroke()
+  ctx.lineWidth=5;ctx.strokeStyle=i>cursor?'#a6baba66':p.action===acts[15]?'#ffd38b':'#c5d8df';ctx.stroke()
+ }
+ spot(points[0],8,'#12242d','#dde6ef')
+ if(cursor===points.length-1&&e.alt){
+  let from=points[cursor-1]
+  ctx.beginPath();ctx.moveTo(x(from.x),y(from.y));ctx.lineTo(x(e.alt.x),y(e.alt.y))
+  ctx.strokeStyle='#ffa5b5';ctx.setLineDash([6,6]);ctx.lineWidth=3;ctx.stroke();ctx.setLineDash([])
+  spot(e.alt,12,'#2d202daa','#ffa5b5')
+ }
+ spot(points[cursor],10,'#ffce86','#261b18')
+}
+function placeGallery(person=null,chosen=null){
+ freeze();stopAudio()
+ let s=world.places,individual=person?.routes||[]
+ let groups=person?[['All',individual.slice().reverse()],['Observed',individual.filter(e=>e.social).reverse()],['After loss',individual.filter(e=>e.gone).reverse()]]:
+  [['Examples',s.examples],['After loss',s.afterLoss],['Recent',s.recent]]
+ let tab=Math.max(0,groups.findIndex(g=>g[1].length)),index=chosen?Math.max(0,groups[tab][1].indexOf(chosen)):0
+ dialog(person?'Routes of #'+person.id:'Place memory',
+  (person?'<p>'+individual.length+' completed routes · '+individual.filter(e=>e.distinct).length+' crossed the boundary only with the return step.</p>':
+  '<div class="grid">'+stat('Started',s.started)+stat('Entered',s.arrived)+stat('After loss',s.afterArrivals)+'</div>'+
+  '<p>'+s.steered+' entries ended with a return step. In '+s.distinct+', the alternative step stayed outside. '+s.afterDistinct+' of those followed the death of the being observed.</p>')+
+  '<div id="visitTabs" class="switches">'+groups.map(([label])=>'<button>'+label+'</button>').join('')+'</div>'+
+  '<section id="visitDetail"></section>'+
+  '<details class="period"><summary>How to read the map</summary>'+
+  '<p>The dotted circle covers 1.2 units around a remembered act. Gold segments show steps toward it. Pale segments show other movements. The hollow white point is the start. Pink shows where the alternative final step would have landed with the same choice draw. The background shows present terrain.</p>'+
+  '<p>Use Zoom in for a single step. The Act button opens the source’s action. A witness sees it one tick later. Only the return option is removed for this comparison. Memory inputs and earlier experience remain. Entering the circle tells us nothing about intent or whether anything useful remained.</p>'+
+  '<p>After loss means the observed being died before the first step. Routes also end when a new target takes over, a day passes without another return step, or the traveler dies. Examples prioritize observed places, loss, blocked sight and repeated steps.</p></details>'+
+  (person?'<button class="wide" id="backLife">Back to #'+person.id+'</button>':''))
+ modal.scrollTop=0
+ if(person)$('#backLife').onclick=()=>lives(person.id,null,book.lives[person.id]?null:person)
+ function render(){
+  all('#visitTabs button').forEach((b,i)=>{
+   b.disabled=!groups[i][1].length;b.classList.toggle('on',tab===i)
+   b.onclick=()=>{tab=i;index=0;render()}
+  })
+  let list=groups[tab][1],e=list[index],box=$('#visitDetail')
+  if(!e){box.innerHTML='<p>No completed routes yet. Resume time to keep observing.</p>';return}
+  let points=routeSamples(e),last=points.length-1,zoomed=false
+  let sourceTick=e.at-Number(e.social)
+  let death=book.lives[e.source]?.end
+  let remark=e.finalStep?'With the return option removed, the same draw selected <em>'+acts[e.alt.a]+'</em>. '+(e.distinct?'That step would have stayed outside.':'Both steps entered the circle.'):
+    e.reason==='arrived'?'Entered during a different action.':({died:'The traveler died.',redirected:'A different memory became the target.',faded:'A day passed without a return step.'})[e.reason]
+  box.innerHTML='<div class="row between visitPager"><button id="prevVisit" aria-label="Previous route">‹</button><b>#'+e.id+' · '+(index+1)+' / '+list.length+'</b><button id="nextVisit" aria-label="Next route">›</button></div>'+
+   '<div class="routeFrame"><canvas id="visitMap" width="760" height="420" aria-label="Recorded route to a remembered place"></canvas><button id="magnify" aria-pressed="false">Zoom in</button></div>'+
+   '<div class="row between" id="visitKey"><small>◌ Site</small><small>● Recorded</small><small>'+(e.alt?'○ Alternative':'')+'</small></div>'+
+   '<input type="range" min="0" max="'+last+'" value="'+last+'" id="visitStep" aria-label="Route tick"><div id="visitAt"></div>'+
+   '<p>'+(e.social?'#'+e.id+' observed #'+e.source+' at tick '+e.at:'#'+e.id+' acted here at tick '+sourceTick)+' · '+acts[e.act]+'. '+
+   (e.gone?'#'+e.source+' died '+(death?'at tick '+death:'before the route began')+'. ':'')+
+   'At tick '+e.start+', the site was '+e.distance.toFixed(2)+' units away'+(e.unseen?' and out of sight':'')+'.</p>'+
+   '<p><b>'+e.steps+' return '+(e.steps===1?'step':'steps')+' · '+e.reason+'</b><br>'+remark+'</p>'+
+   '<div class="switches"><button id="fromVisit">Act · #'+e.source+'</button><button id="toVisit">Route · #'+e.id+'</button><button id="exportVisit">Export JSON</button></div>'
+  let range=$('#visitStep')
+  range.oninput=()=>{
+   let i=+range.value,p=points[i];drawVisit(e,points,i,zoomed)
+   $('#visitAt').innerHTML=pair('Tick '+p.tick,p.action||'Starting position')
+  }
+  $('#magnify').onclick=()=>{
+   zoomed=!zoomed
+   $('#magnify').textContent=zoomed?'Full route':'Zoom in'
+   $('#magnify').setAttribute('aria-pressed',zoomed)
+   range.oninput()
+  }
+  range.oninput()
+  $('#prevVisit').disabled=!index;$('#nextVisit').disabled=index===list.length-1
+  $('#prevVisit').onclick=()=>{index--;render()}
+  $('#nextVisit').onclick=()=>{index++;render()}
+  function jump(id,t){
+   if(book.lives[id])lives(id,t)
+   else verify(id,t)
+  }
+  $('#fromVisit').onclick=()=>jump(e.source,sourceTick)
+  $('#toVisit').onclick=()=>jump(e.id,+range.value+e.start-1)
+  $('#exportVisit').onclick=()=>{
+   let {trace,...meta}=e,link=document.createElement('a')
+   link.href=URL.createObjectURL(new Blob([JSON.stringify({seed:world.seed,sourceTick,observedAction:acts[e.act],
+    ...meta,samples:points,firstAlternative:acts[e.without],lastAlternative:e.alt&&acts[e.alt.a]})],{type:'application/json'}))
+   link.download='astra-'+world.seed+'-route-'+e.id+'-'+e.start+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+  }
+ }
+ render()
+}
 function openStudy(){
  let s=world.study
  let ranked=s.counts.map((n,a)=>({n,a})).filter(x=>x.n).sort((a,b)=>b.n-a.n)
@@ -1121,6 +1400,7 @@ function summary(){
  pair('<small>'+stamp(w.history[0][0])+'</small>','<small>Now</small>')+
  '<div class="grid">'+stat('Births',w.serial-w.founders)+stat('Deaths',w.deaths)+stat('Lineages',new Set(w.beings.map(b=>b.root)).size)+'</div>'+
  '<button class="wide" data-lives>'+icon('being')+'Life archive <span>Gen '+book.high+' ›</span></button>'+
+ (w.places?'<button class="wide" data-places>'+icon('fit')+'Place memory · '+w.places.arrived+' visits ›</button>':'<p>Classic world · Open World &amp; saves for the separate place memory world.</p>')+
  (report?'<button class="wide" data-report>Last passage · '+(report.to-report.from)+' ticks ›</button>':'')+
  '<button class="wide" id="study" data-study>'+icon('book')+'Learning journal <span>'+w.study.later+' ›</span></button>'+
  '<hr>'+pair('<h2>Field notes</h2>','<small>'+icon('book')+'</small>')
@@ -1138,6 +1418,11 @@ function life(){
  '<button class="wide" id="track">'+icon('fit')+(following?'Stop following':'Follow on map')+'</button>'+
  '<button class="wide" data-lives>Explore this life ›</button><hr>'+
  meter('Energy',b.e/110)+meter('Health',b.hp/100)+meter('Cold',b.cold)+meter('Wetness',b.wet)+meter('Loneliness',b.alone)+
+ (world.places?'<hr><h2>Remembered places</h2><p>'+(b.sites||[]).filter(p=>p.source===b.id).length+' personal · '+(b.sites||[]).filter(p=>p.source!==b.id).length+' observed'+
+  (b.trip?'<br>Last target · '+acts[b.trip.act]+' by #'+b.trip.source:'')+'</p>'+
+  '<button class="wide" data-show-sites>'+(drawSites?'Hide':'Show')+' places on map</button>'+
+  (drawSites?'<p>Gold marks personal experience. Mint marks witnessed acts. The dashed line shows the active route.</p>':'')+
+  '<button class="wide" data-personal>Browse routes · '+(book.lives[b.id].routes?.length||0)+'</button>':'')+
  memoryCard(b)+
  '<hr>'+pair('<h2>Mind & genes</h2>','<small>'+b.net.length+' neurons</small>')+
  '<p>Inherited tendencies at birth</p>'+traits.map((k,i)=>meter(k,b.g[i])).join('')
@@ -1363,6 +1648,9 @@ $('#info').onclick=e=>{
  if(b.id==='room')room()
  if(b.id==='regional')regionalAtlas()
  if(b.hasAttribute('data-study'))openStudy()
+ if(b.hasAttribute('data-places'))placeGallery()
+ if(b.hasAttribute('data-personal'))placeGallery(book.lives[selected])
+ if(b.hasAttribute('data-show-sites'))drawSites=!drawSites
  if(b.dataset.id)follow(+b.dataset.id)
  if(b.id==='track'){following=!following;if(following)zoom=Math.max(zoom,1.8)}
  if(b.id==='region'){region=region===3?-1:region+1;$('#info').scrollTop=0}
@@ -1442,6 +1730,7 @@ $('#guide').onclick=()=>dialog('Field guide',`
 <p>Drag to explore, pinch or scroll to zoom. Tap a being to follow it. A gold line traces up to two days of movement since selection. Scarf colors run in families.</p>
 <h3>Reading the land</h3><p>Orange fruit grows on land. Switch Terrain to Food & fish for yellow fruit and blue fish, or to Caves & pyrite for white shelters and gold minerals.</p>
 <h3>Time</h3><p>One day takes five seconds at 1×. Each season lasts 20 days. Speed controls run the same ticks. Pause before closing to leave time still. Otherwise this browser replays time away at 1× when you return. Long absences can take a while.</p>
+<h3>Place memory</h3><p>New worlds let beings remember places where they acted or saw a neighbor act. Select a being and show places on the map. Open World → Place memory to compare a recorded route with an alternative final step. The comparison cannot establish intent.</p>
 <h3>Life archive</h3><p>Advance and the life archive pause the clock. Drag the timeline to inspect any tick. Gold traces the path so far on today’s terrain. Pale blue shows the rest of the recorded route. Select a caller to see the previous tick when it made that sound. Replay from seed checks your current world and its stored records independently.</p>
 <h3>Learning journal</h3><p>Open World → Learning journal for a snapshot of choices influenced by older observations. Refresh to see new examples. View place marks a past event on the present map. Tap its label to clear it.</p>
 <h3>Signals</h3><p>Open the listening room to hear observed sequences or the regional atlas to compare calls across years. Playback never affects the world. Two pitch controls produce calls. Beings can hear a visible neighbor and learn responses. An echo means a listener made the same call one tick later. Chance matches are possible.</p>
@@ -1449,19 +1738,22 @@ $('#guide').onclick=()=>dialog('Field guide',`
 function alertFor(text){notice=text;until=Date.now()+3500;dirty=true}
 function snapshot(){
  account()
- return {version:6,book,journey,report,runId,manual,state:world.save(),at:last,paused,speed,owed}
+ return {version:world.places?7:6,book,journey,report,runId,manual,state:world.save(),at:last,paused,speed,owed}
 }
+const slot=w=>w.places?'places':'world'
+const clockKey=w=>w.places?'inlet-clock-7':'inlet-clock'
+let switching=false
 let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32Array(2)).join('-')
 // A tab may close before an IndexedDB transaction finishes. Journal the small
 // replay target synchronously so the last durable checkpoint can catch up.
 function journal(){
  if(!world||!db)return
  account()
- try{localStorage.setItem('inlet-clock',JSON.stringify({runId,journey,report,target:world.t+owed+manual,tick:world.t,owed,manual,at:last,speed,paused}))}catch{}
+ try{localStorage.setItem(clockKey(world),JSON.stringify({runId,journey,report,target:world.t+owed+manual,tick:world.t,owed,manual,at:last,speed,paused}))}catch{}
 }
 function recover(s){
  try{
-  let j=JSON.parse(localStorage.getItem('inlet-clock'))
+  let j=JSON.parse(localStorage.getItem(clockKey(s.state)))
   if(j&&s.runId===j.runId&&j.at>=s.at&&j.target>=s.state.t){
    s.at=j.at;s.speed=j.speed;s.paused=j.paused;s.journey=j.journey;s.report=j.report
    // Only replay ticks already rendered or explicitly requested while paused.
@@ -1479,7 +1771,7 @@ function recover(s){
  load(s)
 }
 function save(){
- if(!db||!world)return
+ if(!db||!world||switching)return
  journal()
  if(saving){pending=true;return}
  try{
@@ -1487,7 +1779,8 @@ function save(){
   let tx=db.transaction('atlas','readwrite')
   tx.oncomplete=()=>{saving=false;$('#saved').innerHTML=icon('check')+'Saved locally';if(pending){pending=false;save()}}
   tx.onabort=()=>{saving=false;failed()}
-  tx.objectStore('atlas').put(snapshot(),'world')
+  let store=tx.objectStore('atlas')
+  store.put(snapshot(),slot(world));store.put(slot(world),'active')
  }catch{saving=false;failed()}
 }
 function failed(){db=null;$('#saved').textContent='Save unavailable';alertFor('Local save unavailable · export a copy')}
@@ -1499,12 +1792,50 @@ function load(s){
  runId=s.runId||crypto.getRandomValues(new Uint32Array(2)).join('-')
  controls()
 }
+// Keep the old storage key compatible with v6. A change of worlds first
+// commits the outgoing checkpoint, then restores the other world's clock.
+function switchWorld(replacement=null){
+ if(switching)return
+ if(!db){
+  if(replacement){load(replacement);resetUI();if(journey)travelDialog()}
+  return
+ }
+ let target=slot(world)==='world'?'places':'world'
+ journal()
+ switching=true
+ try{
+  let tx=db.transaction('atlas','readwrite'),store=tx.objectStore('atlas')
+  store.put(snapshot(),slot(world))
+  let next=store.get(target)
+  next.onsuccess=()=>{
+   let s=replacement||next.result
+   if(!s){
+    let fresh=new World(world.seed,null,target==='world')
+    s={state:fresh.save(),book:census(fresh),version:fresh.places?7:6,at:Date.now(),paused:true,manual:0,owed:0,speed:1}
+   }
+   if(!next.result||replacement)store.put(s,target)
+   store.put(target,'active')
+   tx.oncomplete=()=>{
+    switching=false
+    if(next.result&&!replacement)recover(s)
+    else load(s)
+    resetUI();if(journey)travelDialog()
+   }
+  }
+  tx.onabort=()=>{switching=false;failed()}
+ }catch{switching=false;failed()}
+}
 $('#options').onclick=()=>{
- dialog('World & saves','<p>Seed '+world.seed+' · Tick '+world.t+'<br>'+(db?'Autosaving in this browser':'Storage unavailable · export to keep this world')+'</p>'+ `
+ dialog('World & saves','<p>'+(world.places?'Place memory · v7':'Classic rules · v6')+'<br>Seed '+world.seed+' · Tick '+world.t+'<br>'+(db?'Autosaving in this browser':'Storage unavailable · export to keep this world')+'</p>'+ `
  <div class="row"><button id="export">Export save</button><button id="import">Import save</button></div>
  <input type="file" hidden id="file" accept=".json">
- <hr><h3>New world</h3><p>Starting or importing replaces this local world. Export first to keep a copy.</p>
+ <section id="otherWorld"></section>
+ <hr><h3>New world</h3><p>Start fresh replaces only this slot, keeping its rules. An import replaces the slot for that save’s rules. Export first to keep a copy.</p>
  <div class="row"><input type="number" min="0" max="4294967295" aria-label="Seed" id="seed"><button id="new">Start fresh</button></div><p id="problem"></p>`)
+ if(db){
+  $('#otherWorld').innerHTML='<hr><h3>Separate worlds</h3><p>Each keeps its own clock. Pause before switching to freeze this world. The first visit to an empty slot starts the same seed paused.</p><button class="wide" id="switchWorld">Open '+(world.places?'classic · v6':'place memory · v7')+'</button>'
+  $('#switchWorld').onclick=()=>switchWorld()
+ }
  $('#seed').value=crypto.getRandomValues(new Uint32Array(1))[0]
  $('#export').onclick=()=>{
   let a=document.createElement('a')
@@ -1515,17 +1846,17 @@ $('#options').onclick=()=>{
   let seed=$('#seed').valueAsNumber
   if(!Number.isInteger(seed)||seed<0||seed>4294967295){$('#problem').textContent='Choose a whole number from 0 to 4294967295.';return}
   if(!confirm('Replace this world with a new one?'))return
-  load({state:new World(seed).save(),paused:false,speed:1,owed:0,at:Date.now()});resetUI()
+  load({state:new World(seed,null,!world.places).save(),paused:false,speed:1,owed:0,at:Date.now()});resetUI()
  }
  $('#import').onclick=()=>$('#file').click()
  $('#file').onchange=async e=>{
   try{
    let s=JSON.parse(await e.target.files[0].text()),w=s.state
-   if(![5,6].includes(s.version)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
+   if(![5,6,7].includes(s.version)||(s.version===7)!==!!w.places||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
    if(/[<>&]/.test(JSON.stringify(s))||['__proto__','tick','save','rand','land'].some(k=>Object.hasOwn(w,k)))throw Error()
    let test=new World(w.seed,structuredClone(w))
    if(s.version===5){delete s.book;delete s.journey;delete s.report}
-   if(s.version===6){
+   if(s.version>=6){
     let book=s.book
     if(!book||!Number.isSafeInteger(book.since)||book.since<0||book.since>w.t)throw Error()
     for(let r of Object.values(book.lives)){
@@ -1537,8 +1868,9 @@ $('#options').onclick=()=>{
    }
    test.tick(structuredClone(s.book))
    if(s.journey&&(!s.paused||s.journey.until-w.t!==s.manual||!s.manual))throw Error()
-   if(!confirm('Replace this world with the imported save?'))return
+   if(!confirm('Replace the '+(w.places?'place memory':'classic')+' slot with this save?'))return
    delete s.runId
+   if(slot(w)!==slot(world)&&db){switchWorld(s);return}
    load(s);resetUI();if(journey)travelDialog()
   }catch{$('#problem').textContent='Use an Inlet save here. Earlier worlds open in the v4 release.'}
  }
@@ -1547,6 +1879,7 @@ function resetUI(){
  marker=null;cx=W/2;cy=H/2;zoom=1;tab='world';show(tab);$('aside').classList.remove('show');modal.close();save()
 }
 function frame(now){
+ if(switching){requestAnimationFrame(frame);return}
  account()
  let end=performance.now()+11
  while((manual>0||!paused&&owed>=1)&&performance.now()<end){
@@ -1586,9 +1919,13 @@ function boot(){
   r.onerror=()=>{failed();start()}
   r.onsuccess=()=>{
    db=r.result
-   let get=db.transaction('atlas').objectStore('atlas').get('world')
-   get.onsuccess=()=>start(get.result)
-   get.onerror=()=>{failed();start()}
+   let store=db.transaction('atlas').objectStore('atlas'),active=store.get('active')
+   active.onsuccess=()=>{
+    let get=store.get(active.result==='places'?'places':'world')
+    get.onsuccess=()=>start(get.result)
+    get.onerror=()=>{failed();start()}
+   }
+   active.onerror=()=>{failed();start()}
   }
  }catch{failed();start()}
 }
@@ -1600,7 +1937,7 @@ function verify(id=0,at=null){
  let recovered=null
  freeze()
  const t=world.t,state=JSON.stringify(world.save()),records=JSON.stringify(book)
- const trial=replay(world.seed,book.since)
+ const trial=replay(world.seed,book.since,!world.places)
  dialog('Replay from seed','<p>Rebuilding seed '+world.seed+' independently. Your world stays paused.</p><progress id="checkProgress"></progress><p id="checkInfo" role="status"></p>')
  let bar=$('#checkProgress'),info=$('#checkInfo')
  if(id)recovered=trial.book.lives[id]
@@ -1722,6 +2059,7 @@ function lives(id=0,at=null,reconstructed=null){
  '<canvas id="route" width="780" height="570" aria-label="Recorded route on today’s terrain"></canvas>'+
  '<div class="row" id="scrub"><button id="prev" title="One tick earlier">−</button><input id="moment" type="range" min="0" max="'+last+'" aria-label="Life tick"><button id="next" title="One tick later">+</button></div>'+
  '<div id="instant"></div><div id="interaction"></div><hr>'+
+ (r.routes?.length?'<button id="lifePlaces" class="wide">Explore '+r.routes.length+' recorded routes ›</button><hr>':'')+
  '<h3>Family</h3><div class="chain">'+(r.parent?'Parent '+link(r.parent):'Founder')+
  (r.children.length?' · Children '+r.children.map(n=>link(n)).join(''):'')+'</div>'+
  '<hr><h2>Voice & hearing</h2><div id="voice"></div><small id="soundStatus"></small>'+
@@ -1767,6 +2105,7 @@ function lives(id=0,at=null,reconstructed=null){
    else verify(id,t)
   }
  }
+ if(r.routes?.length)$('#lifePlaces').onclick=()=>placeGallery(r,r.routes.find(e=>e.start<=+range.value+r.start&&e.end>=+range.value+r.start))
  $('#allLives').onclick=()=>lives()
  if(!r.end)$('#followLife').onclick=()=>{modal.close();follow(r.id)}
  let heard=data.filter(v=>v.speaker),sent=data.filter(v=>v.sent!=='.')
@@ -1792,6 +2131,7 @@ function lives(id=0,at=null,reconstructed=null){
  })
  $('#saveTrace').onclick=()=>{
   let a=document.createElement('a'),{data:packed,voices,...meta}=r
+  if(meta.routes)meta.routes=meta.routes.map(e=>{let {trace,...v}=e;return {...v,samples:routeSamples(e)}})
   a.href=URL.createObjectURL(new Blob([JSON.stringify({seed:world.seed,reconstructed:!!reconstructed,...meta,samples:data})],{type:'application/json'}))
   a.download='astra-'+world.seed+'-life-'+r.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }

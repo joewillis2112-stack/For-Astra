@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const source = readFileSync(new URL('index.html',import.meta.url),'utf8').split('<script>')[1].split('</script>')[0]
 new Function(source)
-const {World,YEAR,compareYears,emptyYear,census,passage,progress,replay,sampleAt,stride} = new Function(source.split('const $=')[0]+'; return {World,YEAR,compareYears,emptyYear,census,passage,progress,replay,sampleAt,stride}')()
+const {World,YEAR,compareYears,emptyYear,census,passage,progress,replay,sampleAt,stride,routeSamples,acts} = new Function(source.split('const $=')[0]+'; return {World,YEAR,compareYears,emptyYear,census,passage,progress,replay,sampleAt,stride,routeSamples,acts}')()
 const advance=(w,n)=>{for(let i=0;i<n;i++)w.tick()}
 const copy=w=>JSON.parse(JSON.stringify(w.save()))
 // This control exists only in this headless test. No switches affect a browser world.
@@ -13,7 +13,20 @@ class WithoutDemonstrations extends World {
 class WithoutCallLearning extends World {
  learnSound(b,seq){if(seq)for(const key of seq.active)b.sounds[key].n++}
 }
-if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
+if(process.argv[2]==='--places'){
+ for(let seed of (process.argv.length>3?process.argv.slice(3).map(Number):[73421,17,343])){
+  let w=new World(seed),ledger=census(w),pop=[],peak=0
+  for(let i=1;i<=5*YEAR;i++){
+   w.tick(ledger)
+   peak=Math.max(peak,w.beings.length)
+   if(i%YEAR===0)pop.push(w.beings.length)
+  }
+  let {examples,recent,afterLoss,...counts}=w.places
+  const sample=examples[0]
+  console.log(JSON.stringify({seed,pop,peak,gen:ledger.high,delayed:w.study.later,afterDeath:w.study.after,counts,
+   example:sample&&{...sample,trace:undefined,death:ledger.lives[sample.source]?.end}}))
+ }
+}else if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
  const Model=process.argv.includes("--silent-memory")?WithoutCallLearning:process.argv.includes('--control')?WithoutDemonstrations:World
  for(let seed of (process.argv.length>3?process.argv.slice(3).map(Number):[17,343,1234,6891,52780,73421])){
   let w=new Model(seed),pop=[],peak=0
@@ -30,6 +43,7 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
   console.log(JSON.stringify({seed,partial:w.listening.partial,novel:w.listening.novel,retained:w.listening.retained,archive:w.archive.totals,...totals,longer:w.listening.longer,maxRun:w.listening.longest?.stream.length,peak,pop,births:w.serial-w.founders,seen,changed,later,after,relays,counts,heard:sum(s=>s.probes||0),flips:sum(s=>s.flips?.reduce((a,b)=>a+b,0)||0)}))
  }
 }else{
+ let testBook
  const a=new World(73421)
  let b=new World(a.seed)
  const weights=JSON.stringify(b.beings[0].net[0].out)
@@ -60,6 +74,7 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
   assert.ok(check.matches(state,records))
   assert.ok(!check.matches(state,records+' '))
   const resumed=JSON.parse(records)
+  testBook=resumed
   for(let r of Object.values(resumed.lives)){
    assert.equal(r.data.length/stride,(r.end??a.t)-r.start+1)
    let last=sampleAt(r,r.data.length/stride-1),live=a.beings.find(b=>b.id===r.id)
@@ -115,6 +130,81 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
   assert.equal(Object.keys(recent.lives).length,128)
   assert.equal(recent.generations[0].deaths,131)
   console.log('Passed: generation stop, full observer replay, timeline continuity, resumed archives and final deaths.')
+ }
+ {
+  // The old slot must retain its original trajectory and its replay format.
+  const classic=replay(73421,0,true)
+  for(let i=0;i<YEAR;i++)classic.step()
+  assert.equal(classic.copy.beings.length,10)
+  assert.equal(classic.copy.serial,113)
+  assert.equal(classic.copy.listening.partial,167)
+  assert.equal(classic.copy.motors,15)
+  assert.equal(classic.copy.places,undefined)
+  let fresh=new World(21),old=new World(21,null,true)
+  assert.deepEqual(fresh.cells,old.cells)
+  assert.equal(fresh.rng,old.rng)
+  for(let i=0;i<fresh.beings.length;i++){
+   let first=fresh.beings[i],other=old.beings[i]
+   assert.deepEqual(first.g,other.g)
+   assert.equal(first.x,other.x)
+   assert.ok(first.net.every(n=>n.w.length===37&&n.out.length===26&&n.elig.length===26))
+  }
+  let pupil=fresh.beings[0]
+  let actor={id:73,x:3,y:3,shown:true,action:4}
+  fresh.observe(pupil,actor,1)
+  assert.equal(pupil.sites,undefined,'one glimpse cannot teach a location')
+  fresh.observe(pupil,actor,1)
+  const site=pupil.sites[0]
+  assert.deepEqual(site,{x:3,y:3,act:4,at:0,source:73,strength:pupil.g[3]})
+  actor.x=40
+  pupil.x=15;pupil.y=3
+  let memorized=fresh.recallPlace(pupil)
+  assert.equal(memorized.distance,12)
+  for(let c of fresh.cells)c.food=c.fire=c.fish=0
+  assert.deepEqual(fresh.recallPlace(pupil),memorized,'no remote resource checking')
+  fresh.spawn(15,3,pupil)
+  assert.equal(fresh.beings.at(-1).sites,undefined,'no inheritance of personal coordinates')
+  fresh.t=1500
+  assert.equal(fresh.recallPlace(pupil),null,'forgotten places cannot be targeted')
+  // Projected wandering uses the same draw and inertia as a real step.
+  fresh.view=[]
+  let before=fresh.rng,sim=fresh.alternateStep(pupil,0,[],.35)
+  assert.equal(fresh.rng,before)
+  fresh.move(pupil,pupil.dir+(fresh.rand()-.5)*1.84,.35)
+  assert.equal(sim.x,pupil.x);assert.equal(sim.y,pupil.y)
+  let s=a.places
+  assert.ok(s.afterDistinct>0&&s.socialArrivals>0&&s.examples.length>0)
+  assert.equal(s.started,s.arrived+s.ended+a.beings.filter(b=>b.trip).length)
+  let book=testBook
+  let count=0,distinct=0
+  for(let r of Object.values(book.lives)){
+   for(let e of r.routes||[]){
+    count++
+    assert.equal(e.id,r.id)
+    let source=book.lives[e.source],at=e.at-Number(e.social)
+    let act=sampleAt(source,at-source.start)
+    assert.equal(act.action,acts[e.act])
+    assert.ok(Math.hypot(e.tx-act.x,e.ty-act.y)<.00072)
+    assert.equal(e.gone,!!source.end&&source.end<e.start)
+    assert.ok(e.start>r.start&&e.end>=e.start)
+    let trace=routeSamples(e)
+    assert.equal(trace.length,e.end-e.start+2)
+    assert.equal(trace.filter(p=>p.action===acts[15]).length,e.steps)
+    for(let p of trace.slice(1)){
+     let v=sampleAt(r,p.tick-r.start)
+     assert.equal(p.x,v.x);assert.equal(p.y,v.y);assert.equal(p.action,v.action)
+    }
+    if(e.finalStep){
+     assert.ok(Math.hypot(e.x-e.tx,e.y-e.ty)<=1.2)
+     assert.equal(e.distinct,Math.hypot(e.alt.x-e.tx,e.alt.y-e.ty)>1.2)
+     assert.notEqual(e.alt.a,15)
+     if(e.distinct)distinct++
+    }
+   }
+  }
+  assert.equal(count,s.arrived+s.ended)
+  assert.equal(distinct,s.distinct)
+  console.log('Passed: original world, perception, place decay, genuine sources, exact route samples and step projections.')
  }
  // The same speaker can repeat a pair without increasing the distinct count.
  const atlas=new World(300)
@@ -182,7 +272,7 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
  seq=call(2,1)
  assert.equal(seq.longest,2)
  assert.ok(seq.active.includes('101'))
- const raw=Array(25).fill(0)
+ const raw=Array(26).fill(0)
  listener.applySound(b0,seq,raw)
  assert.ok(raw[4]>0)
  assert.deepEqual(seq.bare,seq.swapped)
@@ -218,7 +308,7 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
  const novel=listener.listen(pupil,{id:7,tone:3,callKey:3})
  assert.equal(novel.fragment,'12')
  assert.equal(novel.newTone,true)
- const mixedScores=Array(25).fill(0)
+ const mixedScores=Array(26).fill(0)
  listener.applySound(pupil,novel,mixedScores)
  assert.ok(mixedScores[4]>0&&mixedScores[4]<.8)
  assert.equal(novel.noFragment[4],0)
@@ -270,7 +360,7 @@ if(['--survey','--control','--silent-memory'].includes(process.argv[2])){
  assert.deepEqual(lab.beings.at(-1).memory,{})
  // Identical scores in the silent comparison must never produce a flip.
  // The entire comparison must take exactly one random draw.
- const scores=Array(15).fill(0)
+ const scores=Array(16).fill(0)
  const before=lab.rng
  lab.rand()
  const expected=lab.rng

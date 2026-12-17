@@ -13,6 +13,34 @@ Astra is an independent world. The Plot was an earlier experiment that raised us
 
 These are ongoing design constraints. Shared meaning, lasting culture and long-term survival remain open questions.
 
+## Version 7 · Place memory
+
+A being can now take a step toward a remembered place. The memory can come from its own actions or from watching a neighbor. The neural policy decides whether to take that step. The location may be dangerous or empty when the being gets there.
+
+**Try it.** Open **World → Place memory** after the world has run for a while. In an existing classic world, open **World & saves → Open place memory** first. The new slot starts paused on the same seed the first time you open it. Choose **Advance → Years** for a longer observation. For a single life, select the being, then **Show places on map** or **Browse routes**. Gold rings indicate personal experience, mint rings indicate witnessed acts, and a dashed line leads to the most recent active target.
+
+The gallery pauses time. Drag the slider through a recorded route and select **Zoom in** to examine one step. The **Act** and **Route** buttons open the source and traveler at the corresponding ticks. **Export JSON** includes the actual positions, decisions and alternative final step where available. The gallery keeps up to 12 examples from observed places, 32 recent routes begun after the source died and 64 recent routes of any kind. Individual archives keep every completed route for the lives they retain. Earlier records can be reconstructed by replay.
+
+### What a being knows
+
+Gathering, eating, sharing, striking a spark and picking up or setting down an ember can leave a memory at the actor’s position. A witness must have attended to that actor on consecutive visible snapshots. The recorded act occurred one tick before the witness saw the result. A repeated act within one unit of a similar memory refreshes it. Children begin with no remembered places.
+
+A memory’s influence fades with age at a rate determined by inherited foresight. Imitation affects how strongly witnessed events register. The most salient location outside a radius of 1.2 units is selected by strength, age and distance. The mind receives strength, proximity and the kind of act. It receives no information about the current contents of an unseen site or the fate of another being. A learned motor output competes for each step with no reward or score bonus for arriving. Steering uses the same speed, terrain, collision and energy rules as other movements. The model assumes accurate memory of coordinates while a place is retained.
+
+### What counts as evidence
+
+A route starts with a return step. It ends on entry into the circle, a change of target, an interruption of more than 20 ticks between return steps, or death. Other actions can move the being into the circle. A recorded entry alone is weak evidence. On a final return step, Astra repeats the choice with that motor disabled and the same random draw. It projects the alternative position with the same momentum and neighbors. This comparison preserves memory inputs. It tests one movement and cannot show a traveler’s intent or the eventual outcome of a different life.
+
+**After loss** means the actor had died before the traveler began the route. In three five-year runs, 65 routes began after loss, 26 entered the circle, and 13 entered on a return step whose alternative would have stayed outside. No after-loss entry ended on a return step after both starting out of sight and taking at least two return steps.
+
+| Seed | Alive at year 5 | Deepest generation | Routes after loss | Entered | Alternative stayed outside |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 73421 | 15 | 18 | 28 | 10 | 6 |
+| 17 | 15 | 18 | 31 | 13 | 6 |
+| 343 | 10 | 17 | 6 | 3 | 1 |
+
+In the first run, #395 saw #397 pick up an ember at tick 7,404. #397 died at 7,418. At 7,420, #395 began moving toward the remembered place from 2.00 units away. Four return steps were interspersed with other actions. At 7,442 the final step entered the circle. The same draw without the return option selected waiting by heat. The site was already in sight when the route began. This example supports a narrow claim about steering. It cannot establish that #395 understood fire.
+
 ## Version 6 · Life archive
 
 **World → Life archive** pauses the clock. Choose a living or deceased being, or enter a numerical ID. Drag the time slider or step one tick at a time. Gold shows the recorded path up to the selected moment. The remaining route is pale blue. The background uses present-day terrain. The archive records positions to 0.001 world units and energy and health to 0.1. It includes the first observation and the final tick of a death. An action is the motor choice, which can fail. Family links follow actual births.
@@ -25,7 +53,7 @@ These are ongoing design constraints. Shared meaning, lasting culture and long-t
 
 **Replay from seed** runs a second world from tick zero with the same engine. It compares the serialized simulation, including minds and random state, and the complete retained observer archive at the chosen tick. It leaves the original world paused. This checks reproducibility within a runtime. It cannot detect a bug shared by both runs or authenticate a file against deliberate tampering. Long runs may take substantial time to verify. Closing the dialog cancels a verification.
 
-### A five-year observation
+### A five-year observation under classic rules
 
 In a fresh run with seed 73421, population peaked at 58. The census at tick 8,000 had 13 living beings, 441 lives including founders, one surviving founder line and a deepest generation of 19. Generation depth and the typical lifespan measure different things.
 
@@ -45,7 +73,7 @@ The Inlet uses a 52 by 38 coordinate range, about 22% of the area of the previou
 
 Positions, headings, velocity, shorelines and elevation are continuous. Beings turn toward visible locations, retaining some momentum and steering apart at close range. A being can stop anywhere. Resource patches, caves and minerals occupy irregular points. Fishing and gathering use physical distance. Fish recruitment and flames can travel between nearby patches in any direction. Simulation time still advances in discrete ticks. A smooth display interpolates positions between ticks.
 
-**Save compatibility.** The new landscape uses separate browser storage and accepts version 5 and version 6 saves. Version 6 writes version 6 checkpoints. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
+**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
 
 ## When part of a call is unfamiliar
 
@@ -53,7 +81,7 @@ Open **Signals → Listening room → Partial**. The underline shows the last fa
 
 The panel samples the same choice with and without that retained influence, holding the random draw and other inputs fixed. It distinguishes a new combination of familiar sounds from a sound this listener has never heard.
 
-### First five simulated years
+### First five simulated years under classic rules
 
 | Seed | Peak population | Year 5 | Partial matches | New final sound | Changed choices |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -81,7 +109,7 @@ For a consistent browser storage origin, serve the repository locally with `pyth
 
 ## Persistence
 
-The browser stores one world in IndexedDB. A small localStorage record helps recover progress if a tab closes during a write. Keep backups. Private browsing, clearing storage, an abrupt crash, or moving a file may lose local progress. There is no cloud synchronization.
+The browser stores two independent worlds in IndexedDB. The classic slot uses the original storage key so existing saves keep their rules. New installations open the place memory slot. Use **World & saves** to switch. Each world has its own clock. Pause before switching to hold a world still. Unpaused worlds replay elapsed time at 1× when reopened. A small localStorage record helps recover progress if a tab closes during a write. Keep backups. Private browsing, clearing storage, an abrupt crash, or moving a file may lose local progress. There is no cloud synchronization.
 
 Closing the browser stops computation. Reopening an unpaused save adds elapsed time at 1× to the queue. Importing an unpaused export also includes elapsed time. Pause before exporting to preserve a particular moment. Acceleration and catch-up both call the same tick function. Long absences may take substantial time to replay. Determinism is tested within one JavaScript runtime and version. Cross-engine floating point equivalence is unverified.
 
@@ -109,13 +137,16 @@ Run with Node 20 or newer. No packages are required.
 
 ```sh
 node test.mjs
+node test.mjs --places
 node test.mjs --survey
 node test.mjs --silent-memory
 node test.mjs --survey 106 207 308 409 510 611
 node test.mjs --control 106 207 308 409 510 611
 ```
 
-The tests check observer independence, continuous life samples, speaker attribution against actual emissions, partial matches, generation stops, final deaths and replay after upgrading a live world. They also cover neural updates, occlusion, attribution, save migration, population accounting, extinction and complete serialized state after 1,617 ticks with and without save/restore and batching. The survey runs five simulated years per seed. The partial, novel and retained fields count partial matches, unheard final sounds and decisions changed by keeping the fragment. The --control option suppresses demonstration memory in a test subclass. The --silent-memory option keeps counting sounds while disabling sequence weight updates. It keeps individual learning and calls active. The browser has no experiment switches.
+The --places option reproduces the three runs above. In each output row, afterDeath counts delayed imitation events. The counts object measures routes. Its after, afterArrivals and afterDistinct fields correspond to the final three table columns. The distant field counts the stricter out-of-sight cases.
+
+The tests check classic continuity, place memory decay, route positions, projected movement, observer independence, continuous life samples, speaker attribution against actual emissions, partial matches, generation stops, final deaths and replay after upgrading a live world. They also cover neural updates, occlusion, attribution, save migration, population accounting, extinction and complete serialized state after 1,617 ticks with and without save/restore and batching. The survey runs five simulated years per seed. The partial, novel and retained fields count partial matches, unheard final sounds and decisions changed by keeping the fragment. The --control option suppresses demonstration memory in a test subclass. The --silent-memory option keeps counting sounds while disabling sequence weight updates. It keeps individual learning and calls active. These experimental controls are only available in the Node test harness.
 
 ## Regional atlas
 
