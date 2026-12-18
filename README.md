@@ -13,6 +13,37 @@ Astra is an independent world. The Plot was an earlier experiment that raised us
 
 These are ongoing design constraints. Shared meaning, lasting culture and long-term survival remain open questions.
 
+## Version 11 · Last seen
+
+Beings can take a step toward the place they last saw someone. Even when the other being dies, that memory remains until it fades. In the viewer, compare the remembered point with the other being’s actual path and hear the calls that reached each of them.
+
+**Open the world.** Choose **Open v11** on the map if you're returning from an older version. The first visit to that slot starts paused with the same seed. Your other worlds retain their own clocks. Tap **Last seen** on the map. With no observations yet, use **Advance to a sighting** and then **Advance**. You can also choose this stop in the regular Advance dialog. On seed 73421 the first stop is tick 81. Choose **Compare both paths**, reveal the second path and press **Play**. The slider shows positions after the numbered tick. A sighting on tick 81 uses positions from the end of tick 80.
+
+**Two moments to revisit on seed 73421**
+
+- After at least 129 ticks, open **Last seen → After loss → First → Reveal #1’s actual path**. At tick 39, #17 watched #1 for the last time. Between then and the end of the trace, #17 heard 11 more calls from #1 and #1 heard 16 from #17. Both heard each other at tick 102, the tick #1 died. Both emissions came from tick 101. At tick 118, #17 took a step toward the 79-tick-old location. #17 died on tick 129. These records establish contact and movement. They do not tell us what the calls meant.
+- After at least 800 ticks, choose **Last seen → Step test → First → Outcome**. On tick 799, #61 took a step toward the remembered location of #74. Without that movement option, the same draw selected a remembered place instead. From that projected position, #61 would have watched nobody at tick 800. From its actual position it watched #74. The pink dot shows the projected position.
+
+### What guides the step
+
+After at least three sightings, a being can recall the last position at which it watched a particular neighbor. The position is taken from the start of the sighting tick. To be eligible, the observation must be at least three ticks old, the point must lie more than 1.2 units away and outside sight, and the individual must be outside current attention. Memories older than four retention periods drop out. The strongest eligible memory by fading familiarity divided by (1 + squared distance / 100) supplies direction, proximity, familiarity and the associated past outcome. The motor competes without a bonus. Neither the other being’s current coordinates nor its survival enter the recall calculation. Children start without these memories.
+
+### Reading the evidence
+
+The first directed step opens a one-day observation window. Another step toward the same memory counts within that window. Attention returning to the same individual ends the window, as does changing targets, the watcher's death or reaching the time limit. Other actions may occur between steps. Seeing the individual again can happen by coincidence. The **Step test** uses only cases where the last directed step immediately preceded a sighting. It removes that movement option, reuses the draw, projects one alternate position and checks attention with the next actual snapshot. It holds weather, terrain and everyone else's positions fixed. The comparison applies to one step only.
+
+Gold follows the watcher. The mint ring marks the remembered location. **Reveal** shows the other life in mint up to its last recorded position. A cross marks death. The call strip counts incoming calls after the previous sighting through the end of the displayed trace. Tap a row to hear its last two-note call. **Export both paths** includes the observations, movement ticks, alternate step and call histories. Each tab retains its first example and the latest 31 others. For lives that have left the archive, rebuild from seed to recover both tracks and check the full current world before displaying them.
+
+### Runs through five years or extinction
+
+| Seed | Final tick | Living | Generation | Windows started | Seen again | Already dead at start¹ | Changed next sighting |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 73421 | 8,000 | 11 | 17 | 3,488 | 236 | 637 | 15 |
+| 17 | 441 | 0 | 2 | 79 | 7 | 16 | 0 |
+| 343 | 8,000 | 5 | 16 | 2,305 | 158 | 450 | 12 |
+
+¹ Counted when a window closes. Started includes unfinished windows. On seed 17, all 40 lives ended by tick 441. The final 2 beings died at ticks 420 and 441. The population remained extinct. A single seed cannot establish whether the new movement option improves survival.
+
 ## Version 10 · Encounters
 
 Open the world on a phone and the camera follows a living being. On a larger screen choose **Watch** or tap someone on the map. The two bars below the current action show energy in gold and health in mint. The card separates the neighbor being watched from the voice being heard. Use **Next** to follow another being, **Inspect** to see its body, memories and most watched neighbors, and the small island map to return to the full view. The camera never controls a being.
@@ -79,7 +110,7 @@ A fire now has a history. Take a coal from a hearth with 40 heat units and the h
 
 **Try it.** On a new installation, open **Advance → Years**, select **Pause early if a carried ember ignites fuel**, then advance. If it happens, choose **Trace the ember**. The search runs every tick until an ignition, the selected limit, a manual stop or extinction. If you're returning to an older world, open **World & saves → Open Embers · v8** to use the new rules in a separate slot.
 
-**World → Fire journal** pauses the clock. Open a record to scrub through the carrier's positions and remaining heat. **See #** opens the being at the selected tick. **Trace back** visits the previous fire. **Export** saves the ancestry and world heat balance as JSON. Cycle the terrain button to **Heat** and tap a hot location to inspect it. Bright flames are burning fuel. Dim coals still hold heat. The map uses today's terrain.
+**World → Fire journal** pauses the clock. Open a record to scrub through the carrier's positions and remaining heat. **See #** opens the being at the selected tick. **Trace back** visits the previous fire. **Export** saves the ancestry and world heat balance as JSON. Choose **Terrain → Heat** and tap a hot location to inspect it. Bright flames are burning fuel. Dim coals still hold heat. The map uses today's terrain.
 
 ### Physical rules
 
@@ -163,7 +194,7 @@ The Inlet uses a 52 by 38 coordinate range, about 22% of the area of the previou
 
 Positions, headings, velocity, shorelines and elevation are continuous. Beings turn toward visible locations, retaining some momentum and steering apart at close range. A being can stop anywhere. Resource patches, caves and minerals occupy irregular points. Fishing and gathering use physical distance. Fish recruitment and flames can travel between nearby patches in any direction. Simulation time still advances in discrete ticks. A smooth display interpolates positions between ticks.
 
-**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. The Embers slot includes place memory and writes v8 checkpoints. Voices adds independent hearing and writes v9 checkpoints. Encounters adds individual recognition and writes v10 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
+**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. The Embers slot includes place memory and writes v8 checkpoints. Voices adds independent hearing and writes v9 checkpoints. Encounters adds individual recognition and writes v10 checkpoints. Last seen adds remembered locations of individuals and writes v11 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
 
 ## When part of a call is unfamiliar
 
@@ -199,7 +230,7 @@ For a consistent browser storage origin, serve the repository locally with `pyth
 
 ## Persistence
 
-The browser stores five independent worlds in IndexedDB. The classic slot uses the original storage key so existing saves keep their rules. New installations open Encounters. The other slots keep their original physics. Use **World & saves** to switch. Each world has its own clock. Pause before switching to hold a world still. Unpaused worlds replay elapsed time at 1× when reopened. A small localStorage record helps recover progress if a tab closes during a write. Keep backups. Private browsing, clearing storage, an abrupt crash, or moving a file may lose local progress. There is no cloud synchronization.
+The browser stores six independent worlds in IndexedDB. The classic slot uses the original storage key so existing saves keep their rules. New installations open Last seen. The other slots keep their original physics. Use **World & saves** to switch. Each world has its own clock. Pause before switching to hold a world still. Unpaused worlds replay elapsed time at 1× when reopened. A small localStorage record helps recover progress if a tab closes during a write. Keep backups. Private browsing, clearing storage, an abrupt crash, or moving a file may lose local progress. There is no cloud synchronization.
 
 Closing the browser stops computation. Reopening an unpaused save adds elapsed time at 1× to the queue. Importing an unpaused export also includes elapsed time. Pause before exporting to preserve a particular moment. Acceleration and catch-up both call the same tick function. Long absences may take substantial time to replay. Determinism is tested within one JavaScript runtime and version. Cross-engine floating point equivalence is unverified.
 
@@ -227,6 +258,7 @@ Run with Node 20 or newer. No packages are required.
 
 ```sh
 node test.mjs
+node test.mjs --last-seen
 node test.mjs --encounters
 node test.mjs --voices
 node test.mjs --fire
@@ -237,7 +269,7 @@ node test.mjs --survey 106 207 308 409 510 611
 node test.mjs --control 106 207 308 409 510 611
 ```
 
-The --encounters option reproduces the v10 table. The --voices option reproduces the v9 table. The hidden group includes predictions for unseen origins. The asymmetric subset further requires the caller to have seen the corresponding cue. The --fire option checks world heat accounting every tick and individual records every simulated day for three five-year runs under v8. The --places option reproduces the three v7 runs. In each output row, afterDeath counts delayed imitation events. The counts object measures routes. Its after, afterArrivals and afterDistinct fields correspond to the final three table columns. The distant field counts the stricter out-of-sight cases.
+The --last-seen option reproduces the v11 table. The --encounters option reproduces the v10 table. The --voices option reproduces the v9 table. The hidden group includes predictions for unseen origins. The asymmetric subset further requires the caller to have seen the corresponding cue. The --fire option checks world heat accounting every tick and individual records every simulated day for three five-year runs under v8. The --places option reproduces the three v7 runs. In each output row, afterDeath counts delayed imitation events. The counts object measures routes. Its after, afterArrivals and afterDistinct fields correspond to the final three table columns. The distant field counts the stricter out-of-sight cases.
 
 The tests check classic continuity, place memory decay, route positions, projected movement, observer independence, continuous life samples, speaker attribution against actual emissions, partial matches, generation stops, final deaths and replay after upgrading a live world. They also cover neural updates, occlusion, attribution, save migration, population accounting, extinction and complete serialized state after 1,617 ticks with and without save/restore and batching. The survey runs five simulated years per seed. The partial, novel and retained fields count partial matches, unheard final sounds and decisions changed by keeping the fragment. The --control option suppresses demonstration memory in a test subclass. The --silent-memory option keeps counting sounds while disabling sequence weight updates. It keeps individual learning and calls active. These experimental controls are only available in the Node test harness.
 

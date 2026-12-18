@@ -51,9 +51,16 @@ function auditHeat(w){
   }
  }
 }
-if(process.argv[2]==='--encounters'){
+if(process.argv[2]==='--last-seen'){
  for(let seed of process.argv.length>3?process.argv.slice(3).map(Number):[73421,17,343]){
   let w=new World(seed),book=census(w)
+  while(w.t<5*YEAR&&w.beings.length)w.tick(book)
+  let {recent,found,missing,probes,...counts}=w.searches
+  console.log(JSON.stringify({seed,tick:w.t,living:w.beings.length,generation:book.high,...counts}))
+ }
+}else if(process.argv[2]==='--encounters'){
+ for(let seed of process.argv.length>3?process.argv.slice(3).map(Number):[73421,17,343]){
+  let w=new World(seed,null,10),book=census(w)
   while(w.t<5*YEAR&&w.beings.length)w.tick(book)
   let {gifts,effects,meetings,...counters}=w.encounters
   console.log(JSON.stringify({seed,tick:w.t,living:w.beings.length,generation:book.high,...counters}))
@@ -112,9 +119,78 @@ if(process.argv[2]==='--encounters'){
   console.log(JSON.stringify({seed,partial:w.listening.partial,novel:w.listening.novel,retained:w.listening.retained,archive:w.archive.totals,...totals,longer:w.listening.longer,maxRun:w.listening.longest?.stream.length,peak,pop,births:w.serial-w.founders,seen,changed,later,after,relays,counts,heard:sum(s=>s.probes||0),flips:sum(s=>s.flips?.reduce((a,b)=>a+b,0)||0)}))
  }
 }else{
+ // True position and mortality of an absent contact cannot steer recall.
+ {
+  let w=new World(11),b=w.beings[0],other=w.beings[1]
+  Object.assign(b,{x:35,y:30})
+  w.t=80;w.precip=false
+  b.contacts={[other.id]:{last:60,n:8,mean:-.3,x:43,y:30}}
+  let point=w.lastSeen(b,null)
+  assert.deepEqual([point.x,point.y,point.bearing],[43,30,0])
+  other.x=1;other.y=1
+  assert.deepEqual(w.lastSeen(b,null),point)
+  assert.equal(w.lastSeen(b,other),null)
+  w.beings.splice(1,1)
+  assert.deepEqual(w.lastSeen(b,null),point)
+  b.contacts[other.id].x=38
+  assert.equal(w.lastSeen(b,null),null)
+  b.contacts[other.id].x=43
+  w.t=4000
+  assert.equal(w.lastSeen(b,null),null)
+  w.spawn(35,30,b)
+  assert.equal(w.lastSeen(w.beings.at(-1),null),null)
+  assert.ok(b.net.every(n=>n.w.length===51&&n.out.length===29&&n.elig.length===29))
+ }
+ {
+  let w=new World(73421),book=census(w),check=replay(w.seed,0),resumed
+  let trip=passage(w,book,1,'years'),stop='',firstMissing
+  trip.watchSearch=0
+  for(let t=1;t<=810;t++){
+   w.tick(book)
+   check.step()
+   if(!stop)stop=progress(w,book,trip)
+   if(t===71){
+    assert.ok(w.beings.find(b=>b.id===10).search)
+    resumed=new World(w.seed,copy(w))
+   }else if(resumed)resumed.tick()
+   if(t===129)firstMissing=w.searches.missing[0]
+   let s=w.searches
+   assert.equal(s.started,s.seen+s.elapsed+s.died+s.switched+w.beings.filter(b=>b.search).length)
+  }
+  assert.ok(check.matches(JSON.stringify(w.save()),JSON.stringify(book)))
+  assert.ok(JSON.stringify(w.save())===JSON.stringify(resumed.save()))
+  assert.deepEqual([trip.searchEvent.id,trip.searchEvent.other,trip.searchEvent.end],[10,15,81])
+  assert.ok(stop)
+  assert.ok(firstMissing.absent&&book.lives[firstMissing.other].end<firstMissing.start)
+  for(let [from,to,code] of [[1,17,'9'],[17,1,'1']]){
+   let a=book.lives[from],b=book.lives[to]
+   let sent=sampleAt(a,101-a.start),heard=sampleAt(b,102-b.start)
+   assert.deepEqual([sent.sent,heard.heard,heard.speaker],[code,code,from])
+  }
+  assert.equal(book.lives[1].end,102)
+  assert.equal(book.lives[17].end,129)
+  assert.deepEqual(w.searches.missing.at(-1),firstMissing)
+  assert.deepEqual(w.searches.found.at(-1),trip.searchEvent)
+  let s=w.searches,e=s.probes.find(e=>e.end===800)
+  assert.deepEqual([e.id,e.other,e.alternative,e.alt.a],[61,74,0,15])
+  for(let cases of [s.recent,s.found,s.probes,s.missing]){
+   assert.ok(cases.length<=32)
+   for(let r of cases){
+    let a=book.lives[r.id],b=book.lives[r.other]
+    let anchor=sampleAt(b,r.last-1-b.start)
+    assert.ok(Math.hypot(r.x-anchor.x,r.y-anchor.y)<.0008)
+    assert.equal(r.absent,b.end!==null&&b.end<r.start)
+    assert.ok(r.end>=r.start&&r.end-r.start<=20)
+    assert.ok(r.turns.every(t=>sampleAt(a,t-a.start).action===acts[18]))
+    if(r.changed)assert.ok(r.reason==='seen'&&r.step===r.end-1&&r.alternative!==r.other)
+    if(r.reason==='seen')assert.ok(!r.absent&&(b.end===null||b.end>=r.end))
+   }
+  }
+  console.log('Passed: private last sightings, missing contacts, route conservation, next-view comparison, advance and exact v11 replay.')
+ }
  // Encounters only use the observer's own history of the current neighbor.
  {
-  const w=new World(7),[b,o]=w.beings
+  const w=new World(7,null,10),[b,o]=w.beings
   assert.equal(w.recognition(b,o),null)
   let choice={a:4,withoutCompany:4}
   w.t=1
@@ -134,7 +210,7 @@ if(process.argv[2]==='--encounters'){
   assert.ok(w.beings.at(-1).net.every(n=>n.w.length===46))
  }
  {
-  let w=new World(73421),book=census(w),proof=replay(73421,0),resumed
+  let w=new World(73421,null,10),book=census(w),proof=replay(73421,0,10),resumed
   for(let t=1;t<=600;t++){
    w.tick(book);proof.step()
    if(t===139)resumed=new World(w.seed,copy(w))
