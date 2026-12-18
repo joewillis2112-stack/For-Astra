@@ -180,6 +180,81 @@ dialog #magnify:not(#close){position:absolute;right:6px;top:6px;font-size:11px;m
 #caller,#earTime,#guesses span{color:var(--gold)}
 #listener,#earSeen,button[data-hearing],.fireStop:has(#watchVoice){color:var(--mint)}
 @media(max-width:380px){#voicesView{font-size:11px}#voicesView .grid div+div{padding-left:6px}}
+#watch{color:var(--gold);border-left:1px solid var(--line);border-radius:0 12px 12px 0}
+#watch.on{background:#ffce8618}
+#watchCard{position:fixed;bottom:calc(var(--gap) + 66px);left:calc((100% - var(--side) - var(--gap))/2);transform:translateX(-50%);width:min(406px,100vw - 98px);padding:10px 12px 8px;display:grid;grid-template-columns:100px 1fr;gap:7px 13px;background:#0b2026f5}
+#inset{padding:0;overflow:hidden;background:#103447}
+#inset canvas{display:block;width:100%;height:auto}
+#readout{align-self:center;min-width:0;line-height:1.5}
+#readout b{color:var(--gold);font-weight:600}
+#readout small{display:block;font-variant-numeric:tabular-nums;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#readout .fuel{height:4px;display:flex;gap:6px;margin-top:6px}
+.fuel i{flex:1;border-radius:5px;background:linear-gradient(90deg,var(--tint) var(--n),#ffffff1c var(--n))}
+#camTools{grid-column:1/-1;border-top:1px solid var(--line);display:flex;gap:4px;padding-top:5px}
+#camTools button{padding:5px;flex:1;font-size:14px}
+#camTools button:first-child{color:var(--mint);background:#8bdfbc16}
+#camTools button:last-child{flex:0 0 36px}
+#pairView{font-size:14px;font-variant-numeric:tabular-nums}
+#pairView .grid{margin:14px 0}
+#pairView .switches button{font-size:14px}
+#pairView .switches button:disabled{opacity:.5}
+#pairView .switches .on{color:var(--mint);box-shadow:inset 0 -2px var(--mint)}
+#pairView button small{display:block;margin-top:4px;white-space:normal}
+#pairMap{display:block;width:100%;border-radius:11px;background:#193f4b}
+#pairRange{accent-color:var(--mint);padding:0}
+#frameActions button{white-space:normal;display:block}
+#pairView .row{gap:8px;margin:8px 0}
+#pairView summary{color:var(--mint);cursor:pointer}
+#pairView p{font-size:15px}
+#pairView .capsule{color:var(--gold);margin:12px 0 6px}
+#pairView .markA,#frameActions button:first-child{color:var(--gold)}
+#pairView .markB,#frameActions button:last-child{color:var(--mint)}
+#pairView #rewind{min-width:77px}
+#encounterList{color:var(--gold);background:#ffce8614}
+#layerList{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 6px}
+#layerList button{white-space:normal;font-size:14px;min-height:46px}
+#layerList button.on{background:#ffce8622;color:var(--gold)}
+#layerHelp{font-size:14px}
+#firstPair{white-space:normal;color:var(--gold)}
+button[data-tab],#layers button,.bar button,button.wide{font-size:14px}
+button.wide{white-space:normal}
+#body>p,#info p{font-size:14px}
+#status{top:calc(var(--bar) + var(--gap) + 56px);pointer-events:none;white-space:normal;width:max-content;max-width:min(315px,85vw)}
+#layers{max-width:calc(100vw - 112px)}
+@media(max-width:960px){
+ #layers button,.bar button,button[data-tab]{padding:8px}
+ nav button{gap:3px}
+}
+@media(max-width:760px){
+ #watchCard{left:auto;right:10px;transform:none;bottom:calc(68px + max(12px,env(safe-area-inset-bottom)));width:min(406px,100vw - 80px);grid-template-columns:78px 1fr;padding:8px;gap:6px 10px}
+ #watchCard #camTools button{font-size:13px;padding:4px}
+ #readout{font-size:13px}
+ #inset{align-self:center}
+ #status{top:calc(var(--bar) + 64px);left:50%}
+ #layers button{padding:8px;gap:6px}
+ #open{padding:12px}
+ .bar button{min-height:40px}
+ #pin{left:50%}
+ #watchCard:has(+ aside.show){display:none}
+ #layer{white-space:normal;line-height:1.1}
+ .stat{font-size:12px}
+}
+@media(max-width:380px){
+ #layers button,#open{font-size:13px;padding:7px}
+ #layers{max-width:calc(100vw - 83px)}
+ #layer svg:first-child{display:none}
+ #watch svg,#open svg:last-child,#inset{display:none}
+ #watchCard{grid-template-columns:1fr}
+ #camTools{gap:0}
+ #watchCard #camTools button{font-size:12px}
+ #open{min-height:46px}
+ .bar button{padding:7px;font-size:13px}
+}
+@media(max-height:550px){
+ #watchCard{grid-template-columns:1fr;bottom:68px;padding:5px 9px;width:260px;gap:3px}
+ #watchCard #inset,#watchCard .fuel,#readout small:last-of-type{display:none}
+ #status{display:none}
+}
 </style>
 <canvas id="map" aria-label="Living world. Drag to pan, pinch or scroll to zoom, select a being to inspect."></canvas>
 <header>
@@ -187,7 +262,7 @@ dialog #magnify:not(#close){position:absolute;right:6px;top:6px;font-size:11px;m
 <div class="row"><div class="stat" id="date"></div><div class="sep"></div><div class="stat" id="weather"></div></div>
 <div class="row"><span id="saved">Local world</span><div class="sep optional"></div><button id="guide" title="Field guide" data-i="book"></button><button id="options" title="World & saves" data-i="settings"></button></div>
 </header>
-<div class="panel" id="layers"><button id="layer"></button></div>
+<div class="panel" id="layers"><button id="layer"></button><button id="watch" data-i="eye">Watch</button></div>
 <div class="panel" id="zoom"><button id="plus" title="Zoom in" data-i="plus"></button><button id="minus" title="Zoom out" data-i="minus"></button><button id="fit" title="Fit world" data-i="fit"></button></div>
 <div class="bar panel">
 <button class="gold" id="pause" title="Pause"></button>
@@ -196,7 +271,10 @@ dialog #magnify:not(#close){position:absolute;right:6px;top:6px;font-size:11px;m
 </div>
 <button id="open" class="panel"></button>
 <div id="tip" class="panel" hidden></div><div id="status" class="panel" hidden></div>
-<button id="pin" class="panel" hidden></button><aside class="panel"><nav><button data-tab="world" class="on" data-i="globe">World</button><button data-tab="life" data-i="being">Beings</button><button data-tab="calls" data-i="wave">Signals</button><button id="fold" title="Close panel" data-i="down"></button></nav><div id="info"></div></aside>
+<button id="pin" class="panel" hidden></button><section class="panel" id="watchCard" hidden>
+<button id="inset" aria-label="Return to the whole island"><canvas id="locator" width="260" height="190"></canvas></button>
+<div id="readout"></div><div id="camTools"><button id="watchPairs">Encounters</button><button id="inspectNow">Inspect</button><button id="nextWatch">Next</button><button data-i="x" id="exitWatch" title="Close camera"></button></div>
+</section><aside class="panel"><nav><button data-tab="world" class="on" data-i="globe">World</button><button data-tab="life" data-i="being">Beings</button><button data-tab="calls" data-i="wave">Signals</button><button id="fold" title="Close panel" data-i="down"></button></nav><div id="info"></div></aside>
 <dialog><div class="row between"><h1 id="title"></h1><button id="close" data-i="x" title="Close"></button></div><div id="body"></div></dialog>
 <script>
 'use strict'
@@ -304,13 +382,13 @@ const forecastStats=()=>({n:0,hits:0,base:0,model:0})
 const perceptionMask=d=>[0,2,3,4].reduce((m,j,k)=>d[j]<99?m|(1<<k):m,0)
 class World {
  get motors(){return this.voices?acts.length:this.places?16:oldMotors}
- constructor(seed,saved,version=9){
+ constructor(seed,saved,version=10){
   let classic=version===6
   this.land=terrain(seed)
   this.archive=newArchive(saved?.t||0)
   this.listening={partial:0,novel:0,retained:0,mixed:[],since:saved?.t||0,pairs:{},recent:[],longest:null,longer:0}
   this.study={since:saved?.t||0,seen:0,changed:0,later:0,after:0,relays:0,
-   counts:Array(saved?.study?.counts?.length??(classic?oldMotors:version===9?acts.length:16)).fill(0),longest:null,oldest:null,recent:[],examples:{}}
+   counts:Array(saved?.study?.counts?.length??(classic?oldMotors:version>=9?acts.length:16)).fill(0),longest:null,oldest:null,recent:[],examples:{}}
   if(saved){
    Object.assign(this,saved)
    for(let b of this.beings)b.memory??={}
@@ -319,7 +397,8 @@ class World {
   Object.assign(this,{seed,rng:seed,t:0,serial:0,deaths:0,beings:[],logs:[],history:[],signals:{},rainfall:1,weather:'Clear',temp:17})
   if(!classic)this.places={started:0,social:0,after:0,arrived:0,socialArrivals:0,afterArrivals:0,
    distant:0,ended:0,steered:0,distinct:0,afterDistinct:0,multiple:0,examples:[],recent:[],afterLoss:[]}
-  if(version===9)this.voices={waves:[],heard:0,unseen:0,masked:0,turns:0,completed:0,lost:0,
+  if(version===10)this.encounters={sightings:0,familiar:0,returns:0,shares:0,changed:0,voice:0,meetings:[],gifts:[],effects:[]}
+  if(version>=9)this.voices={waves:[],heard:0,unseen:0,masked:0,turns:0,completed:0,lost:0,
    different:0,changed:0,total:forecastStats(),hidden:forecastStats(),asymmetric:forecastStats(),recent:[],gaps:[],effects:[]}
   if(version>=8)this.thermal={serial:0,input:0,fuel:0,lost:0,pyrite:0,lightning:0,spread:0,
    lit:0,relit:0,carried:0,placed:0,failed:0,caught:0,nodes:{}}
@@ -350,6 +429,9 @@ class World {
    let coefficient=j=>hash(b.id,b.net.length*31+20+j,this.seed)-.5
    n.w.push(...Array.from({length:7},(_,j)=>coefficient(j)))
    n.elig.splice(16,0,0,0);n.out.splice(16,0,coefficient(7)*.32,coefficient(8)*.32)
+  }
+  if(this.encounters){
+   for(let j of [29,30])n.w.push(hash(b.id,b.net.length*31+j,this.seed)-.5)
   }
   b.net.push(n)
  }
@@ -909,7 +991,7 @@ class World {
    row.example=entry
   }else if(!row.example||!row.strict)row.example=entry
  }
- choose(b,scores,context,muted,seq,delta){
+ choose(b,scores,context,muted,seq,delta,social){
   let draw=this.rand(),temp=.56+b.g[2]*.44
   let trial=s=>this.pick(s,0,this.motors,temp,draw)
   let base=scores.slice(0,this.motors)
@@ -931,6 +1013,7 @@ class World {
   let adjusted=scores.slice(0,this.motors),a=trial(scores)
   let alternative=muted?trial(muted):a
   let withoutPrediction=delta?trial(adjusted.map((v,j)=>v-delta[j])):a
+  let withoutCompany=social?trial(adjusted.map((v,j)=>v-social[j])):a
   let withoutPlace=null
   if(a===15){
    let other=adjusted.slice();other[15]=-Infinity
@@ -944,7 +1027,7 @@ class World {
    let without=trial(adjusted)
    if(without!==a&&trial(base)!==a)recall={...b.memory[a],without}
   }
-  return {a,recall,alternative,withoutPlace,withoutPrediction,noFragment:seq?.noFragment?trial(seq.noFragment):a,bare:seq?trial(seq.bare):a,swapped:seq?trial(seq.swapped):a}
+  return {a,recall,alternative,withoutCompany,withoutPlace,withoutPrediction,noFragment:seq?.noFragment?trial(seq.noFragment):a,bare:seq?trial(seq.bare):a,swapped:seq?trial(seq.swapped):a}
  }
  document(b,recall){
   b.path=null
@@ -969,6 +1052,42 @@ class World {
   if(!s.oldest||delay>s.oldest.delay)s.oldest=event
   s.recent.unshift(event)
   if(s.recent.length>40)s.recent.pop()
+ }
+ // Personal associations are directional. The inputs use only prior
+ // experience with the individual currently attended to by sight.
+ recognition(b,o){
+  let m=b.contacts?.[o.id]
+  if(!m)return null
+  let fade=Math.exp(-(this.t-m.last)/(DAY*(3+12*b.g[1])))
+  return {familiar:(1-Math.exp(-m.n/12))*fade,outcome:m.mean*fade}
+ }
+ encounter(b,o,known,advantage,choice,quiet,shared){
+  let records=b.contacts??={}
+  let m=records[o.id]??={first:this.t,last:0,n:0,mean:0,returns:0,given:0,heard:0,changed:0,voice:0}
+  let gap=m.n?this.t-m.last-1:0,again=gap>=DAY
+  let switched=choice.a!==choice.withoutCompany,voice=(b.tone<0)!==quiet
+  let log=this.encounters
+  log.sightings++
+  if(m.n)log.familiar++
+  m.n++;m.last=this.t
+  if(again){m.returns++;log.returns++}
+  if(switched){m.changed++;log.changed++}
+  if(voice){m.voice++;log.voice++}
+  if(shared){m.given++;log.shares++}
+  if(b.speaker===o.id)m.heard++
+  // A correlation with one's own changing condition can be misleading.
+  // No inference about the other's intent or private reward is supplied.
+  let alpha=.04+.16*b.g[0]
+  m.mean=(known?.outcome||0)*(1-alpha)+alpha*clamp(advantage,-1,1)
+  if(!again&&!shared&&!switched&&!voice)return
+  let e={at:this.t,id:b.id,other:o.id,gap,n:m.n,first:m.first,again,shared,switched,voice,
+   a:choice.a,without:choice.withoutCompany,tone:b.tone,quiet,
+   familiar:known?.familiar||0,outcome:known?.outcome||0}
+  for(let list of [again&&log.meetings,shared&&log.gifts,(switched||voice)&&log.effects]){
+   if(!list)continue
+   list.unshift(e)
+   if(list.length>40)list.pop()
+  }
  }
  stepBeing(b,observer){
   let {near,dist:d,other:o,site}=this.sense(b),g=b.g,l=this.location(b.x,b.y)
@@ -1001,6 +1120,12 @@ class World {
    while(input.length<37)input.push(0)
    input.push(Math.cos(ear.direction-b.dir),Math.sin(ear.direction-b.dir),ear.volume,...forecast.inputs)
   }
+  let known=this.encounters&&o?this.recognition(b,o):null
+  let social=known?Array(M+10).fill(0):null
+  if(known){
+   while(input.length<44)input.push(0)
+   input.push(known.familiar,known.outcome)
+  }
   let scores=Array(M+10).fill(0)
   // Recompute just this decision with the auditory channels silent.
   let muted=tone<0?null:Array(M).fill(0)
@@ -1009,15 +1134,21 @@ class World {
    for(let j=0;j<input.length;j++)v+=n.w[j]*input[j]
    if(muted){
     let silent=.27*n.v
-    for(let j=0;j<input.length;j++)if(j<15||j>17&&j<37)silent+=n.w[j]*input[j]
+    for(let j=0;j<input.length;j++)if(j<15||(j>17&&j<37)||j>=44)silent+=n.w[j]*input[j]
     silent=Math.tanh(silent)
     for(let j=0;j<this.motors;j++)muted[j]+=n.out[j]*silent
    }
    if(delta){
     let neutral=.27*n.v
-    for(let j=0;j<40;j++)neutral+=n.w[j]*input[j]
+    for(let j=0;j<input.length;j++)if(j<40||j>=44)neutral+=n.w[j]*input[j]
     let difference=Math.tanh(v)-Math.tanh(neutral)
     for(let j=0;j<M;j++)delta[j]+=n.out[j]*difference
+   }
+   if(social){
+    let unfamiliar=.27*n.v
+    for(let j=0;j<44;j++)unfamiliar+=n.w[j]*input[j]
+    let change=Math.tanh(v)-Math.tanh(unfamiliar)
+    for(let j=0;j<M+10;j++)social[j]+=n.out[j]*change
    }
    n.v=Math.tanh(v)
    for(let j=0;j<scores.length;j++)scores[j]+=n.out[j]*n.v
@@ -1044,7 +1175,7 @@ class World {
   if(this.voices&&muted)muted[16]=muted[17]=-Infinity
   if(!this.voices)seq=this.listen(b,o)
   if(seq)this.applySound(b,seq,scores)
-  let choice=this.choose(b,scores,context,muted,seq,delta)
+  let choice=this.choose(b,scores,context,muted,seq,delta,social)
   let {a,recall,alternative}=choice
   if(forecast)this.heardEvent(b,ear,seen,forecast,choice)
   if(seq)this.recordSound(b,seq,choice)
@@ -1054,7 +1185,9 @@ class World {
   b.action=a
   // Silence and vocalization compete too. Consecutive calls have no fixed length.
   scores[M+9]+=g[10]*1.6+(o?0:-1.5)+(b.tone<0?0:.7)-2
-  let vocal=this.pick(scores,M+8,M+10,.85)
+  let voiceDraw=this.rand()
+  let vocalWithout=social?this.pick([scores[M+8]-social[M+8],scores[M+9]-social[M+9]],0,2,.85,voiceDraw):null
+  let vocal=this.pick(scores,M+8,M+10,.85,voiceDraw)
   let previous=b.tone
   b.tone=-1;b.callKey=-1
   if(vocal===M+9){
@@ -1127,6 +1260,8 @@ class World {
   // Policy gradient, eligibility decay inherited. No external score for a specific behavior.
   let reward=clamp((b.gain+(a===8?48:0))/9+(b.hp-oldHP)/8+oldCold-b.cold+(oldAlone-b.alone)*g[5]+credit,-2,2)
   let advantage=reward-b.base;b.base+=.035*advantage
+  if(this.encounters&&o)this.encounter(b,o,known,advantage,choice,
+   social?vocalWithout===0:b.tone<0,a===7&&!b.food)
   this.learnSound(b,seq,advantage)
   for(let j=0;j<scores.length;j++){
    let firing=j<M?j===a:j<M+4?j-M===(b.tone>>2):j<M+8?j-M-4===b.tone%4:j===vocal
@@ -1283,7 +1418,7 @@ function progress(w,book,p){
 }
 // A second world starts from the seed. Its observer starts at the same tick
 // as the original archive, including on upgrades from unrecorded saves.
-function replay(seed,since,version=9){
+function replay(seed,since,version=10){
  let copy=new World(seed,null,version),book=census(copy,since)
  return {copy,book,step(){
   if(copy.t>=since)copy.tick(book)
@@ -1392,6 +1527,24 @@ let blend=1
 function point(b){
  return [b.x+((b.px??b.x)-b.x)*(1-blend),b.y+((b.py??b.y)-b.y)*(1-blend)]
 }
+// Shift just the two portraits when they occupy the same pixels.
+ // The trails, touch targets and position markers remain tied to the map.
+let offsets=new Map()
+function separatePortraits(b){
+ offsets.clear()
+ let o=b&&following&&find(b.attention)
+ if(!o)return
+ let [x,y]=screen(b),[u,v]=screen(o)
+ let size=clamp(scale/15,.94,3.8)
+ let gap=(Math.max(0,15*size-Math.abs(u-x))/2)*clamp(2-Math.abs(v-y)/(size*9))
+ if(!gap)return
+ let shift=gap*(x>u?1:-1)
+ offsets.set(b.id,shift);offsets.set(o.id,-shift)
+ for(let [a,c,offset,tint] of [[x,y,shift,'#ffda95'],[u,v,-shift,'#98ffdf']]){
+  ctx.strokeStyle=tint;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a,c);ctx.lineTo(a+offset,c);ctx.stroke()
+  ctx.fillStyle=tint;ctx.beginPath();ctx.arc(a,c,3,0,Math.PI*2);ctx.fill()
+ }
+}
 function screen(b){
  let [x,y]=point(b)
  return [ox+x*scale,oy+y*scale]
@@ -1454,6 +1607,7 @@ function draw(now){
   }
   ctx.restore()
  }
+ if(layer===5||focus&&following)liveLinks(focus)
  if(focus&&drawSites&&world.places){
   ctx.save();ctx.lineWidth=1.8
   for(let p of focus.sites||[]){
@@ -1497,9 +1651,15 @@ function draw(now){
    dot(x,y,snow?2:1,snow?2:6,'#f3ffff83')
   }
  }
+ separatePortraits(focus)
  for(let b of world.beings){
   let [x,y]=screen(b),s=clamp(scale/15,.94,3.8)*(b.age<160?.8:1)
   if(x<-45||y<-45||x>innerWidth+45||y>innerHeight+45)continue
+  drawBeing(ctx,b,x+(offsets.get(b.id)||0),y,s,now,focus)
+ }
+ nameTags(focus)
+}
+function drawBeing(ctx,b,x,y,s,now,focus){
   ctx.save();ctx.translate(x,y);ctx.scale(s,s)
   function oval(dx,dy,rx,ry,color,rot=0){
    ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(dx,dy,rx,ry,rot,0,Math.PI*2);ctx.fill()
@@ -1524,10 +1684,13 @@ function draw(now){
   if(b.tone>=0){
    for(let j=0;j<2;j++)oval(7+j*2,-15-(j?b.tone%4:b.tone>>2),.92,1.45,'#fff6ce')
   }
+  if(b.food){
+   oval(5.7,-5.3,2.4,2.3,ink);oval(5.7,-5.3,1.9,1.8,b.food.fish?'#72e5ee':'#ffa24d')
+  }
   ctx.restore()
- }
 }
 const paths={
+ eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 0-6 0a3 3 0 1 0 6 0',
  book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
  settings:'M3 7H7M11 7H21M3 17H13M17 17H21M7 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
  globe:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M2 12H22M12 2Q3 12 12 22Q21 12 12 2',
@@ -1552,6 +1715,211 @@ const stat=(label,num)=>'<div><small>'+label+'</small><b>'+num+'</b></div>'
 const pair=(a,b)=>'<div class="row between">'+a+'<span>'+b+'</span></div>'
 const meter=(name,x)=>pair(name,percent(x))+'<div class="meter"><div style="width:'+percent(clamp(x))+'"></div></div>'
 const regions=['Northwest','Northeast','Southwest','Southeast']
+const lenses=[
+ ['Terrain','Tap a being to watch it. Gold tracks its path. Mint marks the neighbor it last watched.'],
+ ['Food & fish','Yellow dots mark fruit. Bright blue dots mark fish.'],
+ ['Caves & pyrite','White marks caves. Gold marks pyrite.'],
+ ['Heat','Tap a glowing patch to inspect its history.'],
+ ['Sound','Rings mark emissions. Gold dashes show sounds from beyond sight. Mint lines show visible origins.'],
+ ['Encounters','Lines join each being to the neighbor it just watched. Brighter lines mean more previous sightings. Gold marks food just shared.']
+]
+function layerPicker(){
+ let count=world.encounters?6:world.voices?5:world.thermal?4:3
+ dialog('Map layers','<div id="layerList">'+lenses.slice(0,count).map(([label],i)=>'<button class="'+(layer===i?'on':'')+'">'+label+'</button>').join('')+'</div><p id="layerHelp">'+lenses[layer][1]+'</p>')
+ all('#layerList button').forEach((b,i)=>b.onclick=()=>{
+  layer=i;dirty=true;modal.close();alertFor(lenses[i][1])
+ })
+ modal.scrollTop=0
+}
+function liveLinks(focus){
+ ctx.save();ctx.lineCap='round'
+ for(let b of world.beings){
+  if(b!==focus&&layer!==5)continue
+  let o=find(b.attention)
+  if(!o)continue
+  let m=b.contacts?.[o.id],gift=world.encounters?.gifts.some(e=>e.at===world.t&&e.id===b.id)
+  let [x,y]=screen(b),[u,v]=screen(o)
+  ctx.lineWidth=gift?4:b===focus?2.5:1.7
+  ctx.strokeStyle=gift?'#ffce65':b===focus?'#b4ffe4':'#8effe0'
+  ctx.globalAlpha=b===focus||gift?1:.22+.7*Math.min(1,(m?.n||0)/35)
+  ctx.setLineDash(gift?[]:[5,5]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()
+  if(b===focus){
+   ctx.setLineDash([]);ctx.beginPath();ctx.ellipse(u,v,15,6,0,0,Math.PI*2);ctx.stroke()
+  }
+ }
+ ctx.restore()
+}
+function nameTags(b){
+ if(!b||!following)return
+ let o=find(b.attention),[x,y]=screen(b)
+ function tag(person,title,tint,offset){
+  let [u,v]=screen(person),s=clamp(scale/15,.94,3.8)*(person.age<160?.8:1)
+  ctx.save();ctx.font='600 13px system-ui';ctx.textAlign='center'
+  let w=ctx.measureText(title).width+21,h=25
+  ctx.translate(u+(offsets.get(person.id)||0),v-20*s-16+offset)
+  ctx.fillStyle='#0b2027ef';ctx.beginPath();ctx.roundRect(-w/2,-h/2,w,h,9);ctx.fill()
+  ctx.fillStyle=tint;ctx.fillText(title,0,4.5);ctx.restore()
+ }
+ if(o){
+  let [u,v]=screen(o)
+  tag(o,'#'+o.id,'#98ffdf',Math.abs(u-x)<69&&Math.abs(v-y)<52?20+clamp(scale/15,.94,3.8)*20+16:0)
+ }
+ tag(b,'#'+b.id+(b.tone<0?'':'  ·  '+b.tone.toString(16)),'#ffda95',0)
+}
+function watchNext(){
+ const population=world.beings.slice().sort((a,b)=>a.id-b.id)
+ if(!population.length){lives();return}
+ let b=population.find(b=>b.id>selected)||population[0]
+ if(!following){
+  let rank=b=>Math.hypot(b.x-W/2,b.y-H/2)+(b.attention?0:5)
+  b=population.sort((a,b)=>rank(a)-rank(b))[0]
+ }
+ follow(b.id,true)
+}
+let readoutTick=-1
+function updateWatch(){
+ readoutTick=world.t
+ let b=find(selected),active=following&&!!selected
+ $('#watch').classList.toggle('on',active)
+ $('#watchCard').hidden=!active
+ $('#watch').disabled=!world.beings.length
+ if(!active)return
+ let c=$('#locator'),g=c.getContext('2d')
+ g.drawImage(paper,0,0,c.width,c.height)
+ g.fillStyle='#021a2755';g.fillRect(0,0,c.width,c.height)
+ for(let p of world.beings){
+  g.beginPath();g.arc(p.x*5,p.y*5,3.3,0,Math.PI*2);g.fillStyle='#fff9cb';g.fill()
+ }
+ if(b){
+  g.beginPath();g.arc(b.x*5,b.y*5,10,0,Math.PI*2);g.fillStyle='#ffd47f';g.fill();g.strokeStyle='#10222a';g.lineWidth=4;g.stroke()
+ }
+ $('#inspectNow').textContent=b?'Inspect':'Life archive'
+ $('#watchPairs').hidden=!world.encounters
+ if(!b){
+  $('#readout').innerHTML='<b>#'+selected+' has died</b><small>Its last steps are in the archive.</small>'
+  return
+ }
+ let title=b.age&&world.t?acts[b.action]:b.parent?'Newborn':'Founder'
+ let o=b.attention,m=b.contacts?.[o]
+ let sight=o?'Saw #'+o+(m?' · '+m.n+' sightings':''):'No neighbor in view'
+ let voice=b.speaker?'Heard '+b.stream.slice(-5)+' from #'+b.speaker:'No incoming call'
+ $('#readout').innerHTML='<b>#'+b.id+'</b> · '+title+'<small>'+sight+'</small><small>'+voice+'</small>'+
+  '<div class="fuel" role="img" aria-label="Energy '+percent(b.e/110)+' · Health '+percent(b.hp/100)+'"><i style="--n:'+percent(clamp(b.e/110))+';--tint:var(--gold)"></i><i style="--n:'+percent(clamp(b.hp/100))+';--tint:var(--mint)"></i></div>'
+}
+$('#watch').onclick=watchNext
+$('#nextWatch').onclick=watchNext
+$('#watchPairs').onclick=()=>pairGallery()
+$('#inspectNow').onclick=()=>{if(find(selected))show('life');else if(book.lives[selected])lives(selected);else verify(selected)}
+$('#inset').onclick=$('#exitWatch').onclick=()=>$('#fit').click()
+function pairGallery(mode=null,index=0,recovered=null){
+ freeze();stopAudio()
+ let log=world.encounters
+ let sets=[['Sharing',log.gifts],['Reunions',log.meetings],['Choices',log.effects]]
+ if(mode===null)mode=Math.max(0,sets.findIndex(([,v])=>v.length))
+ dialog('Encounters','<section id="pairView"><div class="grid">'+stat('Food given',log.shares)+stat('Reunions',log.returns)+stat('Call changes',log.voice)+'</div>'+
+  '<div class="switches" id="eventTypes">'+sets.map(([label])=>'<button>'+label+'</button>').join('')+'</div><div id="playback"></div>'+
+  '<details><summary>What counts as an encounter?</summary><p>Each being watches its nearest visible neighbor. A reunion follows at least one day without watching that individual. Sharing requires food to change hands. Each list keeps up to 40 recent examples.</p>'+
+  '<p>Familiarity grows with sightings and fades with time. A being can also associate a neighbor with changes in its own condition. Removing those two inputs while reusing the same draws changed '+log.changed+' actions and '+log.voice+' calls or silences. Neither tells us intent.</p>'+
+  '<p>Paths use recorded positions on today’s terrain. The animation interpolates between ticks. Colored marks show recorded positions. The figures separate for visibility. The gold token illustrates a food transfer.</p></details></section>')
+ modal.scrollTop=0
+ all('#eventTypes button').forEach((b,i)=>{
+  b.classList.toggle('on',i===mode)
+  b.onclick=()=>pairGallery(i)
+ })
+ let events=sets[mode][1],e=events[index],box=$('#playback')
+ if(!e){
+  box.innerHTML='<p>No records here yet. Resume the world or advance time to see what happens.</p>'
+  return
+ }
+ let records=recovered||book.lives
+ let a=records[e.id],b=records[e.other]
+ box.innerHTML='<div class="row between"><button id="newPair">Newer</button><small>'+ (index+1)+' of '+events.length+'</small><button id="oldPair">Older</button></div><div id="film"></div>'
+ $('#newPair').disabled=!index;$('#oldPair').disabled=index===events.length-1
+ $('#newPair').onclick=()=>pairGallery(mode,index-1)
+ $('#oldPair').onclick=()=>pairGallery(mode,index+1)
+ if(!a||!b){
+  $('#film').innerHTML='<p>Tick '+e.at+' · #'+e.id+' and #'+e.other+'<br>One or both lives have left the recent archive.</p><button class="wide" id="recoverPair">Rebuild from seed</button>'
+  $('#recoverPair').onclick=()=>verify(0,null,false,{e,mode,index})
+  return
+ }
+ let headline=e.shared?'#'+e.id+' gave food to #'+e.other:e.again?'#'+e.id+' saw #'+e.other+' again':'#'+e.id+' watched #'+e.other
+ let start=Math.max(a.start,b.start,e.at-32),end=e.at
+ let tracks=[a,b].map(r=>Array.from({length:end-start+1},(_,i)=>sampleAt(r,start+i-r.start)))
+ let flat=tracks.flat(),xs=flat.map(s=>s.x),ys=flat.map(s=>s.y)
+ let cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2
+ let z=Math.min(112,590/(Math.max(...xs)-Math.min(...xs)),301/(Math.max(...ys)-Math.min(...ys)))
+ let X=x=>360+z*(x-cx),Y=y=>242+z*(y-cy)
+ let text=e.again?e.gap+' ticks without watching #'+e.other+'. ':''
+ text+='Sighting '+e.n+' · First seen at tick '+e.first+'.'
+ if(e.switched||e.voice)text+='<br>With this memory removed, #'+e.id+' would choose <b>'+acts[e.without]+'</b> and '+(e.quiet?'stay silent.':'call.')
+ $('#film').innerHTML='<div class="capsule">'+headline+' · Tick '+e.at+'</div>'+
+  '<canvas id="pairMap" width="720" height="430" aria-label="Recorded movement of both beings"></canvas>'+
+  '<div class="row"><button id="rewind">Play</button><input id="pairRange" type="range" aria-label="Encounter tick" min="'+start+'" max="'+end+'" value="'+end+'"><output id="pairTick"></output></div>'+
+  '<div class="switches" id="frameActions"><button></button><button></button></div><p>'+text+'</p>'
+ let map=$('#pairMap'),g=map.getContext('2d'),range=$('#pairRange'),play=$('#rewind'),playing=false,handle
+ let colors=['#ffcf75','#86ffdf']
+ function frame(t){
+  let i=Math.min(end,Math.floor(t))-start,phase=t-Math.floor(t)
+  let places=[]
+  range.value=start+i;$('#pairTick').textContent=start+i
+  g.fillStyle='#12384c';g.fillRect(0,0,720,430)
+  g.drawImage(paper,X(0),Y(0),W*z,H*z)
+  g.fillStyle='#0e223d43';g.fillRect(0,0,720,430)
+  for(let [j,samples] of tracks.entries()){
+   let r=[a,b][j],s=samples[i],next=samples[i+1]||s,prev=samples[i-1]||s
+   let x=X(s.x+(next.x-s.x)*phase),y=Y(s.y+(next.y-s.y)*phase)
+   let btn=all('#frameActions button')[j]
+   let label='#'+r.id+' · '+(s.sent==='.'?'Silent':'Called '+s.sent)+'<small>'+(s.action||'First record')+'</small>'
+   if(btn.innerHTML!==label)btn.innerHTML=label
+   g.beginPath()
+   for(let k=0;k<=i;k++)g.lineTo(X(samples[k].x),Y(samples[k].y))
+   g.lineTo(x,y);g.lineJoin='round';g.lineCap='round'
+   g.strokeStyle='#142c35';g.lineWidth=12;g.stroke();g.strokeStyle=colors[j];g.lineWidth=6;g.stroke()
+   g.beginPath();g.ellipse(x,y,20,8,0,0,Math.PI*2);g.fillStyle=colors[j];g.fill()
+   places.push({x,y,avatar:{root:r.root,age:s.age,dir:s.x<prev.x?Math.PI:0,tone:s.sent==='.'?-1:parseInt(s.sent,16)}})
+  }
+  let dx=places[1].x-places[0].x,dy=places[1].y-places[0].y
+  let near=Math.max(0,76-Math.abs(dx))*.5*clamp((100-Math.abs(dy))/28)
+  let hands=[]
+  for(let [j,{x,y,avatar}] of places.entries()){
+   let pos=x+near*(j?1:-1)*(dx<0?-1:1)
+   hands.push([pos,y-15])
+   if(near){g.beginPath();g.moveTo(x,y);g.lineTo(pos,y);g.strokeStyle=colors[j];g.lineWidth=4;g.stroke()}
+   drawBeing(g,avatar,pos,y,3,0,null)
+   g.fillStyle='#0c2028';g.beginPath();g.roundRect(pos-34,y-88,68,29,11);g.fill()
+   g.fillStyle=colors[j];g.font='bold 22px system-ui';g.textAlign='center';g.fillText('#'+[a,b][j].id,pos,y-66,63)
+  }
+  // Only successful transfers have a token. Its arc illustrates the handoff.
+  if(e.shared&&t>=end-1){
+   let f=t-end+1,[[x,y],[u,v]]=hands
+   let a=x+(u-x)*f+(x<u?1:-1)*17*(1-f*2),b=y+(v-y)*f-112*f*(1-f)
+   g.beginPath();g.arc(a,b,10,0,Math.PI*2);g.fillStyle='#ffcd6e';g.fill()
+   g.strokeStyle='#302517';g.lineWidth=3;g.stroke()
+   g.beginPath();g.arc(a-3,b-3,3,0,Math.PI*2);g.fillStyle='#fff3c3';g.fill()
+  }
+ }
+ function stop(){cancelAnimationFrame(handle);playing=false;play.textContent='Play'}
+ range.oninput=()=>{stop();frame(+range.value)}
+ play.onclick=()=>{
+  if(playing){stop();return}
+  let from=+range.value===end?start:+range.value,then=performance.now()
+  playing=true;play.textContent='Pause'
+  function advance(now){
+   if(!map.isConnected||!modal.open||!playing)return
+   let t=Math.min(end,from+Math.max(0,now-then)/250)
+   frame(t)
+   if(t<end)handle=requestAnimationFrame(advance)
+   else stop()
+  }
+  handle=requestAnimationFrame(advance)
+ }
+ all('#frameActions button').forEach((btn,i)=>btn.onclick=()=>{
+  let r=[a,b][i]
+  if(book.lives[r.id])lives(r.id,+range.value)
+  else verify(r.id,+range.value)
+ })
+ frame(end)
+}
 function chart(){
  let data=world.history.map(r=>r[1]).concat(world.beings.length),n=data.length,high=Math.max(5,...data)*1.1
  let points=data.map((v,i)=>[i*250/(n-1),75-73*v/high].join(',')).join(' ')
@@ -1832,6 +2200,7 @@ function summary(){
  pair('<small>'+stamp(w.history[0][0])+'</small>','<small>Now</small>')+
  '<div class="grid">'+stat('Births',w.serial-w.founders)+stat('Deaths',w.deaths)+stat('Lineages',new Set(w.beings.map(b=>b.root)).size)+'</div>'+
  '<button class="wide" data-lives>'+icon('being')+'Life archive <span>Gen '+book.high+' ›</span></button>'+
+ (w.encounters?'<button class="wide" id="encounterList">'+icon('eye')+'Encounters · '+w.encounters.shares+' gifts</button>':'')+
  hearingButton(w)+
  (w.thermal?'<button class="wide" data-fire="0">'+icon('sun')+'Fire journal · '+w.thermal.caught+' caught ›</button>':'<p>Open Embers in World &amp; saves to trace fire.</p>')+
  (w.places?'<button class="wide" data-places>'+icon('fit')+'Place memory · '+w.places.arrived+' visits ›</button>':'<p>Classic world · Open World &amp; saves for the separate place memory world.</p>')+
@@ -1843,6 +2212,12 @@ function summary(){
   out+='<div class="log"><i class="'+(k==='moon'?'loss':k==='star'?'other':'')+'">'+icon(k)+'</i><div>'+msg+'<time>'+stamp(t)+'</time></div></div>'
  }
  return out+'<div class="hint">Select a being on the map to follow its life.</div>'
+}
+function relationshipList(b){
+ let records=Object.entries(b.contacts||{}).sort((a,b)=>b[1].n-a[1].n)
+ return '<hr><h2>Familiar faces</h2><p>'+records.length+' individuals seen · Most watched</p>'+
+  records.slice(0,5).map(([id,m])=>'<button class="wide" data-face="'+id+'">#'+id+' · '+m.n+' sightings · '+m.given+' gifts</button>').join('')+
+  '<button class="wide" id="firstPair">Replay island encounters</button>'
 }
 function life(){
  let b=find(selected)
@@ -1858,6 +2233,7 @@ function life(){
   '<button class="wide" data-show-sites>'+(drawSites?'Hide':'Show')+' places on map</button>'+
   (drawSites?'<p>Gold marks personal experience. Mint marks witnessed acts. The dashed line shows the active route.</p>':'')+
   '<button class="wide" data-personal>Browse routes · '+(book.lives[b.id].routes?.length||0)+'</button>':'')+
+ (world.encounters?relationshipList(b):'')+
  memoryCard(b)+
  '<hr>'+pair('<h2>Mind & genes</h2>','<small>'+b.net.length+' neurons</small>')+
  '<p>Inherited tendencies at birth</p>'+traits.map((k,i)=>meter(k,b.g[i])).join('')
@@ -2141,7 +2517,8 @@ function update(){
  dirty=false
  $('#date').innerHTML=icon('sprout')+names[season()]+' <span class="smallhide">· Year '+(1+Math.floor(world.t/YEAR))+'</span> · Day '+(Math.floor(world.t/DAY)%80+1)
  $('#weather').innerHTML=icon(world.precip?'rain':'sun')+'<span class="smallhide">'+world.weather+'</span> '+Math.round(world.temp)+'°C'
- $('#layer').innerHTML=icon('layers')+['Terrain','Food & fish','Caves & pyrite','Heat','Sound'][layer]+icon('down')
+ $('#layer').innerHTML=icon('layers')+lenses[layer][0]+icon('down')
+ updateWatch()
  $('#pin').hidden=!marker
  if(marker)$('#pin').innerHTML=icon('fit')+'#'+marker.id+' · '+acts[marker.a]+' · '+stamp(marker.t)+icon('x')
  $('#open').innerHTML=icon('being')+world.beings.length+icon('book')
@@ -2162,11 +2539,15 @@ function controls(){
 }
 function show(k){
  tab=k;$('aside').classList.add('show')
- all('[data-tab]').forEach(b=>b.classList.toggle('on',k===tab))
+ all('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab))
  $('#info').scrollTop=0;update()
 }
-function follow(id){
- marker=null;trail=[];selected=id;following=true;zoom=Math.max(zoom,1.8);show('life')
+function follow(id,compact=false){
+ marker=null;trail=[];selected=id;following=true
+ zoom=compact?2.1:Math.max(zoom,1.9)
+ if(innerWidth<=760){$('aside').classList.remove('show');dirty=true}
+ else if(compact){show('world')}
+ else show('life')
 }
 $('#info').onpointerdown=()=>{lastUpdate=performance.now()+650}
 $('#info').onclick=e=>{
@@ -2176,12 +2557,19 @@ $('#info').onclick=e=>{
  if(b.hasAttribute('data-report'))showReport()
  if(b.hasAttribute('data-hearing'))soundField()
  if(b.id==='room')room()
+ if(b.id==='encounterList'||b.id==='firstPair')pairGallery()
  if(b.id==='regional')regionalAtlas()
  if(b.hasAttribute('data-study'))openStudy()
  if(b.hasAttribute('data-places'))placeGallery()
  if(b.hasAttribute('data-fire'))fireJournal(+b.dataset.fire)
  if(b.hasAttribute('data-personal'))placeGallery(book.lives[selected])
  if(b.hasAttribute('data-show-sites'))drawSites=!drawSites
+ if(b.dataset.face){
+  let id=+b.dataset.face
+  if(find(id))follow(id)
+  else if(book.lives[id])lives(id)
+  else verify(id)
+ }
  if(b.dataset.id)follow(+b.dataset.id)
  if(b.id==='track'){following=!following;if(following)zoom=Math.max(zoom,1.8)}
  if(b.id==='region'){region=region===3?-1:region+1;$('#info').scrollTop=0}
@@ -2190,7 +2578,7 @@ $('#info').onclick=e=>{
 all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab))
 $('#fold').onclick=()=>$('aside').classList.remove('show')
 $('#open').onclick=()=>show(tab)
-$('#layer').onclick=()=>{layer=(layer+1)%(world.voices?5:world.thermal?4:3);dirty=true}
+$('#layer').onclick=layerPicker
 let wasHidden=document.hidden
 function account(){
  let now=Date.now()
@@ -2200,7 +2588,7 @@ function account(){
 $('#pause').onclick=()=>{account();paused=!paused;controls();save()}
 all('[data-speed]').forEach(b=>b.onclick=()=>{account();speed=+b.dataset.speed;paused=false;controls();save()})
 
-$('#fit').onclick=()=>{marker=null;cx=W/2;cy=H/2;following=false;zoom=1;camera();zoom=Math.min((innerWidth-(innerWidth>960?326:innerWidth>760?292:0))/W,(innerHeight-130)/H)/scale;dirty=true}
+$('#fit').onclick=()=>{marker=null;selected=0;trail=[];if(tab==='life')show('world');cx=W/2;cy=H/2;following=false;zoom=1;camera();zoom=Math.min((innerWidth-(innerWidth>960?326:innerWidth>760?292:0))/W,(innerHeight-130)/H)/scale;dirty=true}
 function adjust(f,x,y){
  camera();let u=(x-ox)/scale,v=(y-oy)/scale
  zoom=clamp(zoom*f,.26,6)
@@ -2247,7 +2635,7 @@ canvas.onpointerup=e=>{
   }
   let best=24,id=0
   for(let b of world.beings){
-   let [u,v]=screen(b),d=Math.hypot(e.clientX-u,e.clientY-v+clamp(scale/15,.94,3.8)*9)
+   let [u,v]=screen(b),d=Math.hypot(e.clientX-u-(offsets.get(b.id)||0),e.clientY-v+clamp(scale/15,.94,3.8)*9)
    if(d<best){best=d;id=b.id}
   }
   if(id)follow(id)
@@ -2266,25 +2654,26 @@ function dialog(title,html){
 $('#close').onclick=()=>modal.close()
 modal.addEventListener('close',stopAudio)
 $('#guide').onclick=()=>dialog('Field guide',`
+<p>Watch follows one being. Next changes the subject. Gold and green bars show energy and health. Tap the small map to see the whole island. Encounters replays movements side by side. Tap a participant’s action to open their life at that tick.</p>
 <p>Drag to explore, pinch or scroll to zoom. Tap a being to follow it. A gold line traces up to two days of movement since selection. Scarf colors run in families.</p>
-<h3>Reading the land</h3><p>Orange fruit grows on land. Switch Terrain to Food & fish for yellow fruit and blue fish, or to Caves & pyrite for white shelters and gold minerals.</p>
+<h3>Reading the land</h3><p>Orange fruit grows on land. Tap Terrain for Food & fish for yellow fruit and blue fish, or to Caves & pyrite for white shelters and gold minerals.</p>
 <h3>Time</h3><p>One day takes five seconds at 1×. Each season lasts 20 days. Speed controls run the same ticks. Pause before closing to leave time still. Otherwise this browser replays time away at 1× when you return. Long absences can take a while.</p>
 <h3>Embers</h3><p>Version 8 adds finite heat. Tap a site on the Heat layer to trace a flame or a glowing coal. World → Fire journal opens recorded transfers and pauses the clock. Older slots keep their rules.</p>
 <h3>Place memory</h3><p>New worlds let beings remember places where they acted or saw a neighbor act. Select a being and show places on the map. Open World → Place memory to compare a recorded route with an alternative final step. The comparison cannot establish intent.</p>
 <h3>Life archive</h3><p>Advance and the life archive pause the clock. Drag the timeline to inspect any tick. Gold traces the path so far on today’s terrain. Pale blue shows the rest of the recorded route. Select a caller to see the previous tick when it made that sound. Replay from seed checks your current world and its stored records independently.</p>
 <h3>Learning journal</h3><p>Open World → Learning journal for a snapshot of choices influenced by older observations. Refresh to see new examples. View place marks a past event on the present map. Tap its label to clear it.</p>
-<h3>Signals</h3><p>Open the listening room to hear observed sequences or the regional atlas to compare calls across years. Playback never affects the world. Two pitch controls produce calls. In Voices, the strongest clear call reaches the listener one tick later. Cycle Terrain to Sound. Rings mark new emissions. Lines connect the previous tick’s source to each listener at receipt. Dashed gold means the origin was out of sight. Signals → Sound field pauses the world to examine what listeners predicted and saw afterward. Earlier worlds use the nearest visible neighbor. An echo means a listener made the same call one tick later. Chance matches are possible.</p>
+<h3>Signals</h3><p>Open the listening room to hear observed sequences or the regional atlas to compare calls across years. Playback never affects the world. Two pitch controls produce calls. In Voices, the strongest clear call reaches the listener one tick later. Choose Sound from the map layers. Rings mark new emissions. Lines connect the previous tick’s source to each listener at receipt. Dashed gold means the origin was out of sight. Signals → Sound field pauses the world to examine what listeners predicted and saw afterward. Earlier worlds use the nearest visible neighbor. An echo means a listener made the same call one tick later. Chance matches are possible.</p>
 <h3>Life and loss</h3><p>Young inherit mutated traits and start with new minds. No one returns after death. An empty world stays empty. Use world settings to export a copy or start a different seed.</p>`)
 function alertFor(text){notice=text;until=Date.now()+3500;dirty=true}
 function snapshot(){
  account()
  return {version:modelVersion(world),book,journey,report,runId,manual,state:world.save(),at:last,paused,speed,owed}
 }
-const versions={voices:9,hearth:8,places:7,world:6}
-const worlds={voices:'Voices · v9',hearth:'Embers · v8',places:'Place memory · v7',world:'Classic · v6'}
-const slot=w=>w.voices?'voices':w.thermal?'hearth':w.places?'places':'world'
+const versions={ties:10,voices:9,hearth:8,places:7,world:6}
+const worlds={ties:'Encounters · v10',voices:'Voices · v9',hearth:'Embers · v8',places:'Place memory · v7',world:'Classic · v6'}
+const slot=w=>w.encounters?'ties':w.voices?'voices':w.thermal?'hearth':w.places?'places':'world'
 const modelVersion=w=>versions[slot(w)]
-const clockKey=w=>w.voices?'inlet-clock-9':w.thermal?'inlet-clock-8':w.places?'inlet-clock-7':'inlet-clock'
+const clockKey=w=>w.encounters?'inlet-clock-10':w.voices?'inlet-clock-9':w.thermal?'inlet-clock-8':w.places?'inlet-clock-7':'inlet-clock'
 let switching=false
 let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32Array(2)).join('-')
 // A tab may close before an IndexedDB transaction finishes. Journal the small
@@ -2396,7 +2785,7 @@ $('#options').onclick=()=>{
  $('#file').onchange=async e=>{
   try{
    let s=JSON.parse(await e.target.files[0].text()),w=s.state
-   if(![5,6,7,8,9].includes(s.version)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
+   if(![5,6,7,8,9,10].includes(s.version)||(w.encounters&&!w.voices)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
    if(/[<>&]/.test(JSON.stringify(s))||['__proto__','tick','save','rand','land'].some(k=>Object.hasOwn(w,k)))throw Error()
    let test=new World(w.seed,structuredClone(w))
    if(s.version===5){delete s.book;delete s.journey;delete s.report}
@@ -2421,7 +2810,9 @@ $('#options').onclick=()=>{
  }
 }
 function resetUI(){
- layer=0;marker=null;cx=W/2;cy=H/2;zoom=1;tab='world';show(tab);$('aside').classList.remove('show');modal.close();save()
+ layer=0;marker=null;cx=W/2;cy=H/2;zoom=1;tab='world';show(tab);$('aside').classList.remove('show');modal.close()
+ if(innerWidth<=760&&world.beings.length&&!journey)watchNext()
+ save()
 }
 function frame(now){
  if(switching){requestAnimationFrame(frame);return}
@@ -2443,13 +2834,16 @@ function frame(now){
  }
  if(journey&&$('#travel'))travelStatus()
  if(dirty||now-lastUpdate>400){update();lastUpdate=now}
+ if(!journey&&following&&world.t!==readoutTick)updateWatch()
  if(!journey)draw(now)
  requestAnimationFrame(frame)
 }
 function start(s){
  if(s)recover(s)
  else {world=new World(73421);book=census(world);last=Date.now();controls()}
- resize();update()
+ resize()
+ if(innerWidth<=760&&world.beings.length&&!journey)watchNext()
+ update()
  if(journey){draw(performance.now());travelDialog()}
  requestAnimationFrame(frame)
  if(!s)save()
@@ -2478,8 +2872,8 @@ function boot(){
 function freeze(){
  account();paused=true;controls();save()
 }
-function verify(id=0,at=null,exchange=false){
- let recovered=null,hearing=null
+function verify(id=0,at=null,exchange=false,pairRequest=null){
+ let recovered=null,hearing=null,pairRecords=null
  freeze()
  const t=world.t,state=JSON.stringify(world.save()),records=JSON.stringify(book)
  const trial=replay(world.seed,book.since,modelVersion(world))
@@ -2494,6 +2888,10 @@ function verify(id=0,at=null,exchange=false){
   while(trial.copy.t<t&&performance.now()<end){
    trial.step()
    if(id&&!recovered)recovered=trial.book.lives[id]
+   if(pairRequest&&trial.copy.t===pairRequest.e.at){
+    let {id,other}=pairRequest.e
+    pairRecords={[id]:trial.book.lives[id],[other]:trial.book.lives[other]}
+   }
    // Keep the same window while the replay fills in all eight observations.
    // It remains available even after the replay evicts the listener's life.
    if(exchange&&trial.copy.t===at){
@@ -2504,6 +2902,11 @@ function verify(id=0,at=null,exchange=false){
   info.textContent='Tick '+trial.copy.t+' of '+t+' · Close to cancel'
   if(trial.copy.t<t){requestAnimationFrame(run);return}
   let ok=trial.matches(state,records)
+  if(ok&&pairRequest){
+   if(pairRecords&&Object.values(pairRecords).every(Boolean))pairGallery(pairRequest.mode,pairRequest.index,pairRecords)
+   else info.textContent='The selected encounter predates these life records.'
+   return
+  }
   if(ok&&exchange){
    if(hearing?.path.length===8)soundField(null,hearing)
    else info.textContent='Replay matched, but no completed hearing was found at this tick.'

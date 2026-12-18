@@ -51,9 +51,16 @@ function auditHeat(w){
   }
  }
 }
-if(process.argv[2]==='--voices'){
- for(const seed of process.argv.length>3?process.argv.slice(3).map(Number):[73421,17,343]){
+if(process.argv[2]==='--encounters'){
+ for(let seed of process.argv.length>3?process.argv.slice(3).map(Number):[73421,17,343]){
   let w=new World(seed),book=census(w)
+  while(w.t<5*YEAR&&w.beings.length)w.tick(book)
+  let {gifts,effects,meetings,...counters}=w.encounters
+  console.log(JSON.stringify({seed,tick:w.t,living:w.beings.length,generation:book.high,...counters}))
+ }
+}else if(process.argv[2]==='--voices'){
+ for(const seed of process.argv.length>3?process.argv.slice(3).map(Number):[73421,17,343]){
+  let w=new World(seed,null,9),book=census(w)
   for(let i=0;i<5*YEAR&&w.beings.length;i++)w.tick(book)
   let {waves,recent,gaps,effects,...stats}=w.voices
   for(let k of ['total','hidden','asymmetric']){
@@ -105,9 +112,62 @@ if(process.argv[2]==='--voices'){
   console.log(JSON.stringify({seed,partial:w.listening.partial,novel:w.listening.novel,retained:w.listening.retained,archive:w.archive.totals,...totals,longer:w.listening.longer,maxRun:w.listening.longest?.stream.length,peak,pop,births:w.serial-w.founders,seen,changed,later,after,relays,counts,heard:sum(s=>s.probes||0),flips:sum(s=>s.flips?.reduce((a,b)=>a+b,0)||0)}))
  }
 }else{
+ // Encounters only use the observer's own history of the current neighbor.
+ {
+  const w=new World(7),[b,o]=w.beings
+  assert.equal(w.recognition(b,o),null)
+  let choice={a:4,withoutCompany:4}
+  w.t=1
+  w.encounter(b,o,null,1,choice,true,false)
+  assert.equal(w.recognition(o,b),null)
+  assert.equal(w.encounters.returns,0)
+  w.t++
+  let first=w.recognition(b,o)
+  assert.ok(first.outcome>0&&first.familiar>0)
+  w.t=22
+  let later=w.recognition(b,o)
+  assert.ok(later.familiar<first.familiar&&later.outcome<first.outcome)
+  w.encounter(b,o,later,-1,choice,true,false)
+  assert.equal(w.encounters.meetings[0].gap,20)
+  w.spawn(b.x,b.y,b)
+  assert.equal(w.recognition(w.beings.at(-1),o),null)
+  assert.ok(w.beings.at(-1).net.every(n=>n.w.length===46))
+ }
+ {
+  let w=new World(73421),book=census(w),proof=replay(73421,0),resumed
+  for(let t=1;t<=600;t++){
+   w.tick(book);proof.step()
+   if(t===139)resumed=new World(w.seed,copy(w))
+   else if(resumed)resumed.tick()
+   if(t===13){
+    let e=w.encounters.gifts[0]
+    assert.deepEqual([e.at,e.id,e.other,e.shared],[13,20,15,true])
+   }
+  }
+  assert.ok(proof.matches(JSON.stringify(w.save()),JSON.stringify(book)))
+  assert.ok(JSON.stringify(w.save())===JSON.stringify(resumed.save()))
+  const v=w.encounters
+  assert.ok(v.changed&&v.voice&&v.returns&&v.shares)
+  assert.ok(v.familiar<v.sightings)
+  assert.ok(v.meetings.every(e=>e.gap>=20))
+  assert.ok(v.effects.every(e=>e.switched||e.voice))
+  for(let list of [v.meetings,v.gifts,v.effects]){
+   assert.ok(list.length<=40)
+   for(let e of list){
+    let a=book.lives[e.id],b=book.lives[e.other]
+    let s=sampleAt(a,e.at-a.start),p=sampleAt(a,e.at-a.start-1),q=sampleAt(b,e.at-b.start-1)
+    assert.equal(acts[e.a],s.action)
+    assert.equal(e.tone<0?'.':e.tone.toString(16),s.sent)
+    assert.equal(e.voice,(e.tone<0)!==e.quiet)
+    assert.equal(e.switched,e.a!==e.without)
+    assert.ok(Math.hypot(p.x-q.x,p.y-q.y)<6.002)
+   }
+  }
+  console.log('Passed: private encounter memories, fading, returns, independent newborns, observed pairs and exact v10 replay.')
+ }
  // The quiet visible neighbor remains the only source of demonstrations.
  {
-  const w=new World(55),b=w.beings[0],neighbor={x:38,y:28,id:2,tone:-1}
+  const w=new World(55,null,9),b=w.beings[0],neighbor={x:38,y:28,id:2,tone:-1}
   Object.assign(b,{x:37,y:28})
   w.view=[neighbor]
   w.precip=false
@@ -150,7 +210,7 @@ if(process.argv[2]==='--voices'){
   assert.ok(b.net.every(n=>n.w.length===44&&n.out.length===28&&n.elig.length===28))
  }
  {
-  const w=new World(73421),book=census(w),proof=replay(w.seed,0)
+  const w=new World(73421,null,9),book=census(w),proof=replay(w.seed,0,9)
   let restored,early,stop=passage(w,book,1,'years'),reason=''
   stop.watchVoice=0
   for(let i=1;i<=600;i++){

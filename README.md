@@ -13,11 +13,39 @@ Astra is an independent world. The Plot was an earlier experiment that raised us
 
 These are ongoing design constraints. Shared meaning, lasting culture and long-term survival remain open questions.
 
+## Version 10 · Encounters
+
+Open the world on a phone and the camera follows a living being. On a larger screen choose **Watch** or tap someone on the map. The two bars below the current action show energy in gold and health in mint. The card separates the neighbor being watched from the voice being heard. Use **Next** to follow another being, **Inspect** to see its body, memories and most watched neighbors, and the small island map to return to the full view. The camera never controls a being.
+
+Choose **Terrain → Encounters**. A line joins each being to the neighbor it watched on the last tick. Brightness increases with the number of sightings. Gold marks a completed transfer of food. In the close view the figures may shift apart for clarity. Small markers show their actual positions.
+
+**Watch a handoff.** On seed 73421 at normal speed, wait about four seconds. Open **Encounters → Sharing** and press **Play**. In the first exchange, #20 gave food to #15 at tick 13. The gold token illustrates that transfer. Drag the slider to compare both actions and calls, then tap either being’s action to open its life at that tick. The replay pauses the world and interpolates up to 32 prior ticks on today’s terrain. It uses archived positions rounded to 0.001 world units. Each category keeps up to 40 recent events. When older participants have left the life archive, the replay can recover their tracks by rebuilding the seed and checking the result against the current save.
+
+### What a being remembers
+
+Each being starts with no acquaintances. It attends to its nearest visible neighbor. Earlier sightings of that individual supply two inputs to the network, familiarity and an association with changes in the observer’s own condition. The second input uses the same difference between current reward and expected reward that drives learning. A good meal near someone can leave a favorable association even if they had nothing to do with it. These memories are directional. Children start fresh.
+
+Familiarity is 1 − exp(−sightings / 12). Both signals fade with time since the last sighting, with a time constant of 3 to 15 days based on the existing foresight trait. After acting, the observer updates the association with a learning rate of 0.04 to 0.20 based on its inherited learning trait. No action gets a bonus for familiarity. Hearing someone alone cannot add a sighting.
+
+**Reunions** require a full day without watching the same neighbor. Both could have remained nearby. **Choices** shows cases where setting both recognition inputs to zero changes the immediate motor choice or the decision to call or stay silent. The comparison keeps the random draws, sensory inputs, other memories and previous neural state fixed. Pitch changes alone are excluded. Neither recognition nor a changed action establishes friendship, intent or a shared language.
+
+### Five years with individual recognition
+
+Each run processed 8,000 ticks. Sightings count one direction at a time. The last two columns can overlap.
+
+| Seed | Living | Generation reached | Sightings | Reunions | Food transfers | Action changed | Call or silence changed |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 73421 | 16 | 16 | 212,932 | 3,785 | 26 | 2,847 | 1,173 |
+| 17 | 16 | 20 | 216,211 | 3,887 | 41 | 2,806 | 1,937 |
+| 343 | 13 | 17 | 129,042 | 1,771 | 17 | 2,137 | 794 |
+
+If you have a previous save, use **World & saves → Open Encounters · v10**. Each browser origin has its own storage. To move a world to another address, pause it, export its save and import the file at the destination. An imported world keeps its original rules.
+
 ## Version 9 · Voices
 
 A listener can hear a caller beyond the edge of its view, follow the sound, move away or keep doing something else. When a nearer neighbor is silent, the listener can watch that neighbor and hear someone else. A ridge may block the view and still let a sound through.
 
-**Try it.** New installations open Voices. Returning to an earlier world? Choose **World & saves → Open Voices · v9** to start a separate world with the same seed, paused. In **Advance**, choose a duration and tick the option to pause after an unseen call. The clock runs every tick until the first qualifying observation finishes, the selected limit, a manual stop or extinction. Open **Replay the exchange** and drag the slider. Gold marks where the call began one tick before reception. Mint traces the listener’s next eight observations on today's terrain. Select either ID to open that life at the corresponding tick.
+**Try it.** To reproduce the v9 observations, choose **World & saves → Open Voices · v9** to start a separate world with the same seed, paused. In **Advance**, choose a duration and tick the option to pause after an unseen call. The clock runs every tick until the first qualifying observation finishes, the selected limit, a manual stop or extinction. Open **Replay the exchange** and drag the slider. Gold marks where the call began one tick before reception. Mint traces the listener’s next eight observations on today's terrain. Select either ID to open that life at the corresponding tick.
 
 **Signals → Sound field** stores up to 32 completed examples per tab. **Unseen** requires the call origin to be out of view and a forecast for at least one cue the caller saw and the listener did not. **Changed** collects decisions where removing just the learned forecasts changes the sampled action. **Recent** includes first encounters. The live **Sound** map layer shows emission rings, solid mint links for visible origins and dashed gold for hidden origins. The observer can inspect both views. A listener never gets a report of what the caller saw.
 
@@ -135,7 +163,7 @@ The Inlet uses a 52 by 38 coordinate range, about 22% of the area of the previou
 
 Positions, headings, velocity, shorelines and elevation are continuous. Beings turn toward visible locations, retaining some momentum and steering apart at close range. A being can stop anywhere. Resource patches, caves and minerals occupy irregular points. Fishing and gathering use physical distance. Fish recruitment and flames can travel between nearby patches in any direction. Simulation time still advances in discrete ticks. A smooth display interpolates positions between ticks.
 
-**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. The Embers slot includes place memory and writes v8 checkpoints. Voices adds independent hearing and writes v9 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
+**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. The Embers slot includes place memory and writes v8 checkpoints. Voices adds independent hearing and writes v9 checkpoints. Encounters adds individual recognition and writes v10 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
 
 ## When part of a call is unfamiliar
 
@@ -162,7 +190,7 @@ Open **index.html** in a current browser with JavaScript enabled. Everything is 
 
 For a consistent browser storage origin, serve the repository locally with `python3 -m http.server 8080 --bind 127.0.0.1` and open http://127.0.0.1:8080. Keep using the same address and browser profile. File viewers on phones may disable JavaScript or storage.
 
-- **Map** — drag to pan, pinch or scroll to zoom. Use the framing button to see the entire world. Cycle Terrain for food and fish, caves and pyrite, heat or sound, depending on the world.
+- **Map** — drag to pan, pinch or scroll to zoom. Use the framing button to see the entire world. Choose Terrain for food and fish, caves and pyrite, heat, sound or encounters, depending on the world.
 - **World** — living population, surviving founder lines, births, deaths and recent events. The curve samples daily for up to four years.
 - **Beings** — select a scarfed figure or choose an ID. Follow a life, inspect body condition, parent, genes and current neural size. Five scarf colors repeat across families.
 - **Signals** — compare two-pitch calls by quadrant. The most elevated of five contexts appears after 20 calls if it exceeds the regional average by six percentage points. These are exploratory associations. Repeated calls and echoes can happen by chance.
@@ -171,7 +199,7 @@ For a consistent browser storage origin, serve the repository locally with `pyth
 
 ## Persistence
 
-The browser stores four independent worlds in IndexedDB. The classic slot uses the original storage key so existing saves keep their rules. New installations open Voices. The other slots keep their original physics. Use **World & saves** to switch. Each world has its own clock. Pause before switching to hold a world still. Unpaused worlds replay elapsed time at 1× when reopened. A small localStorage record helps recover progress if a tab closes during a write. Keep backups. Private browsing, clearing storage, an abrupt crash, or moving a file may lose local progress. There is no cloud synchronization.
+The browser stores five independent worlds in IndexedDB. The classic slot uses the original storage key so existing saves keep their rules. New installations open Encounters. The other slots keep their original physics. Use **World & saves** to switch. Each world has its own clock. Pause before switching to hold a world still. Unpaused worlds replay elapsed time at 1× when reopened. A small localStorage record helps recover progress if a tab closes during a write. Keep backups. Private browsing, clearing storage, an abrupt crash, or moving a file may lose local progress. There is no cloud synchronization.
 
 Closing the browser stops computation. Reopening an unpaused save adds elapsed time at 1× to the queue. Importing an unpaused export also includes elapsed time. Pause before exporting to preserve a particular moment. Acceleration and catch-up both call the same tick function. Long absences may take substantial time to replay. Determinism is tested within one JavaScript runtime and version. Cross-engine floating point equivalence is unverified.
 
@@ -199,6 +227,7 @@ Run with Node 20 or newer. No packages are required.
 
 ```sh
 node test.mjs
+node test.mjs --encounters
 node test.mjs --voices
 node test.mjs --fire
 node test.mjs --places
@@ -208,7 +237,7 @@ node test.mjs --survey 106 207 308 409 510 611
 node test.mjs --control 106 207 308 409 510 611
 ```
 
-The --voices option reproduces the v9 table. The hidden group includes predictions for unseen origins. The asymmetric subset further requires the caller to have seen the corresponding cue. The --fire option checks world heat accounting every tick and individual records every simulated day for three five-year runs under v8. The --places option reproduces the three v7 runs. In each output row, afterDeath counts delayed imitation events. The counts object measures routes. Its after, afterArrivals and afterDistinct fields correspond to the final three table columns. The distant field counts the stricter out-of-sight cases.
+The --encounters option reproduces the v10 table. The --voices option reproduces the v9 table. The hidden group includes predictions for unseen origins. The asymmetric subset further requires the caller to have seen the corresponding cue. The --fire option checks world heat accounting every tick and individual records every simulated day for three five-year runs under v8. The --places option reproduces the three v7 runs. In each output row, afterDeath counts delayed imitation events. The counts object measures routes. Its after, afterArrivals and afterDistinct fields correspond to the final three table columns. The distant field counts the stricter out-of-sight cases.
 
 The tests check classic continuity, place memory decay, route positions, projected movement, observer independence, continuous life samples, speaker attribution against actual emissions, partial matches, generation stops, final deaths and replay after upgrading a live world. They also cover neural updates, occlusion, attribution, save migration, population accounting, extinction and complete serialized state after 1,617 ticks with and without save/restore and batching. The survey runs five simulated years per seed. The partial, novel and retained fields count partial matches, unheard final sounds and decisions changed by keeping the fragment. The --control option suppresses demonstration memory in a test subclass. The --silent-memory option keeps counting sounds while disabling sequence weight updates. It keeps individual learning and calls active. These experimental controls are only available in the Node test harness.
 
