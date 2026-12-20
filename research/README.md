@@ -4,6 +4,8 @@
 
 I tested this in offline copies of [v11](https://github.com/joewillis2112-stack/For-Astra/blob/1b000d8aa9ff7a13003540941d6161e56267b376/index.html). The experiment made no changes to the simulation or to any saved lives.
 
+**Follow-up.** [What did the remembered step accomplish?](returns/README.md) follows individual steps through alternate futures and checks meal origins across 48 fresh worlds.
+
 ## Two tests answer different questions
 
 1. **What sustains a population?** Start each condition with the same founders and seed. Run every tick until extinction or one year (1,600 ticks). Count a world as surviving if anyone is still alive at year end. Different choices change later encounters and can change the use of random numbers, including later weather. These are whole histories.

@@ -1,0 +1,35 @@
+seed,id,tick,controller,selected,returnProbability
+3018,24,445,intact,Revisit a place,0.09366945473977305
+3018,24,445,frozen,Revisit a place,0.0871836287050592
+3018,24,445,noRecall,Approach mineral,0
+3018,24,445,noNet,Approach sound,0.08961033388096741
+3018,24,445,rules,Approach mineral,0
+3018,24,445,noBias,Move away from sound,0.15182784148276965
+3018,24,445,flat,Approach sound,0
+3018,24,445,noFoodBias,Revisit a place,0.09366945473977305
+3018,24,445,foodOnly,Approach sound,0
+3018,24,445,noEcho,Revisit a place,0.09366945473977305
+3018,24,445,decayOnly,Revisit a place,0.08744877466025797
+3018,24,445,untrained,Approach mineral,0
+3018,24,445,untrainedMenu,Revisit a place,0.08482802152025537
+3018,24,445,rulesMenu,Approach sound,0.08961033388096741
+3018,24,445,noDemonstration,Revisit a place,0.09366945473977305
+3018,24,445,noSequence,Revisit a place,0.09366945473977305
+3018,24,445,noDestinations,Approach mineral,0
+3018,24,566,intact,Revisit a place,0.06490708355323771
+3018,24,566,frozen,Revisit a place,0.06475560128731574
+3018,24,566,noRecall,Approach mineral,0
+3018,24,566,noNet,Revisit a place,0.07891781348551986
+3018,24,566,rules,Approach mineral,0
+3018,24,566,noBias,Move away from sound,0.10203503283790558
+3018,24,566,flat,Approach sound,0
+3018,24,566,noFoodBias,Revisit a place,0.06490708355323771
+3018,24,566,foodOnly,Approach sound,0
+3018,24,566,noEcho,Revisit a place,0.06490708355323771
+3018,24,566,decayOnly,Revisit a place,0.06628737904032445
+3018,24,566,untrained,Approach mineral,0
+3018,24,566,untrainedMenu,Revisit a place,0.06293280142684257
+3018,24,566,rulesMenu,Revisit a place,0.07891781348551986
+3018,24,566,noDemonstration,Revisit a place,0.06490708355323771
+3018,24,566,noSequence,Revisit a place,0.06490708355323771
+3018,24,566,noDestinations,Approach mineral,0

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="910" height="462" viewBox="0 0 910 462" role="img">
+<title>Meal rate difference between a remembered heading and each comparison</title>
+<rect width="910" height="462" fill="#f9f8f4"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#1b3440">
+<text x="24" y="36" font-size="24" fill="#1b3440" font-weight="700" text-anchor="start">Does the remembered direction help a being eat?</text>
+<text x="24" y="66" font-size="16" fill="#1b3440" font-weight="400" text-anchor="start">Difference in meal rates within one day, in percentage points. Each world has equal weight.</text>
+<text x="24" y="110" font-size="15" fill="#485a66" font-weight="600" text-anchor="start">Comparison</text>
+<text x="290" y="110" font-size="14" fill="#485a66" font-weight="400" text-anchor="start">Other direction better</text>
+<text x="730" y="110" font-size="14" fill="#485a66" font-weight="400" text-anchor="end">Memory better</text>
+<text x="878" y="110" font-size="15" fill="#485a66" font-weight="600" text-anchor="end">Difference</text>
+<line x1="324" y1="125" x2="324" y2="366" stroke="#d7dedd" stroke-width="1"/>
+<text x="324" y="389" font-size="14" fill="#485a66" font-weight="400" text-anchor="middle">-6</text>
+<line x1="386" y1="125" x2="386" y2="366" stroke="#d7dedd" stroke-width="1"/>
+<text x="386" y="389" font-size="14" fill="#485a66" font-weight="400" text-anchor="middle">-4</text>
+<line x1="448" y1="125" x2="448" y2="366" stroke="#d7dedd" stroke-width="1"/>
+<text x="448" y="389" font-size="14" fill="#485a66" font-weight="400" text-anchor="middle">-2</text>
+<line x1="510" y1="125" x2="510" y2="366" stroke="#68818b" stroke-width="2"/>
+<text x="510" y="389" font-size="14" fill="#485a66" font-weight="400" text-anchor="middle">0</text>
+<line x1="572" y1="125" x2="572" y2="366" stroke="#d7dedd" stroke-width="1"/>
+<text x="572" y="389" font-size="14" fill="#485a66" font-weight="400" text-anchor="middle">+2</text>
+<line x1="634" y1="125" x2="634" y2="366" stroke="#d7dedd" stroke-width="1"/>
+<text x="634" y="389" font-size="14" fill="#485a66" font-weight="400" text-anchor="middle">+4</text>
+<line x1="696" y1="125" x2="696" y2="366" stroke="#d7dedd" stroke-width="1"/>
+<text x="696" y="389" font-size="14" fill="#485a66" font-weight="400" text-anchor="middle">+6</text>
+<text x="24" y="156" font-size="15" fill="#1b3440" font-weight="400" text-anchor="start">Reverse</text>
+<text x="260" y="156" font-size="15" fill="#94511e" font-weight="600" text-anchor="end">First</text>
+<text x="878" y="156" font-size="17" fill="#94511e" font-weight="600" text-anchor="end">+3.1</text>
+<line x1="501.754" y1="151" x2="718.165" y2="151" stroke="#94511e" stroke-width="3"/>
+<line x1="501.754" y1="145" x2="501.754" y2="157" stroke="#94511e" stroke-width="2"/>
+<line x1="718.165" y1="145" x2="718.165" y2="157" stroke="#94511e" stroke-width="2"/>
+<circle cx="606.689" cy="151" r="7" fill="#94511e"/>
+<text x="24" y="253" font-size="15" fill="#1b3440" font-weight="400" text-anchor="start">Continue straight</text>
+<text x="260" y="253" font-size="15" fill="#94511e" font-weight="600" text-anchor="end">First</text>
+<text x="878" y="253" font-size="17" fill="#94511e" font-weight="600" text-anchor="end">+0.7</text>
+<line x1="453.053" y1="248" x2="605.635" y2="248" stroke="#94511e" stroke-width="3"/>
+<line x1="453.053" y1="242" x2="453.053" y2="254" stroke="#94511e" stroke-width="2"/>
+<line x1="605.635" y1="242" x2="605.635" y2="254" stroke="#94511e" stroke-width="2"/>
+<circle cx="531.452" cy="248" r="7" fill="#94511e"/>
+<text x="24" y="190" font-size="15" fill="#1b3440" font-weight="400" text-anchor="start">Reverse</text>
+<text x="260" y="190" font-size="15" fill="#086968" font-weight="600" text-anchor="end">Repeat</text>
+<text x="878" y="190" font-size="17" fill="#086968" font-weight="600" text-anchor="end">−1.3</text>
+<line x1="397.377" y1="185" x2="543.449" y2="185" stroke="#086968" stroke-width="3"/>
+<line x1="397.377" y1="179" x2="397.377" y2="191" stroke="#086968" stroke-width="2"/>
+<line x1="543.449" y1="179" x2="543.449" y2="191" stroke="#086968" stroke-width="2"/>
+<circle cx="468.584" cy="185" r="7" fill="#086968"/>
+<text x="24" y="287" font-size="15" fill="#1b3440" font-weight="400" text-anchor="start">Continue straight</text>
+<text x="260" y="287" font-size="15" fill="#086968" font-weight="600" text-anchor="end">Repeat</text>
+<text x="878" y="287" font-size="17" fill="#086968" font-weight="600" text-anchor="end">−1.8</text>
+<line x1="390.619" y1="282" x2="522.586" y2="282" stroke="#086968" stroke-width="3"/>
+<line x1="390.619" y1="276" x2="390.619" y2="288" stroke="#086968" stroke-width="2"/>
+<line x1="522.586" y1="276" x2="522.586" y2="288" stroke="#086968" stroke-width="2"/>
+<circle cx="455.192" cy="282" r="7" fill="#086968"/>
+<text x="24" y="357" font-size="15" fill="#1b3440" font-weight="400" text-anchor="start">Retrace path</text>
+<text x="260" y="357" font-size="15" fill="#086968" font-weight="600" text-anchor="end">Repeat</text>
+<text x="878" y="357" font-size="17" fill="#086968" font-weight="600" text-anchor="end">−0.8</text>
+<line x1="409.467" y1="352" x2="554.02" y2="352" stroke="#086968" stroke-width="3"/>
+<line x1="409.467" y1="346" x2="409.467" y2="358" stroke="#086968" stroke-width="2"/>
+<line x1="554.02" y1="346" x2="554.02" y2="358" stroke="#086968" stroke-width="2"/>
+<circle cx="485.448" cy="352" r="7" fill="#086968"/>
+<line x1="24" y1="416" x2="878" y2="416" stroke="#bacbcb" stroke-width="1"/>
+<text x="24" y="444" font-size="14" fill="#1b3440" font-weight="400" text-anchor="start">Ranges show 95% bootstrap intervals across 24 seeds per group. Path retracing was added for the repeat.</text>
+</g></svg>

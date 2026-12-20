@@ -23,7 +23,7 @@ const zeros=()=>({flip:0,tv:0,voiceFlip:0,voiceTV:0,callProbability:0,echoProbab
                   foodMass:0,shareMass:0,birthMass:0})
 const block=()=>({n:0,heard:0,heardPair:0,rows:Object.fromEntries(names.map(k=>[k,zeros()]))})
 const close=(a,b)=>{if(!(Math.abs(a-b)<1e-11))throw Error('score mismatch '+a+' / '+b)}
-function compare(seed,ticks=YEAR,verify=false){
+export function compare(seed,ticks=YEAR,verify=false,watch=null){
  // For each motor, keep probability lost and gained separately. This
  // remains meaningful even where the same random draw changes label only
  // because another action earlier in the sampling order lost probability.
@@ -67,7 +67,7 @@ function compare(seed,ticks=YEAR,verify=false){
    const bins=[all,w.t>200?mature:early]
    for(const h of bins){h.n++;h.heard+=Number(tone>=0);h.heardPair+=Number(b.stream.length>=2)}
    let p0,sound0,voice0
-   const record=seed===73421&&((w.t===118&&b.id===17)||(w.t===799&&b.id===61))
+   const record=watch?b.id===watch.id&&watch.ticks.includes(w.t):seed===73421&&((w.t===118&&b.id===17)||(w.t===799&&b.id===61))
    for(let key of names){
     let mode=variants[key]
     const net=mode.noNet?zero:mode.reset?naive:mode.noRecall?plain:mode.freeze?initial:mode.decay?passive:neural
@@ -134,7 +134,7 @@ function compare(seed,ticks=YEAR,verify=false){
      if(tone>=0)row.echoProbability+=sound[1+tone]
      row.foodMass+=q[1]+q[4]+q[5];row.shareMass+=q[7];row.birthMass+=q[8]
     }
-    if(record)(example[w.t]??={})[key]=[acts[move],q[18]]
+    if(record)(example[w.t]??={})[key]=[acts[move],q[watch?.motor??18]]
    }
   }
  }
