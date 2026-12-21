@@ -1,0 +1,933 @@
+{"seed":73421,"tick":1,"topic":"population","kind":"birth","being":4,"source":19,"detail":"Child #19 generation 1"}
+{"seed":73421,"tick":3,"topic":"population","kind":"birth","being":15,"source":20,"detail":"Child #20 generation 1"}
+{"seed":73421,"tick":4,"topic":"population","kind":"birth","being":3,"source":21,"detail":"Child #21 generation 1"}
+{"seed":73421,"tick":6,"topic":"population","kind":"birth","being":8,"source":22,"detail":"Child #22 generation 1"}
+{"seed":73421,"tick":7,"topic":"population","kind":"birth","being":12,"source":23,"detail":"Child #23 generation 1"}
+{"seed":73421,"tick":7,"topic":"population","kind":"birth","being":18,"source":24,"detail":"Child #24 generation 1"}
+{"seed":73421,"tick":8,"topic":"population","kind":"birth","being":11,"source":25,"detail":"Child #25 generation 1"}
+{"seed":73421,"tick":10,"topic":"population","kind":"birth","being":16,"source":26,"detail":"Child #26 generation 1"}
+{"seed":73421,"tick":10,"topic":"calls","kind":"novel-same","being":12,"source":3,"detail":"6a6a8 retained 6a. Gather vs Gather"}
+{"seed":73421,"tick":10,"topic":"calls","kind":"novel-same","being":21,"source":3,"detail":"6a6a8 retained 6a. Wander vs Wander"}
+{"seed":73421,"tick":10,"topic":"calls","kind":"novel-same","being":11,"source":3,"detail":"6a6a8 retained 6a. Gather vs Gather"}
+{"seed":73421,"tick":12,"topic":"population","kind":"birth","being":13,"source":27,"detail":"Child #27 generation 1"}
+{"seed":73421,"tick":13,"topic":"social","kind":"handoff","being":20,"source":15,"detail":"Item 13-20"}
+{"seed":73421,"tick":14,"topic":"food","kind":"consumed","being":15,"source":20,"detail":"Ate transferred item 13-20"}
+{"seed":73421,"tick":16,"topic":"population","kind":"birth","being":9,"source":28,"detail":"Child #28 generation 1"}
+{"seed":73421,"tick":20,"topic":"population","kind":"birth","being":7,"source":29,"detail":"Child #29 generation 1"}
+{"seed":73421,"tick":21,"topic":"population","kind":"birth","being":6,"source":30,"detail":"Child #30 generation 1"}
+{"seed":73421,"tick":28,"topic":"memory","kind":"arrival","being":10,"source":10,"detail":"Event tick 20. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":33,"topic":"population","kind":"birth","being":1,"source":31,"detail":"Child #31 generation 1"}
+{"seed":73421,"tick":35,"topic":"learning","kind":"delayed","being":3,"source":16,"detail":"Gather instead of Rest after 33 ticks. Chain 16 > 3"}
+{"seed":73421,"tick":36,"topic":"learning","kind":"delayed","being":2,"source":13,"detail":"Eat instead of Rest after 28 ticks. Chain 13 > 2"}
+{"seed":73421,"tick":38,"topic":"calls","kind":"known-same","being":11,"source":21,"detail":"471585b retained 85. Eat vs Eat"}
+{"seed":73421,"tick":48,"topic":"memory","kind":"arrival","being":19,"source":19,"detail":"Event tick 35. Alternative Rest missed arrival."}
+{"seed":73421,"tick":56,"topic":"population","kind":"birth","being":17,"source":32,"detail":"Child #32 generation 1"}
+{"seed":73421,"tick":61,"topic":"memory","kind":"arrival","being":10,"source":10,"detail":"Event tick 34. Alternative Rest missed arrival."}
+{"seed":73421,"tick":67,"topic":"learning","kind":"delayed","being":3,"source":21,"detail":"Eat instead of Strike stone after 39 ticks. Chain 21 > 3"}
+{"seed":73421,"tick":69,"topic":"learning","kind":"delayed","being":28,"source":9,"detail":"Eat instead of Revisit a place after 26 ticks. Chain 9 > 28"}
+{"seed":73421,"tick":74,"topic":"learning","kind":"delayed","being":28,"source":9,"detail":"Eat instead of Seek cover after 31 ticks. Chain 9 > 28"}
+{"seed":73421,"tick":75,"topic":"learning","kind":"delayed","being":15,"source":20,"detail":"Eat instead of Wander after 34 ticks. Chain 20 > 15"}
+{"seed":73421,"tick":75,"topic":"calls","kind":"known-same","being":3,"source":25,"detail":"7ad44 retained d4. Strike stone vs Strike stone"}
+{"seed":73421,"tick":77,"topic":"population","kind":"birth","being":2,"source":33,"detail":"Child #33 generation 1"}
+{"seed":73421,"tick":77,"topic":"population","kind":"death","being":26,"source":16,"detail":"Age 67 generation 1"}
+{"seed":73421,"tick":81,"topic":"memory","kind":"arrival","being":19,"source":19,"detail":"Event tick 70. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":82,"topic":"calls","kind":"known-same","being":25,"source":11,"detail":"368 retained 36. Approach mineral vs Approach mineral"}
+{"seed":73421,"tick":85,"topic":"population","kind":"birth","being":10,"source":34,"detail":"Child #34 generation 1"}
+{"seed":73421,"tick":91,"topic":"calls","kind":"known-same","being":32,"source":17,"detail":"09876 retained 87. Approach food vs Approach food"}
+{"seed":73421,"tick":98,"topic":"learning","kind":"delayed","being":30,"source":8,"detail":"Eat instead of Rest after 34 ticks. Chain 8 > 30"}
+{"seed":73421,"tick":100,"topic":"population","kind":"death","being":20,"source":15,"detail":"Age 97 generation 1"}
+{"seed":73421,"tick":100,"topic":"learning","kind":"delayed","being":30,"source":8,"detail":"Eat instead of Rest after 36 ticks. Chain 8 > 30"}
+{"seed":73421,"tick":102,"topic":"population","kind":"death","being":1,"source":0,"detail":"Age 646 generation 0"}
+{"seed":73421,"tick":103,"topic":"population","kind":"death","being":5,"source":0,"detail":"Age 207 generation 0"}
+{"seed":73421,"tick":106,"topic":"calls","kind":"known-same","being":11,"source":3,"detail":"475 retained 47. Seek cover vs Seek cover"}
+{"seed":73421,"tick":108,"topic":"learning","kind":"delayed","being":23,"source":16,"detail":"Eat instead of Rest after 54 ticks. Chain 16 > 23"}
+{"seed":73421,"tick":109,"topic":"calls","kind":"known-same","being":11,"source":3,"detail":"47551d retained 51. Approach food vs Approach food"}
+{"seed":73421,"tick":116,"topic":"population","kind":"death","being":31,"source":1,"detail":"Age 83 generation 1"}
+{"seed":73421,"tick":120,"topic":"social","kind":"handoff","being":33,"source":2,"detail":"Item 120-33"}
+{"seed":73421,"tick":121,"topic":"food","kind":"consumed","being":2,"source":33,"detail":"Ate transferred item 120-33"}
+{"seed":73421,"tick":123,"topic":"population","kind":"death","being":23,"source":12,"detail":"Age 116 generation 1"}
+{"seed":73421,"tick":123,"topic":"calls","kind":"known-same","being":33,"source":2,"detail":"4aeeeb retained ee. Wander vs Wander"}
+{"seed":73421,"tick":124,"topic":"calls","kind":"known-same","being":2,"source":33,"detail":"ededd retained ed. Wander vs Wander"}
+{"seed":73421,"tick":127,"topic":"calls","kind":"known-same","being":17,"source":32,"detail":"e4c retained e4. Rest vs Rest"}
+{"seed":73421,"tick":129,"topic":"population","kind":"death","being":17,"source":0,"detail":"Age 339 generation 0"}
+{"seed":73421,"tick":130,"topic":"calls","kind":"known-same","being":10,"source":15,"detail":"c2f retained c2. Gather vs Gather"}
+{"seed":73421,"tick":130,"topic":"calls","kind":"known-same","being":13,"source":15,"detail":"c2f retained c2. Eat vs Eat"}
+{"seed":73421,"tick":135,"topic":"calls","kind":"known-same","being":29,"source":7,"detail":"284 retained 28. Eat vs Eat"}
+{"seed":73421,"tick":139,"topic":"population","kind":"death","being":16,"source":0,"detail":"Age 554 generation 0"}
+{"seed":73421,"tick":141,"topic":"population","kind":"death","being":24,"source":18,"detail":"Age 134 generation 1"}
+{"seed":73421,"tick":143,"topic":"population","kind":"death","being":7,"source":0,"detail":"Age 684 generation 0"}
+{"seed":73421,"tick":144,"topic":"calls","kind":"known-same","being":9,"source":34,"detail":"2fe retained 2f. Approach food vs Approach food"}
+{"seed":73421,"tick":144,"topic":"calls","kind":"known-same","being":10,"source":34,"detail":"2fe retained 2f. Approach food vs Approach food"}
+{"seed":73421,"tick":145,"topic":"calls","kind":"known-same","being":8,"source":14,"detail":"0a8 retained 0a. Approach sound vs Approach sound"}
+{"seed":73421,"tick":148,"topic":"population","kind":"death","being":2,"source":0,"detail":"Age 337 generation 0"}
+{"seed":73421,"tick":152,"topic":"calls","kind":"known-same","being":6,"source":30,"detail":"26f5 retained 6f. Seek cover vs Seek cover"}
+{"seed":73421,"tick":153,"topic":"memory","kind":"arrival","being":8,"source":8,"detail":"Event tick 148. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":154,"topic":"calls","kind":"known-same","being":4,"source":11,"detail":"94dfc retained df. Wander vs Wander"}
+{"seed":73421,"tick":158,"topic":"learning","kind":"delayed","being":3,"source":21,"detail":"Gather instead of Seek cover after 21 ticks. Chain 21 > 3"}
+{"seed":73421,"tick":161,"topic":"calls","kind":"known-same","being":34,"source":15,"detail":"3ab retained 3a. Seek cover vs Seek cover"}
+{"seed":73421,"tick":162,"topic":"memory","kind":"arrival","being":22,"source":9,"detail":"Event tick 156. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":163,"topic":"calls","kind":"known-same","being":11,"source":4,"detail":"421 retained 42. Revisit a place vs Revisit a place"}
+{"seed":73421,"tick":164,"topic":"learning","kind":"delayed","being":12,"source":28,"detail":"Eat instead of Seek cover after 81 ticks. Chain 28 > 12"}
+{"seed":73421,"tick":166,"topic":"learning","kind":"delayed","being":18,"source":9,"detail":"Eat instead of Seek cover after 59 ticks. Chain 9 > 18"}
+{"seed":73421,"tick":169,"topic":"learning","kind":"delayed","being":3,"source":21,"detail":"Gather instead of Seek cover after 32 ticks. Chain 21 > 3"}
+{"seed":73421,"tick":172,"topic":"learning","kind":"delayed","being":29,"source":7,"detail":"Eat instead of Rest after 42 ticks. Chain 7 > 29 after loss"}
+{"seed":73421,"tick":175,"topic":"calls","kind":"known-same","being":3,"source":25,"detail":"e7cc2e retained c2. Approach another vs Approach another"}
+{"seed":73421,"tick":176,"topic":"population","kind":"death","being":32,"source":17,"detail":"Age 120 generation 1"}
+{"seed":73421,"tick":177,"topic":"population","kind":"death","being":33,"source":2,"detail":"Age 100 generation 1"}
+{"seed":73421,"tick":183,"topic":"calls","kind":"known-same","being":3,"source":25,"detail":"bf9 retained bf. Approach another vs Approach another"}
+{"seed":73421,"tick":185,"topic":"population","kind":"death","being":29,"source":7,"detail":"Age 165 generation 1"}
+{"seed":73421,"tick":190,"topic":"population","kind":"birth","being":15,"source":35,"detail":"Child #35 generation 1"}
+{"seed":73421,"tick":193,"topic":"learning","kind":"delayed","being":6,"source":19,"detail":"Gather instead of Rest after 23 ticks. Chain 19 > 6"}
+{"seed":73421,"tick":193,"topic":"population","kind":"birth","being":12,"source":36,"detail":"Child #36 generation 1"}
+{"seed":73421,"tick":195,"topic":"calls","kind":"known-same","being":30,"source":9,"detail":"3d72 retained d7. Wander vs Wander"}
+{"seed":73421,"tick":199,"topic":"learning","kind":"delayed","being":30,"source":6,"detail":"Gather instead of Seek cover after 39 ticks. Chain 6 > 30"}
+{"seed":73421,"tick":205,"topic":"population","kind":"birth","being":8,"source":37,"detail":"Child #37 generation 1"}
+{"seed":73421,"tick":208,"topic":"population","kind":"birth","being":18,"source":38,"detail":"Child #38 generation 1"}
+{"seed":73421,"tick":209,"topic":"population","kind":"birth","being":13,"source":39,"detail":"Child #39 generation 1"}
+{"seed":73421,"tick":209,"topic":"calls","kind":"known-same","being":15,"source":34,"detail":"0a2 retained 0a. Seek cover vs Seek cover"}
+{"seed":73421,"tick":210,"topic":"calls","kind":"known-same","being":28,"source":35,"detail":"0022 retained 02. Approach food vs Approach food"}
+{"seed":73421,"tick":212,"topic":"population","kind":"birth","being":14,"source":40,"detail":"Child #40 generation 1"}
+{"seed":73421,"tick":215,"topic":"memory","kind":"arrival","being":19,"source":19,"detail":"Event tick 178. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":217,"topic":"calls","kind":"known-same","being":3,"source":25,"detail":"8365 retained 36. Approach food vs Approach food"}
+{"seed":73421,"tick":217,"topic":"calls","kind":"known-same","being":19,"source":25,"detail":"365 retained 36. Approach another vs Approach another"}
+{"seed":73421,"tick":219,"topic":"population","kind":"birth","being":6,"source":41,"detail":"Child #41 generation 1"}
+{"seed":73421,"tick":226,"topic":"population","kind":"death","being":4,"source":0,"detail":"Age 714 generation 0"}
+{"seed":73421,"tick":227,"topic":"population","kind":"birth","being":9,"source":42,"detail":"Child #42 generation 1"}
+{"seed":73421,"tick":228,"topic":"learning","kind":"delayed","being":10,"source":28,"detail":"Gather instead of Wander after 36 ticks. Chain 28 > 10"}
+{"seed":73421,"tick":228,"topic":"learning","kind":"delayed","being":28,"source":35,"detail":"Eat instead of Seek cover after 20 ticks. Chain 35 > 28"}
+{"seed":73421,"tick":229,"topic":"learning","kind":"delayed","being":10,"source":28,"detail":"Eat instead of Wander after 36 ticks. Chain 28 > 10"}
+{"seed":73421,"tick":235,"topic":"calls","kind":"forecast","being":6,"source":30,"detail":"Decision tick 227. Approach food vs Wander"}
+{"seed":73421,"tick":235,"topic":"population","kind":"birth","being":3,"source":43,"detail":"Child #43 generation 1"}
+{"seed":73421,"tick":239,"topic":"calls","kind":"known-same","being":28,"source":15,"detail":"251 retained 25. Eat vs Eat"}
+{"seed":73421,"tick":241,"topic":"calls","kind":"known-same","being":34,"source":15,"detail":"251c4 retained 1c. Approach food vs Approach food"}
+{"seed":73421,"tick":243,"topic":"calls","kind":"known-same","being":3,"source":43,"detail":"d51d retained 51. Wander vs Wander"}
+{"seed":73421,"tick":249,"topic":"learning","kind":"delayed","being":11,"source":4,"detail":"Gather instead of Wander after 45 ticks. Chain 4 > 11 after loss"}
+{"seed":73421,"tick":250,"topic":"learning","kind":"delayed","being":28,"source":38,"detail":"Eat instead of Seek cover after 20 ticks. Chain 38 > 28"}
+{"seed":73421,"tick":252,"topic":"calls","kind":"known-same","being":12,"source":21,"detail":"f2c8 retained 2c. Eat vs Eat"}
+{"seed":73421,"tick":254,"topic":"learning","kind":"delayed","being":25,"source":3,"detail":"Eat instead of Wander after 28 ticks. Chain 3 > 25"}
+{"seed":73421,"tick":255,"topic":"calls","kind":"known-same","being":15,"source":35,"detail":"7aa retained 7a. Approach food vs Approach food"}
+{"seed":73421,"tick":258,"topic":"calls","kind":"known-same","being":15,"source":35,"detail":"7aa193 retained 19. Approach food vs Approach food"}
+{"seed":73421,"tick":265,"topic":"population","kind":"birth","being":19,"source":44,"detail":"Child #44 generation 2"}
+{"seed":73421,"tick":266,"topic":"population","kind":"birth","being":21,"source":45,"detail":"Child #45 generation 2"}
+{"seed":73421,"tick":267,"topic":"memory","kind":"arrival","being":25,"source":25,"detail":"Event tick 257. Alternative Wait by heat missed arrival."}
+{"seed":73421,"tick":268,"topic":"population","kind":"birth","being":22,"source":46,"detail":"Child #46 generation 2"}
+{"seed":73421,"tick":268,"topic":"calls","kind":"known-same","being":40,"source":14,"detail":"1a2 retained 1a. Wander vs Wander"}
+{"seed":73421,"tick":268,"topic":"learning","kind":"delayed","being":11,"source":4,"detail":"Eat instead of Approach another after 62 ticks. Chain 4 > 11 after loss"}
+{"seed":73421,"tick":271,"topic":"memory","kind":"arrival","being":10,"source":10,"detail":"Event tick 254. Alternative Bear young missed arrival."}
+{"seed":73421,"tick":271,"topic":"calls","kind":"known-same","being":18,"source":10,"detail":"c38 retained c3. Approach food vs Approach food"}
+{"seed":73421,"tick":273,"topic":"population","kind":"birth","being":10,"source":47,"detail":"Child #47 generation 1"}
+{"seed":73421,"tick":273,"topic":"calls","kind":"known-same","being":18,"source":10,"detail":"c385e retained 85. Approach food vs Approach food"}
+{"seed":73421,"tick":275,"topic":"population","kind":"birth","being":25,"source":48,"detail":"Child #48 generation 2"}
+{"seed":73421,"tick":278,"topic":"calls","kind":"known-same","being":15,"source":35,"detail":"5cc retained 5c. Eat vs Eat"}
+{"seed":73421,"tick":279,"topic":"learning","kind":"delayed","being":36,"source":12,"detail":"Eat instead of Wander after 40 ticks. Chain 12 > 36"}
+{"seed":73421,"tick":282,"topic":"population","kind":"birth","being":28,"source":49,"detail":"Child #49 generation 2"}
+{"seed":73421,"tick":285,"topic":"learning","kind":"delayed","being":36,"source":12,"detail":"Eat instead of Wander after 46 ticks. Chain 12 > 36"}
+{"seed":73421,"tick":294,"topic":"calls","kind":"known-same","being":21,"source":45,"detail":"360 retained 36. Approach food vs Approach food"}
+{"seed":73421,"tick":298,"topic":"learning","kind":"delayed","being":39,"source":8,"detail":"Eat instead of Wander after 48 ticks. Chain 8 > 39"}
+{"seed":73421,"tick":299,"topic":"calls","kind":"forecast","being":6,"source":11,"detail":"Decision tick 291. Revisit a place vs Approach sound"}
+{"seed":73421,"tick":300,"topic":"learning","kind":"delayed","being":37,"source":8,"detail":"Eat instead of Rest after 20 ticks. Chain 8 > 37"}
+{"seed":73421,"tick":302,"topic":"population","kind":"birth","being":30,"source":50,"detail":"Child #50 generation 2"}
+{"seed":73421,"tick":303,"topic":"learning","kind":"delayed","being":15,"source":34,"detail":"Gather instead of Rest after 25 ticks. Chain 34 > 15"}
+{"seed":73421,"tick":307,"topic":"learning","kind":"delayed","being":15,"source":34,"detail":"Eat instead of Wander after 26 ticks. Chain 34 > 15"}
+{"seed":73421,"tick":307,"topic":"memory","kind":"arrival","being":3,"source":3,"detail":"Event tick 254. Alternative Rest missed arrival."}
+{"seed":73421,"tick":309,"topic":"learning","kind":"delayed","being":36,"source":12,"detail":"Eat instead of Wander after 70 ticks. Chain 12 > 36"}
+{"seed":73421,"tick":312,"topic":"memory","kind":"arrival","being":47,"source":10,"detail":"Event tick 282. Alternative Rest missed arrival."}
+{"seed":73421,"tick":313,"topic":"calls","kind":"known-same","being":6,"source":25,"detail":"0d3 retained 0d. Rest vs Rest"}
+{"seed":73421,"tick":316,"topic":"calls","kind":"known-same","being":6,"source":3,"detail":"263 retained 26. Revisit a place vs Revisit a place"}
+{"seed":73421,"tick":316,"topic":"calls","kind":"known-same","being":19,"source":3,"detail":"263 retained 26. Seek cover vs Seek cover"}
+{"seed":73421,"tick":318,"topic":"memory","kind":"arrival","being":43,"source":44,"detail":"Event tick 312. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":319,"topic":"learning","kind":"delayed","being":15,"source":34,"detail":"Gather instead of Rest after 41 ticks. Chain 34 > 15"}
+{"seed":73421,"tick":320,"topic":"population","kind":"death","being":18,"source":0,"detail":"Age 699 generation 0"}
+{"seed":73421,"tick":320,"topic":"population","kind":"death","being":40,"source":14,"detail":"Age 108 generation 1"}
+{"seed":73421,"tick":322,"topic":"population","kind":"death","being":14,"source":0,"detail":"Age 540 generation 0"}
+{"seed":73421,"tick":324,"topic":"calls","kind":"known-same","being":6,"source":3,"detail":"2db retained 2d. Rest vs Rest"}
+{"seed":73421,"tick":326,"topic":"learning","kind":"delayed","being":46,"source":14,"detail":"Eat instead of Rest after 25 ticks. Chain 14 > 46 after loss"}
+{"seed":73421,"tick":326,"topic":"learning","kind":"delayed","being":15,"source":34,"detail":"Eat instead of Rest after 45 ticks. Chain 34 > 15"}
+{"seed":73421,"tick":329,"topic":"calls","kind":"known-changed","being":48,"source":25,"detail":"dc1 retained dc. Rest vs Seek cover"}
+{"seed":73421,"tick":330,"topic":"learning","kind":"delayed","being":49,"source":38,"detail":"Eat instead of Rest after 20 ticks. Chain 38 > 49"}
+{"seed":73421,"tick":332,"topic":"population","kind":"birth","being":27,"source":51,"detail":"Child #51 generation 2"}
+{"seed":73421,"tick":333,"topic":"learning","kind":"delayed","being":8,"source":37,"detail":"Eat instead of Wander after 32 ticks. Chain 37 > 8"}
+{"seed":73421,"tick":335,"topic":"learning","kind":"delayed","being":8,"source":37,"detail":"Eat instead of Rest after 34 ticks. Chain 37 > 8"}
+{"seed":73421,"tick":335,"topic":"calls","kind":"known-same","being":6,"source":25,"detail":"847 retained 84. Approach food vs Approach food"}
+{"seed":73421,"tick":335,"topic":"learning","kind":"delayed","being":46,"source":14,"detail":"Eat instead of Wander after 34 ticks. Chain 14 > 46 after loss"}
+{"seed":73421,"tick":337,"topic":"calls","kind":"known-same","being":11,"source":25,"detail":"38476c retained 76. Approach food vs Approach food"}
+{"seed":73421,"tick":338,"topic":"memory","kind":"arrival","being":13,"source":13,"detail":"Event tick 323. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":338,"topic":"calls","kind":"known-same","being":21,"source":25,"detail":"76c0 retained 6c. Wander vs Wander"}
+{"seed":73421,"tick":340,"topic":"memory","kind":"arrival","being":13,"source":13,"detail":"Event tick 323. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":340,"topic":"learning","kind":"delayed","being":39,"source":8,"detail":"Eat instead of Approach another after 90 ticks. Chain 8 > 39"}
+{"seed":73421,"tick":342,"topic":"learning","kind":"delayed","being":39,"source":8,"detail":"Eat instead of Approach another after 92 ticks. Chain 8 > 39"}
+{"seed":73421,"tick":342,"topic":"population","kind":"death","being":35,"source":15,"detail":"Age 152 generation 1"}
+{"seed":73421,"tick":343,"topic":"population","kind":"death","being":15,"source":0,"detail":"Age 781 generation 0"}
+{"seed":73421,"tick":348,"topic":"learning","kind":"delayed","being":28,"source":49,"detail":"Eat instead of Rest after 41 ticks. Chain 49 > 28"}
+{"seed":73421,"tick":348,"topic":"learning","kind":"delayed","being":27,"source":9,"detail":"Gather instead of Rest after 29 ticks. Chain 9 > 27"}
+{"seed":73421,"tick":349,"topic":"calls","kind":"known-same","being":19,"source":3,"detail":"392 retained 39. Approach another vs Approach another"}
+{"seed":73421,"tick":350,"topic":"population","kind":"death","being":46,"source":22,"detail":"Age 82 generation 2"}
+{"seed":73421,"tick":352,"topic":"learning","kind":"delayed","being":10,"source":47,"detail":"Eat instead of Wander after 31 ticks. Chain 47 > 10"}
+{"seed":73421,"tick":353,"topic":"memory","kind":"arrival","being":12,"source":12,"detail":"Event tick 348. Alternative Rest missed arrival."}
+{"seed":73421,"tick":353,"topic":"memory","kind":"arrival","being":34,"source":15,"detail":"Event tick 327. Alternative Rest missed arrival."}
+{"seed":73421,"tick":356,"topic":"calls","kind":"known-same","being":11,"source":25,"detail":"a8b8 retained 8b. Last seen vs Last seen"}
+{"seed":73421,"tick":356,"topic":"learning","kind":"delayed","being":13,"source":22,"detail":"Eat instead of Approach mineral after 25 ticks. Chain 22 > 13"}
+{"seed":73421,"tick":359,"topic":"calls","kind":"known-same","being":11,"source":25,"detail":"a8b8852 retained 85. Rest vs Rest"}
+{"seed":73421,"tick":361,"topic":"population","kind":"death","being":41,"source":6,"detail":"Age 142 generation 1"}
+{"seed":73421,"tick":361,"topic":"calls","kind":"forecast","being":42,"source":51,"detail":"Decision tick 353. Approach another vs Rest"}
+{"seed":73421,"tick":361,"topic":"memory","kind":"arrival","being":22,"source":22,"detail":"Event tick 349. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":363,"topic":"calls","kind":"known-same","being":11,"source":25,"detail":"a8b885236aa retained 6a. Wander vs Wander"}
+{"seed":73421,"tick":363,"topic":"memory","kind":"arrival","being":21,"source":21,"detail":"Event tick 350. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":364,"topic":"calls","kind":"known-same","being":34,"source":47,"detail":"7ae retained 7a. Last seen vs Last seen"}
+{"seed":73421,"tick":365,"topic":"calls","kind":"known-same","being":3,"source":6,"detail":"040 retained 04. Approach food vs Approach food"}
+{"seed":73421,"tick":366,"topic":"calls","kind":"known-same","being":13,"source":30,"detail":"57ee retained 7e. Revisit a place vs Revisit a place"}
+{"seed":73421,"tick":367,"topic":"population","kind":"death","being":37,"source":8,"detail":"Age 162 generation 1"}
+{"seed":73421,"tick":367,"topic":"memory","kind":"arrival","being":8,"source":37,"detail":"Event tick 361. Alternative Rest missed arrival."}
+{"seed":73421,"tick":367,"topic":"population","kind":"death","being":34,"source":10,"detail":"Age 282 generation 1"}
+{"seed":73421,"tick":367,"topic":"memory","kind":"arrival","being":38,"source":38,"detail":"Event tick 362. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":369,"topic":"learning","kind":"delayed","being":10,"source":47,"detail":"Eat instead of Wander after 48 ticks. Chain 47 > 10"}
+{"seed":73421,"tick":369,"topic":"population","kind":"death","being":42,"source":9,"detail":"Age 142 generation 1"}
+{"seed":73421,"tick":369,"topic":"memory","kind":"arrival","being":3,"source":19,"detail":"Event tick 369. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":369,"topic":"calls","kind":"known-same","being":43,"source":44,"detail":"624 retained 62. Last seen vs Last seen"}
+{"seed":73421,"tick":371,"topic":"calls","kind":"known-same","being":11,"source":25,"detail":"ab83 retained b8. Approach food vs Approach food"}
+{"seed":73421,"tick":372,"topic":"population","kind":"birth","being":11,"source":52,"detail":"Child #52 generation 1"}
+{"seed":73421,"tick":374,"topic":"memory","kind":"arrival","being":38,"source":38,"detail":"Event tick 362. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":374,"topic":"learning","kind":"delayed","being":12,"source":36,"detail":"Eat instead of Rest after 22 ticks. Chain 36 > 12"}
+{"seed":73421,"tick":376,"topic":"learning","kind":"delayed","being":13,"source":22,"detail":"Eat instead of Seek cover after 45 ticks. Chain 22 > 13"}
+{"seed":73421,"tick":377,"topic":"learning","kind":"delayed","being":49,"source":36,"detail":"Eat instead of Rest after 25 ticks. Chain 36 > 49"}
+{"seed":73421,"tick":377,"topic":"learning","kind":"delayed","being":21,"source":48,"detail":"Eat instead of Rest after 34 ticks. Chain 48 > 21"}
+{"seed":73421,"tick":377,"topic":"calls","kind":"known-same","being":11,"source":25,"detail":"b6c8 retained 6c. Approach food vs Approach food"}
+{"seed":73421,"tick":379,"topic":"learning","kind":"delayed","being":9,"source":51,"detail":"Eat instead of Rest after 28 ticks. Chain 51 > 9"}
+{"seed":73421,"tick":379,"topic":"memory","kind":"arrival","being":10,"source":10,"detail":"Event tick 369. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":381,"topic":"memory","kind":"arrival","being":49,"source":49,"detail":"Event tick 368. Alternative Rest missed arrival."}
+{"seed":73421,"tick":385,"topic":"calls","kind":"known-same","being":43,"source":21,"detail":"a82 retained a8. Approach food vs Approach food"}
+{"seed":73421,"tick":386,"topic":"calls","kind":"known-same","being":6,"source":19,"detail":"863f retained 63. Approach food vs Approach food"}
+{"seed":73421,"tick":386,"topic":"learning","kind":"delayed","being":9,"source":51,"detail":"Eat instead of Wander after 35 ticks. Chain 51 > 9"}
+{"seed":73421,"tick":388,"topic":"calls","kind":"known-same","being":6,"source":19,"detail":"863feb retained fe. Approach food vs Approach food"}
+{"seed":73421,"tick":390,"topic":"calls","kind":"known-same","being":11,"source":25,"detail":"b68 retained b6. Approach food vs Approach food"}
+{"seed":73421,"tick":392,"topic":"learning","kind":"delayed","being":22,"source":13,"detail":"Eat instead of Wander after 59 ticks. Chain 13 > 22"}
+{"seed":73421,"tick":392,"topic":"calls","kind":"known-same","being":11,"source":25,"detail":"b68ca retained 8c. Approach food vs Approach food"}
+{"seed":73421,"tick":393,"topic":"learning","kind":"delayed","being":9,"source":51,"detail":"Eat instead of Rest after 42 ticks. Chain 51 > 9"}
+{"seed":73421,"tick":395,"topic":"population","kind":"birth","being":13,"source":53,"detail":"Child #53 generation 1"}
+{"seed":73421,"tick":396,"topic":"calls","kind":"known-same","being":19,"source":6,"detail":"6fd retained 6f. Move away from sound vs Move away from sound"}
+{"seed":73421,"tick":396,"topic":"memory","kind":"arrival","being":21,"source":21,"detail":"Event tick 384. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":398,"topic":"learning","kind":"delayed","being":22,"source":13,"detail":"Eat instead of Rest after 65 ticks. Chain 13 > 22"}
+{"seed":73421,"tick":401,"topic":"calls","kind":"forecast","being":48,"source":25,"detail":"Decision tick 393. Revisit a place vs Approach sound"}
+{"seed":73421,"tick":401,"topic":"population","kind":"death","being":30,"source":6,"detail":"Age 380 generation 1"}
+{"seed":73421,"tick":402,"topic":"population","kind":"death","being":50,"source":30,"detail":"Age 100 generation 2"}
+{"seed":73421,"tick":403,"topic":"calls","kind":"known-same","being":19,"source":3,"detail":"baf retained ba. Approach food vs Approach food"}
+{"seed":73421,"tick":403,"topic":"learning","kind":"delayed","being":27,"source":51,"detail":"Eat instead of Approach another after 23 ticks. Chain 51 > 27"}
+{"seed":73421,"tick":409,"topic":"learning","kind":"delayed","being":49,"source":36,"detail":"Eat instead of Rest after 57 ticks. Chain 36 > 49"}
+{"seed":73421,"tick":412,"topic":"calls","kind":"known-same","being":21,"source":44,"detail":"de8 retained de. Wait by heat vs Wait by heat"}
+{"seed":73421,"tick":412,"topic":"memory","kind":"arrival","being":19,"source":19,"detail":"Event tick 368. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":412,"topic":"population","kind":"birth","being":12,"source":54,"detail":"Child #54 generation 1"}
+{"seed":73421,"tick":412,"topic":"population","kind":"birth","being":6,"source":55,"detail":"Child #55 generation 1"}
+{"seed":73421,"tick":413,"topic":"learning","kind":"delayed","being":21,"source":43,"detail":"Eat instead of Seek cover after 24 ticks. Chain 43 > 21"}
+{"seed":73421,"tick":418,"topic":"fire","kind":"ignition","being":44,"source":0,"detail":"Ember #20 placed at tick 417"}
+{"seed":73421,"tick":419,"topic":"memory","kind":"arrival","being":51,"source":51,"detail":"Event tick 379. Alternative Rest missed arrival."}
+{"seed":73421,"tick":419,"topic":"population","kind":"death","being":49,"source":28,"detail":"Age 137 generation 2"}
+{"seed":73421,"tick":420,"topic":"fire","kind":"ignition","being":43,"source":0,"detail":"Ember #18 placed at tick 419"}
+{"seed":73421,"tick":420,"topic":"population","kind":"death","being":9,"source":0,"detail":"Age 713 generation 0"}
+{"seed":73421,"tick":422,"topic":"population","kind":"birth","being":3,"source":56,"detail":"Child #56 generation 1"}
+{"seed":73421,"tick":423,"topic":"memory","kind":"arrival","being":43,"source":43,"detail":"Event tick 407. Alternative Wait by heat missed arrival."}
+{"seed":73421,"tick":424,"topic":"calls","kind":"known-same","being":47,"source":10,"detail":"8d01 retained d0. Wander vs Wander"}
+{"seed":73421,"tick":424,"topic":"calls","kind":"known-same","being":28,"source":10,"detail":"8d01 retained d0. Approach food vs Approach food"}
+{"seed":73421,"tick":424,"topic":"learning","kind":"delayed","being":43,"source":45,"detail":"Eat instead of Seek cover after 20 ticks. Chain 45 > 43"}
+{"seed":73421,"tick":426,"topic":"memory","kind":"arrival","being":47,"source":47,"detail":"Event tick 421. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":426,"topic":"calls","kind":"known-same","being":12,"source":54,"detail":"8ed0 retained ed. Approach food vs Approach food"}
+{"seed":73421,"tick":430,"topic":"calls","kind":"known-same","being":25,"source":36,"detail":"d7a retained d7. Move away from sound vs Move away from sound"}
+{"seed":73421,"tick":432,"topic":"memory","kind":"arrival","being":51,"source":51,"detail":"Event tick 379. Alternative Rest missed arrival."}
+{"seed":73421,"tick":434,"topic":"memory","kind":"arrival","being":25,"source":25,"detail":"Event tick 429. Alternative Rest missed arrival."}
+{"seed":73421,"tick":435,"topic":"population","kind":"death","being":44,"source":19,"detail":"Age 170 generation 2"}
+{"seed":73421,"tick":437,"topic":"calls","kind":"known-same","being":12,"source":25,"detail":"eeb retained ee. Approach food vs Approach food"}
+{"seed":73421,"tick":437,"topic":"population","kind":"death","being":39,"source":13,"detail":"Age 228 generation 1"}
+{"seed":73421,"tick":441,"topic":"calls","kind":"known-same","being":21,"source":3,"detail":"8ae retained 8a. Approach mineral vs Approach mineral"}
+{"seed":73421,"tick":450,"topic":"social","kind":"handoff","being":52,"source":11,"detail":"Item 450-52"}
+{"seed":73421,"tick":450,"topic":"learning","kind":"delayed","being":25,"source":36,"detail":"Eat instead of Approach another after 35 ticks. Chain 36 > 25"}
+{"seed":73421,"tick":450,"topic":"food","kind":"consumed","being":11,"source":52,"detail":"Ate transferred item 450-52"}
+{"seed":73421,"tick":451,"topic":"memory","kind":"arrival","being":27,"source":27,"detail":"Event tick 432. Alternative Rest missed arrival."}
+{"seed":73421,"tick":453,"topic":"population","kind":"birth","being":19,"source":57,"detail":"Child #57 generation 2"}
+{"seed":73421,"tick":456,"topic":"population","kind":"birth","being":36,"source":58,"detail":"Child #58 generation 2"}
+{"seed":73421,"tick":458,"topic":"population","kind":"birth","being":21,"source":59,"detail":"Child #59 generation 2"}
+{"seed":73421,"tick":459,"topic":"population","kind":"birth","being":10,"source":60,"detail":"Child #60 generation 1"}
+{"seed":73421,"tick":460,"topic":"learning","kind":"delayed","being":10,"source":43,"detail":"Eat instead of Wander after 35 ticks. Chain 45 > 43 > 10"}
+{"seed":73421,"tick":460,"topic":"learning","kind":"delayed","being":52,"source":11,"detail":"Carry ember instead of Rest after 27 ticks. Chain 11 > 52"}
+{"seed":73421,"tick":461,"topic":"calls","kind":"known-same","being":38,"source":12,"detail":"33f retained 33. Wander vs Wander"}
+{"seed":73421,"tick":461,"topic":"population","kind":"birth","being":22,"source":61,"detail":"Child #61 generation 2"}
+{"seed":73421,"tick":465,"topic":"calls","kind":"known-same","being":19,"source":57,"detail":"0ae retained 0a. Approach food vs Approach food"}
+{"seed":73421,"tick":465,"topic":"learning","kind":"delayed","being":56,"source":3,"detail":"Gather instead of Rest after 22 ticks. Chain 3 > 56"}
+{"seed":73421,"tick":466,"topic":"memory","kind":"arrival","being":51,"source":27,"detail":"Event tick 433. Alternative Rest missed arrival."}
+{"seed":73421,"tick":469,"topic":"calls","kind":"known-same","being":52,"source":25,"detail":"db9 retained db. Approach food vs Approach food"}
+{"seed":73421,"tick":470,"topic":"learning","kind":"delayed","being":13,"source":53,"detail":"Eat instead of Wander after 43 ticks. Chain 53 > 13"}
+{"seed":73421,"tick":470,"topic":"population","kind":"birth","being":38,"source":62,"detail":"Child #62 generation 2"}
+{"seed":73421,"tick":472,"topic":"population","kind":"birth","being":25,"source":63,"detail":"Child #63 generation 2"}
+{"seed":73421,"tick":473,"topic":"population","kind":"birth","being":28,"source":64,"detail":"Child #64 generation 2"}
+{"seed":73421,"tick":474,"topic":"learning","kind":"delayed","being":8,"source":39,"detail":"Eat instead of Rest after 68 ticks. Chain 39 > 8 after loss"}
+{"seed":73421,"tick":475,"topic":"calls","kind":"known-same","being":3,"source":59,"detail":"1b6 retained 1b. Last seen vs Last seen"}
+{"seed":73421,"tick":480,"topic":"calls","kind":"known-same","being":48,"source":11,"detail":"76f retained 76. Approach food vs Approach food"}
+{"seed":73421,"tick":482,"topic":"calls","kind":"known-same","being":51,"source":27,"detail":"3213 retained 21. Rest vs Rest"}
+{"seed":73421,"tick":490,"topic":"learning","kind":"delayed","being":6,"source":55,"detail":"Eat instead of Share after 31 ticks. Chain 55 > 6"}
+{"seed":73421,"tick":493,"topic":"learning","kind":"delayed","being":38,"source":25,"detail":"Gather instead of Seek cover after 43 ticks. Chain 25 > 38"}
+{"seed":73421,"tick":493,"topic":"calls","kind":"known-same","being":54,"source":58,"detail":"0334 retained 33. Move away from sound vs Move away from sound"}
+{"seed":73421,"tick":494,"topic":"population","kind":"death","being":45,"source":21,"detail":"Age 228 generation 2"}
+{"seed":73421,"tick":494,"topic":"memory","kind":"arrival","being":3,"source":3,"detail":"Event tick 449. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":495,"topic":"calls","kind":"known-same","being":53,"source":6,"detail":"1cd retained 1c. Approach sound vs Approach sound"}
+{"seed":73421,"tick":495,"topic":"calls","kind":"known-same","being":11,"source":3,"detail":"bc6 retained bc. Seek cover vs Seek cover"}
+{"seed":73421,"tick":495,"topic":"calls","kind":"known-same","being":19,"source":56,"detail":"78c0 retained 8c. Approach food vs Approach food"}
+{"seed":73421,"tick":495,"topic":"learning","kind":"delayed","being":51,"source":27,"detail":"Gather instead of Rest after 29 ticks. Chain 27 > 51"}
+{"seed":73421,"tick":496,"topic":"calls","kind":"known-same","being":22,"source":51,"detail":"311 retained 31. Eat vs Eat"}
+{"seed":73421,"tick":496,"topic":"social","kind":"handoff","being":6,"source":57,"detail":"Item 496-6"}
+{"seed":73421,"tick":497,"topic":"calls","kind":"known-same","being":19,"source":56,"detail":"78c0ed retained 0e. Approach food vs Approach food"}
+{"seed":73421,"tick":497,"topic":"food","kind":"consumed","being":57,"source":6,"detail":"Ate transferred item 496-6"}
+{"seed":73421,"tick":499,"topic":"memory","kind":"arrival","being":11,"source":11,"detail":"Event tick 469. Alternative Wait by heat missed arrival."}
+{"seed":73421,"tick":500,"topic":"memory","kind":"arrival","being":8,"source":8,"detail":"Event tick 484. Alternative Wait by heat missed arrival."}
+{"seed":73421,"tick":500,"topic":"population","kind":"death","being":48,"source":25,"detail":"Age 225 generation 2"}
+{"seed":73421,"tick":501,"topic":"learning","kind":"delayed","being":55,"source":6,"detail":"Eat instead of Seek cover after 32 ticks. Chain 6 > 55"}
+{"seed":73421,"tick":503,"topic":"memory","kind":"arrival","being":11,"source":11,"detail":"Event tick 486. Alternative Wait by heat missed arrival."}
+{"seed":73421,"tick":505,"topic":"calls","kind":"known-same","being":6,"source":57,"detail":"104 retained 10. Approach food vs Approach food"}
+{"seed":73421,"tick":506,"topic":"fire","kind":"ignition","being":43,"source":0,"detail":"Ember #89 placed at tick 505"}
+{"seed":73421,"tick":506,"topic":"memory","kind":"arrival","being":38,"source":38,"detail":"Event tick 494. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":507,"topic":"learning","kind":"delayed","being":52,"source":25,"detail":"Gather instead of Wander after 40 ticks. Chain 25 > 52"}
+{"seed":73421,"tick":510,"topic":"calls","kind":"known-same","being":21,"source":3,"detail":"0f1 retained 0f. Approach food vs Approach food"}
+{"seed":73421,"tick":512,"topic":"population","kind":"death","being":8,"source":0,"detail":"Age 920 generation 0"}
+{"seed":73421,"tick":512,"topic":"calls","kind":"known-same","being":43,"source":21,"detail":"c0d retained c0. Rest vs Rest"}
+{"seed":73421,"tick":513,"topic":"learning","kind":"delayed","being":27,"source":51,"detail":"Gather instead of Rest after 33 ticks. Chain 51 > 27"}
+{"seed":73421,"tick":514,"topic":"learning","kind":"delayed","being":27,"source":51,"detail":"Eat instead of Rest after 33 ticks. Chain 51 > 27"}
+{"seed":73421,"tick":517,"topic":"calls","kind":"known-same","being":63,"source":25,"detail":"804 retained 80. Wander vs Wander"}
+{"seed":73421,"tick":519,"topic":"fire","kind":"ignition","being":21,"source":0,"detail":"Ember #105 placed at tick 518"}
+{"seed":73421,"tick":519,"topic":"memory","kind":"arrival","being":64,"source":64,"detail":"Event tick 515. Alternative Rest missed arrival."}
+{"seed":73421,"tick":520,"topic":"calls","kind":"known-same","being":12,"source":54,"detail":"25e retained 25. Gather vs Gather"}
+{"seed":73421,"tick":522,"topic":"population","kind":"death","being":27,"source":13,"detail":"Age 510 generation 1"}
+{"seed":73421,"tick":522,"topic":"memory","kind":"arrival","being":51,"source":51,"detail":"Event tick 503. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":524,"topic":"calls","kind":"known-same","being":21,"source":3,"detail":"62e retained 62. Rest vs Rest"}
+{"seed":73421,"tick":527,"topic":"calls","kind":"known-same","being":38,"source":62,"detail":"25c retained 25. Approach food vs Approach food"}
+{"seed":73421,"tick":529,"topic":"fire","kind":"ignition","being":21,"source":0,"detail":"Ember #130 placed at tick 528"}
+{"seed":73421,"tick":530,"topic":"calls","kind":"known-same","being":43,"source":21,"detail":"a0339 retained 33. Carry ember vs Carry ember"}
+{"seed":73421,"tick":531,"topic":"memory","kind":"arrival","being":56,"source":55,"detail":"Event tick 524. Alternative Approach sound missed arrival."}
+{"seed":73421,"tick":537,"topic":"population","kind":"birth","being":47,"source":65,"detail":"Child #65 generation 2"}
+{"seed":73421,"tick":538,"topic":"calls","kind":"known-same","being":56,"source":57,"detail":"1bd retained 1b. Approach food vs Approach food"}
+{"seed":73421,"tick":539,"topic":"calls","kind":"known-same","being":28,"source":10,"detail":"68cc5 retained cc. Approach food vs Approach food"}
+{"seed":73421,"tick":539,"topic":"calls","kind":"forecast","being":6,"source":55,"detail":"Decision tick 531. Approach mineral vs Approach heat"}
+{"seed":73421,"tick":539,"topic":"calls","kind":"known-same","being":21,"source":43,"detail":"821 retained 82. Approach food vs Approach food"}
+{"seed":73421,"tick":539,"topic":"calls","kind":"forecast","being":47,"source":64,"detail":"Decision tick 531. Seek cover vs Rest"}
+{"seed":73421,"tick":541,"topic":"calls","kind":"known-same","being":21,"source":43,"detail":"82132 retained 13. Wait by heat vs Wait by heat"}
+{"seed":73421,"tick":541,"topic":"memory","kind":"arrival","being":55,"source":55,"detail":"Event tick 523. Alternative Wait by heat missed arrival."}
+{"seed":73421,"tick":541,"topic":"learning","kind":"delayed","being":3,"source":21,"detail":"Eat instead of Rest after 69 ticks. Chain 21 > 3"}
+{"seed":73421,"tick":542,"topic":"learning","kind":"delayed","being":60,"source":51,"detail":"Eat instead of Rest after 38 ticks. Chain 51 > 60"}
+{"seed":73421,"tick":543,"topic":"calls","kind":"known-same","being":10,"source":36,"detail":"daf retained da. Approach food vs Approach food"}
+{"seed":73421,"tick":546,"topic":"memory","kind":"arrival","being":54,"source":54,"detail":"Event tick 489. Alternative Rest missed arrival."}
+{"seed":73421,"tick":549,"topic":"memory","kind":"arrival","being":56,"source":56,"detail":"Event tick 520. Alternative Wait by heat missed arrival."}
+{"seed":73421,"tick":551,"topic":"calls","kind":"known-same","being":21,"source":43,"detail":"6c3 retained 6c. Approach food vs Approach food"}
+{"seed":73421,"tick":551,"topic":"calls","kind":"known-same","being":52,"source":43,"detail":"6c3 retained 6c. Seek cover vs Seek cover"}
+{"seed":73421,"tick":555,"topic":"learning","kind":"delayed","being":63,"source":25,"detail":"Gather instead of Rest after 33 ticks. Chain 25 > 63"}
+{"seed":73421,"tick":556,"topic":"calls","kind":"known-same","being":28,"source":10,"detail":"9889 retained 88. Eat vs Eat"}
+{"seed":73421,"tick":558,"topic":"calls","kind":"forecast","being":62,"source":58,"detail":"Decision tick 550. Approach another vs Seek cover"}
+{"seed":73421,"tick":564,"topic":"learning","kind":"delayed","being":3,"source":21,"detail":"Eat instead of Rest after 92 ticks. Chain 21 > 3"}
+{"seed":73421,"tick":566,"topic":"population","kind":"birth","being":11,"source":66,"detail":"Child #66 generation 1"}
+{"seed":73421,"tick":570,"topic":"memory","kind":"arrival","being":52,"source":52,"detail":"Event tick 553. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":573,"topic":"calls","kind":"known-same","being":25,"source":63,"detail":"0a6 retained 0a. Approach sound vs Approach sound"}
+{"seed":73421,"tick":574,"topic":"memory","kind":"arrival","being":28,"source":28,"detail":"Event tick 568. Alternative Rest missed arrival."}
+{"seed":73421,"tick":574,"topic":"memory","kind":"arrival","being":52,"source":52,"detail":"Event tick 549. Alternative Approach heat missed arrival."}
+{"seed":73421,"tick":577,"topic":"memory","kind":"arrival","being":64,"source":47,"detail":"Event tick 559. Alternative Rest missed arrival."}
+{"seed":73421,"tick":578,"topic":"calls","kind":"known-same","being":11,"source":66,"detail":"f991 retained 99. Approach food vs Approach food"}
+{"seed":73421,"tick":578,"topic":"learning","kind":"delayed","being":65,"source":12,"detail":"Eat instead of Approach another after 30 ticks. Chain 12 > 65"}
+{"seed":73421,"tick":581,"topic":"memory","kind":"arrival","being":22,"source":61,"detail":"Event tick 577. Alternative Rest missed arrival."}
+{"seed":73421,"tick":581,"topic":"learning","kind":"delayed","being":21,"source":43,"detail":"Gather instead of Seek cover after 40 ticks. Chain 43 > 21"}
+{"seed":73421,"tick":585,"topic":"calls","kind":"known-same","being":52,"source":43,"detail":"791b retained 91. Wander vs Wander"}
+{"seed":73421,"tick":586,"topic":"calls","kind":"known-same","being":21,"source":43,"detail":"91b1 retained 1b. Wander vs Wander"}
+{"seed":73421,"tick":586,"topic":"calls","kind":"known-same","being":3,"source":43,"detail":"1b1 retained 1b. Approach mineral vs Approach mineral"}
+{"seed":73421,"tick":587,"topic":"calls","kind":"known-same","being":52,"source":43,"detail":"791b1a retained b1. Wander vs Wander"}
+{"seed":73421,"tick":588,"topic":"calls","kind":"known-same","being":63,"source":25,"detail":"7198cccb retained cc. Rest vs Rest"}
+{"seed":73421,"tick":588,"topic":"calls","kind":"known-same","being":6,"source":56,"detail":"903 retained 90. Gather vs Gather"}
+{"seed":73421,"tick":588,"topic":"calls","kind":"known-same","being":53,"source":56,"detail":"903 retained 90. Approach another vs Approach another"}
+{"seed":73421,"tick":588,"topic":"calls","kind":"known-same","being":57,"source":56,"detail":"903 retained 90. Approach food vs Approach food"}
+{"seed":73421,"tick":595,"topic":"calls","kind":"known-same","being":38,"source":47,"detail":"58f retained 58. Wander vs Wander"}
+{"seed":73421,"tick":597,"topic":"population","kind":"death","being":63,"source":25,"detail":"Age 125 generation 2"}
+{"seed":73421,"tick":597,"topic":"population","kind":"birth","being":51,"source":67,"detail":"Child #67 generation 3"}
+{"seed":73421,"tick":599,"topic":"calls","kind":"forecast","being":28,"source":10,"detail":"Decision tick 591. Approach sound vs Move away from sound"}
+{"seed":73421,"tick":599,"topic":"memory","kind":"arrival","being":56,"source":56,"detail":"Event tick 594. Alternative Strike stone missed arrival."}
+{"seed":73421,"tick":600,"topic":"calls","kind":"known-same","being":3,"source":59,"detail":"72b retained 72. Last seen vs Last seen"}
+{"seed":73421,"tick":600,"topic":"population","kind":"birth","being":12,"source":68,"detail":"Child #68 generation 1"}
+{"seed":73421,"tick":600,"topic":"calls","kind":"known-same","being":38,"source":47,"detail":"de3 retained de. Wander vs Wander"}
+{"seed":73421,"tick":603,"topic":"learning","kind":"delayed","being":6,"source":57,"detail":"Eat instead of Seek cover after 54 ticks. Chain 57 > 6"}
+{"seed":73421,"tick":604,"topic":"learning","kind":"delayed","being":10,"source":28,"detail":"Eat instead of Wander after 25 ticks. Chain 28 > 10"}
+{"seed":73421,"tick":605,"topic":"learning","kind":"delayed","being":21,"source":43,"detail":"Gather instead of Rest after 64 ticks. Chain 43 > 21"}
+{"seed":73421,"tick":607,"topic":"memory","kind":"arrival","being":38,"source":38,"detail":"Event tick 594. Alternative Rest missed arrival."}
+{"seed":73421,"tick":608,"topic":"calls","kind":"known-same","being":59,"source":43,"detail":"394 retained 39. Approach food vs Approach food"}
+{"seed":73421,"tick":609,"topic":"population","kind":"birth","being":3,"source":69,"detail":"Child #69 generation 1"}
+{"seed":73421,"tick":611,"topic":"social","kind":"handoff","being":6,"source":57,"detail":"Item 611-6"}
+{"seed":73421,"tick":611,"topic":"food","kind":"consumed","being":57,"source":6,"detail":"Ate transferred item 611-6"}
+{"seed":73421,"tick":611,"topic":"population","kind":"death","being":25,"source":11,"detail":"Age 603 generation 1"}
+{"seed":73421,"tick":616,"topic":"learning","kind":"delayed","being":3,"source":21,"detail":"Eat instead of Rest after 144 ticks. Chain 21 > 3"}
+{"seed":73421,"tick":622,"topic":"calls","kind":"forecast","being":21,"source":52,"detail":"Decision tick 614. Wander vs Approach food"}
+{"seed":73421,"tick":623,"topic":"social","kind":"handoff","being":60,"source":51,"detail":"Item 623-60"}
+{"seed":73421,"tick":623,"topic":"food","kind":"consumed","being":51,"source":60,"detail":"Ate transferred item 623-60"}
+{"seed":73421,"tick":623,"topic":"memory","kind":"arrival","being":54,"source":54,"detail":"Event tick 536. Alternative Rest missed arrival."}
+{"seed":73421,"tick":625,"topic":"memory","kind":"arrival","being":56,"source":56,"detail":"Event tick 619. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":626,"topic":"population","kind":"birth","being":6,"source":70,"detail":"Child #70 generation 1"}
+{"seed":73421,"tick":628,"topic":"calls","kind":"known-same","being":54,"source":58,"detail":"588 retained 58. Revisit a place vs Revisit a place"}
+{"seed":73421,"tick":628,"topic":"calls","kind":"known-same","being":62,"source":58,"detail":"588 retained 58. Last seen vs Last seen"}
+{"seed":73421,"tick":630,"topic":"learning","kind":"delayed","being":43,"source":59,"detail":"Eat instead of Rest after 40 ticks. Chain 59 > 43"}
+{"seed":73421,"tick":636,"topic":"calls","kind":"known-same","being":38,"source":68,"detail":"80e retained 80. Approach food vs Approach food"}
+{"seed":73421,"tick":637,"topic":"population","kind":"birth","being":52,"source":71,"detail":"Child #71 generation 2"}
+{"seed":73421,"tick":639,"topic":"calls","kind":"known-same","being":53,"source":3,"detail":"1c8 retained 1c. Rest vs Rest"}
+{"seed":73421,"tick":642,"topic":"population","kind":"birth","being":36,"source":72,"detail":"Child #72 generation 2"}
+{"seed":73421,"tick":643,"topic":"memory","kind":"arrival","being":65,"source":65,"detail":"Event tick 634. Alternative Rest missed arrival."}
+{"seed":73421,"tick":644,"topic":"population","kind":"birth","being":21,"source":73,"detail":"Child #73 generation 2"}
+{"seed":73421,"tick":644,"topic":"learning","kind":"delayed","being":28,"source":67,"detail":"Eat instead of Revisit a place after 23 ticks. Chain 67 > 28"}
+{"seed":73421,"tick":645,"topic":"calls","kind":"known-same","being":43,"source":21,"detail":"d91 retained d9. Approach another vs Approach another"}
+{"seed":73421,"tick":646,"topic":"calls","kind":"known-same","being":22,"source":57,"detail":"88a retained 88. Wander vs Wander"}
+{"seed":73421,"tick":647,"topic":"learning","kind":"delayed","being":56,"source":57,"detail":"Gather instead of Approach mineral after 28 ticks. Chain 57 > 56"}
+{"seed":73421,"tick":647,"topic":"population","kind":"birth","being":22,"source":74,"detail":"Child #74 generation 2"}
+{"seed":73421,"tick":648,"topic":"calls","kind":"known-same","being":3,"source":69,"detail":"4a08 retained a0. Wander vs Wander"}
+{"seed":73421,"tick":649,"topic":"calls","kind":"known-same","being":52,"source":71,"detail":"040 retained 04. Approach food vs Approach food"}
+{"seed":73421,"tick":650,"topic":"calls","kind":"known-same","being":13,"source":57,"detail":"2a2 retained 2a. Seek cover vs Seek cover"}
+{"seed":73421,"tick":650,"topic":"calls","kind":"known-same","being":28,"source":72,"detail":"a2ae0 retained ae. Approach food vs Approach food"}
+{"seed":73421,"tick":652,"topic":"calls","kind":"known-same","being":62,"source":58,"detail":"19030 retained 03. Approach food vs Approach food"}
+{"seed":73421,"tick":653,"topic":"memory","kind":"arrival","being":13,"source":13,"detail":"Event tick 644. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":653,"topic":"memory","kind":"arrival","being":71,"source":71,"detail":"Event tick 647. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":654,"topic":"learning","kind":"delayed","being":28,"source":67,"detail":"Eat instead of Approach mineral after 33 ticks. Chain 67 > 28"}
+{"seed":73421,"tick":655,"topic":"calls","kind":"known-same","being":21,"source":73,"detail":"3be6 retained be. Wander vs Wander"}
+{"seed":73421,"tick":655,"topic":"calls","kind":"known-same","being":13,"source":66,"detail":"62fe retained 2f. Approach food vs Approach food"}
+{"seed":73421,"tick":658,"topic":"calls","kind":"known-same","being":54,"source":36,"detail":"8a6 retained 8a. Approach food vs Approach food"}
+{"seed":73421,"tick":658,"topic":"learning","kind":"delayed","being":56,"source":57,"detail":"Eat instead of Seek cover after 38 ticks. Chain 57 > 56"}
+{"seed":73421,"tick":661,"topic":"calls","kind":"known-same","being":38,"source":21,"detail":"674 retained 67. Move away from sound vs Move away from sound"}
+{"seed":73421,"tick":666,"topic":"memory","kind":"arrival","being":10,"source":10,"detail":"Event tick 604. Alternative Rest missed arrival."}
+{"seed":73421,"tick":668,"topic":"calls","kind":"known-same","being":43,"source":21,"detail":"989 retained 98. Approach sound vs Approach sound"}
+{"seed":73421,"tick":668,"topic":"calls","kind":"known-same","being":21,"source":73,"detail":"969c retained 69. Wander vs Wander"}
+{"seed":73421,"tick":669,"topic":"population","kind":"birth","being":38,"source":75,"detail":"Child #75 generation 2"}
+{"seed":73421,"tick":669,"topic":"memory","kind":"arrival","being":47,"source":47,"detail":"Event tick 651. Alternative Rest missed arrival."}
+{"seed":73421,"tick":671,"topic":"memory","kind":"arrival","being":57,"source":57,"detail":"Event tick 665. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":671,"topic":"calls","kind":"known-same","being":64,"source":43,"detail":"da9a2b retained a2. Approach food vs Approach food"}
+{"seed":73421,"tick":672,"topic":"fire","kind":"ignition","being":61,"source":0,"detail":"Ember #145 placed at tick 671"}
+{"seed":73421,"tick":673,"topic":"population","kind":"birth","being":28,"source":76,"detail":"Child #76 generation 2"}
+{"seed":73421,"tick":674,"topic":"calls","kind":"known-same","being":28,"source":51,"detail":"5dc retained 5d. Approach food vs Approach food"}
+{"seed":73421,"tick":675,"topic":"population","kind":"birth","being":43,"source":77,"detail":"Child #77 generation 2"}
+{"seed":73421,"tick":675,"topic":"calls","kind":"known-same","being":13,"source":56,"detail":"ab5 retained ab. Rest vs Rest"}
+{"seed":73421,"tick":676,"topic":"calls","kind":"known-same","being":60,"source":51,"detail":"5dc4c retained c4. Approach food vs Approach food"}
+{"seed":73421,"tick":677,"topic":"memory","kind":"arrival","being":21,"source":21,"detail":"Event tick 669. Alternative Rest missed arrival."}
+{"seed":73421,"tick":679,"topic":"calls","kind":"known-same","being":53,"source":66,"detail":"cd4 retained cd. Gather vs Gather"}
+{"seed":73421,"tick":682,"topic":"memory","kind":"arrival","being":53,"source":53,"detail":"Event tick 664. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":682,"topic":"learning","kind":"delayed","being":47,"source":38,"detail":"Eat instead of Seek cover after 87 ticks. Chain 38 > 47"}
+{"seed":73421,"tick":684,"topic":"population","kind":"birth","being":56,"source":78,"detail":"Child #78 generation 2"}
+{"seed":73421,"tick":688,"topic":"calls","kind":"known-same","being":38,"source":73,"detail":"4d7 retained 4d. Approach food vs Approach food"}
+{"seed":73421,"tick":688,"topic":"calls","kind":"known-same","being":53,"source":69,"detail":"038 retained 03. Approach another vs Approach another"}
+{"seed":73421,"tick":689,"topic":"calls","kind":"known-same","being":54,"source":65,"detail":"8f7 retained 8f. Seek cover vs Seek cover"}
+{"seed":73421,"tick":695,"topic":"calls","kind":"known-same","being":54,"source":62,"detail":"1a1 retained 1a. Move away from sound vs Move away from sound"}
+{"seed":73421,"tick":696,"topic":"memory","kind":"arrival","being":71,"source":71,"detail":"Event tick 658. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":696,"topic":"calls","kind":"known-same","being":56,"source":78,"detail":"08885 retained 88. Approach food vs Approach food"}
+{"seed":73421,"tick":697,"topic":"learning","kind":"delayed","being":13,"source":56,"detail":"Eat instead of Rest after 29 ticks. Chain 56 > 13"}
+{"seed":73421,"tick":698,"topic":"calls","kind":"known-same","being":13,"source":78,"detail":"85f5 retained 5f. Approach food vs Approach food"}
+{"seed":73421,"tick":698,"topic":"population","kind":"death","being":10,"source":0,"detail":"Age 876 generation 0"}
+{"seed":73421,"tick":699,"topic":"calls","kind":"known-same","being":6,"source":70,"detail":"6f4 retained 6f. Gather vs Gather"}
+{"seed":73421,"tick":700,"topic":"learning","kind":"delayed","being":68,"source":38,"detail":"Gather instead of Wander after 33 ticks. Chain 38 > 68"}
+{"seed":73421,"tick":701,"topic":"learning","kind":"delayed","being":68,"source":38,"detail":"Eat instead of Rest after 33 ticks. Chain 38 > 68"}
+{"seed":73421,"tick":702,"topic":"memory","kind":"arrival","being":78,"source":78,"detail":"Event tick 691. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":706,"topic":"calls","kind":"known-same","being":28,"source":67,"detail":"ae8 retained ae. Approach food vs Approach food"}
+{"seed":73421,"tick":707,"topic":"calls","kind":"known-same","being":13,"source":66,"detail":"62bb retained 2b. Rest vs Rest"}
+{"seed":73421,"tick":709,"topic":"calls","kind":"known-same","being":64,"source":75,"detail":"a47 retained a4. Eat vs Eat"}
+{"seed":73421,"tick":709,"topic":"calls","kind":"known-same","being":38,"source":21,"detail":"b5c9 retained 5c. Rest vs Rest"}
+{"seed":73421,"tick":711,"topic":"memory","kind":"arrival","being":21,"source":38,"detail":"Event tick 708. Alternative Rest missed arrival."}
+{"seed":73421,"tick":712,"topic":"population","kind":"birth","being":55,"source":79,"detail":"Child #79 generation 2"}
+{"seed":73421,"tick":712,"topic":"learning","kind":"delayed","being":28,"source":76,"detail":"Gather instead of Wander after 22 ticks. Chain 76 > 28"}
+{"seed":73421,"tick":714,"topic":"memory","kind":"arrival","being":53,"source":53,"detail":"Event tick 664. Alternative Approach sound missed arrival."}
+{"seed":73421,"tick":715,"topic":"population","kind":"birth","being":57,"source":80,"detail":"Child #80 generation 3"}
+{"seed":73421,"tick":717,"topic":"learning","kind":"delayed","being":28,"source":76,"detail":"Eat instead of Approach mineral after 26 ticks. Chain 76 > 28"}
+{"seed":73421,"tick":718,"topic":"learning","kind":"delayed","being":3,"source":59,"detail":"Eat instead of Seek cover after 26 ticks. Chain 59 > 3"}
+{"seed":73421,"tick":719,"topic":"calls","kind":"known-same","being":58,"source":12,"detail":"eb3 retained eb. Bear young vs Bear young"}
+{"seed":73421,"tick":719,"topic":"population","kind":"birth","being":58,"source":81,"detail":"Child #81 generation 3"}
+{"seed":73421,"tick":719,"topic":"calls","kind":"known-same","being":62,"source":12,"detail":"eb3 retained eb. Wander vs Wander"}
+{"seed":73421,"tick":719,"topic":"calls","kind":"known-same","being":36,"source":12,"detail":"eb3 retained eb. Approach food vs Approach food"}
+{"seed":73421,"tick":720,"topic":"calls","kind":"known-same","being":64,"source":21,"detail":"8ba retained 8b. Approach food vs Approach food"}
+{"seed":73421,"tick":721,"topic":"population","kind":"birth","being":60,"source":82,"detail":"Child #82 generation 2"}
+{"seed":73421,"tick":721,"topic":"calls","kind":"known-same","being":53,"source":79,"detail":"126 retained 12. Eat vs Eat"}
+{"seed":73421,"tick":722,"topic":"memory","kind":"arrival","being":72,"source":72,"detail":"Event tick 699. Alternative Approach sound missed arrival."}
+{"seed":73421,"tick":723,"topic":"population","kind":"birth","being":61,"source":83,"detail":"Child #83 generation 3"}
+{"seed":73421,"tick":724,"topic":"calls","kind":"known-same","being":11,"source":66,"detail":"e680 retained 68. Revisit a place vs Revisit a place"}
+{"seed":73421,"tick":724,"topic":"memory","kind":"arrival","being":54,"source":54,"detail":"Event tick 705. Alternative Rest missed arrival."}
+{"seed":73421,"tick":725,"topic":"population","kind":"birth","being":53,"source":84,"detail":"Child #84 generation 2"}
+{"seed":73421,"tick":726,"topic":"memory","kind":"arrival","being":73,"source":73,"detail":"Event tick 698. Alternative Approach sound missed arrival."}
+{"seed":73421,"tick":726,"topic":"calls","kind":"known-same","being":53,"source":69,"detail":"5a7 retained 5a. Rest vs Rest"}
+{"seed":73421,"tick":727,"topic":"population","kind":"birth","being":59,"source":85,"detail":"Child #85 generation 3"}
+{"seed":73421,"tick":728,"topic":"calls","kind":"known-same","being":6,"source":70,"detail":"fea retained fe. Rest vs Rest"}
+{"seed":73421,"tick":728,"topic":"memory","kind":"arrival","being":11,"source":11,"detail":"Event tick 722. Alternative Rest missed arrival."}
+{"seed":73421,"tick":728,"topic":"calls","kind":"known-same","being":12,"source":36,"detail":"5718 retained 71. Eat vs Eat"}
+{"seed":73421,"tick":729,"topic":"learning","kind":"delayed","being":76,"source":60,"detail":"Eat instead of Approach sound after 20 ticks. Chain 60 > 76"}
+{"seed":73421,"tick":729,"topic":"calls","kind":"known-same","being":72,"source":79,"detail":"57a retained 57. Approach another vs Approach another"}
+{"seed":73421,"tick":730,"topic":"learning","kind":"delayed","being":64,"source":62,"detail":"Eat instead of Rest after 138 ticks. Chain 62 > 64"}
+{"seed":73421,"tick":731,"topic":"population","kind":"birth","being":13,"source":86,"detail":"Child #86 generation 1"}
+{"seed":73421,"tick":732,"topic":"calls","kind":"known-same","being":11,"source":66,"detail":"8b8a8e retained 8a8. Wander vs Wander"}
+{"seed":73421,"tick":733,"topic":"learning","kind":"delayed","being":3,"source":59,"detail":"Gather instead of Rest after 42 ticks. Chain 59 > 3"}
+{"seed":73421,"tick":733,"topic":"memory","kind":"arrival","being":78,"source":78,"detail":"Event tick 691. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":734,"topic":"calls","kind":"known-same","being":43,"source":12,"detail":"ecd retained ec. Gather vs Gather"}
+{"seed":73421,"tick":736,"topic":"calls","kind":"known-same","being":36,"source":12,"detail":"ecde6 retained de. Approach food vs Approach food"}
+{"seed":73421,"tick":736,"topic":"population","kind":"birth","being":64,"source":87,"detail":"Child #87 generation 3"}
+{"seed":73421,"tick":738,"topic":"calls","kind":"known-same","being":57,"source":80,"detail":"341 retained 34. Approach food vs Approach food"}
+{"seed":73421,"tick":740,"topic":"memory","kind":"arrival","being":64,"source":64,"detail":"Event tick 728. Alternative Rest missed arrival."}
+{"seed":73421,"tick":740,"topic":"calls","kind":"known-same","being":59,"source":52,"detail":"c02 retained c0. Wander vs Wander"}
+{"seed":73421,"tick":742,"topic":"population","kind":"death","being":57,"source":19,"detail":"Age 289 generation 2"}
+{"seed":73421,"tick":744,"topic":"calls","kind":"known-same","being":52,"source":59,"detail":"a71 retained a7. Approach food vs Approach food"}
+{"seed":73421,"tick":746,"topic":"calls","kind":"known-same","being":54,"source":58,"detail":"a04 retained a0. Last seen vs Last seen"}
+{"seed":73421,"tick":746,"topic":"calls","kind":"forecast","being":72,"source":60,"detail":"Decision tick 738. Approach food vs Wander"}
+{"seed":73421,"tick":747,"topic":"population","kind":"birth","being":47,"source":88,"detail":"Child #88 generation 2"}
+{"seed":73421,"tick":747,"topic":"memory","kind":"arrival","being":69,"source":69,"detail":"Event tick 714. Alternative Rest missed arrival."}
+{"seed":73421,"tick":751,"topic":"memory","kind":"arrival","being":60,"source":60,"detail":"Event tick 738. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":752,"topic":"population","kind":"birth","being":11,"source":89,"detail":"Child #89 generation 1"}
+{"seed":73421,"tick":752,"topic":"calls","kind":"known-same","being":56,"source":78,"detail":"ebc retained eb. Strike stone vs Strike stone"}
+{"seed":73421,"tick":755,"topic":"calls","kind":"known-same","being":56,"source":78,"detail":"ebc4a6 retained 4a. Approach food vs Approach food"}
+{"seed":73421,"tick":755,"topic":"memory","kind":"arrival","being":83,"source":83,"detail":"Event tick 749. Alternative Approach heat missed arrival."}
+{"seed":73421,"tick":756,"topic":"population","kind":"death","being":68,"source":12,"detail":"Age 156 generation 1"}
+{"seed":73421,"tick":757,"topic":"memory","kind":"arrival","being":77,"source":77,"detail":"Event tick 732. Alternative Rest missed arrival."}
+{"seed":73421,"tick":757,"topic":"calls","kind":"known-same","being":43,"source":36,"detail":"201 retained 20. Approach sound vs Approach sound"}
+{"seed":73421,"tick":758,"topic":"memory","kind":"arrival","being":69,"source":69,"detail":"Event tick 714. Alternative Rest missed arrival."}
+{"seed":73421,"tick":758,"topic":"calls","kind":"known-same","being":64,"source":36,"detail":"01e retained 01. Approach food vs Approach food"}
+{"seed":73421,"tick":758,"topic":"calls","kind":"known-same","being":12,"source":36,"detail":"201e retained 01. Revisit a place vs Revisit a place"}
+{"seed":73421,"tick":758,"topic":"memory","kind":"arrival","being":61,"source":83,"detail":"Event tick 750. Alternative Approach heat missed arrival."}
+{"seed":73421,"tick":759,"topic":"calls","kind":"known-same","being":56,"source":86,"detail":"6ee retained 6e. Seek cover vs Seek cover"}
+{"seed":73421,"tick":762,"topic":"memory","kind":"arrival","being":79,"source":79,"detail":"Event tick 722. Alternative Rest missed arrival."}
+{"seed":73421,"tick":762,"topic":"calls","kind":"known-same","being":47,"source":88,"detail":"040 retained 04. Approach food vs Approach food"}
+{"seed":73421,"tick":762,"topic":"calls","kind":"known-same","being":19,"source":60,"detail":"03e4 retained 3e. Approach food vs Approach food"}
+{"seed":73421,"tick":762,"topic":"memory","kind":"arrival","being":52,"source":52,"detail":"Event tick 754. Alternative Rest missed arrival."}
+{"seed":73421,"tick":765,"topic":"memory","kind":"arrival","being":66,"source":66,"detail":"Event tick 720. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":767,"topic":"population","kind":"birth","being":19,"source":90,"detail":"Child #90 generation 2"}
+{"seed":73421,"tick":768,"topic":"calls","kind":"known-same","being":28,"source":88,"detail":"c60 retained c6. Approach food vs Approach food"}
+{"seed":73421,"tick":769,"topic":"learning","kind":"delayed","being":83,"source":61,"detail":"Gather instead of Rest after 43 ticks. Chain 61 > 83"}
+{"seed":73421,"tick":770,"topic":"memory","kind":"arrival","being":87,"source":87,"detail":"Event tick 751. Alternative Rest missed arrival."}
+{"seed":73421,"tick":770,"topic":"calls","kind":"known-same","being":12,"source":36,"detail":"f2e retained f2. Approach mineral vs Approach mineral"}
+{"seed":73421,"tick":772,"topic":"learning","kind":"delayed","being":28,"source":47,"detail":"Eat instead of Approach sound after 42 ticks. Chain 47 > 28"}
+{"seed":73421,"tick":772,"topic":"calls","kind":"known-same","being":36,"source":12,"detail":"aab retained aa. Approach mineral vs Approach mineral"}
+{"seed":73421,"tick":775,"topic":"calls","kind":"known-same","being":64,"source":12,"detail":"ab1c4 retained 1c. Wander vs Wander"}
+{"seed":73421,"tick":776,"topic":"calls","kind":"known-same","being":58,"source":54,"detail":"a11 retained a1. Approach food vs Approach food"}
+{"seed":73421,"tick":777,"topic":"memory","kind":"arrival","being":73,"source":73,"detail":"Event tick 766. Alternative Rest missed arrival."}
+{"seed":73421,"tick":779,"topic":"calls","kind":"known-same","being":12,"source":43,"detail":"4468 retained 46. Wander vs Wander"}
+{"seed":73421,"tick":780,"topic":"calls","kind":"known-same","being":28,"source":81,"detail":"816 retained 81. Approach food vs Approach food"}
+{"seed":73421,"tick":782,"topic":"calls","kind":"known-same","being":11,"source":72,"detail":"525 retained 52. Revisit a place vs Revisit a place"}
+{"seed":73421,"tick":783,"topic":"calls","kind":"known-same","being":21,"source":73,"detail":"720 retained 72. Gather vs Gather"}
+{"seed":73421,"tick":784,"topic":"memory","kind":"arrival","being":47,"source":47,"detail":"Event tick 778. Alternative Approach sound missed arrival."}
+{"seed":73421,"tick":785,"topic":"calls","kind":"known-same","being":43,"source":12,"detail":"442 retained 44. Wander vs Wander"}
+{"seed":73421,"tick":787,"topic":"memory","kind":"arrival","being":90,"source":90,"detail":"Event tick 778. Alternative Rest missed arrival."}
+{"seed":73421,"tick":790,"topic":"calls","kind":"known-same","being":28,"source":47,"detail":"164 retained 16. Last seen vs Last seen"}
+{"seed":73421,"tick":790,"topic":"calls","kind":"known-same","being":11,"source":89,"detail":"69d retained 69. Approach food vs Approach food"}
+{"seed":73421,"tick":790,"topic":"calls","kind":"known-same","being":22,"source":67,"detail":"703 retained 70. Approach food vs Approach food"}
+{"seed":73421,"tick":791,"topic":"calls","kind":"known-same","being":53,"source":72,"detail":"f576 retained 57. Last seen vs Last seen"}
+{"seed":73421,"tick":791,"topic":"memory","kind":"arrival","being":3,"source":3,"detail":"Event tick 760. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":792,"topic":"memory","kind":"arrival","being":86,"source":86,"detail":"Event tick 785. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":792,"topic":"memory","kind":"arrival","being":12,"source":12,"detail":"Event tick 775. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":793,"topic":"memory","kind":"arrival","being":78,"source":78,"detail":"Event tick 758. Alternative Strike stone missed arrival."}
+{"seed":73421,"tick":793,"topic":"memory","kind":"arrival","being":77,"source":77,"detail":"Event tick 763. Alternative Rest missed arrival."}
+{"seed":73421,"tick":793,"topic":"calls","kind":"known-same","being":72,"source":89,"detail":"d347 retained 34. Last seen vs Last seen"}
+{"seed":73421,"tick":795,"topic":"memory","kind":"arrival","being":77,"source":64,"detail":"Event tick 791. Alternative Rest missed arrival."}
+{"seed":73421,"tick":796,"topic":"population","kind":"birth","being":3,"source":91,"detail":"Child #91 generation 1"}
+{"seed":73421,"tick":797,"topic":"calls","kind":"forecast","being":66,"source":89,"detail":"Decision tick 789. Approach another vs Eat"}
+{"seed":73421,"tick":798,"topic":"memory","kind":"arrival","being":77,"source":77,"detail":"Event tick 763. Alternative Rest missed arrival."}
+{"seed":73421,"tick":799,"topic":"learning","kind":"delayed","being":78,"source":56,"detail":"Eat instead of Wander after 31 ticks. Chain 56 > 78"}
+{"seed":73421,"tick":800,"topic":"calls","kind":"known-same","being":66,"source":89,"detail":"25f retained 25. Wander vs Wander"}
+{"seed":73421,"tick":800,"topic":"memory","kind":"reunion","being":61,"source":74,"detail":"Step tick 799. Alternate target #0"}
+{"seed":73421,"tick":801,"topic":"memory","kind":"arrival","being":77,"source":64,"detail":"Event tick 791. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":802,"topic":"memory","kind":"arrival","being":61,"source":61,"detail":"Event tick 795. Alternative Rest missed arrival."}
+{"seed":73421,"tick":802,"topic":"calls","kind":"known-same","being":36,"source":58,"detail":"579 retained 57. Approach food vs Approach food"}
+{"seed":73421,"tick":804,"topic":"memory","kind":"arrival","being":88,"source":47,"detail":"Event tick 779. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":807,"topic":"memory","kind":"arrival","being":69,"source":69,"detail":"Event tick 741. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":809,"topic":"calls","kind":"known-same","being":78,"source":56,"detail":"9e2 retained 9e. Approach food vs Approach food"}
+{"seed":73421,"tick":810,"topic":"memory","kind":"arrival","being":69,"source":72,"detail":"Event tick 761. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":810,"topic":"population","kind":"death","being":62,"source":38,"detail":"Age 340 generation 2"}
+{"seed":73421,"tick":810,"topic":"calls","kind":"known-same","being":58,"source":19,"detail":"d1f retained d1. Approach food vs Approach food"}
+{"seed":73421,"tick":812,"topic":"calls","kind":"known-same","being":53,"source":69,"detail":"5613 retained 61. Approach food vs Approach food"}
+{"seed":73421,"tick":812,"topic":"calls","kind":"known-same","being":89,"source":69,"detail":"5613 retained 61. Approach food vs Approach food"}
+{"seed":73421,"tick":812,"topic":"learning","kind":"delayed","being":64,"source":77,"detail":"Eat instead of Seek cover after 48 ticks. Chain 77 > 64"}
+{"seed":73421,"tick":815,"topic":"learning","kind":"delayed","being":82,"source":67,"detail":"Eat instead of Approach mineral after 30 ticks. Chain 67 > 82"}
+{"seed":73421,"tick":815,"topic":"population","kind":"death","being":80,"source":57,"detail":"Age 100 generation 3"}
+{"seed":73421,"tick":816,"topic":"learning","kind":"delayed","being":43,"source":12,"detail":"Eat instead of Rest after 40 ticks. Chain 12 > 43"}
+{"seed":73421,"tick":817,"topic":"population","kind":"death","being":38,"source":18,"detail":"Age 609 generation 1"}
+{"seed":73421,"tick":819,"topic":"learning","kind":"delayed","being":72,"source":55,"detail":"Eat instead of Seek cover after 107 ticks. Chain 55 > 72"}
+{"seed":73421,"tick":820,"topic":"learning","kind":"delayed","being":6,"source":83,"detail":"Eat instead of Bear young after 49 ticks. Chain 83 > 6"}
+{"seed":73421,"tick":821,"topic":"calls","kind":"known-same","being":58,"source":19,"detail":"8cf retained 8c. Approach food vs Approach food"}
+{"seed":73421,"tick":823,"topic":"learning","kind":"delayed","being":79,"source":72,"detail":"Gather instead of Rest after 44 ticks. Chain 72 > 79"}
+{"seed":73421,"tick":825,"topic":"calls","kind":"known-same","being":53,"source":89,"detail":"77f retained 77. Rest vs Rest"}
+{"seed":73421,"tick":828,"topic":"calls","kind":"known-same","being":12,"source":90,"detail":"06f1 retained 6f. Approach food vs Approach food"}
+{"seed":73421,"tick":828,"topic":"calls","kind":"known-same","being":19,"source":90,"detail":"6f1 retained 6f. Strike stone vs Strike stone"}
+{"seed":73421,"tick":828,"topic":"calls","kind":"known-same","being":58,"source":90,"detail":"6f1 retained 6f. Approach food vs Approach food"}
+{"seed":73421,"tick":828,"topic":"calls","kind":"known-same","being":86,"source":56,"detail":"f7f77 retained f7. Revisit a place vs Revisit a place"}
+{"seed":73421,"tick":829,"topic":"calls","kind":"known-same","being":11,"source":71,"detail":"2f0 retained 2f. Move away from sound vs Move away from sound"}
+{"seed":73421,"tick":830,"topic":"calls","kind":"known-same","being":51,"source":67,"detail":"f3f retained f3. Revisit a place vs Revisit a place"}
+{"seed":73421,"tick":830,"topic":"calls","kind":"known-same","being":28,"source":81,"detail":"e3a retained e3. Gather vs Gather"}
+{"seed":73421,"tick":831,"topic":"population","kind":"birth","being":66,"source":92,"detail":"Child #92 generation 2"}
+{"seed":73421,"tick":831,"topic":"calls","kind":"known-same","being":52,"source":71,"detail":"2f08f retained 08. Move away from sound vs Move away from sound"}
+{"seed":73421,"tick":832,"topic":"calls","kind":"known-same","being":64,"source":36,"detail":"a0a retained a0. Approach food vs Approach food"}
+{"seed":73421,"tick":832,"topic":"memory","kind":"arrival","being":11,"source":11,"detail":"Event tick 827. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":832,"topic":"population","kind":"birth","being":52,"source":93,"detail":"Child #93 generation 2"}
+{"seed":73421,"tick":832,"topic":"calls","kind":"known-same","being":54,"source":36,"detail":"a0a retained a0. Approach food vs Approach food"}
+{"seed":73421,"tick":834,"topic":"population","kind":"birth","being":22,"source":94,"detail":"Child #94 generation 2"}
+{"seed":73421,"tick":835,"topic":"calls","kind":"known-same","being":11,"source":91,"detail":"c60 retained c6. Rest vs Rest"}
+{"seed":73421,"tick":835,"topic":"calls","kind":"known-same","being":55,"source":84,"detail":"67b retained 67. Approach food vs Approach food"}
+{"seed":73421,"tick":835,"topic":"population","kind":"birth","being":6,"source":95,"detail":"Child #95 generation 1"}
+{"seed":73421,"tick":836,"topic":"population","kind":"birth","being":51,"source":96,"detail":"Child #96 generation 3"}
+{"seed":73421,"tick":844,"topic":"learning","kind":"delayed","being":13,"source":78,"detail":"Gather instead of Approach another after 86 ticks. Chain 78 > 13"}
+{"seed":73421,"tick":845,"topic":"memory","kind":"arrival","being":69,"source":69,"detail":"Event tick 836. Alternative Rest missed arrival."}
+{"seed":73421,"tick":846,"topic":"calls","kind":"known-same","being":13,"source":78,"detail":"c98855 retained 85. Revisit a place vs Revisit a place"}
+{"seed":73421,"tick":846,"topic":"memory","kind":"arrival","being":13,"source":13,"detail":"Event tick 837. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":846,"topic":"calls","kind":"known-same","being":70,"source":78,"detail":"855 retained 85. Approach food vs Approach food"}
+{"seed":73421,"tick":850,"topic":"memory","kind":"arrival","being":3,"source":3,"detail":"Event tick 845. Alternative Strike stone missed arrival."}
+{"seed":73421,"tick":851,"topic":"learning","kind":"delayed","being":56,"source":86,"detail":"Gather instead of Seek cover after 29 ticks. Chain 86 > 56"}
+{"seed":73421,"tick":851,"topic":"memory","kind":"arrival","being":83,"source":83,"detail":"Event tick 843. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":851,"topic":"social","kind":"handoff","being":88,"source":47,"detail":"Item 851-88"}
+{"seed":73421,"tick":852,"topic":"calls","kind":"forecast","being":13,"source":78,"detail":"Decision tick 844. Gather vs Approach another"}
+{"seed":73421,"tick":852,"topic":"food","kind":"consumed","being":47,"source":88,"detail":"Ate transferred item 851-88"}
+{"seed":73421,"tick":857,"topic":"calls","kind":"known-same","being":28,"source":81,"detail":"ae6 retained ae. Seek cover vs Seek cover"}
+{"seed":73421,"tick":859,"topic":"population","kind":"birth","being":67,"source":97,"detail":"Child #97 generation 4"}
+{"seed":73421,"tick":860,"topic":"population","kind":"birth","being":28,"source":98,"detail":"Child #98 generation 2"}
+{"seed":73421,"tick":861,"topic":"learning","kind":"delayed","being":77,"source":64,"detail":"Eat instead of Rest after 40 ticks. Chain 64 > 77"}
+{"seed":73421,"tick":862,"topic":"learning","kind":"delayed","being":13,"source":78,"detail":"Eat instead of Wander after 103 ticks. Chain 78 > 13"}
+{"seed":73421,"tick":863,"topic":"memory","kind":"arrival","being":6,"source":6,"detail":"Event tick 777. Alternative Rest missed arrival."}
+{"seed":73421,"tick":864,"topic":"calls","kind":"known-same","being":60,"source":88,"detail":"581 retained 58. Approach food vs Approach food"}
+{"seed":73421,"tick":864,"topic":"calls","kind":"known-same","being":81,"source":97,"detail":"082 retained 08. Rest vs Rest"}
+{"seed":73421,"tick":865,"topic":"memory","kind":"arrival","being":69,"source":69,"detail":"Event tick 836. Alternative Rest missed arrival."}
+{"seed":73421,"tick":867,"topic":"calls","kind":"known-same","being":13,"source":78,"detail":"671 retained 67. Last seen vs Last seen"}
+{"seed":73421,"tick":867,"topic":"learning","kind":"delayed","being":87,"source":75,"detail":"Eat instead of Rest after 77 ticks. Chain 75 > 87"}
+{"seed":73421,"tick":867,"topic":"calls","kind":"known-same","being":70,"source":78,"detail":"671 retained 67. Eat vs Eat"}
+{"seed":73421,"tick":867,"topic":"memory","kind":"arrival","being":85,"source":85,"detail":"Event tick 854. Alternative Rest missed arrival."}
+{"seed":73421,"tick":869,"topic":"calls","kind":"forecast","being":85,"source":66,"detail":"Decision tick 861. Wander vs Approach another"}
+{"seed":73421,"tick":871,"topic":"calls","kind":"known-same","being":59,"source":52,"detail":"1ba retained 1b. Approach another vs Approach another"}
+{"seed":73421,"tick":872,"topic":"learning","kind":"delayed","being":11,"source":59,"detail":"Eat instead of Share after 24 ticks. Chain 59 > 11"}
+{"seed":73421,"tick":872,"topic":"calls","kind":"known-same","being":3,"source":52,"detail":"1bab retained ba. Seek cover vs Seek cover"}
+{"seed":73421,"tick":872,"topic":"calls","kind":"known-same","being":70,"source":78,"detail":"8a9 retained 8a. Gather vs Gather"}
+{"seed":73421,"tick":873,"topic":"population","kind":"death","being":61,"source":22,"detail":"Age 412 generation 2"}
+{"seed":73421,"tick":873,"topic":"calls","kind":"known-same","being":13,"source":78,"detail":"8a94 retained a9. Rest vs Rest"}
+{"seed":73421,"tick":873,"topic":"calls","kind":"known-same","being":11,"source":52,"detail":"1bab3 retained ab. Wander vs Wander"}
+{"seed":73421,"tick":876,"topic":"calls","kind":"known-same","being":53,"source":91,"detail":"6a9 retained 6a. Approach food vs Approach food"}
+{"seed":73421,"tick":876,"topic":"memory","kind":"arrival","being":66,"source":66,"detail":"Event tick 819. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":876,"topic":"calls","kind":"known-same","being":55,"source":91,"detail":"6a9 retained 6a. Approach food vs Approach food"}
+{"seed":73421,"tick":878,"topic":"calls","kind":"known-same","being":55,"source":91,"detail":"6a940 retained 94. Gather vs Gather"}
+{"seed":73421,"tick":879,"topic":"memory","kind":"arrival","being":11,"source":11,"detail":"Event tick 849. Alternative Rest missed arrival."}
+{"seed":73421,"tick":881,"topic":"memory","kind":"arrival","being":83,"source":83,"detail":"Event tick 873. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":883,"topic":"calls","kind":"known-same","being":58,"source":12,"detail":"625b8 retained 5b. Move away from sound vs Move away from sound"}
+{"seed":73421,"tick":884,"topic":"social","kind":"handoff","being":92,"source":66,"detail":"Item 884-92"}
+{"seed":73421,"tick":884,"topic":"learning","kind":"delayed","being":88,"source":60,"detail":"Eat instead of Revisit a place after 28 ticks. Chain 60 > 88"}
+{"seed":73421,"tick":884,"topic":"food","kind":"consumed","being":66,"source":92,"detail":"Ate transferred item 884-92"}
+{"seed":73421,"tick":885,"topic":"memory","kind":"arrival","being":6,"source":6,"detail":"Event tick 777. Alternative Rest missed arrival."}
+{"seed":73421,"tick":888,"topic":"memory","kind":"arrival","being":82,"source":82,"detail":"Event tick 882. Alternative Strike stone missed arrival."}
+{"seed":73421,"tick":889,"topic":"population","kind":"death","being":19,"source":4,"detail":"Age 888 generation 1"}
+{"seed":73421,"tick":890,"topic":"calls","kind":"known-same","being":54,"source":36,"detail":"763 retained 76. Wander vs Wander"}
+{"seed":73421,"tick":890,"topic":"population","kind":"birth","being":69,"source":99,"detail":"Child #99 generation 2"}
+{"seed":73421,"tick":891,"topic":"calls","kind":"known-same","being":36,"source":21,"detail":"9e9 retained 9e. Eat vs Eat"}
+{"seed":73421,"tick":891,"topic":"calls","kind":"known-same","being":64,"source":36,"detail":"7635 retained 63. Wander vs Wander"}
+{"seed":73421,"tick":893,"topic":"memory","kind":"arrival","being":94,"source":94,"detail":"Event tick 873. Alternative Rest missed arrival."}
+{"seed":73421,"tick":894,"topic":"learning","kind":"delayed","being":84,"source":93,"detail":"Gather instead of Rest after 26 ticks. Chain 93 > 84"}
+{"seed":73421,"tick":894,"topic":"calls","kind":"known-same","being":64,"source":36,"detail":"76351dc retained 1d. Wander vs Wander"}
+{"seed":73421,"tick":894,"topic":"calls","kind":"known-same","being":54,"source":36,"detail":"76351dc retained 1d. Approach another vs Approach another"}
+{"seed":73421,"tick":895,"topic":"population","kind":"death","being":87,"source":64,"detail":"Age 159 generation 3"}
+{"seed":73421,"tick":897,"topic":"calls","kind":"known-same","being":69,"source":56,"detail":"311 retained 31. Approach mineral vs Approach mineral"}
+{"seed":73421,"tick":898,"topic":"learning","kind":"delayed","being":82,"source":83,"detail":"Eat instead of Wander after 24 ticks. Chain 83 > 82"}
+{"seed":73421,"tick":900,"topic":"memory","kind":"arrival","being":13,"source":13,"detail":"Event tick 895. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":901,"topic":"calls","kind":"forecast","being":67,"source":81,"detail":"Decision tick 893. Approach sound vs Revisit a place"}
+{"seed":73421,"tick":902,"topic":"learning","kind":"delayed","being":78,"source":70,"detail":"Eat instead of Strike stone after 34 ticks. Chain 70 > 78"}
+{"seed":73421,"tick":902,"topic":"memory","kind":"arrival","being":86,"source":86,"detail":"Event tick 894. Alternative Approach sound missed arrival."}
+{"seed":73421,"tick":904,"topic":"calls","kind":"known-same","being":58,"source":12,"detail":"03f3 retained 3f. Wander vs Wander"}
+{"seed":73421,"tick":905,"topic":"population","kind":"birth","being":72,"source":100,"detail":"Child #100 generation 3"}
+{"seed":73421,"tick":905,"topic":"learning","kind":"delayed","being":98,"source":96,"detail":"Gather instead of Strike stone after 24 ticks. Chain 96 > 98"}
+{"seed":73421,"tick":906,"topic":"memory","kind":"arrival","being":93,"source":93,"detail":"Event tick 895. Alternative Rest missed arrival."}
+{"seed":73421,"tick":906,"topic":"calls","kind":"known-same","being":70,"source":78,"detail":"60e retained 60. Approach mineral vs Approach mineral"}
+{"seed":73421,"tick":907,"topic":"calls","kind":"known-same","being":66,"source":92,"detail":"0b3 retained 0b. Approach food vs Approach food"}
+{"seed":73421,"tick":909,"topic":"population","kind":"birth","being":74,"source":101,"detail":"Child #101 generation 3"}
+{"seed":73421,"tick":910,"topic":"calls","kind":"known-same","being":64,"source":36,"detail":"d02 retained d0. Approach food vs Approach food"}
+{"seed":73421,"tick":910,"topic":"population","kind":"birth","being":60,"source":102,"detail":"Child #102 generation 2"}
+{"seed":73421,"tick":910,"topic":"population","kind":"death","being":73,"source":21,"detail":"Age 266 generation 2"}
+{"seed":73421,"tick":912,"topic":"calls","kind":"forecast","being":72,"source":96,"detail":"Decision tick 904. Rest vs Seek cover"}
+{"seed":73421,"tick":914,"topic":"calls","kind":"known-same","being":79,"source":91,"detail":"478 retained 47. Approach heat vs Approach heat"}
+{"seed":73421,"tick":914,"topic":"calls","kind":"known-same","being":55,"source":81,"detail":"ed9 retained ed. Approach food vs Approach food"}
+{"seed":73421,"tick":916,"topic":"learning","kind":"delayed","being":82,"source":83,"detail":"Eat instead of Approach another after 42 ticks. Chain 83 > 82"}
+{"seed":73421,"tick":917,"topic":"calls","kind":"known-same","being":84,"source":77,"detail":"bbbb6 retained bbb. Rest vs Rest"}
+{"seed":73421,"tick":917,"topic":"memory","kind":"arrival","being":6,"source":6,"detail":"Event tick 820. Alternative Rest missed arrival."}
+{"seed":73421,"tick":919,"topic":"learning","kind":"delayed","being":82,"source":83,"detail":"Gather instead of Approach mineral after 46 ticks. Chain 83 > 82"}
+{"seed":73421,"tick":920,"topic":"population","kind":"birth","being":13,"source":103,"detail":"Child #103 generation 1"}
+{"seed":73421,"tick":920,"topic":"calls","kind":"known-same","being":53,"source":89,"detail":"a9e retained a9. Approach another vs Approach another"}
+{"seed":73421,"tick":921,"topic":"population","kind":"death","being":75,"source":38,"detail":"Age 252 generation 2"}
+{"seed":73421,"tick":921,"topic":"calls","kind":"forecast","being":11,"source":91,"detail":"Decision tick 913. Revisit a place vs Approach mineral"}
+{"seed":73421,"tick":922,"topic":"memory","kind":"arrival","being":59,"source":59,"detail":"Event tick 916. Alternative Rest missed arrival."}
+{"seed":73421,"tick":922,"topic":"memory","kind":"arrival","being":65,"source":65,"detail":"Event tick 913. Alternative Approach sound missed arrival."}
+{"seed":73421,"tick":922,"topic":"population","kind":"birth","being":55,"source":104,"detail":"Child #104 generation 2"}
+{"seed":73421,"tick":923,"topic":"population","kind":"birth","being":70,"source":105,"detail":"Child #105 generation 2"}
+{"seed":73421,"tick":924,"topic":"population","kind":"birth","being":64,"source":106,"detail":"Child #106 generation 3"}
+{"seed":73421,"tick":926,"topic":"memory","kind":"arrival","being":47,"source":47,"detail":"Event tick 909. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":928,"topic":"calls","kind":"forecast","being":51,"source":72,"detail":"Decision tick 920. Approach mineral vs Revisit a place"}
+{"seed":73421,"tick":929,"topic":"memory","kind":"arrival","being":77,"source":77,"detail":"Event tick 861. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":929,"topic":"calls","kind":"known-same","being":79,"source":89,"detail":"05b retained 05. Wander vs Wander"}
+{"seed":73421,"tick":930,"topic":"calls","kind":"known-same","being":59,"source":85,"detail":"c3d retained c3. Wander vs Wander"}
+{"seed":73421,"tick":930,"topic":"calls","kind":"known-same","being":52,"source":3,"detail":"4c7 retained 4c. Seek cover vs Seek cover"}
+{"seed":73421,"tick":930,"topic":"calls","kind":"known-same","being":92,"source":89,"detail":"05bc retained 5b. Wander vs Wander"}
+{"seed":73421,"tick":930,"topic":"calls","kind":"known-same","being":53,"source":89,"detail":"05bc retained 5b. Approach sound vs Approach sound"}
+{"seed":73421,"tick":931,"topic":"population","kind":"birth","being":54,"source":107,"detail":"Child #107 generation 2"}
+{"seed":73421,"tick":932,"topic":"learning","kind":"delayed","being":58,"source":84,"detail":"Eat instead of Share after 78 ticks. Chain 84 > 58"}
+{"seed":73421,"tick":932,"topic":"population","kind":"death","being":89,"source":11,"detail":"Age 180 generation 1"}
+{"seed":73421,"tick":932,"topic":"memory","kind":"arrival","being":47,"source":55,"detail":"Event tick 920. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":933,"topic":"learning","kind":"delayed","being":77,"source":93,"detail":"Gather instead of Seek cover after 65 ticks. Chain 93 > 77"}
+{"seed":73421,"tick":934,"topic":"memory","kind":"arrival","being":97,"source":72,"detail":"Event tick 910. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":934,"topic":"calls","kind":"known-same","being":77,"source":43,"detail":"3917 retained 91. Eat vs Eat"}
+{"seed":73421,"tick":935,"topic":"learning","kind":"delayed","being":43,"source":93,"detail":"Gather instead of Seek cover after 53 ticks. Chain 93 > 43"}
+{"seed":73421,"tick":940,"topic":"memory","kind":"arrival","being":83,"source":86,"detail":"Event tick 939. Alternative Wait by heat missed arrival."}
+{"seed":73421,"tick":941,"topic":"memory","kind":"arrival","being":6,"source":6,"detail":"Event tick 922. Alternative Approach sound missed arrival."}
+{"seed":73421,"tick":941,"topic":"learning","kind":"delayed","being":78,"source":70,"detail":"Eat instead of Wander after 25 ticks. Chain 70 > 78"}
+{"seed":73421,"tick":941,"topic":"population","kind":"birth","being":77,"source":108,"detail":"Child #108 generation 3"}
+{"seed":73421,"tick":942,"topic":"memory","kind":"arrival","being":56,"source":56,"detail":"Event tick 825. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":942,"topic":"population","kind":"birth","being":36,"source":109,"detail":"Child #109 generation 2"}
+{"seed":73421,"tick":943,"topic":"calls","kind":"known-same","being":59,"source":11,"detail":"45de retained 5d. Move away from sound vs Move away from sound"}
+{"seed":73421,"tick":944,"topic":"memory","kind":"arrival","being":85,"source":85,"detail":"Event tick 924. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":944,"topic":"calls","kind":"forecast","being":77,"source":54,"detail":"Decision tick 936. Rest vs Seek cover"}
+{"seed":73421,"tick":944,"topic":"memory","kind":"arrival","being":77,"source":77,"detail":"Event tick 934. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":945,"topic":"memory","kind":"reunion","being":56,"source":13,"detail":"Step tick 944. Alternate target #101"}
+{"seed":73421,"tick":949,"topic":"calls","kind":"known-same","being":65,"source":90,"detail":"8b5 retained 8b. Approach food vs Approach food"}
+{"seed":73421,"tick":950,"topic":"calls","kind":"known-same","being":74,"source":103,"detail":"300c retained 00. Approach food vs Approach food"}
+{"seed":73421,"tick":951,"topic":"calls","kind":"known-same","being":21,"source":93,"detail":"0f6 retained 0f. Approach food vs Approach food"}
+{"seed":73421,"tick":951,"topic":"population","kind":"death","being":52,"source":11,"detail":"Age 579 generation 1"}
+{"seed":73421,"tick":954,"topic":"calls","kind":"known-same","being":36,"source":21,"detail":"69b retained 69. Wander vs Wander"}
+{"seed":73421,"tick":954,"topic":"memory","kind":"arrival","being":97,"source":72,"detail":"Event tick 910. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":954,"topic":"calls","kind":"forecast","being":22,"source":96,"detail":"Decision tick 946. Approach mineral vs Revisit a place"}
+{"seed":73421,"tick":955,"topic":"learning","kind":"delayed","being":90,"source":58,"detail":"Gather instead of Seek cover after 29 ticks. Chain 58 > 90"}
+{"seed":73421,"tick":956,"topic":"calls","kind":"forecast","being":88,"source":47,"detail":"Decision tick 948. Wander vs Approach food"}
+{"seed":73421,"tick":957,"topic":"memory","kind":"arrival","being":66,"source":66,"detail":"Event tick 949. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":957,"topic":"population","kind":"death","being":67,"source":51,"detail":"Age 360 generation 3"}
+{"seed":73421,"tick":957,"topic":"population","kind":"death","being":81,"source":58,"detail":"Age 238 generation 3"}
+{"seed":73421,"tick":957,"topic":"calls","kind":"known-same","being":90,"source":58,"detail":"d49796 retained 79. Approach food vs Approach food"}
+{"seed":73421,"tick":960,"topic":"calls","kind":"known-same","being":101,"source":99,"detail":"0c8 retained 0c. Seek cover vs Seek cover"}
+{"seed":73421,"tick":960,"topic":"social","kind":"handoff","being":82,"source":83,"detail":"Item 960-82"}
+{"seed":73421,"tick":961,"topic":"calls","kind":"novel-same","being":107,"source":59,"detail":"d78 retained d7. Approach another vs Approach another"}
+{"seed":73421,"tick":961,"topic":"calls","kind":"known-same","being":43,"source":71,"detail":"65a retained 65. Wander vs Wander"}
+{"seed":73421,"tick":961,"topic":"food","kind":"consumed","being":83,"source":82,"detail":"Ate transferred item 960-82"}
+{"seed":73421,"tick":961,"topic":"calls","kind":"known-same","being":11,"source":59,"detail":"d78 retained d7. Strike stone vs Strike stone"}
+{"seed":73421,"tick":961,"topic":"memory","kind":"arrival","being":88,"source":60,"detail":"Event tick 953. Alternative Rest missed arrival."}
+{"seed":73421,"tick":961,"topic":"memory","kind":"arrival","being":71,"source":71,"detail":"Event tick 879. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":962,"topic":"calls","kind":"known-same","being":77,"source":108,"detail":"265d retained 65. Approach food vs Approach food"}
+{"seed":73421,"tick":963,"topic":"calls","kind":"known-same","being":84,"source":77,"detail":"46d retained 46. Approach food vs Approach food"}
+{"seed":73421,"tick":963,"topic":"calls","kind":"known-same","being":54,"source":107,"detail":"0a5 retained 0a. Rest vs Rest"}
+{"seed":73421,"tick":964,"topic":"learning","kind":"delayed","being":74,"source":101,"detail":"Eat instead of Share after 45 ticks. Chain 101 > 74"}
+{"seed":73421,"tick":964,"topic":"population","kind":"death","being":96,"source":51,"detail":"Age 128 generation 3"}
+{"seed":73421,"tick":965,"topic":"population","kind":"death","being":95,"source":6,"detail":"Age 130 generation 1"}
+{"seed":73421,"tick":967,"topic":"calls","kind":"known-same","being":56,"source":101,"detail":"16776 retained 77. Strike stone vs Strike stone"}
+{"seed":73421,"tick":968,"topic":"learning","kind":"delayed","being":85,"source":59,"detail":"Gather instead of Approach mineral after 31 ticks. Chain 59 > 85"}
+{"seed":73421,"tick":969,"topic":"learning","kind":"delayed","being":85,"source":59,"detail":"Eat instead of Approach mineral after 31 ticks. Chain 59 > 85"}
+{"seed":73421,"tick":972,"topic":"memory","kind":"reunion","being":43,"source":84,"detail":"Step tick 971. Alternate target #0"}
+{"seed":73421,"tick":972,"topic":"memory","kind":"arrival","being":88,"source":88,"detail":"Event tick 967. Alternative Rest missed arrival."}
+{"seed":73421,"tick":974,"topic":"population","kind":"birth","being":47,"source":110,"detail":"Child #110 generation 2"}
+{"seed":73421,"tick":974,"topic":"calls","kind":"known-same","being":79,"source":91,"detail":"2f3 retained 2f. Wander vs Wander"}
+{"seed":73421,"tick":974,"topic":"memory","kind":"arrival","being":12,"source":12,"detail":"Event tick 947. Alternative Rest missed arrival."}
+{"seed":73421,"tick":977,"topic":"population","kind":"death","being":3,"source":0,"detail":"Age 1439 generation 0"}
+{"seed":73421,"tick":981,"topic":"population","kind":"death","being":22,"source":8,"detail":"Age 975 generation 1"}
+{"seed":73421,"tick":981,"topic":"memory","kind":"arrival","being":59,"source":59,"detail":"Event tick 937. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":981,"topic":"calls","kind":"known-same","being":66,"source":92,"detail":"47f retained 47. Revisit a place vs Revisit a place"}
+{"seed":73421,"tick":981,"topic":"calls","kind":"forecast","being":79,"source":91,"detail":"Decision tick 973. Rest vs Approach another"}
+{"seed":73421,"tick":982,"topic":"memory","kind":"arrival","being":102,"source":102,"detail":"Event tick 943. Alternative Rest missed arrival."}
+{"seed":73421,"tick":982,"topic":"memory","kind":"arrival","being":91,"source":91,"detail":"Event tick 891. Alternative Rest missed arrival."}
+{"seed":73421,"tick":983,"topic":"population","kind":"birth","being":82,"source":111,"detail":"Child #111 generation 3"}
+{"seed":73421,"tick":984,"topic":"calls","kind":"known-same","being":47,"source":55,"detail":"10b retained 10. Wander vs Wander"}
+{"seed":73421,"tick":984,"topic":"calls","kind":"known-same","being":74,"source":103,"detail":"e48 retained e4. Strike stone vs Strike stone"}
+{"seed":73421,"tick":986,"topic":"calls","kind":"forecast","being":12,"source":58,"detail":"Decision tick 978. Revisit a place vs Rest"}
+{"seed":73421,"tick":989,"topic":"memory","kind":"arrival","being":88,"source":88,"detail":"Event tick 981. Alternative Rest missed arrival."}
+{"seed":73421,"tick":989,"topic":"calls","kind":"known-same","being":53,"source":91,"detail":"2b8 retained 2b. Rest vs Rest"}
+{"seed":73421,"tick":991,"topic":"calls","kind":"forecast","being":88,"source":55,"detail":"Decision tick 983. Seek cover vs Approach another"}
+{"seed":73421,"tick":995,"topic":"calls","kind":"known-same","being":66,"source":92,"detail":"c864 retained 86. Wander vs Wander"}
+{"seed":73421,"tick":995,"topic":"memory","kind":"arrival","being":92,"source":92,"detail":"Event tick 978. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":996,"topic":"calls","kind":"known-same","being":71,"source":43,"detail":"d9a2 retained 9a. Wander vs Wander"}
+{"seed":73421,"tick":998,"topic":"calls","kind":"known-same","being":59,"source":85,"detail":"d37 retained d3. Wander vs Wander"}
+{"seed":73421,"tick":998,"topic":"learning","kind":"delayed","being":13,"source":101,"detail":"Eat instead of Seek cover after 79 ticks. Chain 101 > 13"}
+{"seed":73421,"tick":998,"topic":"population","kind":"birth","being":85,"source":112,"detail":"Child #112 generation 4"}
+{"seed":73421,"tick":1001,"topic":"calls","kind":"known-same","being":56,"source":13,"detail":"d46 retained d4. Approach sound vs Approach sound"}
+{"seed":73421,"tick":1002,"topic":"calls","kind":"known-same","being":74,"source":13,"detail":"d466 retained 46. Seek cover vs Seek cover"}
+{"seed":73421,"tick":1002,"topic":"calls","kind":"known-same","being":98,"source":72,"detail":"265 retained 26. Approach food vs Approach food"}
+{"seed":73421,"tick":1003,"topic":"population","kind":"death","being":79,"source":55,"detail":"Age 291 generation 2"}
+{"seed":73421,"tick":1003,"topic":"calls","kind":"forecast","being":92,"source":66,"detail":"Decision tick 995. Revisit a place vs Approach mineral"}
+{"seed":73421,"tick":1004,"topic":"calls","kind":"known-same","being":69,"source":56,"detail":"e583 retained 58. Last seen vs Last seen"}
+{"seed":73421,"tick":1005,"topic":"population","kind":"death","being":66,"source":11,"detail":"Age 439 generation 1"}
+{"seed":73421,"tick":1009,"topic":"calls","kind":"known-same","being":103,"source":56,"detail":"864 retained 86. Seek cover vs Seek cover"}
+{"seed":73421,"tick":1009,"topic":"calls","kind":"known-same","being":69,"source":56,"detail":"864 retained 86. Approach sound vs Approach sound"}
+{"seed":73421,"tick":1010,"topic":"calls","kind":"known-same","being":6,"source":72,"detail":"2e7 retained 2e. Rest vs Rest"}
+{"seed":73421,"tick":1010,"topic":"calls","kind":"known-same","being":64,"source":93,"detail":"8bf5 retained bf. Wander vs Wander"}
+{"seed":73421,"tick":1010,"topic":"population","kind":"death","being":99,"source":69,"detail":"Age 120 generation 2"}
+{"seed":73421,"tick":1011,"topic":"population","kind":"death","being":12,"source":0,"detail":"Age 1299 generation 0"}
+{"seed":73421,"tick":1011,"topic":"population","kind":"death","being":97,"source":67,"detail":"Age 152 generation 4"}
+{"seed":73421,"tick":1014,"topic":"population","kind":"death","being":6,"source":0,"detail":"Age 1445 generation 0"}
+{"seed":73421,"tick":1017,"topic":"calls","kind":"known-same","being":53,"source":43,"detail":"f33 retained f3. Approach food vs Approach food"}
+{"seed":73421,"tick":1017,"topic":"calls","kind":"known-changed","being":71,"source":43,"detail":"f33 retained f3. Seek cover vs Approach another"}
+{"seed":73421,"tick":1021,"topic":"population","kind":"death","being":28,"source":9,"detail":"Age 1005 generation 1"}
+{"seed":73421,"tick":1021,"topic":"learning","kind":"delayed","being":111,"source":82,"detail":"Eat instead of Rest after 28 ticks. Chain 82 > 111"}
+{"seed":73421,"tick":1023,"topic":"population","kind":"death","being":72,"source":36,"detail":"Age 381 generation 2"}
+{"seed":73421,"tick":1023,"topic":"population","kind":"death","being":92,"source":66,"detail":"Age 192 generation 2"}
+{"seed":73421,"tick":1024,"topic":"population","kind":"death","being":91,"source":3,"detail":"Age 228 generation 1"}
+{"seed":73421,"tick":1027,"topic":"calls","kind":"known-same","being":101,"source":56,"detail":"a52f retained 52. Approach food vs Approach food"}
+{"seed":73421,"tick":1027,"topic":"memory","kind":"arrival","being":111,"source":111,"detail":"Event tick 1021. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1029,"topic":"population","kind":"death","being":55,"source":6,"detail":"Age 617 generation 1"}
+{"seed":73421,"tick":1030,"topic":"calls","kind":"known-same","being":53,"source":71,"detail":"c88 retained c8. Eat vs Eat"}
+{"seed":73421,"tick":1032,"topic":"population","kind":"death","being":43,"source":3,"detail":"Age 797 generation 1"}
+{"seed":73421,"tick":1033,"topic":"population","kind":"death","being":56,"source":3,"detail":"Age 611 generation 1"}
+{"seed":73421,"tick":1033,"topic":"memory","kind":"arrival","being":111,"source":111,"detail":"Event tick 1021. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1037,"topic":"calls","kind":"known-same","being":21,"source":54,"detail":"4ab12 retained b1. Approach food vs Approach food"}
+{"seed":73421,"tick":1040,"topic":"memory","kind":"arrival","being":88,"source":110,"detail":"Event tick 1016. Alternative Rest missed arrival."}
+{"seed":73421,"tick":1041,"topic":"calls","kind":"known-same","being":107,"source":112,"detail":"6ee4 retained ee. Approach food vs Approach food"}
+{"seed":73421,"tick":1041,"topic":"calls","kind":"known-same","being":60,"source":110,"detail":"d39 retained d3. Last seen vs Last seen"}
+{"seed":73421,"tick":1041,"topic":"calls","kind":"known-same","being":47,"source":110,"detail":"d39 retained d3. Approach food vs Approach food"}
+{"seed":73421,"tick":1041,"topic":"population","kind":"death","being":104,"source":55,"detail":"Age 119 generation 2"}
+{"seed":73421,"tick":1041,"topic":"calls","kind":"known-same","being":59,"source":112,"detail":"6ee4 retained ee. Approach food vs Approach food"}
+{"seed":73421,"tick":1042,"topic":"population","kind":"death","being":69,"source":3,"detail":"Age 433 generation 1"}
+{"seed":73421,"tick":1043,"topic":"social","kind":"handoff","being":106,"source":64,"detail":"Item 1043-106"}
+{"seed":73421,"tick":1044,"topic":"food","kind":"consumed","being":64,"source":106,"detail":"Ate transferred item 1043-106"}
+{"seed":73421,"tick":1044,"topic":"calls","kind":"forecast","being":103,"source":53,"detail":"Decision tick 1036. Rest vs Seek cover"}
+{"seed":73421,"tick":1044,"topic":"learning","kind":"delayed","being":60,"source":47,"detail":"Gather instead of Revisit a place after 24 ticks. Chain 47 > 60"}
+{"seed":73421,"tick":1044,"topic":"population","kind":"death","being":94,"source":22,"detail":"Age 210 generation 2"}
+{"seed":73421,"tick":1045,"topic":"calls","kind":"known-same","being":47,"source":88,"detail":"a89 retained a8. Wander vs Wander"}
+{"seed":73421,"tick":1046,"topic":"calls","kind":"known-same","being":60,"source":88,"detail":"a898 retained 89. Gather vs Gather"}
+{"seed":73421,"tick":1050,"topic":"population","kind":"death","being":83,"source":61,"detail":"Age 327 generation 3"}
+{"seed":73421,"tick":1050,"topic":"memory","kind":"arrival","being":11,"source":11,"detail":"Event tick 978. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1051,"topic":"memory","kind":"arrival","being":107,"source":107,"detail":"Event tick 1031. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1051,"topic":"population","kind":"death","being":90,"source":19,"detail":"Age 284 generation 2"}
+{"seed":73421,"tick":1053,"topic":"memory","kind":"arrival","being":110,"source":110,"detail":"Event tick 1046. Alternative Rest missed arrival."}
+{"seed":73421,"tick":1057,"topic":"population","kind":"death","being":71,"source":52,"detail":"Age 420 generation 2"}
+{"seed":73421,"tick":1060,"topic":"calls","kind":"known-same","being":11,"source":107,"detail":"565 retained 56. Revisit a place vs Revisit a place"}
+{"seed":73421,"tick":1060,"topic":"memory","kind":"arrival","being":11,"source":11,"detail":"Event tick 978. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1062,"topic":"calls","kind":"known-same","being":11,"source":107,"detail":"56533 retained 53. Wander vs Wander"}
+{"seed":73421,"tick":1064,"topic":"learning","kind":"delayed","being":59,"source":85,"detail":"Gather instead of Approach mineral after 95 ticks. Chain 85 > 59"}
+{"seed":73421,"tick":1066,"topic":"memory","kind":"arrival","being":53,"source":53,"detail":"Event tick 1047. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1067,"topic":"memory","kind":"arrival","being":102,"source":102,"detail":"Event tick 961. Alternative Approach sound missed arrival."}
+{"seed":73421,"tick":1068,"topic":"memory","kind":"arrival","being":111,"source":111,"detail":"Event tick 1061. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1068,"topic":"calls","kind":"forecast","being":36,"source":58,"detail":"Decision tick 1060. Seek cover vs Wander"}
+{"seed":73421,"tick":1068,"topic":"memory","kind":"arrival","being":82,"source":82,"detail":"Event tick 1040. Alternative Strike stone missed arrival."}
+{"seed":73421,"tick":1069,"topic":"memory","kind":"arrival","being":110,"source":110,"detail":"Event tick 1046. Alternative Approach sound missed arrival."}
+{"seed":73421,"tick":1070,"topic":"calls","kind":"known-same","being":77,"source":21,"detail":"502 retained 50. Last seen vs Last seen"}
+{"seed":73421,"tick":1072,"topic":"population","kind":"death","being":103,"source":13,"detail":"Age 152 generation 1"}
+{"seed":73421,"tick":1073,"topic":"population","kind":"death","being":98,"source":28,"detail":"Age 213 generation 2"}
+{"seed":73421,"tick":1073,"topic":"calls","kind":"known-same","being":77,"source":108,"detail":"2d5 retained 2d. Seek cover vs Seek cover"}
+{"seed":73421,"tick":1073,"topic":"calls","kind":"known-same","being":59,"source":108,"detail":"2d5 retained 2d. Approach food vs Approach food"}
+{"seed":73421,"tick":1074,"topic":"calls","kind":"known-same","being":109,"source":65,"detail":"b7d retained b7. Gather vs Gather"}
+{"seed":73421,"tick":1074,"topic":"calls","kind":"known-same","being":58,"source":65,"detail":"b7d retained b7. Seek cover vs Seek cover"}
+{"seed":73421,"tick":1075,"topic":"learning","kind":"delayed","being":110,"source":88,"detail":"Gather instead of Seek cover after 23 ticks. Chain 88 > 110"}
+{"seed":73421,"tick":1075,"topic":"calls","kind":"known-same","being":101,"source":13,"detail":"867 retained 86. Wander vs Wander"}
+{"seed":73421,"tick":1077,"topic":"calls","kind":"forecast","being":93,"source":21,"detail":"Decision tick 1069. Rest vs Seek cover"}
+{"seed":73421,"tick":1080,"topic":"calls","kind":"known-same","being":11,"source":112,"detail":"607 retained 60. Approach food vs Approach food"}
+{"seed":73421,"tick":1080,"topic":"population","kind":"death","being":51,"source":27,"detail":"Age 748 generation 2"}
+{"seed":73421,"tick":1081,"topic":"calls","kind":"known-same","being":78,"source":13,"detail":"d01 retained d0. Revisit a place vs Revisit a place"}
+{"seed":73421,"tick":1081,"topic":"population","kind":"death","being":101,"source":74,"detail":"Age 172 generation 3"}
+{"seed":73421,"tick":1084,"topic":"memory","kind":"arrival","being":84,"source":84,"detail":"Event tick 1076. Alternative Strike stone missed arrival."}
+{"seed":73421,"tick":1086,"topic":"population","kind":"death","being":53,"source":13,"detail":"Age 691 generation 1"}
+{"seed":73421,"tick":1090,"topic":"calls","kind":"known-same","being":11,"source":112,"detail":"03e0c retained e0. Move away from sound vs Move away from sound"}
+{"seed":73421,"tick":1092,"topic":"calls","kind":"known-same","being":58,"source":36,"detail":"071 retained 07. Wander vs Wander"}
+{"seed":73421,"tick":1095,"topic":"calls","kind":"known-same","being":13,"source":105,"detail":"384 retained 38. Wander vs Wander"}
+{"seed":73421,"tick":1097,"topic":"memory","kind":"arrival","being":13,"source":13,"detail":"Event tick 1049. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1097,"topic":"memory","kind":"arrival","being":106,"source":106,"detail":"Event tick 1064. Alternative Rest missed arrival."}
+{"seed":73421,"tick":1099,"topic":"learning","kind":"delayed","being":47,"source":110,"detail":"Eat instead of Seek cover after 22 ticks. Chain 110 > 47"}
+{"seed":73421,"tick":1100,"topic":"population","kind":"death","being":21,"source":3,"detail":"Age 1096 generation 1"}
+{"seed":73421,"tick":1100,"topic":"learning","kind":"delayed","being":70,"source":78,"detail":"Eat instead of Strike stone after 84 ticks. Chain 78 > 70"}
+{"seed":73421,"tick":1101,"topic":"population","kind":"death","being":36,"source":12,"detail":"Age 908 generation 1"}
+{"seed":73421,"tick":1101,"topic":"population","kind":"death","being":65,"source":47,"detail":"Age 564 generation 2"}
+{"seed":73421,"tick":1102,"topic":"calls","kind":"known-same","being":107,"source":112,"detail":"eef retained ee. Approach food vs Approach food"}
+{"seed":73421,"tick":1103,"topic":"memory","kind":"arrival","being":108,"source":59,"detail":"Event tick 1102. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1104,"topic":"population","kind":"death","being":93,"source":52,"detail":"Age 272 generation 2"}
+{"seed":73421,"tick":1106,"topic":"learning","kind":"delayed","being":70,"source":78,"detail":"Gather instead of Approach mineral after 83 ticks. Chain 78 > 70"}
+{"seed":73421,"tick":1107,"topic":"calls","kind":"known-same","being":105,"source":78,"detail":"b9990 retained 99. Seek cover vs Seek cover"}
+{"seed":73421,"tick":1111,"topic":"memory","kind":"arrival","being":82,"source":76,"detail":"Event tick 1102. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1111,"topic":"population","kind":"death","being":77,"source":43,"detail":"Age 436 generation 2"}
+{"seed":73421,"tick":1111,"topic":"learning","kind":"delayed","being":13,"source":105,"detail":"Eat instead of Seek cover after 58 ticks. Chain 105 > 13"}
+{"seed":73421,"tick":1112,"topic":"population","kind":"death","being":11,"source":0,"detail":"Age 1429 generation 0"}
+{"seed":73421,"tick":1113,"topic":"population","kind":"death","being":58,"source":36,"detail":"Age 657 generation 2"}
+{"seed":73421,"tick":1119,"topic":"population","kind":"death","being":47,"source":10,"detail":"Age 846 generation 1"}
+{"seed":73421,"tick":1123,"topic":"calls","kind":"known-same","being":13,"source":78,"detail":"1a1e1 retained 1e. Strike stone vs Strike stone"}
+{"seed":73421,"tick":1124,"topic":"learning","kind":"delayed","being":88,"source":60,"detail":"Gather instead of Seek cover after 51 ticks. Chain 60 > 88"}
+{"seed":73421,"tick":1126,"topic":"population","kind":"birth","being":70,"source":113,"detail":"Child #113 generation 2"}
+{"seed":73421,"tick":1129,"topic":"population","kind":"death","being":59,"source":21,"detail":"Age 671 generation 2"}
+{"seed":73421,"tick":1132,"topic":"calls","kind":"known-same","being":78,"source":13,"detail":"43598 retained 59. Approach food vs Approach food"}
+{"seed":73421,"tick":1136,"topic":"population","kind":"death","being":84,"source":53,"detail":"Age 411 generation 2"}
+{"seed":73421,"tick":1138,"topic":"calls","kind":"known-same","being":60,"source":100,"detail":"7ffa retained ff. Approach sound vs Approach sound"}
+{"seed":73421,"tick":1139,"topic":"population","kind":"death","being":109,"source":36,"detail":"Age 197 generation 2"}
+{"seed":73421,"tick":1140,"topic":"learning","kind":"delayed","being":86,"source":111,"detail":"Gather instead of Rest after 22 ticks. Chain 111 > 86"}
+{"seed":73421,"tick":1141,"topic":"learning","kind":"delayed","being":88,"source":60,"detail":"Eat instead of Seek cover after 45 ticks. Chain 60 > 88"}
+{"seed":73421,"tick":1143,"topic":"calls","kind":"known-same","being":78,"source":13,"detail":"54c retained 54. Approach sound vs Approach sound"}
+{"seed":73421,"tick":1143,"topic":"population","kind":"death","being":82,"source":60,"detail":"Age 422 generation 2"}
+{"seed":73421,"tick":1143,"topic":"memory","kind":"arrival","being":110,"source":110,"detail":"Event tick 1125. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1150,"topic":"calls","kind":"known-same","being":78,"source":13,"detail":"d18 retained d1. Approach food vs Approach food"}
+{"seed":73421,"tick":1152,"topic":"memory","kind":"arrival","being":70,"source":70,"detail":"Event tick 1141. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1157,"topic":"population","kind":"birth","being":74,"source":114,"detail":"Child #114 generation 3"}
+{"seed":73421,"tick":1161,"topic":"memory","kind":"arrival","being":105,"source":105,"detail":"Event tick 1152. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1164,"topic":"learning","kind":"delayed","being":88,"source":60,"detail":"Eat instead of Seek cover after 68 ticks. Chain 60 > 88"}
+{"seed":73421,"tick":1170,"topic":"calls","kind":"known-same","being":107,"source":85,"detail":"e4d retained e4. Seek cover vs Seek cover"}
+{"seed":73421,"tick":1171,"topic":"calls","kind":"known-same","being":64,"source":108,"detail":"fc26 retained c2. Approach food vs Approach food"}
+{"seed":73421,"tick":1172,"topic":"learning","kind":"delayed","being":88,"source":60,"detail":"Eat instead of Seek cover after 76 ticks. Chain 60 > 88"}
+{"seed":73421,"tick":1173,"topic":"memory","kind":"arrival","being":111,"source":111,"detail":"Event tick 1166. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1173,"topic":"memory","kind":"arrival","being":107,"source":107,"detail":"Event tick 1164. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1175,"topic":"learning","kind":"delayed","being":85,"source":112,"detail":"Eat instead of Seek cover after 46 ticks. Chain 112 > 85"}
+{"seed":73421,"tick":1177,"topic":"memory","kind":"arrival","being":86,"source":86,"detail":"Event tick 1167. Alternative Rest missed arrival."}
+{"seed":73421,"tick":1178,"topic":"learning","kind":"delayed","being":111,"source":86,"detail":"Eat instead of Wander after 32 ticks. Chain 86 > 111"}
+{"seed":73421,"tick":1180,"topic":"memory","kind":"arrival","being":86,"source":86,"detail":"Event tick 1167. Alternative Last seen missed arrival."}
+{"seed":73421,"tick":1181,"topic":"calls","kind":"known-same","being":102,"source":88,"detail":"2968 retained 96. Approach another vs Approach another"}
+{"seed":73421,"tick":1184,"topic":"memory","kind":"arrival","being":111,"source":111,"detail":"Event tick 1178. Alternative Strike stone missed arrival."}
+{"seed":73421,"tick":1186,"topic":"population","kind":"birth","being":106,"source":115,"detail":"Child #115 generation 4"}
+{"seed":73421,"tick":1187,"topic":"population","kind":"death","being":78,"source":56,"detail":"Age 503 generation 2"}
+{"seed":73421,"tick":1190,"topic":"population","kind":"birth","being":88,"source":116,"detail":"Child #116 generation 3"}
+{"seed":73421,"tick":1193,"topic":"calls","kind":"forecast","being":60,"source":54,"detail":"Decision tick 1185. Rest vs Approach mineral"}
+{"seed":73421,"tick":1202,"topic":"population","kind":"death","being":108,"source":77,"detail":"Age 261 generation 3"}
+{"seed":73421,"tick":1202,"topic":"population","kind":"death","being":112,"source":85,"detail":"Age 204 generation 4"}
+{"seed":73421,"tick":1203,"topic":"social","kind":"handoff","being":60,"source":110,"detail":"Item 1203-60"}
+{"seed":73421,"tick":1204,"topic":"food","kind":"consumed","being":110,"source":60,"detail":"Ate transferred item 1203-60"}
+{"seed":73421,"tick":1207,"topic":"population","kind":"death","being":102,"source":60,"detail":"Age 297 generation 2"}
+{"seed":73421,"tick":1217,"topic":"calls","kind":"known-same","being":70,"source":13,"detail":"1bdd retained bd. Strike stone vs Strike stone"}
+{"seed":73421,"tick":1219,"topic":"population","kind":"death","being":13,"source":0,"detail":"Age 1771 generation 0"}
+{"seed":73421,"tick":1221,"topic":"memory","kind":"arrival","being":105,"source":105,"detail":"Event tick 1195. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1224,"topic":"learning","kind":"delayed","being":54,"source":74,"detail":"Gather instead of Seek cover after 68 ticks. Chain 74 > 54"}
+{"seed":73421,"tick":1226,"topic":"learning","kind":"delayed","being":76,"source":105,"detail":"Gather instead of Seek cover after 74 ticks. Chain 105 > 76"}
+{"seed":73421,"tick":1228,"topic":"memory","kind":"arrival","being":88,"source":100,"detail":"Event tick 1211. Alternative Rest missed arrival."}
+{"seed":73421,"tick":1241,"topic":"memory","kind":"arrival","being":105,"source":105,"detail":"Event tick 1195. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1248,"topic":"population","kind":"death","being":110,"source":47,"detail":"Age 274 generation 2"}
+{"seed":73421,"tick":1262,"topic":"population","kind":"death","being":106,"source":64,"detail":"Age 338 generation 3"}
+{"seed":73421,"tick":1264,"topic":"population","kind":"death","being":115,"source":106,"detail":"Age 78 generation 4"}
+{"seed":73421,"tick":1268,"topic":"memory","kind":"arrival","being":105,"source":105,"detail":"Event tick 1236. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1269,"topic":"calls","kind":"forecast","being":85,"source":107,"detail":"Decision tick 1261. Seek cover vs Approach another"}
+{"seed":73421,"tick":1270,"topic":"population","kind":"death","being":100,"source":72,"detail":"Age 365 generation 3"}
+{"seed":73421,"tick":1272,"topic":"learning","kind":"delayed","being":64,"source":108,"detail":"Eat instead of Wander after 115 ticks. Chain 108 > 64 after loss"}
+{"seed":73421,"tick":1274,"topic":"memory","kind":"arrival","being":116,"source":116,"detail":"Event tick 1235. Alternative Rest missed arrival."}
+{"seed":73421,"tick":1277,"topic":"population","kind":"death","being":70,"source":6,"detail":"Age 651 generation 1"}
+{"seed":73421,"tick":1278,"topic":"learning","kind":"delayed","being":85,"source":114,"detail":"Gather instead of Rest after 23 ticks. Chain 114 > 85"}
+{"seed":73421,"tick":1283,"topic":"calls","kind":"known-same","being":54,"source":114,"detail":"f3a retained f3. Eat vs Eat"}
+{"seed":73421,"tick":1283,"topic":"learning","kind":"delayed","being":60,"source":76,"detail":"Eat instead of Rest after 39 ticks. Chain 76 > 60"}
+{"seed":73421,"tick":1283,"topic":"calls","kind":"known-same","being":85,"source":114,"detail":"f3a retained f3. Approach food vs Approach food"}
+{"seed":73421,"tick":1290,"topic":"learning","kind":"delayed","being":54,"source":85,"detail":"Gather instead of Rest after 62 ticks. Chain 85 > 54"}
+{"seed":73421,"tick":1290,"topic":"population","kind":"death","being":74,"source":22,"detail":"Age 643 generation 2"}
+{"seed":73421,"tick":1292,"topic":"memory","kind":"reunion","being":86,"source":111,"detail":"Step tick 1291. Alternate target #0"}
+{"seed":73421,"tick":1296,"topic":"calls","kind":"known-same","being":86,"source":111,"detail":"77e retained 77. Approach food vs Approach food"}
+{"seed":73421,"tick":1297,"topic":"population","kind":"death","being":60,"source":10,"detail":"Age 838 generation 1"}
+{"seed":73421,"tick":1298,"topic":"calls","kind":"known-same","being":86,"source":111,"detail":"77e87 retained e8. Gather vs Gather"}
+{"seed":73421,"tick":1298,"topic":"learning","kind":"delayed","being":86,"source":111,"detail":"Gather instead of Rest after 46 ticks. Chain 111 > 86"}
+{"seed":73421,"tick":1300,"topic":"memory","kind":"arrival","being":64,"source":64,"detail":"Event tick 1291. Alternative Rest missed arrival."}
+{"seed":73421,"tick":1302,"topic":"learning","kind":"delayed","being":54,"source":85,"detail":"Eat instead of Rest after 73 ticks. Chain 85 > 54"}
+{"seed":73421,"tick":1305,"topic":"population","kind":"death","being":113,"source":70,"detail":"Age 179 generation 2"}
+{"seed":73421,"tick":1310,"topic":"memory","kind":"arrival","being":105,"source":105,"detail":"Event tick 1285. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1313,"topic":"population","kind":"death","being":88,"source":47,"detail":"Age 566 generation 2"}
+{"seed":73421,"tick":1315,"topic":"learning","kind":"delayed","being":64,"source":108,"detail":"Eat instead of Rest after 158 ticks. Chain 108 > 64 after loss"}
+{"seed":73421,"tick":1316,"topic":"memory","kind":"arrival","being":111,"source":111,"detail":"Event tick 1307. Alternative Last seen missed arrival."}
+{"seed":73421,"tick":1324,"topic":"learning","kind":"delayed","being":107,"source":74,"detail":"Eat instead of Seek cover after 49 ticks. Chain 74 > 107 after loss"}
+{"seed":73421,"tick":1336,"topic":"calls","kind":"known-same","being":76,"source":111,"detail":"658 retained 65. Approach food vs Approach food"}
+{"seed":73421,"tick":1341,"topic":"learning","kind":"delayed","being":64,"source":108,"detail":"Eat instead of Seek cover after 184 ticks. Chain 108 > 64 after loss"}
+{"seed":73421,"tick":1343,"topic":"calls","kind":"known-same","being":54,"source":114,"detail":"a5e retained a5. Approach food vs Approach food"}
+{"seed":73421,"tick":1365,"topic":"memory","kind":"arrival","being":111,"source":111,"detail":"Event tick 1357. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1370,"topic":"learning","kind":"delayed","being":54,"source":64,"detail":"Eat instead of Rest after 46 ticks. Chain 64 > 54"}
+{"seed":73421,"tick":1389,"topic":"calls","kind":"known-same","being":76,"source":111,"detail":"de0 retained de. Approach food vs Approach food"}
+{"seed":73421,"tick":1397,"topic":"population","kind":"birth","being":107,"source":117,"detail":"Child #117 generation 3"}
+{"seed":73421,"tick":1401,"topic":"learning","kind":"delayed","being":54,"source":64,"detail":"Eat instead of Rest after 77 ticks. Chain 64 > 54"}
+{"seed":73421,"tick":1403,"topic":"learning","kind":"delayed","being":85,"source":114,"detail":"Gather instead of Seek cover after 68 ticks. Chain 114 > 85"}
+{"seed":73421,"tick":1404,"topic":"population","kind":"birth","being":105,"source":118,"detail":"Child #118 generation 3"}
+{"seed":73421,"tick":1407,"topic":"memory","kind":"arrival","being":114,"source":114,"detail":"Event tick 1395. Alternative Rest missed arrival."}
+{"seed":73421,"tick":1412,"topic":"learning","kind":"delayed","being":54,"source":64,"detail":"Eat instead of Wander after 88 ticks. Chain 64 > 54"}
+{"seed":73421,"tick":1416,"topic":"learning","kind":"delayed","being":54,"source":64,"detail":"Eat instead of Rest after 92 ticks. Chain 64 > 54"}
+{"seed":73421,"tick":1450,"topic":"learning","kind":"delayed","being":64,"source":114,"detail":"Eat instead of Seek cover after 45 ticks. Chain 114 > 64"}
+{"seed":73421,"tick":1452,"topic":"learning","kind":"delayed","being":64,"source":114,"detail":"Eat instead of Seek cover after 47 ticks. Chain 114 > 64"}
+{"seed":73421,"tick":1453,"topic":"calls","kind":"known-same","being":107,"source":117,"detail":"5b2cc1 retained cc. Approach food vs Approach food"}
+{"seed":73421,"tick":1460,"topic":"memory","kind":"arrival","being":86,"source":86,"detail":"Event tick 1451. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1460,"topic":"population","kind":"death","being":111,"source":82,"detail":"Age 477 generation 3"}
+{"seed":73421,"tick":1469,"topic":"learning","kind":"delayed","being":85,"source":114,"detail":"Eat instead of Seek cover after 133 ticks. Chain 114 > 85"}
+{"seed":73421,"tick":1478,"topic":"memory","kind":"arrival","being":85,"source":85,"detail":"Event tick 1443. Alternative Approach mineral missed arrival."}
+{"seed":73421,"tick":1483,"topic":"calls","kind":"known-same","being":54,"source":85,"detail":"7e6 retained 7e. Approach food vs Approach food"}
+{"seed":73421,"tick":1488,"topic":"population","kind":"death","being":85,"source":59,"detail":"Age 761 generation 3"}
+{"seed":73421,"tick":1491,"topic":"learning","kind":"delayed","being":116,"source":76,"detail":"Gather instead of Seek cover after 139 ticks. Chain 76 > 116"}
+{"seed":73421,"tick":1492,"topic":"learning","kind":"delayed","being":116,"source":76,"detail":"Eat instead of Rest after 139 ticks. Chain 76 > 116"}
+{"seed":73421,"tick":1509,"topic":"learning","kind":"delayed","being":54,"source":64,"detail":"Eat instead of Seek cover after 185 ticks. Chain 64 > 54"}
+{"seed":73421,"tick":1525,"topic":"learning","kind":"delayed","being":118,"source":86,"detail":"Gather instead of Seek cover after 74 ticks. Chain 86 > 118"}
+{"seed":73421,"tick":1526,"topic":"learning","kind":"delayed","being":116,"source":76,"detail":"Eat instead of Rest after 173 ticks. Chain 76 > 116"}
+{"seed":73421,"tick":1530,"topic":"population","kind":"birth","being":64,"source":119,"detail":"Child #119 generation 3"}
+{"seed":73421,"tick":1540,"topic":"population","kind":"death","being":76,"source":28,"detail":"Age 867 generation 2"}
+{"seed":73421,"tick":1563,"topic":"learning","kind":"delayed","being":86,"source":111,"detail":"Eat instead of Rest after 119 ticks. Chain 111 > 86 after loss"}
+{"seed":73421,"tick":1566,"topic":"learning","kind":"delayed","being":54,"source":64,"detail":"Eat instead of Seek cover after 242 ticks. Chain 64 > 54"}
+{"seed":73421,"tick":1567,"topic":"learning","kind":"delayed","being":116,"source":76,"detail":"Eat instead of Seek cover after 214 ticks. Chain 76 > 116 after loss"}
+{"seed":73421,"tick":1581,"topic":"learning","kind":"delayed","being":119,"source":64,"detail":"Eat instead of Seek cover after 21 ticks. Chain 64 > 119"}
+{"seed":73421,"tick":1587,"topic":"learning","kind":"delayed","being":64,"source":119,"detail":"Eat instead of Seek cover after 25 ticks. Chain 119 > 64"}
+{"seed":73421,"tick":1589,"topic":"population","kind":"death","being":105,"source":70,"detail":"Age 666 generation 2"}
+{"seed":73421,"tick":1590,"topic":"learning","kind":"delayed","being":117,"source":107,"detail":"Eat instead of Seek cover after 96 ticks. Chain 107 > 117"}

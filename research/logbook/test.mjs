@@ -31,6 +31,15 @@ test('exact keys, aggregate boundaries, counterpart IDs and direction filters',(
   assert.equal(lookup({study:'partial-calls',seed:'343',tick:'92',being:'10',topic:'calls'}).length,2)
   assert.ok(lookup({study:'partial-calls',seed:'343',tick:'92',being:'17'}).some(h=>h.path.endsWith('notes.md')))
 })
+test('place comparisons keep both time horizons and separate the example paths',()=>{
+  const fresh=lookup({study:'places',seed:'6001',being:'3',tick:'44'})
+  assert.equal(fresh.length,3)
+  assert.ok(fresh.some(r=>r.detail.includes('follow=40')))
+  const q={study:'places',seed:'73421',being:'3',tick:'133'}
+  assert.equal(lookup({...q,arm:'actual',text:'death=starvation'}).length,1)
+  assert.equal(lookup({...q,arm:'actual',text:'at=166 '}).length,0)
+  assert.equal(lookup({...q,arm:'alternate',text:'at=166 '}).length,1)
+})
 test('matching a speaker and checking how often each listener heard the ending',()=>{
   const p=inspect(343,17,92),c=inspect(343,23,92),s=inspect(343,10,91)
   assert.equal(c.parent,p.id)

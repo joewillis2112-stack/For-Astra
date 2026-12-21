@@ -1,12 +1,13 @@
 # The Inlet · Research logbook
 
-Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md) and [remembered journeys](../returns/README.md).
+Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md), [remembered journeys](../returns/README.md) and [place learning](../places/README.md).
 
 ## Runs
 
 | Question | Focus | Seeds | Tick limit | Evidence | Notes |
 |---|---|---|---:|---|---|
 | Does a familiar fragment affect a choice when the next sound is entirely new to the listener? | calls, learning, social | 17, 343, 73421 | 1600 | [Results](runs/partial-calls/README.md) | [partial-calls](runs/partial-calls/notes.md) |
+| What does the intact default world do before adding personal outcomes to place recall? | memory, learning, food | 73421 | 1600 | [Brief](runs/place-reference/brief.md) · [Results](runs/place-reference/README.md) | [place-reference](runs/place-reference/notes.md) |
 | Can a compact review preserve the important events and counts of one ordinary v11 run? | population, food, memory, learning, calls, social, fire | 5011 | 1600 | [Brief](runs/workflow-audit/brief.md) · [Results](runs/workflow-audit/README.md) | [workflow-audit](runs/workflow-audit/notes.md) |
 
 ## Findings and open questions
@@ -18,6 +19,14 @@ Across 486 partial recognitions, the fragment changed three actions. All three i
 **Next question**
 
 When two listeners hear the same speaker at the same tick, how often does only one recognize the ending? Compare action probabilities with and without the retained fragment for each listener separately.
+
+### [place-reference](runs/place-reference/notes.md)
+
+The intact v11 reference reproduced 47,882 decisions, 1,462 return steps, 101 births and nine living beings. Personal experience redirected 1,525 steps across 16 fresh v12 worlds. The resulting improvement in short-term reward remains uncertain.
+
+**Next question**
+
+Does location improve a forecast beyond the same being’s recent experience with the action itself?
 
 ### [workflow-audit](runs/workflow-audit/notes.md)
 
@@ -33,17 +42,17 @@ The model links explain the corresponding mechanism. Older sections describe the
 
 | Area | Earlier evidence |
 |---|---|
-| [Lives and generations](../../README.md#version-6--life-archive) | [Whole histories](../worlds.csv) |
-| [Food and ecology](../../README.md#ecology) | [Whole histories](../worlds.csv) · [Matched decisions](../decisions.csv) · [Action probabilities across all seeds](../actions.csv) · [Demonstrations](../demonstrations.csv) · [Reinforcement](../reinforcement.csv) · [Tracked meals](../transfers.csv) · [Food origins and stationary sensor](../returns/observations.csv) · [Visibility and selection](../returns/choices.csv) · [First branches](../returns/steps-2001.csv) · [Repeat branches](../returns/steps-3001.csv) · [Directional outcomes](../returns/outcomes.csv) · [Cohort contrasts](../returns/contrasts.csv) · [Alternate futures](../returns/futures.csv) |
-| [Memory and movement](../../README.md#version-11--last-seen) | [Whole histories](../worlds.csv) · [Matched decisions](../decisions.csv) · [Action probabilities across all seeds](../actions.csv) · [Reinforcement](../reinforcement.csv) · [Last sightings](../examples.csv) · [Food origins and stationary sensor](../returns/observations.csv) · [Visibility and selection](../returns/choices.csv) · [First branches](../returns/steps-2001.csv) · [Repeat branches](../returns/steps-3001.csv) · [Directional outcomes](../returns/outcomes.csv) · [Cohort contrasts](../returns/contrasts.csv) · [Alternate futures](../returns/futures.csv) · [One-step attribution](../returns/attribution.csv) |
-| [Learning and imitation](../../README.md#what-is-learned) | [Whole histories](../worlds.csv) · [Matched decisions](../decisions.csv) · [Action probabilities across all seeds](../actions.csv) · [Demonstrations](../demonstrations.csv) · [Reinforcement](../reinforcement.csv) · [Visibility and selection](../returns/choices.csv) · [One-step attribution](../returns/attribution.csv) |
+| [Lives and generations](../../README.md#version-6--life-archive) | [Whole histories](../worlds.csv) · [Place learning by world](../places/worlds.csv) · [Paired differences across seeds](../places/contrasts.csv) |
+| [Food and ecology](../../README.md#ecology) | [Whole histories](../worlds.csv) · [Matched decisions](../decisions.csv) · [Action probabilities across all seeds](../actions.csv) · [Demonstrations](../demonstrations.csv) · [Reinforcement](../reinforcement.csv) · [Tracked meals](../transfers.csv) · [Food origins and stationary sensor](../returns/observations.csv) · [Visibility and selection](../returns/choices.csv) · [First branches](../returns/steps-2001.csv) · [Repeat branches](../returns/steps-3001.csv) · [Directional outcomes](../returns/outcomes.csv) · [Cohort contrasts](../returns/contrasts.csv) · [Alternate futures](../returns/futures.csv) · [Paired 20 and 40 tick outcomes](../places/windows.csv) · [Paired differences across seeds](../places/contrasts.csv) · [Two example paths](../places/reference.csv) |
+| [Memory and movement](../../README.md#version-11--last-seen) | [Whole histories](../worlds.csv) · [Matched decisions](../decisions.csv) · [Action probabilities across all seeds](../actions.csv) · [Reinforcement](../reinforcement.csv) · [Last sightings](../examples.csv) · [Food origins and stationary sensor](../returns/observations.csv) · [Visibility and selection](../returns/choices.csv) · [First branches](../returns/steps-2001.csv) · [Repeat branches](../returns/steps-3001.csv) · [Directional outcomes](../returns/outcomes.csv) · [Cohort contrasts](../returns/contrasts.csv) · [Alternate futures](../returns/futures.csv) · [One-step attribution](../returns/attribution.csv) · [Place learning by world](../places/worlds.csv) · [Redirected steps](../places/turns.csv) · [Paired 20 and 40 tick outcomes](../places/windows.csv) · [Paired differences across seeds](../places/contrasts.csv) · [Two example paths](../places/reference.csv) |
+| [Learning and imitation](../../README.md#what-is-learned) | [Whole histories](../worlds.csv) · [Matched decisions](../decisions.csv) · [Action probabilities across all seeds](../actions.csv) · [Demonstrations](../demonstrations.csv) · [Reinforcement](../reinforcement.csv) · [Visibility and selection](../returns/choices.csv) · [One-step attribution](../returns/attribution.csv) · [Place learning by world](../places/worlds.csv) · [Redirected steps](../places/turns.csv) · [Paired 20 and 40 tick outcomes](../places/windows.csv) · [Paired differences across seeds](../places/contrasts.csv) · [Two example paths](../places/reference.csv) |
 | [Calls and partial recognition](../../README.md#when-part-of-a-call-is-unfamiliar) | [Whole histories](../worlds.csv) · [Matched decisions](../decisions.csv) · [Reinforcement](../reinforcement.csv) |
 | [Encounters and exchange](../../README.md#version-10--encounters) | [Whole histories](../worlds.csv) · [Action probabilities across all seeds](../actions.csv) · [Last sightings](../examples.csv) · [Tracked meals](../transfers.csv) |
 | [Heat and material changes](../../README.md#version-8--embers) | [Whole histories](../worlds.csv) · [Action probabilities across all seeds](../actions.csv) · [Demonstrations](../demonstrations.csv) |
 
 ## Source inventory
 
-The two prior studies contain 6,051 table rows. Rows include aggregates, overlapping comparisons and simulated alternatives. Count independent worlds separately.
+The indexed studies contain 8,537 table rows. Rows include aggregates, overlapping comparisons and simulated alternatives. Count independent worlds separately.
 
 | Study | Table | Rows | Distinct seeds in rows |
 |---|---|---:|---:|
@@ -62,9 +71,15 @@ The two prior studies contain 6,051 table rows. Rows include aggregates, overlap
 | returns | [Cohort contrasts](../returns/contrasts.csv) | 7 | Aggregate |
 | returns | [Alternate futures](../returns/futures.csv) | 1544 | 1 |
 | returns | [One-step attribution](../returns/attribution.csv) | 34 | 1 |
+| places | [Place learning by world](../places/worlds.csv) | 16 | 16 |
+| places | [Redirected steps](../places/turns.csv) | 1525 | 16 |
+| places | [Paired 20 and 40 tick outcomes](../places/windows.csv) | 780 | 16 |
+| places | [Paired differences across seeds](../places/contrasts.csv) | 9 | Aggregate |
+| places | [Two example paths](../places/reference.csv) | 156 | 1 |
 
 ## Cases to revisit
 
+- [Seed 73421, beings 5 and 3](../places/README.md#two-views-of-a-turn) · two different outcomes in v12 and a replay of the other direction.
 - [Seed 73421, being 17, tick 118](../README.md#how-much-of-a-remembered-journey-came-from-memory) · a remembered location after a death.
 - [Seed 1001, being 8, tick 93](../demonstrations.csv) · the effect of observing another being eat.
 - [Seed 1012, noFoodBias](../transfers.csv) · one item changed hands 94 times.

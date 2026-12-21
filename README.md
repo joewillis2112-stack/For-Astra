@@ -15,6 +15,18 @@ Astra is an independent world. The Plot was an earlier experiment that raised us
 
 These are ongoing design constraints. Shared meaning, lasting culture and long-term survival remain open questions.
 
+## Version 12 · Place learning
+
+In this optional world, each being can favor or avoid a remembered place based on what happened to it nearby. A being can learn from an event it witnessed only through its own experience there. The default is still **Last seen · v11**. The two worlds have independent clocks and saves.
+
+**Follow one turn.** On the v11 map choose **Try v12 → Open Place learning · v12**. From any other version use **World & saves**. Pause the old world first if you want it to stay still. In a fresh v12 world on seed 73421, choose **Place learning → Advance to first turn → Advance → Compare destinations**. At tick 38, being #5 turns toward one of two former meal locations. Switch between **Destinations** and **One step** to see the effect of momentum. **View event** opens the life behind a memory.
+
+Choose **Advance two days to compare paths → Advance → Compare paths of #5**. Scrub the next 40 ticks to see the actual and alternative paths. Gold follows the saved history. Dashed green shows what happened in a copy with just the first movement redirected. For older turns the replay uses only time that has already passed. It checks the entire world against the save before revealing the comparison. You can return to the first turn and the most recent 32 turns.
+
+![Two turns on the familiar seed, showing the actual and alternate paths](research/places/paths.svg)
+
+Across 16 fresh seeds, memories redirected 1,525 steps. The learned estimates predicted the next local outcome slightly worse on average than a neutral estimate. A consistent advantage remains unproven. [Study, cases and limitations](research/places/README.md) · [Every paired follow-up](research/places/windows.csv)
+
 ## Version 11 · Last seen
 
 Beings can take a step toward the place they last saw someone. Even when the other being dies, that memory remains until it fades. In the viewer, compare the remembered point with the other being’s actual path and hear the calls that reached each of them.
@@ -196,7 +208,7 @@ The Inlet uses a 52 by 38 coordinate range, about 22% of the area of the previou
 
 Positions, headings, velocity, shorelines and elevation are continuous. Beings turn toward visible locations, retaining some momentum and steering apart at close range. A being can stop anywhere. Resource patches, caves and minerals occupy irregular points. Fishing and gathering use physical distance. Fish recruitment and flames can travel between nearby patches in any direction. Simulation time still advances in discrete ticks. A smooth display interpolates positions between ticks.
 
-**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. The Embers slot includes place memory and writes v8 checkpoints. Voices adds independent hearing and writes v9 checkpoints. Encounters adds individual recognition and writes v10 checkpoints. Last seen adds remembered locations of individuals and writes v11 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
+**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. The Embers slot includes place memory and writes v8 checkpoints. Voices adds independent hearing and writes v9 checkpoints. Encounters adds individual recognition and writes v10 checkpoints. Last seen adds remembered locations of individuals and writes v11 checkpoints. Place learning adds personal outcomes and writes v12 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
 
 ## When part of a call is unfamiliar
 
@@ -232,7 +244,7 @@ For a consistent browser storage origin, serve the repository locally with `pyth
 
 ## Persistence
 
-The browser stores six independent worlds in IndexedDB. The classic slot uses the original storage key so existing saves keep their rules. New installations open Last seen. The other slots keep their original physics. Use **World & saves** to switch. Each world has its own clock. Pause before switching to hold a world still. Unpaused worlds replay elapsed time at 1× when reopened. A small localStorage record helps recover progress if a tab closes during a write. Keep backups. Private browsing, clearing storage, an abrupt crash, or moving a file may lose local progress. There is no cloud synchronization.
+The browser stores seven independent worlds in IndexedDB. The classic slot uses the original storage key so existing saves keep their rules. New installations open Last seen. The other slots keep their original physics. Use **World & saves** to switch. Each world has its own clock. Pause before switching to hold a world still. Unpaused worlds replay elapsed time at 1× when reopened. A small localStorage record helps recover progress if a tab closes during a write. Keep backups. Private browsing, clearing storage, an abrupt crash, or moving a file may lose local progress. There is no cloud synchronization.
 
 Closing the browser stops computation. Reopening an unpaused save adds elapsed time at 1× to the queue. Importing an unpaused export also includes elapsed time. Pause before exporting to preserve a particular moment. Acceleration and catch-up both call the same tick function. Long absences may take substantial time to replay. Determinism is tested within one JavaScript runtime and version. Cross-engine floating point equivalence is unverified.
 

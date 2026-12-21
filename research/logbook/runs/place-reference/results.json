@@ -1,0 +1,146 @@
+{
+  "node": "v24.24.0",
+  "plan": {
+    "version": 11,
+    "engineSha256": "3e0efd7bb9c8edac5d02d21a8a3044cf8dd59320b7f376424660cbca296b1379",
+    "question": "What does the intact default world do before adding personal outcomes to place recall?",
+    "topics": [
+      "memory",
+      "learning",
+      "food"
+    ],
+    "seeds": [
+      73421
+    ],
+    "ticks": 1600
+  },
+  "worlds": [
+    {
+      "seed": 73421,
+      "stop": "limit",
+      "metrics": {
+        "generation": 4,
+        "decisions": 47882,
+        "returns": 1462,
+        "gather": 2726,
+        "eat": 2721,
+        "calls": 10310,
+        "echo": 1195,
+        "novelChanged": 0,
+        "earlyPartial": 25,
+        "earlyNovel": 3,
+        "earlyRetained": 0,
+        "earlyNovelChanged": 0,
+        "items": 11,
+        "returned": 0,
+        "consumed": 11,
+        "shares": 11,
+        "peak": 60,
+        "ticks": 1600,
+        "living": 9,
+        "births": 101,
+        "deaths": 110,
+        "roots": 6,
+        "arrived": 477,
+        "places": 1086,
+        "distinct": 173,
+        "searches": 854,
+        "reunions": 58,
+        "absent": 123,
+        "demos": 3607,
+        "changed": 422,
+        "delayed": 171,
+        "relays": 1,
+        "heard": 27906,
+        "pairs": 7537,
+        "partial": 317,
+        "novel": 4,
+        "retained": 2,
+        "forecast": 29,
+        "sightings": 41360,
+        "familiar": 40289,
+        "recognition": 586,
+        "lightning": 6,
+        "strikes": 14,
+        "carried": 40,
+        "placed": 11,
+        "failed": 29,
+        "caught": 6
+      },
+      "events": [
+        {
+          "topic": "population",
+          "kind": "Birth",
+          "tick": 1,
+          "being": 4,
+          "source": 19,
+          "detail": "Parent of #19 in generation 1."
+        },
+        {
+          "topic": "food",
+          "kind": "Meal",
+          "tick": 2,
+          "being": 13,
+          "source": 0,
+          "detail": "Ate gathered food."
+        },
+        {
+          "topic": "calls",
+          "kind": "New final sound, same action",
+          "tick": 10,
+          "being": 12,
+          "source": 3,
+          "detail": "Heard 6a6a8 from #3. Retained 6a. Chose Gather. Without it, Gather."
+        },
+        {
+          "topic": "social",
+          "kind": "Handoff",
+          "tick": 13,
+          "being": 20,
+          "source": 15,
+          "detail": "Transferred an item to #15."
+        },
+        {
+          "topic": "memory",
+          "kind": "Last sighting",
+          "tick": 14,
+          "being": 18,
+          "source": 15,
+          "detail": "Stepped toward the last sighting of #15."
+        },
+        {
+          "topic": "learning",
+          "kind": "Delayed imitation",
+          "tick": 35,
+          "being": 3,
+          "source": 16,
+          "detail": "Chose Gather after witnessing #16 33 ticks earlier."
+        },
+        {
+          "topic": "calls",
+          "kind": "Known final sound, same action",
+          "tick": 38,
+          "being": 11,
+          "source": 21,
+          "detail": "Heard 471585b from #21. Retained 85. Chose Eat. Without it, Eat."
+        },
+        {
+          "topic": "fire",
+          "kind": "Ember pickup",
+          "tick": 268,
+          "being": 25,
+          "source": 0,
+          "detail": "Lifted an ember."
+        },
+        {
+          "topic": "calls",
+          "kind": "Known final sound, action changed",
+          "tick": 329,
+          "being": 48,
+          "source": 25,
+          "detail": "Heard dc1 from #25. Retained dc. Chose Rest. Without it, Seek cover."
+        }
+      ]
+    }
+  ]
+}

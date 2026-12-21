@@ -1,0 +1,14 @@
+{
+  "version": 11,
+  "engineSha256": "3e0efd7bb9c8edac5d02d21a8a3044cf8dd59320b7f376424660cbca296b1379",
+  "question": "What does the intact default world do before adding personal outcomes to place recall?",
+  "topics": [
+    "memory",
+    "learning",
+    "food"
+  ],
+  "seeds": [
+    73421
+  ],
+  "ticks": 1600
+}

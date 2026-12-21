@@ -255,7 +255,33 @@ button.wide{white-space:normal}
  #watchCard #inset,#watchCard .fuel,#readout small:last-of-type{display:none}
  #status{display:none}
 }
-#searchButton{position:fixed;left:var(--gap);top:calc(var(--bar) + var(--gap) + 56px);padding:9px 14px;font-size:14px;color:var(--mint)}
+#memoryTools{position:fixed;left:var(--gap);top:calc(var(--bar) + var(--gap) + 56px);display:flex;gap:6px}
+#memoryTools button{padding:9px 12px;font-size:14px;color:var(--mint)}
+#memoryTools #experienceButton,button[data-experience]{color:var(--gold)}
+#watchRedirect{width:18px;height:18px;flex:none;margin:0;accent-color:var(--mint)}
+@media(max-width:960px){#memoryTools button{font-size:13px;padding:8px;gap:5px}}
+@media(min-width:761px) and (max-width:1050px){#status{top:calc(var(--bar) + 118px)}}
+dialog:has(#outcomeView){width:min(484px,94vw);max-height:92dvh}
+#outcomeView{font-variant-numeric:tabular-nums}
+#outcomeView .grid{margin:13px 0}
+#outcomeView p{line-height:1.5}
+#outcomeView .switches{margin:10px 0}
+#outcomeView button{font-size:14px}
+#outcomeView .row{margin:10px 0}
+#outcomeView .on{color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+#outcomeView .capsule{color:var(--gold)}
+#outcomeMap{display:block;width:100%;border-radius:12px}
+#outcomes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:9px 0}
+#outcomes article{min-width:0;margin:0;padding:12px 10px;border-top:2px solid var(--tone)}
+#outcomes article b{color:var(--tone);font-size:15px}
+#outcomes article small{display:block;margin:3px 0}
+#outcomes article .meter{margin:5px 0}
+#outcomes .meter div{background:var(--tone)}
+#outcomes article button{width:100%;font-size:12px;padding:6px;margin-top:6px;min-height:34px}
+#outcomeView .period{margin:9px 0}
+#pathTime{width:100%;accent-color:var(--gold)}
+@media(max-width:370px){#outcomes{gap:5px}#outcomes article{padding:9px 7px}#outcomeView .grid b{font-size:17px}}
+
 #searchButton svg{width:17px}
 #searchButton span{font-size:13px;color:var(--gold)}
 #sightView{font-size:14px;font-variant-numeric:tabular-nums}
@@ -300,7 +326,7 @@ button.wide{white-space:normal}
 <div class="sep"></div><button id="skip" title="Advance time" data-i="skip">Advance</button>
 </div>
 <button id="open" class="panel"></button>
-<button id="searchButton" class="panel" hidden></button>
+<div id="memoryTools"><button id="searchButton" class="panel" hidden></button><button id="experienceButton" class="panel" hidden></button></div>
 <div id="tip" class="panel" hidden></div><div id="status" class="panel" hidden></div>
 <button id="pin" class="panel" hidden></button><section class="panel" id="watchCard" hidden>
 <button id="inset" aria-label="Return to the whole island"><canvas id="locator" width="260" height="190"></canvas></button>
@@ -419,7 +445,7 @@ class World {
   this.archive=newArchive(saved?.t||0)
   this.listening={partial:0,novel:0,retained:0,mixed:[],since:saved?.t||0,pairs:{},recent:[],longest:null,longer:0}
   this.study={since:saved?.t||0,seen:0,changed:0,later:0,after:0,relays:0,
-   counts:Array(saved?.study?.counts?.length??(classic?oldMotors:version===11?acts.length:version>=9?18:16)).fill(0),longest:null,oldest:null,recent:[],examples:{}}
+   counts:Array(saved?.study?.counts?.length??(classic?oldMotors:version>=11?acts.length:version>=9?18:16)).fill(0),longest:null,oldest:null,recent:[],examples:{}}
   if(saved){
    Object.assign(this,saved)
    for(let b of this.beings)b.memory??={}
@@ -428,7 +454,9 @@ class World {
   Object.assign(this,{seed,rng:seed,t:0,serial:0,deaths:0,beings:[],logs:[],history:[],signals:{},rainfall:1,weather:'Clear',temp:17})
   if(!classic)this.places={started:0,social:0,after:0,arrived:0,socialArrivals:0,afterArrivals:0,
    distant:0,ended:0,steered:0,distinct:0,afterDistinct:0,multiple:0,examples:[],recent:[],afterLoss:[]}
-  if(version===11)this.searches={started:0,steps:0,seen:0,elapsed:0,switched:0,died:0,absent:0,changed:0,
+  if(version===12)this.experience={options:0,competed:0,reranked:0,motorChanged:0,returns:0,both:0,
+   redirects:0,updates:0,predictions:0,loss:0,baseline:0,first:null,recent:[]}
+  if(version>=11)this.searches={started:0,steps:0,seen:0,elapsed:0,switched:0,died:0,absent:0,changed:0,
    recent:[],found:[],missing:[],probes:[]}
   if(version>=10)this.encounters={sightings:0,familiar:0,returns:0,shares:0,changed:0,voice:0,meetings:[],gifts:[],effects:[]}
   if(version>=9)this.voices={waves:[],heard:0,unseen:0,masked:0,turns:0,completed:0,lost:0,
@@ -753,8 +781,38 @@ class World {
   if(i<0)sites.push(event)
   else sites[i]=event
  }
+ // A remembered event and an outcome experienced nearby are different
+ // information. No reaction to someone else's energy, reward or current fate.
+ placeValue(b,p){
+  if(!p.local)return 0
+  return p.local.value*Math.exp(-(this.t-p.local.last)/(DAY*(3+12*b.g[1])))
+ }
+ placePrediction(b){
+  // Read before acting. Take one forecast per decision on physical re-entry.
+  let nearest=Infinity,test=null
+  for(const p of b.sites||[]){
+   if(!p.local||this.t-p.local.last<=1)continue
+   const d2=(b.x-p.x)**2+(b.y-p.y)**2
+   if(d2<=1.44&&d2<nearest){nearest=d2;test=this.placeValue(b,p)}
+  }
+  return test
+ }
+ learnPlaces(b,advantage,reward,test){
+  const f=this.experience,y=clamp(advantage,-1,1),alpha=.04+.16*b.g[0]
+  if(test!==null){
+   f.predictions++
+   f.loss+=(y-test)**2;f.baseline+=y*y
+  }
+  // Costs and local cues in stepBeing use the start of the step too.
+  for(const p of b.sites||[]){
+   if((b.px-p.x)**2+(b.py-p.y)**2>1.44)continue
+   let before=this.placeValue(b,p)
+   p.local={n:(p.local?.n||0)+1,value:before+alpha*(y-before),last:this.t,signal:y,act:b.action}
+   f.updates++
+  }
+ }
  recallPlace(b){
-  let best=null,score=0
+  let best=null,score=0,neutral=null,plain=0,count=0
   if(!b.sites?.length)return null
   let retention=DAY*(3+12*b.g[1])
   for(let i=b.sites.length-1;i>=0;i--){
@@ -764,9 +822,56 @@ class World {
    if(d2<=1.44)continue
    let strength=p.strength*Math.exp(-age/retention)
    let priority=strength/(1+d2/36)
-   if(priority>score){score=priority;best={p,distance:Math.sqrt(d2),strength}}
+   if(!this.experience){
+    if(priority>score){score=priority;best={p,distance:Math.sqrt(d2),strength}}
+    continue
+   }
+   count++
+   const value=this.placeValue(b,p),rank=priority*Math.exp(2*value)
+   if(priority>plain||rank>score){
+    const option={p,distance:Math.sqrt(d2),strength,priority,value,rank}
+    if(priority>plain){plain=priority;neutral=option}
+    if(rank>score){score=rank;best=option}
+   }
+  }
+  if(best&&this.experience){
+   best.contenders=count
+   if(best!==neutral)best.neutral=neutral
   }
   return best
+ }
+ compareRecall(b,place,choice,scores,speed){
+  const f=this.experience
+  if(!place)return
+  f.options++
+  if(place.contenders>1)f.competed++
+  if(choice.a===15)f.returns++
+  if(!place.neutral)return
+  f.reranked++
+  if(choice.shadow!==choice.a)f.motorChanged++
+  if(choice.a!==15||choice.shadow!==15)return
+  f.both++
+  const {x,y,vx,vy,id}=b,q=place.neutral.p
+  const other={x,y,vx,vy,id,dir:Math.atan2(q.y-y,q.x-x)}
+  this.move(other,other.dir,speed)
+  // This projection is separate from removing the entire return motor.
+  choice.otherHeading=other
+  choice.returnProbability=scores[15]
+ }
+ recordRedirect(b,place,choice){
+  const alt=choice.otherHeading
+  const gap=Math.hypot(alt.x-b.x,alt.y-b.y)
+  if(gap<.05)return
+  const snapshot=o=>({x:o.p.x,y:o.p.y,at:o.p.at,source:o.p.source,act:o.p.act,
+   value:o.value,priority:o.priority,rank:o.rank,local:o.p.local?{...o.p.local}:null})
+  const f=this.experience,e={tick:this.t,id:b.id,gap,x:b.px,y:b.py,toX:b.x,toY:b.y,
+   otherX:alt.x,otherY:alt.y,chosen:snapshot(place),original:snapshot(place.neutral),
+   probability:choice.returnProbability,without:choice.shadowProbability,contenders:place.contenders}
+  f.redirects++
+  if(!f.first)f.first=e
+  f.recent.unshift(e)
+  if(f.recent.length>32)f.recent.pop()
+  return e
  }
  // Project just this step with the return motor unavailable. For wandering,
  // peek at the next draw without advancing the world's random stream.
@@ -1031,7 +1136,7 @@ class World {
    row.example=entry
   }else if(!row.example||!row.strict)row.example=entry
  }
- choose(b,scores,context,muted,seq,delta,social){
+ choose(b,scores,context,muted,seq,delta,social,placeDelta){
   let draw=this.rand(),temp=.56+b.g[2]*.44
   let trial=s=>this.pick(s,0,this.motors,temp,draw)
   let base=scores.slice(0,this.motors)
@@ -1054,6 +1159,11 @@ class World {
   let alternative=muted?trial(muted):a
   let withoutPrediction=delta?trial(adjusted.map((v,j)=>v-delta[j])):a
   let withoutCompany=social?trial(adjusted.map((v,j)=>v-social[j])):a
+  let shadow=a,shadowProbability=scores[15]
+  if(placeDelta){
+   const other=adjusted.map((v,j)=>v-placeDelta[j])
+   shadow=trial(other);shadowProbability=other[15]
+  }
   let withoutPlace=null
   if(a===15||a===18){
    let other=adjusted.slice();other[a]=-Infinity
@@ -1067,7 +1177,7 @@ class World {
    let without=trial(adjusted)
    if(without!==a&&trial(base)!==a)recall={...b.memory[a],without}
   }
-  return {a,recall,alternative,withoutCompany,withoutPlace,withoutPrediction,noFragment:seq?.noFragment?trial(seq.noFragment):a,bare:seq?trial(seq.bare):a,swapped:seq?trial(seq.swapped):a}
+  return {a,recall,alternative,shadow,shadowProbability,withoutCompany,withoutPlace,withoutPrediction,noFragment:seq?.noFragment?trial(seq.noFragment):a,bare:seq?trial(seq.bare):a,swapped:seq?trial(seq.swapped):a}
  }
  document(b,recall){
   b.path=null
@@ -1239,6 +1349,17 @@ class World {
    input.push(point.familiar,point.outcome,1/(1+point.distance),
     Math.cos(point.bearing-b.dir),Math.sin(point.bearing-b.dir))
   }
+  const test=this.experience?this.placePrediction(b):null
+  let placeDelta,otherInput
+  if(place?.neutral){
+   // Change only the selected place in the current neural input. Reuse
+   // the prior activation, direct preferences, learned weights and draw.
+   placeDelta=Array(M).fill(0)
+   const alt=place.neutral
+   otherInput=input.slice()
+   otherInput[20]=alt.strength;otherInput[21]=1/(1+alt.distance)
+   for(let j=0;j<oldMotors;j++)otherInput[22+j]=Number(alt.p.act===j)
+  }
   let scores=Array(M+10).fill(0)
   // Recompute just this decision with the auditory channels silent.
   let muted=tone<0?null:Array(M).fill(0)
@@ -1262,6 +1383,12 @@ class World {
     for(let j=0;j<input.length;j++)if(j<44||j>=46)unfamiliar+=n.w[j]*input[j]
     let change=Math.tanh(v)-Math.tanh(unfamiliar)
     for(let j=0;j<M+10;j++)social[j]+=n.out[j]*change
+   }
+   if(placeDelta){
+    let u=.27*n.v
+    for(let j=0;j<otherInput.length;j++)u+=n.w[j]*otherInput[j]
+    const diff=Math.tanh(v)-Math.tanh(u)
+    for(let j=0;j<M;j++)placeDelta[j]+=n.out[j]*diff
    }
    n.v=Math.tanh(v)
    for(let j=0;j<scores.length;j++)scores[j]+=n.out[j]*n.v
@@ -1289,7 +1416,7 @@ class World {
   if(this.voices&&muted)muted[16]=muted[17]=-Infinity
   if(!this.voices)seq=this.listen(b,o)
   if(seq)this.applySound(b,seq,scores)
-  let choice=this.choose(b,scores,context,muted,seq,delta,social)
+  let choice=this.choose(b,scores,context,muted,seq,delta,social,placeDelta)
   let {a,recall,alternative}=choice
   if(forecast)this.heardEvent(b,ear,seen,forecast,choice)
   if(seq)this.recordSound(b,seq,choice)
@@ -1322,9 +1449,11 @@ class World {
   let fireAct=false
   let oldE=b.e,oldHP=b.hp,oldCold=b.cold,oldAlone=b.alone,credit=0
   b.px=b.x;b.py=b.y
+  const strideSpeed=(l.water?.18:.46)*(1-.5*l.h)*(b.hp/200+.5)
+  if(this.experience)this.compareRecall(b,place,choice,scores,strideSpeed)
   let target=targets[a]
   if(a===0||a>=15||target!==undefined){
-   let speed=(l.water?.18:.46)*(1-.5*l.h)*(b.hp/200+.5)
+   let speed=strideSpeed
    if(a===15||a===18)choice.projected=this.alternateStep(b,choice.withoutPlace,near,speed,ear,point,place)
    if(a===0)b.dir+=(this.rand()-.5)*1.84
    else if(a===16||a===17)b.dir=ear.direction+(a===17?Math.PI:0)
@@ -1332,6 +1461,7 @@ class World {
    else if(a===15)b.dir=Math.atan2(place.p.y-b.y,place.p.x-b.x)
    else {let [u,v]=near[target];b.dir=Math.atan2(v-b.y,u-b.x)}
    this.move(b,b.dir,speed)
+   if(choice.otherHeading)this.recordRedirect(b,place,choice)
    b.e-=.14
   }else if(a===4){
    let n=near[0][2],f=this.cells[n],fish=!!f.fish
@@ -1378,6 +1508,7 @@ class World {
   if(this.encounters&&o)this.encounter(b,o,known,advantage,choice,
    social?vocalWithout===0:b.tone<0,a===7&&!b.food)
   if(this.searches)this.recordSearch(b,point,choice)
+  if(this.experience)this.learnPlaces(b,advantage,reward,test)
   this.learnSound(b,seq,advantage)
   for(let j=0;j<scores.length;j++){
    let firing=j<M?j===a:j<M+4?j-M===(b.tone>>2):j<M+8?j-M-4===b.tone%4:j===vocal
@@ -1520,6 +1651,10 @@ function passage(w,book,n,unit){
 function progress(w,book,p){
  p.peak=Math.max(p.peak,w.beings.length)
  if(!w.beings.length)return 'Extinction'
+ if(p.watchRedirect!==undefined&&w.experience.redirects>p.watchRedirect){
+  p.redirect=w.experience.recent[0]
+  return 'A learned association redirected a return step'
+ }
  if(p.watchSearch!==undefined&&w.searches.seen>p.watchSearch){
   p.searchEvent=w.searches.found[0]
   return 'A remembered individual came back into view'
@@ -1538,14 +1673,49 @@ function progress(w,book,p){
 }
 // A second world starts from the seed. Its observer starts at the same tick
 // as the original archive, including on upgrades from unrecorded saves.
-function replay(seed,since,version=11){
- let copy=new World(seed,null,version),book=census(copy,since)
+function replay(seed,since,version=11,track=null){
+ const Model=track?.Model||World
+ let copy=new Model(seed,null,version),book=census(copy,since)
  return {copy,book,step(){
   if(copy.t>=since)copy.tick(book)
   else {copy.tick();if(copy.t===since)observeLives(copy,book,true)}
+  track?.observe(copy)
  },matches(state,records){
   return JSON.stringify(copy.save())===state&&JSON.stringify(book)===records
  }}
+}
+// Observer only. Capture the exact alternative velocity before boundary
+// clamping. Never write to a live being, advance the live clock or predict
+// ticks that have not happened yet. Only a verified replay can display this.
+function turnReplay(e){
+ let move=null,branch,actors,split=null
+ const paths=[[],[]]
+ class Model extends World{
+  recordRedirect(b,place,choice){
+   const event=super.recordRedirect(b,place,choice)
+   if(event&&this.t===e.tick&&b.id===e.id&&JSON.stringify(event)===JSON.stringify(e))
+    move={...choice.otherHeading}
+   return event
+  }
+ }
+ function observe(w){
+  if(!move||w.t>e.tick+2*DAY)return
+  if(w.t===e.tick){
+   branch=new World(w.seed,JSON.parse(JSON.stringify(w.save())))
+   actors=[w,branch].map(s=>s.beings.find(b=>b.id===e.id))
+   if(!actors[0]){move=null;return}
+   Object.assign(actors[1],move)
+  }else if(branch.beings.length)branch.tick()
+  if(split===null&&branch.rng!==w.rng)split=w.t
+  for(const [i,s] of [w,branch].entries()){
+   const b=actors[i],line=paths[i],last=line.at(-1)
+   if(last?.death){line.push(last);continue}
+   line.push({tick:w.t,x:b.x,y:b.y,action:b.action,hp:Math.max(0,b.hp),energy:b.e,
+    meals:(last?.meals||0)+Number(b.action===5),death:s.beings.includes(b)?null:causeOfDeath(b)})
+  }
+  if(w.t===e.tick+2*DAY){branch=null;actors=null;move=null}
+ }
+ return {Model,observe,paths,get split(){return split}}
 }
 const $=s=>document.querySelector(s), all=s=>document.querySelectorAll(s)
 const canvas=$('#map'),ctx=canvas.getContext('2d'),paper=document.createElement('canvas'),pen=paper.getContext('2d')
@@ -2281,6 +2451,192 @@ function drawVisit(e,points,cursor,zoomed){
  }
  spot(points[cursor],10,'#ffce86','#261b18')
 }
+// The two destinations and both one-step projections come from a single
+// recorded choice. Only the gold position entered the actual world.
+function drawOutcome(e,closeUp,paths=null,i=0){
+ const c=$('#outcomeMap'),g=c.getContext('2d')
+ const gold='#ffce86',mint='#8bdfbc',start={x:e.x,y:e.y}
+ const a={x:e.toX,y:e.toY},b={x:e.otherX,y:e.otherY}
+ const A=paths?paths[0][i]:closeUp?a:e.chosen,B=paths?paths[1][i]:closeUp?b:e.original
+ const bounds=paths?[start,...paths.flat()]:[start,A,B]
+ const xs=bounds.map(p=>p.x),ys=bounds.map(p=>p.y)
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys)
+ const z=Math.min(650/Math.max(.15,x1-x0),332/Math.max(.15,y1-y0))
+ const pos=p=>[430+(p.x-(x0+x1)/2)*z,224+(p.y-(y0+y1)/2)*z]
+ const [x,y]=pos(start)
+ g.fillStyle='#123345';g.fillRect(0,0,c.width,c.height)
+ g.drawImage(paper,...pos({x:0,y:0}),W*z,H*z)
+ g.fillStyle='#071d27a6';g.fillRect(0,0,c.width,c.height)
+ function line(p,color,dash,width){
+  g.beginPath();g.moveTo(x,y);g.lineTo(...pos(p));g.setLineDash(dash)
+  g.strokeStyle=color;g.lineWidth=width;g.stroke();g.setLineDash([])
+ }
+ function dot(p,r,color,solid){
+  g.beginPath();g.arc(...pos(p),r,0,2*Math.PI)
+  g.fillStyle=solid?color:'#10262c';g.fill()
+  g.lineWidth=4;g.strokeStyle=solid?'#10262c':color;g.stroke()
+ }
+ if(paths){
+  for(const [k,path] of paths.entries()){
+   g.beginPath();g.moveTo(x,y)
+   const color=k?mint:gold,shown=path.slice(0,i+1)
+   for(const p of shown)g.lineTo(...pos(p))
+   g.strokeStyle=color;g.lineWidth=k?5:7;g.setLineDash(k?[12,8]:[]);g.stroke();g.setLineDash([])
+   for(const p of shown)if(p.action===5)dot(p,9,color,true)
+  }
+ }else{
+  line(A,gold,[],4);line(B,mint,[13,10],5)
+  if(!closeUp){line(a,gold,[],10);line(b,mint,[6,5],8)}
+ }
+ dot(B,14,mint,false);dot(A,14,gold,true);dot(start,10,'#fff',true)
+ // Offset labels, even when two memories lie almost on top of one another.
+ const side=pos(A)[0]<pos(B)[0]?-1:1
+ for(const [p,n,s,color] of [[A,'A',side,gold],[B,'B',-side,mint]]){
+  const [u,v]=pos(p)
+  g.textAlign='center';g.font='bold 29px system-ui'
+  g.lineWidth=8;g.strokeStyle='#10262c';g.strokeText(n,u+34*s,v+10)
+  g.fillStyle=color;g.fillText(n,u+34*s,v+10)
+  if(p.death){
+   g.beginPath();g.moveTo(u-13,v-13);g.lineTo(u+13,v+13);g.moveTo(u+13,v-13);g.lineTo(u-13,v+13)
+   g.strokeStyle='#e45357';g.lineWidth=8;g.stroke()
+  }
+ }
+ g.textAlign='left';g.font='26px system-ui';g.fillStyle='#e4f0ea'
+ g.fillText(paths?'+'+i+' ticks':closeUp?'One step':'Destinations',18,34)
+ const units=Math.pow(10,Math.floor(Math.log10(140/z)))
+ const scale=[1,2,5].filter(n=>n*units*z<=140).pop()*units
+ g.fillRect(23,408,scale*z,4)
+ g.fillText(Number(scale.toPrecision(2))+(scale===1?' unit':' units'),23,397)
+}
+function compareTurnPaths(e,track){
+ const {paths,split}=track,n=paths[0].length-1
+ dialog('After the turn','<section id="outcomeView">'+
+  '<div class="row between"><b>#'+e.id+' · Tick '+e.tick+'</b><span class="verified">Replay matched</span></div>'+
+  '<canvas id="outcomeMap" width="860" height="448" aria-label="Actual movement in gold, simulated alternative in dashed green"></canvas>'+
+  '<div class="row between"><button id="beforeStep" aria-label="Previous tick">‹</button><output id="atStep" for="pathTime"></output><button id="afterStep" aria-label="Next tick">›</button></div>'+
+  '<input id="pathTime" type="range" min="0" max="'+n+'" value="'+n+'" aria-label="Ticks after the turn">'+
+  '<div class="switches"><button id="beginStep">Turn</button><button id="dayStep">Day 1</button><button id="endStep">'+(n===2*DAY?'Day 2':'Latest')+'</button></div>'+
+  '<div id="outcomes"></div>'+
+  '<p>A follows the verified history. B is a separate simulation. Only the first movement changed. Both worlds kept learning. Dots mark meals. A cross marks death.</p>'+
+  '<small>'+(split===null?'The random states matched at every tick boundary.':'The random states first differed at the end of tick '+split+'. Later differences can also reflect different draws.')+
+  ' This comparison cannot establish which direction usually helps.</small>'+
+  '<button class="wide" id="backTurn">Back to destinations</button></section>')
+ modal.scrollTop=0
+ const range=$('#pathTime')
+ function show(i){
+  range.value=i
+  $('#beforeStep').disabled=i===0;$('#afterStep').disabled=i===n
+  $('#atStep').textContent='Tick '+(e.tick+i)+' · +'+i+' / '+n
+  $('#outcomes').innerHTML=paths.map((line,k)=>{
+   const f=line[i]
+   return '<article style="--tone:var('+(k?'--mint':'--gold')+')"><b>'+(k?'B · Alternative':'A · Actual')+'</b>'+
+    '<div>'+(f.death?'Died at '+f.tick:acts[f.action])+'</div>'+
+    '<small>'+(f.death?f.death:'Energy '+f.energy.toFixed(1)+'<br>Health '+f.hp.toFixed(1))+'</small>'+
+    '<div>'+f.meals+(f.meals===1?' meal':' meals')+'</div></article>'
+  }).join('')
+  drawOutcome(e,false,paths,i)
+ }
+ $('#beforeStep').onclick=()=>show(+range.value-1)
+ $('#afterStep').onclick=()=>show(+range.value+1)
+ $('#beginStep').onclick=()=>show(0)
+ $('#dayStep').disabled=n<DAY
+ $('#dayStep').onclick=()=>show(DAY)
+ $('#endStep').onclick=()=>show(n)
+ $('#backTurn').onclick=()=>experienceGallery(e)
+ range.oninput=()=>show(+range.value)
+ show(n)
+}
+function experienceGallery(chosen=null){
+ const f=world.experience
+ if(!f)return
+ freeze();stopAudio()
+ const cases=[f.first,...f.recent.slice().reverse(),chosen].filter((e,i,list)=>e&&list.findIndex(q=>q&&q.id===e.id&&q.tick===e.tick)===i)
+ let index=chosen?cases.findIndex(e=>e.id===chosen.id&&e.tick===chosen.tick):0,closeUp=false
+ dialog('Place learning','<section id="outcomeView">'+
+  '<div class="grid">'+stat('Reranked',f.reranked)+stat('Act changed',f.motorChanged)+stat('Turns',f.redirects)+'</div>'+
+  '<div id="outcomeBody"></div>'+
+  '<details class="period"><summary>What did the being learn?</summary>'+
+  '<p>Each remembered event starts neutral. Within 1.2 units, the being learns from how its own condition changed relative to expectation. Recent outcomes have more weight. Watching another being reveals the act, but only the observer’s own experiences affect its local value.</p>'+
+  '<p>Without local outcomes, recency, distance and the original impression rank the memories. A learned value changes that rank. It gives no separate bonus for returning.</p>'+
+  '<p>In '+f.competed+' choices at least two memories competed. The score shows the priority before and after learning. B led before. A leads now. Reranked counts a different top memory. Act changed counts a different motor choice with the same draw. Both choices selected a return '+f.both+' times after reranking. Turns count endpoints at least 0.05 units apart. The first and latest 32 turns are kept.</p>'+
+  (f.predictions?'<p>On '+f.predictions+' re-entries, mean squared error for the next local outcome was '+(f.loss/f.predictions).toFixed(5)+' with memory and '+(f.baseline/f.predictions).toFixed(5)+' with a neutral estimate. Lower is better.</p>':'')+
+  '</details><button class="wide" id="seekTurn">Advance to another turn</button></section>')
+ const seek=$('#seekTurn')
+ seek.disabled=!world.beings.length||!!manual
+ seek.textContent=f.first?'Advance to next turn':'Advance to first turn'
+ seek.onclick=()=>{
+  $('#skip').click();$('#watchRedirect').checked=true
+  $('#length').value=10;$('#length').oninput()
+ }
+ function openLife(id,t){
+  const r=book.lives[id]
+  if(r&&r.start<=t)lives(id,t)
+  else verify(id,t)
+ }
+ function render(){
+  const box=$('#outcomeBody'),e=cases[index]
+  modal.scrollTop=0
+  if(!e){
+   box.innerHTML='<p>No clear change of direction yet. The next turn will show two remembered places, what happened nearby and the step taken. You can pause at the first example.</p>'
+   return
+  }
+  const hi=Math.max(e.chosen.rank,e.original.priority)
+  function card(p,tag,label,tone){
+   const last=p.local
+   const name=p.source===e.id?'Own act':'Saw #'+p.source
+   return '<article style="--tone:'+tone+'"><b>'+tag+' · '+label+'</b><small>'+name+' · tick '+p.at+'</small>'+
+    '<div>'+acts[p.act]+'</div><small>Local value '+(p.value>0?'+':'')+p.value.toFixed(3)+'</small>'+
+    '<div class="meter"><div style="width:'+percent(p.rank/hi)+'"></div></div>'+
+    '<div>Score '+p.priority.toFixed(3)+' → '+p.rank.toFixed(3)+'</div>'+
+    (last?'<small>'+last.n+(last.n===1?' sample':' samples')+' · tick '+last.last+'<br>'+acts[last.act]+' · '+(last.signal>0?'+':'')+last.signal.toFixed(3)+'</small>':'<small>No local samples</small>')+
+    '<button data-origin="'+tag+'">View event</button></article>'
+  }
+  box.innerHTML='<div class="row between"><button id="prevOutcome" aria-label="Earlier turn">‹</button><b>#'+e.id+' · Tick '+e.tick+' · '+(index+1)+' / '+cases.length+'</b><button id="nextOutcome" aria-label="Later turn">›</button></div>'+
+    '<canvas id="outcomeMap" width="860" height="448" aria-label="White starting point, gold A actual direction, dashed green B alternate direction"></canvas>'+
+    '<div class="switches"><button id="outFar">Destinations</button><button id="outNear">One step</button></div>'+
+    '<button id="afterTurn" class="wide">'+(world.t===e.tick?'Advance two days to compare paths':'Compare paths · '+Math.min(world.t-e.tick,2*DAY)+' ticks')+'</button>'+
+    '<div id="outcomes">'+card(e.chosen,'A','Chosen','var(--gold)')+card(e.original,'B','Baseline','var(--mint)')+'</div>'+
+    '<p>From the white point, #'+e.id+' turned toward A. Without the local associations, the same draw led toward B. The two steps end '+e.gap.toFixed(3)+' units apart.</p>'+
+    '<small>'+e.contenders+' memories · Chance of returning '+(100*e.probability).toFixed(2)+'% with experience, '+(100*e.without).toFixed(2)+'% without.</small>'+
+    '<div class="switches"><button id="viewTurn">Life of #'+e.id+'</button><button id="saveTurn">Export turn</button></div>'
+  function draw(){
+   $('#outFar').classList.toggle('on',!closeUp);$('#outNear').classList.toggle('on',closeUp)
+   drawOutcome(e,closeUp)
+  }
+  $('#prevOutcome').disabled=index===0;$('#nextOutcome').disabled=index===cases.length-1
+  $('#prevOutcome').onclick=()=>{index--;render()}
+  $('#nextOutcome').onclick=()=>{index++;render()}
+  $('#outNear').onclick=()=>{closeUp=true;draw()}
+  $('#outFar').onclick=()=>{closeUp=false;draw()}
+  $('#viewTurn').onclick=()=>openLife(e.id,e.tick)
+  $('#afterTurn').disabled=world.t===e.tick&&(!world.beings.length||!!manual)
+  $('#afterTurn').onclick=()=>{
+   if(world.t>e.tick){verify(0,null,false,null,e);return}
+   $('#skip').click();$('#length').value=2;$('#length').oninput()
+   $('#go').followTurn=e
+  }
+  all('[data-origin]').forEach(btn=>btn.onclick=()=>{
+   const p=btn.dataset.origin==='A'?e.chosen:e.original
+   openLife(p.source,p.at-Number(p.source!==e.id))
+  })
+  $('#saveTurn').onclick=()=>{
+   const a=document.createElement('a')
+   a.download='inlet-turn-'+e.id+'-'+e.tick+'.json'
+   a.href=URL.createObjectURL(new Blob([JSON.stringify({seed:world.seed,version:modelVersion(world),turn:e},null,2)],{type:'application/json'}))
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+  }
+  draw()
+ }
+ render()
+}
+$('#experienceButton').onclick=()=>{
+ if(world.experience){experienceGallery();return}
+ dialog('Place learning · v12','<p>A being can learn from its own experience near a remembered place. Compare a real step with the direction it would have taken without those associations.</p>'+
+  '<p>Your current world keeps its own clock and save. If it is running, it will catch up when reopened. An empty v12 slot starts paused with this seed.</p>'+
+  '<button class="wide" id="openLearning">Open Place learning · v12</button>')
+ $('#openLearning').onclick=()=>switchWorld('associations')
+}
+
 function placeGallery(person=null,chosen=null){
  freeze();stopAudio()
  let s=world.places,individual=person?.routes||[]
@@ -2503,6 +2859,7 @@ function summary(){
  pair('<small>'+stamp(w.history[0][0])+'</small>','<small>Now</small>')+
  '<div class="grid">'+stat('Births',w.serial-w.founders)+stat('Deaths',w.deaths)+stat('Lineages',new Set(w.beings.map(b=>b.root)).size)+'</div>'+
  '<button class="wide" data-lives>'+icon('being')+'Life archive <span>Gen '+book.high+' ›</span></button>'+
+ (w.experience?'<button class="wide" data-experience>'+icon('fit')+'Place learning · '+w.experience.redirects+' turns ›</button>':'')+
  (w.encounters?'<button class="wide" id="encounterList">'+icon('eye')+'Encounters · '+w.encounters.shares+' gifts</button>':'')+
  hearingButton(w)+
  (w.thermal?'<button class="wide" data-fire="0">'+icon('sun')+'Fire journal · '+w.thermal.caught+' caught ›</button>':'<p>Open Embers in World &amp; saves to trace fire.</p>')+
@@ -2820,6 +3177,8 @@ function update(){
  dirty=false
  $('#date').innerHTML=icon('sprout')+names[season()]+' <span class="smallhide">· Year '+(1+Math.floor(world.t/YEAR))+'</span> · Day '+(Math.floor(world.t/DAY)%80+1)
  $('#weather').innerHTML=icon(world.precip?'rain':'sun')+'<span class="smallhide">'+world.weather+'</span> '+Math.round(world.temp)+'°C'
+ $('#experienceButton').hidden=!world.experience&&(!db||!world.searches)
+ $('#experienceButton').textContent=world.experience?'Place learning · '+world.experience.redirects:'Try v12'
  $('#searchButton').hidden=!world.searches&&!db
  $('#searchButton').innerHTML=icon('fit')+(world.searches?'Last seen <span>'+world.searches.seen+'</span>':'Open v11')
  $('#layer').innerHTML=icon('layers')+lenses[layer][0]+icon('down')
@@ -2865,6 +3224,7 @@ $('#info').onclick=e=>{
  if(b.id==='encounterList'||b.id==='firstPair')pairGallery()
  if(b.id==='regional')regionalAtlas()
  if(b.hasAttribute('data-study'))openStudy()
+ if(b.hasAttribute('data-experience'))experienceGallery()
  if(b.hasAttribute('data-places'))placeGallery()
  if(b.hasAttribute('data-fire'))fireJournal(+b.dataset.fire)
  if(b.hasAttribute('data-personal'))placeGallery(book.lives[selected])
@@ -2964,6 +3324,7 @@ $('#guide').onclick=()=>dialog('Field guide',`
 <h3>Reading the land</h3><p>Orange fruit grows on land. Tap Terrain for Food & fish for yellow fruit and blue fish, or to Caves & pyrite for white shelters and gold minerals.</p>
 <h3>Time</h3><p>One day takes five seconds at 1×. Each season lasts 20 days. Speed controls run the same ticks. Pause before closing to leave time still. Otherwise this browser replays time away at 1× when you return. Long absences can take a while.</p>
 <h3>Embers</h3><p>Version 8 adds finite heat. Tap a site on the Heat layer to trace a flame or a glowing coal. World → Fire journal opens recorded transfers and pauses the clock. Older slots keep their rules.</p>
+<h3>Place learning · v12</h3><p>Use World &amp; saves to open this separate slot. A being can favor or avoid a location after experiences there. Choose Place learning to compare the actual step with the step it could have taken without the association. Advance can stop at the next change of direction.</p>
 <h3>Last seen</h3><p>Open Last seen to compare a remembered location with the paths of two individuals. A mint ring marks the previous sighting. The number on the map button counts returns to view within one day. Open Advance to pause when this happens.</p>
 <h3>Place memory</h3><p>New worlds let beings remember places where they acted or saw a neighbor act. Select a being and show places on the map. Open World → Place memory to compare a recorded route with an alternative final step. The comparison cannot establish intent.</p>
 <h3>Life archive</h3><p>Advance and the life archive pause the clock. Drag the timeline to inspect any tick. Gold traces the path so far on today’s terrain. Pale blue shows the rest of the recorded route. Select a caller to see the previous tick when it made that sound. Replay from seed checks your current world and its stored records independently.</p>
@@ -2975,11 +3336,11 @@ function snapshot(){
  account()
  return {version:modelVersion(world),book,journey,report,runId,manual,state:world.save(),at:last,paused,speed,owed}
 }
-const versions={trails:11,ties:10,voices:9,hearth:8,places:7,world:6}
-const worlds={trails:'Last seen · v11',ties:'Encounters · v10',voices:'Voices · v9',hearth:'Embers · v8',places:'Place memory · v7',world:'Classic · v6'}
-const slot=w=>w.searches?'trails':w.encounters?'ties':w.voices?'voices':w.thermal?'hearth':w.places?'places':'world'
+const versions={associations:12,trails:11,ties:10,voices:9,hearth:8,places:7,world:6}
+const worlds={associations:'Place learning · v12',trails:'Last seen · v11',ties:'Encounters · v10',voices:'Voices · v9',hearth:'Embers · v8',places:'Place memory · v7',world:'Classic · v6'}
+const slot=w=>w.experience?'associations':w.searches?'trails':w.encounters?'ties':w.voices?'voices':w.thermal?'hearth':w.places?'places':'world'
 const modelVersion=w=>versions[slot(w)]
-const clockKey=w=>w.searches?'inlet-clock-11':w.encounters?'inlet-clock-10':w.voices?'inlet-clock-9':w.thermal?'inlet-clock-8':w.places?'inlet-clock-7':'inlet-clock'
+const clockKey=w=>w.experience?'inlet-clock-12':w.searches?'inlet-clock-11':w.encounters?'inlet-clock-10':w.voices?'inlet-clock-9':w.thermal?'inlet-clock-8':w.places?'inlet-clock-7':'inlet-clock'
 let switching=false
 let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32Array(2)).join('-')
 // A tab may close before an IndexedDB transaction finishes. Journal the small
@@ -3091,7 +3452,7 @@ $('#options').onclick=()=>{
  $('#file').onchange=async e=>{
   try{
    let s=JSON.parse(await e.target.files[0].text()),w=s.state
-   if(![5,6,7,8,9,10,11].includes(s.version)||(w.searches&&!w.encounters)||(w.encounters&&!w.voices)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
+   if(![5,6,7,8,9,10,11,12].includes(s.version)||(w.experience&&!w.searches)||(w.searches&&!w.encounters)||(w.encounters&&!w.voices)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
    if(/[<>&]/.test(JSON.stringify(s))||['__proto__','tick','save','rand','land'].some(k=>Object.hasOwn(w,k)))throw Error()
    let test=new World(w.seed,structuredClone(w))
    if(s.version===5){delete s.book;delete s.journey;delete s.report}
@@ -3178,11 +3539,12 @@ function boot(){
 function freeze(){
  account();paused=true;controls();save()
 }
-function verify(id=0,at=null,exchange=false,pairRequest=null){
+function verify(id=0,at=null,exchange=false,pairRequest=null,turn=null){
  let recovered=null,hearing=null,pairRecords=null
  freeze()
  const t=world.t,state=JSON.stringify(world.save()),records=JSON.stringify(book)
- const trial=replay(world.seed,book.since,modelVersion(world))
+ const track=turn?turnReplay(turn):null
+ const trial=replay(world.seed,book.since,modelVersion(world),track)
  dialog('Replay from seed','<p>Rebuilding seed '+world.seed+' independently. Your world stays paused.</p><progress id="checkProgress"></progress><p id="checkInfo" role="status"></p>')
  modal.scrollTop=0
  let bar=$('#checkProgress'),info=$('#checkInfo')
@@ -3208,6 +3570,11 @@ function verify(id=0,at=null,exchange=false,pairRequest=null){
   info.textContent='Tick '+trial.copy.t+' of '+t+' · Close to cancel'
   if(trial.copy.t<t){requestAnimationFrame(run);return}
   let ok=trial.matches(state,records)
+  if(ok&&track){
+   if(track.paths[0].length)compareTurnPaths(turn,track)
+   else info.textContent='This turn has no surviving position to compare in the replay.'
+   return
+  }
   if(ok&&pairRequest){
    if(pairRecords&&Object.values(pairRecords).every(Boolean)){
     if(pairRequest.paths)traceGallery(pairRequest.mode,pairRequest.index,pairRequest.selectedEvent,pairRecords)
@@ -3254,10 +3621,14 @@ function showReport(){
  dialog('Passage record','<p>'+j.reason+' · Ticks '+j.from+' → '+j.to+'<br>'+stamp(j.from)+' → '+stamp(j.to)+'</p>'+
   '<div class="grid">'+stat('Living',j.initial+' → '+j.living)+stat('Born',j.born)+stat('Died',j.lost)+'</div>'+
   '<p>Peak population '+j.peak+' · Generation '+j.high+' → '+j.gen+'<br>'+(j.to-j.from)+' ticks processed.</p>'+
+  (j.followTurn&&world.t>j.from?'<button class="wide" id="comparePaths">Compare paths of #'+j.followTurn.id+'</button>':'')+
+  (j.redirect&&world.experience?'<button class="wide" id="showRedirect">Compare destinations</button>':'')+
   (j.searchEvent&&world.searches?'<button class="wide" id="showSearch">Compare both paths</button>':'')+
   (j.voiceAt&&world.voices?.gaps.some(e=>e.at===j.voiceAt)?'<button class="wide" id="showVoice">Replay the exchange</button>':'')+
   (j.fireId&&world.thermal?.nodes[j.fireId]?'<button class="wide" id="showCatch">Trace the ember</button>':'')+
   '<button class="wide" id="inspect">Browse lives</button><button class="wide" id="verify">Replay from seed</button>')
+ if($('#comparePaths'))$('#comparePaths').onclick=()=>verify(0,null,false,null,j.followTurn)
+ if($('#showRedirect'))$('#showRedirect').onclick=()=>experienceGallery(j.redirect)
  if($('#showSearch'))$('#showSearch').onclick=()=>traceGallery(1,0,j.searchEvent)
  if($('#showVoice'))$('#showVoice').onclick=()=>soundField(j.voiceAt)
  if($('#showCatch'))$('#showCatch').onclick=()=>fireJournal(j.fireId)
@@ -3272,6 +3643,7 @@ $('#skip').onclick=()=>{
  '<div class="switches" id="units"><button class="on">Days</button><button>Years</button><button>Generations</button></div>'+
  '<div class="row between period"><input id="length" type="range" min="1" max="80" value="1" aria-label="Duration"><output for="length" id="amount"></output></div>'+
  '<p id="target"></p>'+
+ (world.experience?'<label class="fireStop"><input id="watchRedirect" type="checkbox">Pause when personal experience redirects a return step</label>':'')+
  (world.searches?'<label class="fireStop"><input id="watchSearch" type="checkbox">Pause at the next sighting after a step toward a remembered individual</label>':'')+
  (world.voices?'<label class="fireStop"><input id="watchVoice" type="checkbox">Pause after an unseen call with a forecast for something only the caller saw</label>':'')+
  (world.thermal?'<label class="fireStop"><input id="watchFire" type="checkbox">Pause early if a carried ember ignites fuel</label>':'')+
@@ -3292,6 +3664,8 @@ $('#skip').onclick=()=>{
  range.oninput=preview;preview()
  $('#go').onclick=()=>{
   journey=passage(world,book,+range.value,unit);manual=journey.until-world.t
+  if($('#go').followTurn)journey.followTurn=$('#go').followTurn
+  if($('#watchRedirect')?.checked)journey.watchRedirect=world.experience.redirects
   if($('#watchSearch')?.checked)journey.watchSearch=world.searches.seen
   if($('#watchVoice')?.checked)journey.watchVoice=world.voices.different
   if($('#watchFire')?.checked)journey.watchFire=world.thermal.caught

@@ -40,26 +40,31 @@ const sources=[
  ['returns/outcomes','Directional outcomes'],
  ['returns/contrasts','Cohort contrasts'],
  ['returns/futures','Alternate futures'],
- ['returns/attribution','One-step attribution',['learning','memory']]
+ ['returns/attribution','One-step attribution',['learning','memory']],
+ ['places/worlds','Place learning by world',['memory','learning','population']],
+ ['places/turns','Redirected steps',['memory','learning']],
+ ['places/windows','Paired 20 and 40 tick outcomes',['memory','learning','food']],
+ ['places/contrasts','Paired differences across seeds',['memory','learning','food','population']],
+ ['places/reference','Two example paths',['memory','learning','food']]
 ]
 export function tables(){
   return sources.map(([path,title,keys=['memory','food']])=>{
     path+='.csv'
     const [header,...rows]=read(path).trimEnd().split(/\r?\n/)
     const fields=header.split(',')
-    // Both study exporters use plain fields without quotes, commas or newlines.
+    // Study exporters use plain fields without quotes, commas or newlines.
     const data=rows.map((line,i)=>{
       const cells=line.split(',')
       if(cells.length!==fields.length||line.includes('"'))throw Error('Unsupported CSV at '+path+':'+(i+2))
       return Object.fromEntries(fields.map((k,j)=>[k,cells[j]]))
     })
-    return {path,title,keys,study:path.startsWith('returns/')?'returns':'controllers',data}
+    return {path,title,keys,study:path.includes('/')?path.split('/')[0]:'controllers',data}
   })
 }
 const link=(text,path)=>'['+text+']('+path+')'
 export function indexText(books,tables){
   const out=['# The Inlet · Research logbook','',
-    'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md) and [remembered journeys](../returns/README.md).','',
+    'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md), [remembered journeys](../returns/README.md) and [place learning](../places/README.md).','',
     '## Runs','',
     '| Question | Focus | Seeds | Tick limit | Evidence | Notes |','|---|---|---|---:|---|---|']
   for(const {id,plan:p,results:r,timeline} of books){
@@ -82,13 +87,14 @@ export function indexText(books,tables){
     out.push('| '+link(t.title,'../../README.md#'+t.read)+' | '+refs.join(' · ')+' |')
   }
   out.push('','## Source inventory','',
-    'The two prior studies contain '+tables.reduce((n,t)=>n+t.data.length,0).toLocaleString('en-US')+' table rows. Rows include aggregates, overlapping comparisons and simulated alternatives. Count independent worlds separately.','',
+    'The indexed studies contain '+tables.reduce((n,t)=>n+t.data.length,0).toLocaleString('en-US')+' table rows. Rows include aggregates, overlapping comparisons and simulated alternatives. Count independent worlds separately.','',
     '| Study | Table | Rows | Distinct seeds in rows |','|---|---|---:|---:|')
   for(const t of tables){
     const seeds=new Set(t.data.map(r=>r.seed).filter(Boolean))
     out.push(`| ${t.study} | ${link(t.title,'../'+t.path)} | ${t.data.length} | ${seeds.size||'Aggregate'} |`)
   }
   out.push('','## Cases to revisit','',
+    '- [Seed 73421, beings 5 and 3](../places/README.md#two-views-of-a-turn) · two different outcomes in v12 and a replay of the other direction.',
     '- [Seed 73421, being 17, tick 118](../README.md#how-much-of-a-remembered-journey-came-from-memory) · a remembered location after a death.',
     '- [Seed 1001, being 8, tick 93](../demonstrations.csv) · the effect of observing another being eat.',
     '- [Seed 1012, noFoodBias](../transfers.csv) · one item changed hands 94 times.',
