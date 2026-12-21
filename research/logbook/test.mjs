@@ -49,6 +49,14 @@ test('the intended memory and scored event can differ at the same coordinates',(
   assert.equal(lookup({study:q.study,seed:'7201',arm:'allTargets'}).length,1)
   assert.equal(lookup({study:q.study,seed:'7001',arm:'primary'}).length,0)
 })
+test('journey lookups distinguish selected returns from forced opportunities',()=>{
+  const q={study:'journeys',text:'natural=Revisit a place'}
+  assert.equal(lookup(q).length,33)
+  const [r]=lookup({...q,seed:'8104',being:'57',tick:'1381'})
+  assert.match(r.detail,/return20_meals=1 /)
+  assert.match(r.detail,/other20_meals=3 /)
+  assert.equal(lookup({study:'journeys',seed:'8001',arm:'high'}).length,0)
+})
 test('matching a speaker and checking how often each listener heard the ending',()=>{
   const p=inspect(343,17,92),c=inspect(343,23,92),s=inspect(343,10,91)
   assert.equal(c.parent,p.id)

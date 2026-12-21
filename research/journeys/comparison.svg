@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="865" height="378" viewBox="0 0 865 378" font-family="DejaVu Sans, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Same choice, different outcomes after twenty ticks</title>
+<desc id="desc">Being 57 ate once after starting a return and three times after approaching mineral. Being 73 ate once after returning and zero times after approaching mineral. The white point marks the start and the circle marks the destination.</desc>
+<rect width="865" height="378" rx="18" fill="#112a31"/>
+<path d="M425 24V354" stroke="#3a5559"/>
+<g transform="translate(0 0)"><text x="24" y="32" font-size="16" fill="#bbd1cd">Seed 8104  /  Tick 1381</text>
+<text x="24" y="63" font-size="21" fill="#f1f6ed">Being #57 reached the target</text>
+<circle cx="336" cy="150" r="59.32549815691122" fill="#30474a" stroke="#95acac"/>
+<circle cx="336" cy="150" r="4" fill="#bbd1cd" stroke="#112a31" stroke-width="2"/>
+<polyline points="292,205 303,196 292,198 275,203 256,209 257,224 243,230 228,222 210,224 210,224 210,224 191,218 199,219 216,224 234,220 239,233 251,228 251,240 247,258 242,277 242,277" fill="none" stroke="#ffd28a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="242" cy="277" r="7" fill="#ffd28a" stroke="#112a31" stroke-width="2"/>
+<text x="24" y="321" font-size="17" fill="#ffd28a">Revisit a place</text>
+<text x="255" y="321" font-size="17" fill="#ffd28a">1 meal</text>
+<polyline points="292,205 287,221 271,227 252,231 232,233 212,234 212,234 212,234 193,229 174,221 155,213 137,204 137,204 137,204 118,208 99,217 81,228 63,239 45,250 45,250 45,250" fill="none" stroke="#89e3c3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<circle cx="45" cy="250" r="7" fill="#89e3c3" stroke="#112a31" stroke-width="2"/>
+<text x="24" y="351" font-size="17" fill="#89e3c3">Approach mineral</text>
+<text x="255" y="351" font-size="17" fill="#89e3c3">3 meals</text>
+<circle cx="292" cy="205" r="5" fill="white" stroke="#112a31" stroke-width="2"/></g>
+<g transform="translate(425 0)"><text x="24" y="32" font-size="16" fill="#bbd1cd">Seed 8109  /  Tick 1061</text>
+<text x="24" y="63" font-size="21" fill="#f1f6ed">Being #73 reached the target</text>
+<circle cx="299" cy="201" r="83.05492243244383" fill="#30474a" stroke="#95acac"/>
+<circle cx="299" cy="201" r="4" fill="#bbd1cd" stroke="#112a31" stroke-width="2"/>
+<polyline points="196,147 217,155 240,162 247,145 247,145 247,145 258,157 243,154 221,147 221,147 198,139 178,130 153,127 153,127 133,140 119,161 119,161 98,160 74,155 74,167 58,168" fill="none" stroke="#ffd28a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="58" cy="168" r="7" fill="#ffd28a" stroke="#112a31" stroke-width="2"/>
+<text x="24" y="321" font-size="17" fill="#ffd28a">Revisit a place</text>
+<text x="255" y="321" font-size="17" fill="#ffd28a">1 meal</text>
+<polyline points="196,147 215,157 238,167 245,151 246,129 246,129 230,119 207,115 207,115 183,114 162,127 172,126 185,123 207,116 232,109 258,102 246,104 246,104 257,91 240,88 255,84" fill="none" stroke="#89e3c3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<circle cx="255" cy="84" r="7" fill="#89e3c3" stroke="#112a31" stroke-width="2"/>
+<text x="24" y="351" font-size="17" fill="#89e3c3">Approach mineral</text>
+<text x="255" y="351" font-size="17" fill="#89e3c3">0 meals</text>
+<circle cx="196" cy="147" r="5" fill="white" stroke="#112a31" stroke-width="2"/></g>
+</svg>

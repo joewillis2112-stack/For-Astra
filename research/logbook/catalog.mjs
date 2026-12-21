@@ -51,7 +51,17 @@ const sources=[
  ['specificity/scores','Errors by world',['memory','learning','food']],
  ['specificity/cases','Forecast examples',['memory','learning','food']],
  ['specificity/targets','Intended arrivals',['memory','learning']],
- ['specificity/examples','Scored and intended events',['memory','learning']]
+ ['specificity/examples','Scored and intended events',['memory','learning']],
+ ['journeys/worlds','Journey accounting',['population','memory']],
+ ['journeys/endings','Journey costs and outcomes',['food','memory','population']],
+ ['journeys/examples','Departures by ending',['memory','food']],
+ ['journeys/forecasts','Departure forecasts',['learning','memory']],
+ ['journeys/paired','Alternative first actions',['memory','learning','food']],
+ ['journeys/contrasts','Journey comparisons',['memory','learning','food']],
+ ['journeys/summary','Journey estimates',['learning','memory','food']],
+ ['journeys/distance','Distance ranking',['learning','memory']],
+ ['journeys/switches','Same-draw changes',['learning','memory']],
+ ['journeys/sensitivity','Distance and learning',['learning','memory']]
 ]
 export function tables(){
   return sources.map(([path,title,keys=['memory','food']])=>{
@@ -70,7 +80,7 @@ export function tables(){
 const link=(text,path)=>'['+text+']('+path+')'
 export function indexText(books,tables){
   const out=['# The Inlet · Research logbook','',
-    'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md), [remembered journeys](../returns/README.md), [place learning](../places/README.md) and [place versus action history](../specificity/README.md).','',
+    'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md), [remembered journeys](../returns/README.md), [place learning](../places/README.md), [place versus action history](../specificity/README.md) and [journey decisions](../journeys/README.md).','',
     '## Runs','',
     '| Question | Focus | Seeds | Tick limit | Evidence | Notes |','|---|---|---|---:|---|---|']
   for(const {id,plan:p,results:r,timeline} of books){
@@ -100,6 +110,7 @@ export function indexText(books,tables){
     out.push(`| ${t.study} | ${link(t.title,'../'+t.path)} | ${t.data.length} | ${seeds.size||'Aggregate'} |`)
   }
   out.push('','## Cases to revisit','',
+    '- [Seed 8104, being 57, tick 1381](../journeys/README.md) · an arrival followed by fewer meals than the alternative.',
     '- [Seed 7101, being 12, ticks 34, 44 and 48](../specificity/README.md#what-the-observer-was-counting) · one location can hold distinct memories.',
     '- [Seed 73421, beings 5 and 3](../places/README.md#two-views-of-a-turn) · two different outcomes in v12 and a replay of the other direction.',
     '- [Seed 73421, being 17, tick 118](../README.md#how-much-of-a-remembered-journey-came-from-memory) · a remembered location after a death.',

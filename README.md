@@ -29,6 +29,8 @@ In the [original comparison](research/places/README.md), memories redirected 1,5
 
 **Does a place add information beyond the action?** A [separate study](research/specificity/README.md) used 16 worlds to fit forecasts and 48 to test them. Adding the local value to action and history reduced the remaining error by about 0.17% across familiar-area crossings. The improvement did not repeat when beings reached the specific place they had aimed for. [See three arrivals by being #12](research/specificity/destinations.svg).
 
+**Before the first step.** The [journey study](research/journeys/README.md) followed 37,812 trips, including interrupted attempts and deaths. Being able to predict the cost from distance did not establish that the beings learned to favor the trips that would pay off. [Download the offline replay](https://github.com/joewillis2112-stack/For-Astra/raw/refs/heads/main/research/journeys/replay.html) to compare all 33 sampled returns they actually chose with their alternatives.
+
 ## Version 11 · Last seen
 
 Beings can take a step toward the place they last saw someone. Even when the other being dies, that memory remains until it fades. In the viewer, compare the remembered point with the other being’s actual path and hear the calls that reached each of them.

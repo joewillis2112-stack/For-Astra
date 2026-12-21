@@ -81,6 +81,8 @@ The other 89,414 scored crossings followed other actions. When both memories qua
 
 When a being is still some distance away and has a genuine choice, does its ranking predict the cost of getting there and what happens after arrival? Score the proposed destination at the moment of choice. Include interrupted trips and failed attempts, and distinguish staying at one spot from returning to it. Keep v12 optional while that remains open.
 
+The [journey follow-up](../journeys/README.md) now tracks that original choice and the attempts that never reached their target.
+
 ## Reproduce or inspect
 
 Run from the repository root with Node 24.24.0, the version used here. The first command rebuilds one case only. The logbook indexes the first improvement and miss per comparison in each evaluation world and the first example in each destination category where available. Missing examples can be reconstructed by seed, being and tick.
