@@ -25,7 +25,9 @@ Choose **Advance two days to compare paths → Advance → Compare paths of #5**
 
 ![Two turns on the familiar seed, showing the actual and alternate paths](research/places/paths.svg)
 
-Across 16 fresh seeds, memories redirected 1,525 steps. The learned estimates predicted the next local outcome slightly worse on average than a neutral estimate. A consistent advantage remains unproven. [Study, cases and limitations](research/places/README.md) · [Every paired follow-up](research/places/windows.csv)
+In the [original comparison](research/places/README.md), memories redirected 1,525 steps across 16 worlds. The learned estimate did slightly worse than zero on those seeds. [Every paired follow-up](research/places/windows.csv)
+
+**Does a place add information beyond the action?** A [separate study](research/specificity/README.md) used 16 worlds to fit forecasts and 48 to test them. Adding the local value to action and history reduced the remaining error by about 0.17% across familiar-area crossings. The improvement did not repeat when beings reached the specific place they had aimed for. [See three arrivals by being #12](research/specificity/destinations.svg).
 
 ## Version 11 · Last seen
 

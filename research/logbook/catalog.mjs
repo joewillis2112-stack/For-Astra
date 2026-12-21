@@ -45,7 +45,13 @@ const sources=[
  ['places/turns','Redirected steps',['memory','learning']],
  ['places/windows','Paired 20 and 40 tick outcomes',['memory','learning','food']],
  ['places/contrasts','Paired differences across seeds',['memory','learning','food','population']],
- ['places/reference','Two example paths',['memory','learning','food']]
+ ['places/reference','Two example paths',['memory','learning','food']],
+ ['specificity/worlds','Forecast coverage',['memory','learning','population','food']],
+ ['specificity/summary','Action and place forecasts',['memory','learning','food']],
+ ['specificity/scores','Errors by world',['memory','learning','food']],
+ ['specificity/cases','Forecast examples',['memory','learning','food']],
+ ['specificity/targets','Intended arrivals',['memory','learning']],
+ ['specificity/examples','Scored and intended events',['memory','learning']]
 ]
 export function tables(){
   return sources.map(([path,title,keys=['memory','food']])=>{
@@ -64,7 +70,7 @@ export function tables(){
 const link=(text,path)=>'['+text+']('+path+')'
 export function indexText(books,tables){
   const out=['# The Inlet · Research logbook','',
-    'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md), [remembered journeys](../returns/README.md) and [place learning](../places/README.md).','',
+    'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md), [remembered journeys](../returns/README.md), [place learning](../places/README.md) and [place versus action history](../specificity/README.md).','',
     '## Runs','',
     '| Question | Focus | Seeds | Tick limit | Evidence | Notes |','|---|---|---|---:|---|---|']
   for(const {id,plan:p,results:r,timeline} of books){
@@ -94,6 +100,7 @@ export function indexText(books,tables){
     out.push(`| ${t.study} | ${link(t.title,'../'+t.path)} | ${t.data.length} | ${seeds.size||'Aggregate'} |`)
   }
   out.push('','## Cases to revisit','',
+    '- [Seed 7101, being 12, ticks 34, 44 and 48](../specificity/README.md#what-the-observer-was-counting) · one location can hold distinct memories.',
     '- [Seed 73421, beings 5 and 3](../places/README.md#two-views-of-a-turn) · two different outcomes in v12 and a replay of the other direction.',
     '- [Seed 73421, being 17, tick 118](../README.md#how-much-of-a-remembered-journey-came-from-memory) · a remembered location after a death.',
     '- [Seed 1001, being 8, tick 93](../demonstrations.csv) · the effect of observing another being eat.',

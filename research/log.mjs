@@ -27,7 +27,7 @@ function integer(n,min=0,max=Number.MAX_SAFE_INTEGER){
   return Number(n)
 }
 function validate(id,p){
-  assert.ok(/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)&&!['controllers','returns','places'].includes(id),'Invalid or reserved run name')
+  assert.ok(/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)&&!['controllers','returns','places','specificity'].includes(id),'Invalid or reserved run name')
   assert.ok(p.question.trim()&&!/[\r\n]/.test(p.question),'One question required')
   assert.equal(p.version,11)
   for(const items of [p.seeds,p.topics])assert.ok(Array.isArray(items)&&items.length&&new Set(items).size===items.length,'Empty or duplicate seed or topic')

@@ -14,6 +14,8 @@ Write predictions, comparisons and exceptions in the new notes file. Use 20 tick
 
 The [place learning study](../places/README.md) uses a separate v12 comparison. Its tables are indexed here. In those tables, `tick` is the turn. For the two illustrated paths, `at` is the sample tick and the arm is `actual` or `alternate`. For the fresh cohort each follow-up row includes both arms. A missing branch means that step was outside the sampling rule. The regular `inspect` command always replays v11.
 
+The [place and action study](../specificity/README.md) uses `--study specificity`. Start with `--arm primary` for action history with and without place, or `--arm allTargets` for arrivals at the intended memory. The indexed examples include both successful and unsuccessful forecasts. Reconstruct a particular re-entry with `node research/specificity/inspect.mjs 7101 19 50`. A missing indexed case can still be present in the simulation.
+
 ## Collect and review
 
 ```sh
@@ -30,6 +32,7 @@ After reviewing, edit the notes and run `node research/log.mjs index` to surface
 
 ```sh
 node research/log.mjs find --seed 3018 --being 24 --tick 445
+node research/log.mjs find --study specificity --seed 7101 --being 12 --tick 34
 node research/log.mjs find --study places --seed 6001 --being 3 --tick 44
 node research/log.mjs find --study places --seed 73421 --being 3 --tick 133 --arm actual --text at=165
 node research/log.mjs find --study returns --seed 3018 --being 24 --tick 566 --arm straight
@@ -38,7 +41,7 @@ node research/log.mjs find --topic calls --text fragment
 node research/log.mjs inspect 73421 17 118
 ```
 
-- Use `--study` with `controllers`, `returns`, `places` or a run name. Filter on a topic, seed, being, tick, exact arm or a case-insensitive text fragment. Supply the seed with an ID. Results include the focal being and explicitly recorded sources or counterparts. Tick means the focal decision tick, even for a row naming an earlier source. Summary tables cannot answer a life-specific query.
+- Use `--study` with `controllers`, `returns`, `places`, `specificity` or a run name. Filter on a topic, seed, being, tick, exact arm or a case-insensitive text fragment. Supply the seed with an ID. Results include the focal being and explicitly recorded sources or counterparts. Tick means the focal decision tick, even for a row naming an earlier source. Summary tables cannot answer a life-specific query.
 - Results are grouped by file with a count and examples. Add `--all` for every matching row. For CSVs, line 1 is the header. The field `j=0` in futures denotes the original random stream. All other futures are experimental. Grouped hits across files can describe a single decision.
 - Write one tagged observation per line in notes, for example `@73421/17/118` followed by the observation. Untagged text remains searchable. Search always reads the latest notes, even before the GitHub summary is rebuilt.
 - The full summary shows first examples. For runs with a timeline, search also reads the individual events listed below. A first example can appear in both sources. Older runs have only the original examples. A missing example does not imply that nothing happened. Use `inspect` to replay any available intact v11 life at a specific tick, including its final one. This command cannot recover an edited world or an alternate branch.

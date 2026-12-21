@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="996" height="466" viewBox="0 0 996 466" font-family="DejaVu Sans, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Seed 7101 · Being 12 at three different re-entries</title>
+<desc id="desc">At tick 34, the observer and being selected different memories at the same location. At 44 the intended location was still out of reach. At 48 both selected the same memory.</desc>
+<rect width="996" height="466" rx="18" fill="#0c242a"/>
+<g transform="translate(12 0)"><rect x="5" y="14" width="312" height="386" rx="16" fill="#17383c"/>
+<text x="24" y="45" fill="#bbd0cd" font-size="16" font-weight="400">Tick 34</text>
+<text x="24" y="75" fill="#f8f7ee" font-size="21" font-weight="600">Same spot, two events</text>
+<circle cx="161" cy="198" r="91.2" fill="#243f40" stroke="#b29865" stroke-width="1.5"/>
+<path d="M91.34159803507482 160.0277538763877L161 198" stroke="#ffcf82" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="91.34159803507482" cy="160.0277538763877" r="7" fill="#f8f7ee" stroke="#0a2025" stroke-width="2"/>
+<circle cx="161" cy="198" r="12" fill="none" stroke="#8ae4c6" stroke-width="3"/>
+<circle cx="161" cy="198" r="6" fill="#ffcf82" stroke="#0b2328" stroke-width="2"/>
+<text x="24" y="334" fill="#ffcf82" font-size="17" font-weight="400">Aimed for</text>
+<text x="131" y="334" fill="#f8f7ee" font-size="17" font-weight="400">Eat · tick 16</text>
+<text x="24" y="368" fill="#8ae4c6" font-size="17" font-weight="400">Scored</text>
+<text x="131" y="368" fill="#f8f7ee" font-size="17" font-weight="400">Gather · tick 17</text></g>
+<g transform="translate(336 0)"><rect x="5" y="14" width="312" height="386" rx="16" fill="#17383c"/>
+<text x="24" y="45" fill="#bbd0cd" font-size="16" font-weight="400">Tick 44</text>
+<text x="24" y="75" fill="#f8f7ee" font-size="21" font-weight="600">Still on the way</text>
+<circle cx="161" cy="198" r="91.2" fill="#243f40" stroke="#b29865" stroke-width="1.5"/>
+<path d="M271.74636191326704 237.19209180399625L161 198" stroke="#ffcf82" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="271.74636191326704" cy="237.19209180399625" r="7" fill="#f8f7ee" stroke="#0a2025" stroke-width="2"/>
+<circle cx="226.1577907102001" cy="158.46039298477262" r="12" fill="none" stroke="#8ae4c6" stroke-width="3"/>
+<circle cx="161" cy="198" r="6" fill="#ffcf82" stroke="#0b2328" stroke-width="2"/>
+<text x="24" y="334" fill="#ffcf82" font-size="17" font-weight="400">Aimed for</text>
+<text x="131" y="334" fill="#f8f7ee" font-size="17" font-weight="400">Gather · tick 31</text>
+<text x="24" y="368" fill="#8ae4c6" font-size="17" font-weight="400">Scored</text>
+<text x="131" y="368" fill="#f8f7ee" font-size="17" font-weight="400">Gather · tick 8</text></g>
+<g transform="translate(660 0)"><rect x="5" y="14" width="312" height="386" rx="16" fill="#17383c"/>
+<text x="24" y="45" fill="#bbd0cd" font-size="16" font-weight="400">Tick 48</text>
+<text x="24" y="75" fill="#f8f7ee" font-size="21" font-weight="600">The exact event</text>
+<circle cx="161" cy="198" r="91.2" fill="#243f40" stroke="#b29865" stroke-width="1.5"/>
+<path d="M222.4828664148509 243.68576112973727L161 198" stroke="#ffcf82" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="222.4828664148509" cy="243.68576112973727" r="7" fill="#f8f7ee" stroke="#0a2025" stroke-width="2"/>
+<circle cx="161" cy="198" r="12" fill="none" stroke="#8ae4c6" stroke-width="3"/>
+<circle cx="161" cy="198" r="6" fill="#ffcf82" stroke="#0b2328" stroke-width="2"/>
+<text x="24" y="334" fill="#ffcf82" font-size="17" font-weight="400">Aimed for</text>
+<text x="131" y="334" fill="#f8f7ee" font-size="17" font-weight="400">Gather · tick 31</text>
+<text x="24" y="368" fill="#8ae4c6" font-size="17" font-weight="400">Scored</text>
+<text x="131" y="368" fill="#f8f7ee" font-size="17" font-weight="400">Gather · tick 31</text></g>
+<circle cx="44" cy="433" r="7" fill="#f8f7ee" stroke="#0a2025" stroke-width="2"/><text x="63" y="439" fill="#f8f7ee" font-size="17" font-weight="400">Being #12</text>
+<circle cx="232" cy="433" r="6" fill="#ffcf82" stroke="#ffcf82" stroke-width="2"/><text x="253" y="439" fill="#f8f7ee" font-size="17" font-weight="400">Intended memory</text>
+<circle cx="481" cy="433" r="10" fill="none" stroke="#8ae4c6" stroke-width="3"/><text x="503" y="439" fill="#f8f7ee" font-size="17" font-weight="400">Scored memory</text>
+<circle cx="718" cy="433" r="12" fill="#243f40" stroke="#b29865" stroke-width="1.5"/><text x="741" y="439" fill="#f8f7ee" font-size="17" font-weight="400">1.2-unit target area</text>
+</svg>

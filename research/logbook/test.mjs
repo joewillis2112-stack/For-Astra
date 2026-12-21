@@ -40,6 +40,15 @@ test('place comparisons keep both time horizons and separate the example paths',
   assert.equal(lookup({...q,arm:'actual',text:'at=166 '}).length,0)
   assert.equal(lookup({...q,arm:'alternate',text:'at=166 '}).length,1)
 })
+test('the intended memory and scored event can differ at the same coordinates',()=>{
+  const q={study:'specificity',seed:'7101',being:'12'}
+  const [event]=lookup({...q,tick:'34',arm:'samePoint'})
+  assert.match(event.detail,/chosenKind=Eat scoredKind=Gather/)
+  assert.equal(lookup({...q,tick:'44',arm:'enRoute'}).length,1)
+  assert.equal(lookup({...q,tick:'48',arm:'exact'}).length,1)
+  assert.equal(lookup({study:q.study,seed:'7201',arm:'allTargets'}).length,1)
+  assert.equal(lookup({study:q.study,seed:'7001',arm:'primary'}).length,0)
+})
 test('matching a speaker and checking how often each listener heard the ending',()=>{
   const p=inspect(343,17,92),c=inspect(343,23,92),s=inspect(343,10,91)
   assert.equal(c.parent,p.id)

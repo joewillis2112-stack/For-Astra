@@ -52,6 +52,10 @@ Meals and deaths are pooled. Reward sums the focal being's existing policy rewar
 
 [Paired estimates](contrasts.csv) give each seed equal weight. For follow-ups we first average within a seed. Differences are learned minus comparison. The comparison is v11 for population measures, zero for prediction and the other heading for movement. Intervals use percentiles of 20,000 deterministic bootstrap samples of 16 whole paired seeds. With only 16 seeds these are rough uncertainty estimates. The samples share lives, terrain and history within each seed. Treating every step as independent would overstate precision.
 
+## Follow-up on action history
+
+The [place and action study](../specificity/README.md) tested this question on new worlds. The place value added a small amount of predictive information across all crossings. A separate check of arrivals at the intended destination was inconclusive.
+
 ## Next question
 
 Does a being learn something about the place, or mostly about the action it happened to perform there? Compare the same predictions against a memory of the being's own recent outcomes for that action without location. Separate arrival, gathering and eating, and test on fresh worlds before changing the default.
