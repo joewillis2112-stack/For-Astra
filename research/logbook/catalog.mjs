@@ -12,7 +12,15 @@ export function runs(){
       const base=file(e.name)
       const plan=JSON.parse(read(base+'/plan.json'))
       const results=existsSync(join(root,base,'results.json'))?JSON.parse(read(base+'/results.json')):null
-      return {id:e.name,plan,results,notes:read(base+'/notes.md')}
+      let records
+      return {id:e.name,plan,results,notes:read(base+'/notes.md'),
+        get timeline(){
+          const path=base+'/timeline.jsonl'
+          if(records===undefined)records=existsSync(join(root,path))?
+            read(path).split('\n').filter(Boolean).map(s=>JSON.parse(s)):null
+          if(records===null&&existsSync(join(root,base,'brief.md')))throw Error('Missing timeline for '+e.name)
+          return records
+        }}
     }).sort((a,b)=>a.id.localeCompare(b.id))
 }
 
@@ -54,8 +62,8 @@ export function indexText(books,tables){
     'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md) and [remembered journeys](../returns/README.md).','',
     '## Runs','',
     '| Question | Focus | Seeds | Tick limit | Evidence | Notes |','|---|---|---|---:|---|---|']
-  for(const {id,plan:p,results:r} of books){
-    const result=r?link('Results','runs/'+id+'/README.md'):'Planned'
+  for(const {id,plan:p,results:r,timeline} of books){
+    const result=r?(timeline?link('Brief','runs/'+id+'/brief.md')+' · ':'')+link('Results','runs/'+id+'/README.md'):'Planned'
     out.push('| '+[p.question.replaceAll('|','&#124;'),p.topics.join(', '),p.seeds.join(', '),p.ticks,result,link(id,'runs/'+id+'/notes.md')].join(' | ')+' |')
   }
   out.push('','## Findings and open questions')
@@ -111,8 +119,15 @@ export function find(q,books,sources){
     const desc=Object.entries(row).map(([k,v])=>k+'='+v).join(' ')
     match(t.path,i+2,t.study,t.keys,row,desc)
   })
-  for(const {id,plan,results,notes} of books){
+  for(const book of books){
+    const {id,plan,results,notes}=book
+    if(q.study&&id!==q.study)continue
     const base=file(id)
+    book.timeline?.forEach((e,i)=>{
+      if(q.seed!==undefined&&q.seed!==String(e.seed)||q.tick!==undefined&&q.tick!==String(e.tick))return
+      match(base+'/timeline.jsonl',i+1,id,[e.topic],{...e,arm:'intact'},
+        `seed=${e.seed} intact being=${e.being} tick=${e.tick} ${e.kind} counterpart=${e.source} ${e.detail}`)
+    })
     for(const r of results?.worlds??[]){
       for(const key of names){
         const detail=Object.keys(topics[key].metrics).map(k=>k+'='+r.metrics[k]).join(' ')

@@ -74,3 +74,19 @@ test('plan, log, index, search, stale checks and protection of free notes',t=>{
   appendFileSync(join(tmp,'index.html'),'\n')
   assert.match(command('run','drift').stderr,/Engine changed/)
 })
+
+test('saved audit catches missing later events and supports a compact lookup without replay',async()=>{
+  const {validateTimeline,review}=await import('./review.mjs')
+  const b=books.find(x=>x.id==='workflow-audit')
+  validateTimeline(b)
+  assert.match(review(b),/#101 at 1454/)
+  const q={study:b.id,seed:'5011',being:'101',tick:'1454',text:'known-changed'}
+  assert.equal(lookup(q).filter(h=>h.path.endsWith('timeline.jsonl')).length,1)
+  assert.throws(()=>validateTimeline({...b,timeline:b.timeline.filter(e=>e.tick!==1454)}),/count mismatch/)
+  const result=spawnSync(process.execPath,[join(root,'logbook/audit.mjs'),b.id,
+    join(root,'logbook/runs/workflow-audit/trace.jsonl.gz')],{encoding:'utf8'})
+  assert.equal(result.status,0,result.stderr)
+  const totals=JSON.parse(result.stdout)
+  assert.equal(totals.exactLookups,938)
+  assert.equal(totals.metricsRecounted,34)
+})

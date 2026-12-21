@@ -1,0 +1,18 @@
+{
+  "version": 11,
+  "engineSha256": "3e0efd7bb9c8edac5d02d21a8a3044cf8dd59320b7f376424660cbca296b1379",
+  "question": "Can a compact review preserve the important events and counts of one ordinary v11 run?",
+  "topics": [
+    "population",
+    "food",
+    "memory",
+    "learning",
+    "calls",
+    "social",
+    "fire"
+  ],
+  "seeds": [
+    5011
+  ],
+  "ticks": 1600
+}

@@ -1,0 +1,150 @@
+{
+  "node": "v24.24.0",
+  "plan": {
+    "version": 11,
+    "engineSha256": "3e0efd7bb9c8edac5d02d21a8a3044cf8dd59320b7f376424660cbca296b1379",
+    "question": "Can a compact review preserve the important events and counts of one ordinary v11 run?",
+    "topics": [
+      "population",
+      "food",
+      "memory",
+      "learning",
+      "calls",
+      "social",
+      "fire"
+    ],
+    "seeds": [
+      5011
+    ],
+    "ticks": 1600
+  },
+  "worlds": [
+    {
+      "seed": 5011,
+      "stop": "limit",
+      "metrics": {
+        "generation": 4,
+        "decisions": 43434,
+        "returns": 1213,
+        "gather": 2369,
+        "eat": 2365,
+        "calls": 10843,
+        "echo": 1042,
+        "novelChanged": 0,
+        "earlyPartial": 14,
+        "earlyNovel": 0,
+        "earlyRetained": 0,
+        "earlyNovelChanged": 0,
+        "items": 7,
+        "returned": 0,
+        "consumed": 7,
+        "shares": 7,
+        "peak": 44,
+        "ticks": 1600,
+        "living": 15,
+        "births": 92,
+        "deaths": 95,
+        "roots": 4,
+        "arrived": 347,
+        "places": 880,
+        "distinct": 113,
+        "searches": 660,
+        "reunions": 43,
+        "absent": 107,
+        "demos": 3735,
+        "changed": 400,
+        "delayed": 163,
+        "relays": 6,
+        "heard": 26372,
+        "pairs": 7846,
+        "partial": 368,
+        "novel": 4,
+        "retained": 2,
+        "forecast": 22,
+        "sightings": 38520,
+        "familiar": 37679,
+        "recognition": 755,
+        "lightning": 15,
+        "strikes": 62,
+        "carried": 324,
+        "placed": 122,
+        "failed": 202,
+        "caught": 67
+      },
+      "events": [
+        {
+          "topic": "population",
+          "kind": "Birth",
+          "tick": 1,
+          "being": 13,
+          "source": 19,
+          "detail": "Parent of #19 in generation 1."
+        },
+        {
+          "topic": "food",
+          "kind": "Meal",
+          "tick": 2,
+          "being": 12,
+          "source": 0,
+          "detail": "Ate gathered food."
+        },
+        {
+          "topic": "memory",
+          "kind": "Last sighting",
+          "tick": 8,
+          "being": 1,
+          "source": 2,
+          "detail": "Stepped toward the last sighting of #2."
+        },
+        {
+          "topic": "calls",
+          "kind": "Known final sound, same action",
+          "tick": 24,
+          "being": 20,
+          "source": 9,
+          "detail": "Heard 39f5 from #9. Retained 9f. Chose Rest. Without it, Rest."
+        },
+        {
+          "topic": "learning",
+          "kind": "Delayed imitation",
+          "tick": 46,
+          "being": 18,
+          "source": 23,
+          "detail": "Chose Eat after witnessing #23 32 ticks earlier."
+        },
+        {
+          "topic": "social",
+          "kind": "Handoff",
+          "tick": 118,
+          "being": 34,
+          "source": 3,
+          "detail": "Transferred an item to #3."
+        },
+        {
+          "topic": "fire",
+          "kind": "Ember pickup",
+          "tick": 130,
+          "being": 9,
+          "source": 0,
+          "detail": "Lifted an ember."
+        },
+        {
+          "topic": "calls",
+          "kind": "New final sound, same action",
+          "tick": 220,
+          "being": 21,
+          "source": 32,
+          "detail": "Heard 4cd from #32. Retained 4c. Chose Wander. Without it, Wander."
+        },
+        {
+          "topic": "calls",
+          "kind": "Known final sound, action changed",
+          "tick": 994,
+          "being": 83,
+          "source": 19,
+          "detail": "Heard ab8c from #19. Retained b8. Chose Approach sound. Without it, Revisit a place."
+        }
+      ]
+    }
+  ]
+}

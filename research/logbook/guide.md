@@ -16,6 +16,7 @@ Write predictions, comparisons and exceptions in the new notes file. Use 20 tick
 
 ```sh
 node research/log.mjs run call-order
+node research/log.mjs brief call-order
 node research/log.mjs check
 ```
 
@@ -36,4 +37,27 @@ node research/log.mjs inspect 73421 17 118
 - Use `--study` with `controllers`, `returns` or a run name. Filter on a topic, seed, being, tick, exact arm or a case-insensitive text fragment. Supply the seed with an ID. Results include the focal being and explicitly recorded sources or counterparts. Tick means the focal decision tick, even for a row naming an earlier source. Summary tables cannot answer a life-specific query.
 - Results are grouped by file with a count and examples. Add `--all` for every matching row. For CSVs, line 1 is the header. The field `j=0` in futures denotes the original random stream. All other futures are experimental. Grouped hits across files can describe a single decision.
 - Write one tagged observation per line in notes, for example `@73421/17/118` followed by the observation. Untagged text remains searchable. Search always reads the latest notes, even before the GitHub summary is rebuilt.
-- The recorder saves the first example of each event kind per seed. A missing example does not imply that nothing happened. Use `inspect` to replay any available intact v11 life at a specific tick, including its final one. This command cannot recover an edited world or an alternate branch.
+- The full summary shows first examples. For runs with a timeline, search also reads the individual events listed below. A first example can appear in both sources. Older runs have only the original examples. A missing example does not imply that nothing happened. Use `inspect` to replay any available intact v11 life at a specific tick, including its final one. This command cannot recover an edited world or an alternate branch.
+
+## What the short review preserves
+
+Use `brief` first. It shows counts across all seven areas and up to three changed fragment choices per world. Use `find` to retrieve specific records. Each new run stores one line per selected event in `timeline.jsonl`. The same life can have many records.
+
+- Birth and death, with parent and child where known
+- Food handoff, previous-sender return and subsequent consumption of a transferred item
+- Delayed imitation, including relays and lost sources
+- Every partial call, whether or not the sampled choice changed, and completed hearings where the forecast changed the decision
+- Arrival that the alternate step missed, and reunion with a different projected sighting
+- Ignition by a placed ember
+
+The evidence tick is the time of the recorded outcome. For forecast effects, the original decision tick is in the detail. For reunions, the preceding step tick is in the detail. Zero in the counterpart field means there was no recorded second being. Check the full counts and specify further events before running a new study when this list would miss its outcome.
+
+## Audit without another simulation
+
+The [workflow audit](runs/workflow-audit/notes.md) includes the compressed trace from the standard replay. This comparison reads stored files only.
+
+```sh
+node research/logbook/audit.mjs workflow-audit research/logbook/runs/workflow-audit/trace.jsonl.gz
+```
+
+For a future single-seed plan, add `--trace /path/to/new-file.jsonl` to the run command to record the ordinary replay. Use a new path. The verifier takes the run name and the plain or gzipped trace. It recounts 34 metrics, compares the sorted event keys and tests retrieval. The decision rows hold actor ID, action index, call or silence, incoming stream, speaker, attended neighbor and generation in execution order. Event lists are taken from the engine at tick boundaries. The trace omits private weights and many physical quantities. It cannot recover arbitrary unrecorded outcomes.

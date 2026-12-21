@@ -1,9 +1,11 @@
 // Pure observer. Data lives outside each being. Never draw from the world RNG.
 import assert from 'node:assert/strict'
 import {World,acts} from '../ablation.mjs'
+import {timeline} from './timeline.mjs'
+import {auditTick} from './trace.mjs'
 import {topics,names} from './topics.mjs'
 
-export function observe(seed,ticks) {
+export function observe(seed,ticks,ledger=[],trace=null) {
   const events=[], seen=new Set(), items=new WeakMap()
   const m={generation:0,decisions:0,returns:0,gather:0,eat:0,calls:0,echo:0,novelChanged:0,
     earlyPartial:0,earlyNovel:0,earlyRetained:0,earlyNovelChanged:0,items:0,returned:0,consumed:0,shares:0}
@@ -66,11 +68,13 @@ export function observe(seed,ticks) {
       if(a===10&&b.shown)example('fire','Ember pickup',this,b,'Lifted an ember.')
     }
   }
-  const w=new Observed(seed,null,11), twin=new World(seed,null,11)
+  const Tracked=timeline(Observed,ledger)
+  const w=new Tracked(seed,null,11), twin=new World(seed,null,11)
   m.peak=w.beings.length
   while(w.t<ticks&&w.beings.length){
     w.tick()
-    twin.tick()
+    if(trace===null)twin.tick()
+    else auditTick(twin,trace)
     m.peak=Math.max(m.peak,w.beings.length)
     assert.equal(w.serial-w.deaths,w.beings.length)
     assert.equal(w.heatBalance().difference,0)

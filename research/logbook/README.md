@@ -7,6 +7,7 @@ Start with the [checklist](checklist.md) or [run and search instructions](guide.
 | Question | Focus | Seeds | Tick limit | Evidence | Notes |
 |---|---|---|---:|---|---|
 | Does a familiar fragment affect a choice when the next sound is entirely new to the listener? | calls, learning, social | 17, 343, 73421 | 1600 | [Results](runs/partial-calls/README.md) | [partial-calls](runs/partial-calls/notes.md) |
+| Can a compact review preserve the important events and counts of one ordinary v11 run? | population, food, memory, learning, calls, social, fire | 5011 | 1600 | [Brief](runs/workflow-audit/brief.md) · [Results](runs/workflow-audit/README.md) | [workflow-audit](runs/workflow-audit/notes.md) |
 
 ## Findings and open questions
 
@@ -17,6 +18,14 @@ Across 486 partial recognitions, the fragment changed three actions. All three i
 **Next question**
 
 When two listeners hear the same speaker at the same tick, how often does only one recognize the ending? Compare action probabilities with and without the retained fragment for each listener separately.
+
+### [workflow-audit](runs/workflow-audit/notes.md)
+
+The new brief took 314 tokens to read. Opening one later decision brought the total to 370, about 64% below the original 1,028-token summary. The original examples missed that decision. The separate timeline made all 938 events in the declared categories searchable.
+
+**Next question**
+
+Which changes in action probability would be worth indexing even when the selected action stays the same?
 
 ## By topic
 

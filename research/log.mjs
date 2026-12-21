@@ -1,11 +1,12 @@
 // Research logbook. Run with node research/log.mjs from the repository root.
-import {mkdirSync,writeFileSync} from 'node:fs'
+import {mkdirSync,writeFileSync,openSync,closeSync} from 'node:fs'
 import {join} from 'node:path'
 import {parseArgs} from 'node:util'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {topics,names,checklist,notes} from './logbook/topics.mjs'
 import {root,read,runs,tables,find,file,indexText} from './logbook/catalog.mjs'
+import {review,validateTimeline} from './logbook/review.mjs'
 import {observe,inspect} from './logbook/observe.mjs'
 
 const fingerprint=()=>createHash('sha256').update(read('../index.html')).digest('hex')
@@ -13,7 +14,8 @@ const save=(path,body,flag='wx')=>writeFileSync(join(root,path),body,{flag})
 const json=x=>JSON.stringify(x,null,2)+'\n'
 const help=`node research/log.mjs
   new <name> <topics|all> <seeds> <ticks> "<question>"
-  run <name>
+  run <name> [--trace FILE]
+  brief <name>
   find [--study ID] [--topic TOPIC] [--seed N] [--being N] [--tick N] [--arm NAME] [--text STRING] [--all]
   inspect <seed> <being> <tick>
   index | check
@@ -57,7 +59,8 @@ function summary(p,r){
 function refresh(check=false){
   const books=runs(),sources=tables()
   const render=(path,body)=>check?assert.equal(read(path)===body,true,'Stale '+path):save(path,body,'w')
-  for(const {id,plan,results:r} of books){
+  for(const book of books){
+    const {id,plan,results:r}=book
     validate(id,plan)
     if(!r)continue
     assert.deepEqual(plan,r.plan,'Plan changed after measurement')
@@ -72,6 +75,8 @@ function refresh(check=false){
       assert.ok(w.events.every(e=>e.tick>0&&e.tick<=m.ticks&&names.includes(e.topic)))
       for(const key of names)for(const k of Object.keys(topics[key].metrics))assert.ok(Number.isSafeInteger(m[k])&&m[k]>=0,k)
     }
+    validateTimeline(book)
+    if(book.timeline)render(file(id)+'/brief.md',review(book))
     render(file(id)+'/README.md',summary(plan,r))
   }
   render('logbook/checklist.md','# Review a run\n\nUse the common questions each time. Select relevant focus questions and leave room for exceptions.\n\n'+checklist(names)+'\n\n## Notes outside the checklist\n\nRecord the seed, being, tick, condition and what would make this observation worth revisiting.\n')
@@ -94,22 +99,34 @@ try{
     refresh()
     console.log('Review research/'+file(id)+'/notes.md before running.')
   }else if(cmd==='run'){
-    assert.equal(args.length,1,help)
+    assert.ok(args.length===1||args.length===3&&args[1]==='--trace',help)
     const run=runs().find(b=>b.id===args[0])
     assert.ok(run,'Create the plan first')
     const {id,plan}=run
     validate(id,plan)
     assert.ok(!run.results,'Already collected. Choose a fresh run name.')
     assert.equal(plan.engineSha256,fingerprint(),'Engine changed since planning')
-    const worlds=plan.seeds.map(s=>{
-      const r=observe(s,plan.ticks)
-      console.log(`Seed ${s} · tick ${r.metrics.ticks} · ${r.stop} · ${r.metrics.living} living`)
-      return r
-    })
+    const ledger=[]
+    if(args[2])assert.equal(plan.seeds.length,1,'Audit one seed at a time')
+    const trace=args[2]?openSync(args[2],'wx'):null
+    let worlds
+    try{
+      worlds=plan.seeds.map(s=>{
+        const r=observe(s,plan.ticks,ledger,trace)
+        console.log(`Seed ${s} · tick ${r.metrics.ticks} · ${r.stop} · ${r.metrics.living} living`)
+        return r
+      })
+    }finally{if(trace!==null)closeSync(trace)}
+    save(file(id)+'/timeline.jsonl',ledger.map(e=>JSON.stringify(e)+'\n').join(''))
     save(file(id)+'/results.json',json({node:process.version,plan,worlds}))
     refresh()
   }else if(cmd==='check'||cmd==='index'){
     refresh(cmd==='check')
+  }else if(cmd==='brief'){
+    assert.equal(args.length,1,help)
+    const book=runs().find(b=>b.id===args[0])
+    assert.ok(book,'Unknown run')
+    process.stdout.write(review(book))
   }else if(cmd==='inspect'){
     assert.equal(args.length,3,help)
     console.log(json(inspect(integer(args[0],0,4294967295),integer(args[1],1),integer(args[2]))))
