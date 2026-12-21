@@ -1,0 +1,16 @@
+{
+  "version": 11,
+  "engineSha256": "3e0efd7bb9c8edac5d02d21a8a3044cf8dd59320b7f376424660cbca296b1379",
+  "question": "Does a familiar fragment affect a choice when the next sound is entirely new to the listener?",
+  "topics": [
+    "calls",
+    "learning",
+    "social"
+  ],
+  "seeds": [
+    17,
+    343,
+    73421
+  ],
+  "ticks": 1600
+}

@@ -1,0 +1,133 @@
+import {readFileSync,readdirSync,existsSync} from 'node:fs'
+import {join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {topics,names} from './topics.mjs'
+
+export const root=fileURLToPath(new URL('../',import.meta.url))
+export const read=path=>readFileSync(join(root,path),'utf8')
+export const file=id=>'logbook/runs/'+id
+export function runs(){
+  return readdirSync(join(root,'logbook/runs'),{withFileTypes:true})
+    .filter(e=>e.isDirectory()).map(e=>{
+      const base=file(e.name)
+      const plan=JSON.parse(read(base+'/plan.json'))
+      const results=existsSync(join(root,base,'results.json'))?JSON.parse(read(base+'/results.json')):null
+      return {id:e.name,plan,results,notes:read(base+'/notes.md')}
+    }).sort((a,b)=>a.id.localeCompare(b.id))
+}
+
+// One entry per source. Keep cohort summaries out of single-seed lookups.
+const sources=[
+ ['worlds','Whole histories',names],
+ ['decisions','Matched decisions',['calls','learning','memory','food']],
+ ['actions','Action probabilities across all seeds',['learning','memory','food','fire','social']],
+ ['demonstrations','Demonstrations',['learning','fire','food']],
+ ['reinforcement','Reinforcement',['learning','food','calls','memory']],
+ ['examples','Last sightings',['memory','social']],
+ ['transfers','Tracked meals',['food','social']],
+ ['returns/observations','Food origins and stationary sensor'],
+ ['returns/choices','Visibility and selection',['learning','food','memory']],
+ ['returns/steps-2001','First branches'],
+ ['returns/steps-3001','Repeat branches'],
+ ['returns/outcomes','Directional outcomes'],
+ ['returns/contrasts','Cohort contrasts'],
+ ['returns/futures','Alternate futures'],
+ ['returns/attribution','One-step attribution',['learning','memory']]
+]
+export function tables(){
+  return sources.map(([path,title,keys=['memory','food']])=>{
+    path+='.csv'
+    const [header,...rows]=read(path).trimEnd().split(/\r?\n/)
+    const fields=header.split(',')
+    // Both study exporters use plain fields without quotes, commas or newlines.
+    const data=rows.map((line,i)=>{
+      const cells=line.split(',')
+      if(cells.length!==fields.length||line.includes('"'))throw Error('Unsupported CSV at '+path+':'+(i+2))
+      return Object.fromEntries(fields.map((k,j)=>[k,cells[j]]))
+    })
+    return {path,title,keys,study:path.startsWith('returns/')?'returns':'controllers',data}
+  })
+}
+const link=(text,path)=>'['+text+']('+path+')'
+export function indexText(books,tables){
+  const out=['# The Inlet · Research logbook','',
+    'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md) and [remembered journeys](../returns/README.md).','',
+    '## Runs','',
+    '| Question | Focus | Seeds | Tick limit | Evidence | Notes |','|---|---|---|---:|---|---|']
+  for(const {id,plan:p,results:r} of books){
+    const result=r?link('Results','runs/'+id+'/README.md'):'Planned'
+    out.push('| '+[p.question.replaceAll('|','&#124;'),p.topics.join(', '),p.seeds.join(', '),p.ticks,result,link(id,'runs/'+id+'/notes.md')].join(' | ')+' |')
+  }
+  out.push('','## Findings and open questions')
+  for(const {id,notes} of books){
+    const section=title=>{
+      const lines=notes.split('## '+title+'\n')[1]?.split('\n## ')[0].trim()
+      return lines?.split('\n\n')[0]
+    }
+    const finding=section('Finding'),next=section('Next question')
+    if(finding||next)out.push('','### '+link(id,'runs/'+id+'/notes.md'),'',finding||'Awaiting review.','',...(next?['**Next question**','',next]:[]))
+  }
+  out.push('','## By topic','','The model links explain the corresponding mechanism. Older sections describe the version where it was introduced. Each logbook run records all seven groups.','',
+    '| Area | Earlier evidence |','|---|---|')
+  for(const key of names){
+    const t=topics[key],refs=tables.filter(x=>x.keys.includes(key)).map(x=>link(x.title,'../'+x.path))
+    out.push('| '+link(t.title,'../../README.md#'+t.read)+' | '+refs.join(' · ')+' |')
+  }
+  out.push('','## Source inventory','',
+    'The two prior studies contain '+tables.reduce((n,t)=>n+t.data.length,0).toLocaleString('en-US')+' table rows. Rows include aggregates, overlapping comparisons and simulated alternatives. Count independent worlds separately.','',
+    '| Study | Table | Rows | Distinct seeds in rows |','|---|---|---:|---:|')
+  for(const t of tables){
+    const seeds=new Set(t.data.map(r=>r.seed).filter(Boolean))
+    out.push(`| ${t.study} | ${link(t.title,'../'+t.path)} | ${t.data.length} | ${seeds.size||'Aggregate'} |`)
+  }
+  out.push('','## Cases to revisit','',
+    '- [Seed 73421, being 17, tick 118](../README.md#how-much-of-a-remembered-journey-came-from-memory) · a remembered location after a death.',
+    '- [Seed 1001, being 8, tick 93](../demonstrations.csv) · the effect of observing another being eat.',
+    '- [Seed 1012, noFoodBias](../transfers.csv) · one item changed hands 94 times.',
+    '- [Seed 3018, being 24, ticks 445 and 566](../returns/README.md#4-how-much-of-a-compelling-individual-story-survives-a-replay) · one-day and two-day outcomes.')
+  return out.join('\n')+'\n'
+}
+
+// IDs repeat. Match fields, including actors and identified counterparts,
+// instead of searching bare numbers or treating summary rows as individual lives.
+export function find(q,books,sources){
+  const hits=[]
+  function match(path,line,study,keys,row,detail){
+    const seed=row.seed,who=[row.being,row.watcher,row.id,row.source].filter(x=>Number(x)>0)
+    const arm=row.arm??row.controller??row.name
+    if(q.study&&q.study!==study||q.topic&&!keys.includes(q.topic))return
+    if(q.seed!==undefined&&String(seed)!==q.seed)return
+    if(q.being!==undefined&&!who.some(x=>String(x)===q.being))return
+    if(q.tick!==undefined&&String(row.tick)!==q.tick)return
+    if(q.arm&&arm!==q.arm)return
+    if(q.text&&!detail.toLowerCase().includes(q.text.toLowerCase()))return
+    hits.push({path,line,study,detail})
+  }
+  for(const t of sources)t.data.forEach((row,i)=>{
+    if(q.arm&&t.path.includes('/steps-')&&Object.hasOwn(row,q.arm+'_ate')){
+      const selected=Object.entries(row).filter(([k])=>!k.includes('_')||k.startsWith(q.arm+'_'))
+      row={...Object.fromEntries(selected),arm:q.arm}
+    }
+    const desc=Object.entries(row).map(([k,v])=>k+'='+v).join(' ')
+    match(t.path,i+2,t.study,t.keys,row,desc)
+  })
+  for(const {id,plan,results,notes} of books){
+    const base=file(id)
+    for(const r of results?.worlds??[]){
+      for(const key of names){
+        const detail=Object.keys(topics[key].metrics).map(k=>k+'='+r.metrics[k]).join(' ')
+        match(base+'/results.json',null,id,[key],{seed:r.seed,arm:'intact'},'seed='+r.seed+' intact '+key+' '+detail)
+      }
+      for(const e of r.events){
+        match(base+'/results.json',null,id,[e.topic],{seed:r.seed,arm:'intact',...e},
+          `seed=${r.seed} intact being=${e.being} tick=${e.tick} ${e.kind} — ${e.detail}`)
+      }
+    }
+    notes.split('\n').forEach((s,i)=>{
+      if(!s.trim())return
+      const tag=s.match(/@(\d+)\/(\d+)\/(\d+)\b/)
+      match(base+'/notes.md',i+1,id,plan.topics,{seed:tag?.[1],being:tag?.[2],tick:tag?.[3]},s)
+    })
+  }
+  return hits
+}

@@ -1,0 +1,394 @@
+{
+  "node": "v24.24.0",
+  "plan": {
+    "version": 11,
+    "engineSha256": "3e0efd7bb9c8edac5d02d21a8a3044cf8dd59320b7f376424660cbca296b1379",
+    "question": "Does a familiar fragment affect a choice when the next sound is entirely new to the listener?",
+    "topics": [
+      "calls",
+      "learning",
+      "social"
+    ],
+    "seeds": [
+      17,
+      343,
+      73421
+    ],
+    "ticks": 1600
+  },
+  "worlds": [
+    {
+      "seed": 17,
+      "stop": "extinction",
+      "metrics": {
+        "generation": 2,
+        "decisions": 8028,
+        "returns": 233,
+        "gather": 603,
+        "eat": 600,
+        "calls": 1739,
+        "echo": 171,
+        "novelChanged": 0,
+        "earlyPartial": 19,
+        "earlyNovel": 2,
+        "earlyRetained": 0,
+        "earlyNovelChanged": 0,
+        "items": 1,
+        "returned": 0,
+        "consumed": 1,
+        "shares": 1,
+        "peak": 35,
+        "ticks": 441,
+        "living": 0,
+        "births": 22,
+        "deaths": 40,
+        "roots": 0,
+        "arrived": 47,
+        "places": 175,
+        "distinct": 26,
+        "searches": 79,
+        "reunions": 7,
+        "absent": 16,
+        "demos": 848,
+        "changed": 87,
+        "delayed": 27,
+        "relays": 0,
+        "heard": 4111,
+        "pairs": 1169,
+        "partial": 27,
+        "novel": 2,
+        "retained": 0,
+        "forecast": 2,
+        "sightings": 6529,
+        "familiar": 6363,
+        "recognition": 120,
+        "lightning": 1,
+        "strikes": 8,
+        "carried": 41,
+        "placed": 21,
+        "failed": 20,
+        "caught": 15
+      },
+      "events": [
+        {
+          "topic": "population",
+          "kind": "Birth",
+          "tick": 1,
+          "being": 13,
+          "source": 19,
+          "detail": "Parent of #19 in generation 1."
+        },
+        {
+          "topic": "food",
+          "kind": "Meal",
+          "tick": 2,
+          "being": 16,
+          "source": 0,
+          "detail": "Ate fish."
+        },
+        {
+          "topic": "calls",
+          "kind": "New final sound, same action",
+          "tick": 15,
+          "being": 18,
+          "source": 22,
+          "detail": "Heard 0a0a4 from #22. Retained 0a. Chose Approach food. Without it, Approach food."
+        },
+        {
+          "topic": "fire",
+          "kind": "Ember pickup",
+          "tick": 30,
+          "being": 16,
+          "source": 0,
+          "detail": "Lifted an ember."
+        },
+        {
+          "topic": "memory",
+          "kind": "Last sighting",
+          "tick": 41,
+          "being": 3,
+          "source": 27,
+          "detail": "Stepped toward the last sighting of #27."
+        },
+        {
+          "topic": "calls",
+          "kind": "Known final sound, same action",
+          "tick": 46,
+          "being": 4,
+          "source": 17,
+          "detail": "Heard ee6 from #17. Retained ee. Chose Approach food. Without it, Approach food."
+        },
+        {
+          "topic": "learning",
+          "kind": "Delayed imitation",
+          "tick": 61,
+          "being": 18,
+          "source": 14,
+          "detail": "Chose Eat after witnessing #14 21 ticks earlier."
+        },
+        {
+          "topic": "social",
+          "kind": "Handoff",
+          "tick": 332,
+          "being": 20,
+          "source": 40,
+          "detail": "Transferred an item to #40."
+        }
+      ]
+    },
+    {
+      "seed": 343,
+      "stop": "limit",
+      "metrics": {
+        "generation": 5,
+        "decisions": 34074,
+        "returns": 1072,
+        "gather": 2196,
+        "eat": 2191,
+        "calls": 6408,
+        "echo": 520,
+        "novelChanged": 0,
+        "earlyPartial": 13,
+        "earlyNovel": 2,
+        "earlyRetained": 0,
+        "earlyNovelChanged": 0,
+        "items": 4,
+        "returned": 0,
+        "consumed": 4,
+        "shares": 4,
+        "peak": 39,
+        "ticks": 1600,
+        "living": 10,
+        "births": 75,
+        "deaths": 83,
+        "roots": 3,
+        "arrived": 304,
+        "places": 725,
+        "distinct": 111,
+        "searches": 561,
+        "reunions": 39,
+        "absent": 105,
+        "demos": 2748,
+        "changed": 179,
+        "delayed": 59,
+        "relays": 0,
+        "heard": 16204,
+        "pairs": 4366,
+        "partial": 142,
+        "novel": 2,
+        "retained": 1,
+        "forecast": 13,
+        "sightings": 28142,
+        "familiar": 27515,
+        "recognition": 459,
+        "lightning": 2,
+        "strikes": 12,
+        "carried": 19,
+        "placed": 3,
+        "failed": 16,
+        "caught": 1
+      },
+      "events": [
+        {
+          "topic": "food",
+          "kind": "Meal",
+          "tick": 2,
+          "being": 9,
+          "source": 0,
+          "detail": "Ate gathered food."
+        },
+        {
+          "topic": "population",
+          "kind": "Birth",
+          "tick": 3,
+          "being": 8,
+          "source": 19,
+          "detail": "Parent of #19 in generation 1."
+        },
+        {
+          "topic": "social",
+          "kind": "Handoff",
+          "tick": 17,
+          "being": 25,
+          "source": 7,
+          "detail": "Transferred an item to #7."
+        },
+        {
+          "topic": "fire",
+          "kind": "Ember pickup",
+          "tick": 23,
+          "being": 23,
+          "source": 0,
+          "detail": "Lifted an ember."
+        },
+        {
+          "topic": "learning",
+          "kind": "Delayed imitation",
+          "tick": 47,
+          "being": 8,
+          "source": 19,
+          "detail": "Chose Eat after witnessing #19 31 ticks earlier."
+        },
+        {
+          "topic": "memory",
+          "kind": "Last sighting",
+          "tick": 64,
+          "being": 8,
+          "source": 12,
+          "detail": "Stepped toward the last sighting of #12."
+        },
+        {
+          "topic": "calls",
+          "kind": "New final sound, same action",
+          "tick": 92,
+          "being": 17,
+          "source": 10,
+          "detail": "Heard b3c from #10. Retained b3. Chose Approach another. Without it, Approach another."
+        },
+        {
+          "topic": "calls",
+          "kind": "Known final sound, same action",
+          "tick": 92,
+          "being": 23,
+          "source": 10,
+          "detail": "Heard b3c from #10. Retained b3. Chose Move away from sound. Without it, Move away from sound."
+        },
+        {
+          "topic": "calls",
+          "kind": "Known final sound, action changed",
+          "tick": 921,
+          "being": 41,
+          "source": 34,
+          "detail": "Heard 350 from #34. Retained 35. Chose Approach sound. Without it, Revisit a place."
+        }
+      ]
+    },
+    {
+      "seed": 73421,
+      "stop": "limit",
+      "metrics": {
+        "generation": 4,
+        "decisions": 47882,
+        "returns": 1462,
+        "gather": 2726,
+        "eat": 2721,
+        "calls": 10310,
+        "echo": 1195,
+        "novelChanged": 0,
+        "earlyPartial": 25,
+        "earlyNovel": 3,
+        "earlyRetained": 0,
+        "earlyNovelChanged": 0,
+        "items": 11,
+        "returned": 0,
+        "consumed": 11,
+        "shares": 11,
+        "peak": 60,
+        "ticks": 1600,
+        "living": 9,
+        "births": 101,
+        "deaths": 110,
+        "roots": 6,
+        "arrived": 477,
+        "places": 1086,
+        "distinct": 173,
+        "searches": 854,
+        "reunions": 58,
+        "absent": 123,
+        "demos": 3607,
+        "changed": 422,
+        "delayed": 171,
+        "relays": 1,
+        "heard": 27906,
+        "pairs": 7537,
+        "partial": 317,
+        "novel": 4,
+        "retained": 2,
+        "forecast": 29,
+        "sightings": 41360,
+        "familiar": 40289,
+        "recognition": 586,
+        "lightning": 6,
+        "strikes": 14,
+        "carried": 40,
+        "placed": 11,
+        "failed": 29,
+        "caught": 6
+      },
+      "events": [
+        {
+          "topic": "population",
+          "kind": "Birth",
+          "tick": 1,
+          "being": 4,
+          "source": 19,
+          "detail": "Parent of #19 in generation 1."
+        },
+        {
+          "topic": "food",
+          "kind": "Meal",
+          "tick": 2,
+          "being": 13,
+          "source": 0,
+          "detail": "Ate gathered food."
+        },
+        {
+          "topic": "calls",
+          "kind": "New final sound, same action",
+          "tick": 10,
+          "being": 12,
+          "source": 3,
+          "detail": "Heard 6a6a8 from #3. Retained 6a. Chose Gather. Without it, Gather."
+        },
+        {
+          "topic": "social",
+          "kind": "Handoff",
+          "tick": 13,
+          "being": 20,
+          "source": 15,
+          "detail": "Transferred an item to #15."
+        },
+        {
+          "topic": "memory",
+          "kind": "Last sighting",
+          "tick": 14,
+          "being": 18,
+          "source": 15,
+          "detail": "Stepped toward the last sighting of #15."
+        },
+        {
+          "topic": "learning",
+          "kind": "Delayed imitation",
+          "tick": 35,
+          "being": 3,
+          "source": 16,
+          "detail": "Chose Gather after witnessing #16 33 ticks earlier."
+        },
+        {
+          "topic": "calls",
+          "kind": "Known final sound, same action",
+          "tick": 38,
+          "being": 11,
+          "source": 21,
+          "detail": "Heard 471585b from #21. Retained 85. Chose Eat. Without it, Eat."
+        },
+        {
+          "topic": "fire",
+          "kind": "Ember pickup",
+          "tick": 268,
+          "being": 25,
+          "source": 0,
+          "detail": "Lifted an ember."
+        },
+        {
+          "topic": "calls",
+          "kind": "Known final sound, action changed",
+          "tick": 329,
+          "being": 48,
+          "source": 25,
+          "detail": "Heard dc1 from #25. Retained dc. Chose Rest. Without it, Seek cover."
+        }
+      ]
+    }
+  ]
+}

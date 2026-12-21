@@ -1,5 +1,7 @@
 # What drives a being in The Inlet?
 
+[Research logbook](logbook/README.md) · [Review checklist](logbook/checklist.md)
+
 **In v11 the built-in feeding preferences dominate survival through the first year.** A being's history matters for particular choices and supplies information that direct perception cannot. The strongest example of this distinction is a remembered location. Experience supplies the destination. Once available, even a controller with no neural output can select it.
 
 I tested this in offline copies of [v11](https://github.com/joewillis2112-stack/For-Astra/blob/1b000d8aa9ff7a13003540941d6161e56267b376/index.html). The experiment made no changes to the simulation or to any saved lives.

@@ -1,0 +1,39 @@
+# Using the logbook
+
+Every intact baseline records all seven areas. Choose just the questions worth reading for the current investigation. A run stores settings, editable notes, measurements and a compact summary in its own folder. The research tools never open a browser world or a save.
+
+## Before the first tick
+
+Run from the repository root with Node 20 or newer. Pick a unique name, a comma-separated focus list or `all`, seeds, a tick limit and a question. Here is an example for a future run.
+
+```sh
+node research/log.mjs new call-order calls,learning 5011,5012,5013 1600 "What follows a familiar fragment and an unfamiliar ending?"
+```
+
+Write predictions, comparisons and exceptions in the new notes file. Use 20 ticks for one day and 1,600 for one year. Extinction ends a run early. Seeds refer to fresh v11 worlds. The same seed under another controller or version can describe different lives.
+
+## Collect and review
+
+```sh
+node research/log.mjs run call-order
+node research/log.mjs check
+```
+
+The observer checks full saved-state equality against a second, unobserved simulation. It also checks population and heat accounting, searches, hearings and handoffs. These checks establish consistency. Only the reviewer marks interpretive questions complete. The recorder never rewrites notes or replaces collected evidence. For an exact repeat use a new run name. The plan records the engine file fingerprint. Use the corresponding repository revision to reproduce earlier runs.
+
+After reviewing, edit the notes and run `node research/log.mjs index` to surface the first paragraphs of **Finding** and **Next question** on GitHub. Run `node research/log.mjs check` to detect stale summaries. Use `node --test research/logbook/test.mjs` for the regression checks. Register new historical tables in `research/logbook/catalog.mjs`. Keep experiments that alter behavior in their own harnesses and link them from notes. The baseline recorder runs the intact engine only.
+
+## Retrieve evidence
+
+```sh
+node research/log.mjs find --seed 3018 --being 24 --tick 445
+node research/log.mjs find --study returns --seed 3018 --being 24 --tick 566 --arm straight
+node research/log.mjs find --study controllers --seed 1012 --arm noFoodBias --text maxChain
+node research/log.mjs find --topic calls --text fragment
+node research/log.mjs inspect 73421 17 118
+```
+
+- Use `--study` with `controllers`, `returns` or a run name. Filter on a topic, seed, being, tick, exact arm or a case-insensitive text fragment. Supply the seed with an ID. Results include the focal being and explicitly recorded sources or counterparts. Tick means the focal decision tick, even for a row naming an earlier source. Summary tables cannot answer a life-specific query.
+- Results are grouped by file with a count and examples. Add `--all` for every matching row. For CSVs, line 1 is the header. The field `j=0` in futures denotes the original random stream. All other futures are experimental. Grouped hits across files can describe a single decision.
+- Write one tagged observation per line in notes, for example `@73421/17/118` followed by the observation. Untagged text remains searchable. Search always reads the latest notes, even before the GitHub summary is rebuilt.
+- The recorder saves the first example of each event kind per seed. A missing example does not imply that nothing happened. Use `inspect` to replay any available intact v11 life at a specific tick, including its final one. This command cannot recover an edited world or an alternate branch.

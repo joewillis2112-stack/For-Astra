@@ -2,6 +2,8 @@
 
 Eighteen founders on a wooded island. A stream bends around a ridge, opens into a pool and meets the sea. Select a being to watch its route form in gold. That trace holds up to two simulated days since selection. It belongs to the observer and never guides a being.
 
+[Research logbook](research/logbook/README.md) · [Review checklist](research/logbook/checklist.md)
+
 ## Design commitments
 
 Astra is an independent world. The Plot was an earlier experiment that raised useful questions about time, disappearance and language. Design each feature around what the beings can actually perceive and do. Aim to go beyond that experiment in every area, with an original interface, mechanics and evidence.

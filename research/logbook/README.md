@@ -1,0 +1,62 @@
+# The Inlet · Research logbook
+
+Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md) and [remembered journeys](../returns/README.md).
+
+## Runs
+
+| Question | Focus | Seeds | Tick limit | Evidence | Notes |
+|---|---|---|---:|---|---|
+| Does a familiar fragment affect a choice when the next sound is entirely new to the listener? | calls, learning, social | 17, 343, 73421 | 1600 | [Results](runs/partial-calls/README.md) | [partial-calls](runs/partial-calls/notes.md) |
+
+## Findings and open questions
+
+### [partial-calls](runs/partial-calls/notes.md)
+
+Across 486 partial recognitions, the fragment changed three actions. All three involved previously heard final sounds. Only eight endings were entirely new to the listener, too few to settle how often that case matters.
+
+**Next question**
+
+When two listeners hear the same speaker at the same tick, how often does only one recognize the ending? Compare action probabilities with and without the retained fragment for each listener separately.
+
+## By topic
+
+The model links explain the corresponding mechanism. Older sections describe the version where it was introduced. Each logbook run records all seven groups.
+
+| Area | Earlier evidence |
+|---|---|
+| [Lives and generations](../../README.md#version-6--life-archive) | [Whole histories](../worlds.csv) |
+| [Food and ecology](../../README.md#ecology) | [Whole histories](../worlds.csv) · [Matched decisions](../decisions.csv) · [Action probabilities across all seeds](../actions.csv) · [Demonstrations](../demonstrations.csv) · [Reinforcement](../reinforcement.csv) · [Tracked meals](../transfers.csv) · [Food origins and stationary sensor](../returns/observations.csv) · [Visibility and selection](../returns/choices.csv) · [First branches](../returns/steps-2001.csv) · [Repeat branches](../returns/steps-3001.csv) · [Directional outcomes](../returns/outcomes.csv) · [Cohort contrasts](../returns/contrasts.csv) · [Alternate futures](../returns/futures.csv) |
+| [Memory and movement](../../README.md#version-11--last-seen) | [Whole histories](../worlds.csv) · [Matched decisions](../decisions.csv) · [Action probabilities across all seeds](../actions.csv) · [Reinforcement](../reinforcement.csv) · [Last sightings](../examples.csv) · [Food origins and stationary sensor](../returns/observations.csv) · [Visibility and selection](../returns/choices.csv) · [First branches](../returns/steps-2001.csv) · [Repeat branches](../returns/steps-3001.csv) · [Directional outcomes](../returns/outcomes.csv) · [Cohort contrasts](../returns/contrasts.csv) · [Alternate futures](../returns/futures.csv) · [One-step attribution](../returns/attribution.csv) |
+| [Learning and imitation](../../README.md#what-is-learned) | [Whole histories](../worlds.csv) · [Matched decisions](../decisions.csv) · [Action probabilities across all seeds](../actions.csv) · [Demonstrations](../demonstrations.csv) · [Reinforcement](../reinforcement.csv) · [Visibility and selection](../returns/choices.csv) · [One-step attribution](../returns/attribution.csv) |
+| [Calls and partial recognition](../../README.md#when-part-of-a-call-is-unfamiliar) | [Whole histories](../worlds.csv) · [Matched decisions](../decisions.csv) · [Reinforcement](../reinforcement.csv) |
+| [Encounters and exchange](../../README.md#version-10--encounters) | [Whole histories](../worlds.csv) · [Action probabilities across all seeds](../actions.csv) · [Last sightings](../examples.csv) · [Tracked meals](../transfers.csv) |
+| [Heat and material changes](../../README.md#version-8--embers) | [Whole histories](../worlds.csv) · [Action probabilities across all seeds](../actions.csv) · [Demonstrations](../demonstrations.csv) |
+
+## Source inventory
+
+The two prior studies contain 6,051 table rows. Rows include aggregates, overlapping comparisons and simulated alternatives. Count independent worlds separately.
+
+| Study | Table | Rows | Distinct seeds in rows |
+|---|---|---:|---:|
+| controllers | [Whole histories](../worlds.csv) | 240 | 24 |
+| controllers | [Matched decisions](../decisions.csv) | 408 | 24 |
+| controllers | [Action probabilities across all seeds](../actions.csv) | 323 | Aggregate |
+| controllers | [Demonstrations](../demonstrations.csv) | 62 | 24 |
+| controllers | [Reinforcement](../reinforcement.csv) | 11 | 7 |
+| controllers | [Last sightings](../examples.csv) | 34 | 1 |
+| controllers | [Tracked meals](../transfers.csv) | 72 | 24 |
+| returns | [Food origins and stationary sensor](../returns/observations.csv) | 336 | 48 |
+| returns | [Visibility and selection](../returns/choices.csv) | 192 | 48 |
+| returns | [First branches](../returns/steps-2001.csv) | 1316 | 24 |
+| returns | [Repeat branches](../returns/steps-3001.csv) | 1304 | 24 |
+| returns | [Directional outcomes](../returns/outcomes.csv) | 168 | 48 |
+| returns | [Cohort contrasts](../returns/contrasts.csv) | 7 | Aggregate |
+| returns | [Alternate futures](../returns/futures.csv) | 1544 | 1 |
+| returns | [One-step attribution](../returns/attribution.csv) | 34 | 1 |
+
+## Cases to revisit
+
+- [Seed 73421, being 17, tick 118](../README.md#how-much-of-a-remembered-journey-came-from-memory) · a remembered location after a death.
+- [Seed 1001, being 8, tick 93](../demonstrations.csv) · the effect of observing another being eat.
+- [Seed 1012, noFoodBias](../transfers.csv) · one item changed hands 94 times.
+- [Seed 3018, being 24, ticks 445 and 566](../returns/README.md#4-how-much-of-a-compelling-individual-story-survives-a-replay) · one-day and two-day outcomes.
