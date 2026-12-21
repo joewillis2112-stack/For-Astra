@@ -49,6 +49,17 @@ test('the intended memory and scored event can differ at the same coordinates',(
   assert.equal(lookup({study:q.study,seed:'7201',arm:'allTargets'}).length,1)
   assert.equal(lookup({study:q.study,seed:'7001',arm:'primary'}).length,0)
 })
+test('motivation lookups preserve versions, alternative tasks and individual influences',()=>{
+  const gift={study:'motives',seed:'73421',being:'20',tick:'13',arm:'trait'}
+  const cases=lookup(gift)
+  assert.equal(cases.length,2)
+  for(const version of [11,12]){
+    const [c]=lookup({...gift,text:'version='+version})
+    assert.match(c.detail,/task=Share .*without=0.02927395 instead=Eat/)
+  }
+  assert.equal(lookup({...gift,arm:'reinforcement'}).length,0)
+  assert.equal(lookup({study:'motives',arm:'afterDay'}).length,32)
+})
 test('journey lookups distinguish selected returns from forced opportunities',()=>{
   const q={study:'journeys',text:'natural=Revisit a place'}
   assert.equal(lookup(q).length,33)

@@ -4,6 +4,12 @@ Eighteen founders on a wooded island. A stream bends around a ridge, opens into 
 
 [Research logbook](research/logbook/README.md) · [Review checklist](research/logbook/checklist.md)
 
+## How the islands and their inhabitants vary
+
+[Compare three maps and the first year of 32 fresh worlds](research/motives/README.md). The starter island uses seed 73421. **World & saves → Start fresh** suggests a random seed. Every island uses the same dimensions and continuous movement. Each seed changes the terrain, resources and founding population.
+
+[Follow the 97 decisions of being #20](https://github.com/joewillis2112-stack/For-Astra/raw/refs/heads/main/research/motives/life.html) in the offline replay. At tick 13, it gave its parent food despite an 81.86% chance of eating it. See how removing one influence changes the odds and the choice. The [motivation study](research/motives/README.md#when-an-average-hides-an-influence) also follows what happens when a being sees someone after a day alone.
+
 ## Design commitments
 
 Astra is an independent world. The Plot was an earlier experiment that raised useful questions about time, disappearance and language. Design each feature around what the beings can actually perceive and do. Aim to go beyond that experiment in every area, with an original interface, mechanics and evidence.

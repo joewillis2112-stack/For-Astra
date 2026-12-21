@@ -5,6 +5,7 @@ Use the common questions each time. Select relevant focus questions and leave ro
 - [ ] Before running, write down the question, predicted result and what would count against it.
 - [ ] Choose the comparison, eligible cases, denominator, stop rule and a second time horizon. Identify reused and fresh seeds.
 - [ ] Separate what was available to the being from what only the observer knew. Record failures, missing data and exceptions.
+- [ ] What might motivate this task? Check eligibility, immediate needs, inherited preferences, experience, competing options and chance. Separate the decision from its outcome and record evidence against your interpretation.
 - [ ] Compare individual cases with the population. Look for an opposite example and try to explain the result without the proposed mechanism.
 - [ ] State what held up, what changed and what remains open. Link the evidence and name the next test.
 

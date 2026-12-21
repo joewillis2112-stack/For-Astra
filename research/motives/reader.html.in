@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Being #20 · The Inlet</title>
+<style>
+*{box-sizing:border-box}body{background:#0e202b;color:#f7f1d9;margin:0;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;padding:28px 24px;margin:auto}h1,h2,p{margin:0 0 .55em}h1{font:500 clamp(2em,6vw,3.2em)/1.15 Georgia,serif}h2{font-size:1.1rem}p,small,summary{color:#bed2d7}strong,output{color:#ffbc79}small{display:block}
+header{letter-spacing:.12em;color:#8dddd2;font-size:.83em;font-weight:650;margin-bottom:10px}
+nav,.control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0}button{background:#1b3846;border:1px solid #436272;color:inherit;border-radius:7px;min-height:42px;padding:7px 13px;font:inherit;cursor:pointer}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{color:#102633;background:#ffbc79;border-color:#ffbc79}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}input{flex:1;min-width:70px;height:36px;accent-color:#ffbc79}output{min-width:68px;font-weight:bold}
+#heading{font-size:1.42rem;margin-bottom:6px}article{border-block:1px solid #365260;padding:18px 0}section{padding:18px;background:#142d3a;border-radius:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.line,.row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.line{font-size:.91rem;margin-top:8px}.row{padding:10px 0;border-top:1px solid #365260}.row b{text-align:right}
+.track{background:#264553;height:7px;margin:3px 0 8px;border-radius:4px;overflow:hidden}.track i{display:block;height:100%;background:#80d2c8}.track .picked{background:#ffbc79}
+details{padding:16px 0}summary{cursor:pointer;margin-bottom:8px}footer{color:#9ab6be;font-size:14px}
+@media(max-width:730px){main{padding:20px 14px}.grid{grid-template-columns:1fr}nav{gap:6px}button{font-size:.9rem;padding-inline:10px}section{padding:14px}}
+</style>
+<main>
+<header>THE INLET &nbsp; / &nbsp; SEED 73421 &nbsp; / &nbsp; V11</header>
+<h1>One life, 97 decisions</h1>
+<p>Being #20 gathered food at tick 12, handed it to its parent #15 at tick 13 and saw no direct energy gain. The parent ate the same item at tick 14.</p>
+<nav aria-label="Selected moments">
+<button data-tick="7">First meal</button><button data-tick="13">Sharing</button><button data-tick="15">Shelter</button><button data-tick="26">Imitation</button><button data-tick="28">Company</button><button data-tick="100">Last step</button>
+</nav>
+<div class="control">
+<output for="tick" id="position"></output><button id="back" aria-label="Previous tick">−</button>
+<input id="tick" type="range" aria-label="Decision tick" min="4" max="100" value="13" step="1">
+<button id="next" aria-label="Next tick">+</button>
+</div>
+<noscript>Enable JavaScript in an offline browser to explore this life.</noscript>
+<article>
+<h2 id="heading" aria-live="polite"></h2>
+<p id="state"></p>
+<small id="body"></small>
+<div class="grid">
+<section><h2>What could #20 do?</h2><small>Gold marks the sampled action. Longer bars mean higher chances.</small><div id="options"></div></section>
+<section><h2>What changed the choice?</h2><p id="comparison"></p><div id="effects"></div><small id="note"></small></section>
+</div>
+</article>
+<details><summary>How to read the replay</summary>
+<p>Each tick has one movement or task and a separate choice to call or stay silent. The bars show all available tasks before sampling. The replay keeps their original order for the draw, then sorts the bars for display.</p>
+<p>Each test removes one contribution to the selected task's score. Other scores, the being's condition, its memories and the draw stay fixed. A changed outcome appears in gold. Several removals can change the same choice. Only nonzero contributions are shown. Cold and heat seeking enter two scores as a product, so removing either can produce identical results.</p>
+<p>The reward follows the action. It measures changes in the body and social state, plus explicit credit for some behaviors. It can affect later choices. It cannot tell us what #20 meant to do.</p>
+</details>
+<footer>Born at tick 3 · First action at 4 · Died at 100. Recorded offline from the default rules. No live world or save is accessed.</footer>
+</main>
+<script id="records" type="application/json">RECORDS_GO_HERE</script>
+<script>
+const el=id=>document.getElementById(id)
+const {labels,trace}=JSON.parse(el('records').textContent)
+const buttons=[...document.querySelectorAll('[data-tick]')]
+const names={fixed:'Built-in bonus',trait:'Inherited preference',need:'Current need',imitation:'Example from another',reinforcement:'Learned output weights',sequence:'Sound association'}
+const need={1:'Hunger',2:'Time alone',3:'Cold',5:'Hunger',6:'Missing health',9:'Cold',12:'Cold',13:'Cold',14:'Cold'}
+const pct=p=>p>0&&p<.00005?'&lt;0.01%':(100*p).toFixed(2)+'%'
+const num=x=>x.toFixed(1)
+function show(value){
+ const i=Math.max(0,Math.min(trace.length-1,Number(value)-trace[0].tick))
+ const r=trace[i],a=r.action,task=labels[a]
+ el('tick').value=r.tick
+ el('position').textContent='Tick '+r.tick
+ el('back').disabled=i===0
+ el('next').disabled=i===trace.length-1
+ for(const b of buttons)b.setAttribute('aria-pressed',String(Number(b.dataset.tick)===r.tick))
+ el('heading').textContent='#20 chose '+task+' · '+(r.called?'Called':'Stayed silent')
+ const neighbor=r.neighbor?'Nearest visible being #'+r.neighbor+(r.neighbor===r.parent?' (parent)':r.kin?' (same line)':'')+(r.frail?' had low energy.':' was in view.'):'No other being was visible.'
+ const outcome=a===7?(r.shown?' The food changed hands.':' The handoff failed.'):''
+ el('state').textContent=(r.carrying?'Carrying food. ':'No food in hand. ')+neighbor+outcome
+ el('body').textContent='Energy '+num(r.energy)+' → '+num(r.after)+'   ·   Health '+num(r.hp)+' → '+num(Math.max(0,r.health))+'   ·   Cold '+Math.round(100*r.cold)+'%   ·   Reward '+r.reward.toFixed(3)
+ el('options').innerHTML=r.prob.map((p,j)=>({p,j})).filter(o=>o.p>0).sort((s,t)=>t.p-s.p).map(({p,j})=>
+   '<div class="line">'+(j===a?'<strong>'+task+' ✓</strong>':labels[j])+'<span>'+pct(p)+'</span></div><div class="track"><i class="'+(j===a?'picked':'')+'" style="width:'+p*100+'%"></i></div>').join('')
+ el('comparison').innerHTML='Original chance of <strong>'+task+' &nbsp; '+pct(r.prob[a])+'</strong>. Each row removes one influence and repeats the same draw.'
+ el('effects').innerHTML=Object.entries(r.effects).map(([k,v])=>{
+   const name=(k==='need'?need[a]:k==='trait'&&a===7?'Kin preference':names[k])+(k==='imitation'?' #'+r.example:'')
+   const result=v.action===a?'Unchanged':'<strong>'+labels[v.action]+'</strong>'
+   return '<div class="row"><span>Without '+name.toLowerCase()+'<small>'+task+' &nbsp; '+pct(v.probability)+'</small></span><b>'+result+'</b></div>'
+ }).join('')||'<p>No nonzero direct contributions to test.</p>'
+ el('note').textContent='The draw was '+r.draw.toFixed(5)+'. Changes apply only to this instant. The next tick always follows the actual choice.'
+}
+el('tick').oninput=e=>show(e.target.value)
+el('back').onclick=()=>show(+el('tick').value-1)
+el('next').onclick=()=>show(+el('tick').value+1)
+for(const b of buttons)b.onclick=()=>show(b.dataset.tick)
+show(13)
+</script>
+</html>

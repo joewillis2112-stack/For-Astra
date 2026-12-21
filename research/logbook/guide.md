@@ -16,6 +16,8 @@ The [place learning study](../places/README.md) uses a separate v12 comparison. 
 
 The [place and action study](../specificity/README.md) uses `--study specificity`. Start with `--arm primary` for action history with and without place, or `--arm allTargets` for arrivals at the intended memory. The indexed examples include both successful and unsuccessful forecasts. Reconstruct a particular re-entry with `node research/specificity/inspect.mjs 7101 19 50`. A missing indexed case can still be present in the simulation.
 
+For [task motivations](../motives/README.md), run `node research/log.mjs find --study motives --seed 73421 --being 20 --tick 13 --arm trait`. A row in the examples table shows the first changed choice for a task and contribution in that world. Check the version. Only the two reference runs share a seed. The regular inspect command replays the default version. The route examples are a separate sample.
+
 For the [journey study](../journeys/README.md), use `--study journeys`. Departure examples are the first instance of each ending per evaluation world. The paired table includes all 1,248 sampled opportunities. Use `--text "natural=Revisit a place"` to locate the 33 decisions also shown in the offline replay. The regular inspect command replays v11, while these studies use v12.
 
 ## Collect and review
@@ -43,7 +45,7 @@ node research/log.mjs find --topic calls --text fragment
 node research/log.mjs inspect 73421 17 118
 ```
 
-- Use `--study` with `controllers`, `returns`, `places`, `specificity`, `journeys` or a run name. Filter on a topic, seed, being, tick, exact arm or a case-insensitive text fragment. Supply the seed with an ID. Results include the focal being and explicitly recorded sources or counterparts. Tick means the focal decision tick, even for a row naming an earlier source. Summary tables cannot answer a life-specific query.
+- Use `--study` with `controllers`, `returns`, `places`, `specificity`, `journeys`, `motives` or a run name. Filter on a topic, seed, being, tick, exact arm or a case-insensitive text fragment. Supply the seed with an ID. Results include the focal being and explicitly recorded sources or counterparts. Tick means the focal decision tick, even for a row naming an earlier source. Summary tables cannot answer a life-specific query.
 - Results are grouped by file with a count and examples. Add `--all` for every matching row. For CSVs, line 1 is the header. The field `j=0` in futures denotes the original random stream. All other futures are experimental. Grouped hits across files can describe a single decision.
 - Write one tagged observation per line in notes, for example `@73421/17/118` followed by the observation. Untagged text remains searchable. Search always reads the latest notes, even before the GitHub summary is rebuilt.
 - The full summary shows first examples. For runs with a timeline, search also reads the individual events listed below. A first example can appear in both sources. Older runs have only the original examples. A missing example does not imply that nothing happened. Use `inspect` to replay any available intact v11 life at a specific tick, including its final one. This command cannot recover an edited world or an alternate branch.
