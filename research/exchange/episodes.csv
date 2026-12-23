@@ -1,0 +1,58 @@
+seed,being,tick,source,start,prior,lastSource,lastTick,novel,known,next,task,earlier,removed,silent
+14001,19,99,20,97,other,2,33,0,56,3,Approach mineral,Approach mineral,Rest,Seek cover
+14001,2,504,36,502,other,13,319,0,94,9,Carry ember,Rest,Rest,Approach food
+14002,2,475,29,473,other,33,289,0,01,4,Rest,Rest,Wander,Wander
+14003,56,808,42,806,other,42,733,0,e2,1,Rest,Approach another,Approach another,Approach another
+14004,1,94,14,92,other,8,39,0,c5,2,Revisit a place,Revisit a place,Approach sound,Rest
+14004,67,1435,79,1431,same,79,1429,0,2b,2,Move away from sound,Move away from sound,Approach sound,Revisit a place
+14005,7,521,2,518,other,31,48,0,d1,4,Rest,Rest,Approach another,Approach another
+14005,46,726,43,723,same,43,689,0,8d,e,Revisit a place,Approach mineral,Approach mineral,Rest
+14006,31,363,38,359,other,18,309,0,56,9,Approach food,Approach food,Rest,Approach food
+14006,11,755,17,753,other,18,192,0,c1,5,Rest,Approach another,Approach another,Wander
+14007,39,522,53,520,other,6,455,0,ef,3,Wander,Wander,Approach food,Wander
+14007,39,576,53,574,same,53,522,0,f3,a,Seek cover,Approach another,Approach another,Approach another
+14008,21,1426,75,1424,other,60,1085,0,d0,3,Revisit a place,Revisit a place,Approach mineral,Approach mineral
+14009,38,572,54,569,same,54,557,0,b7,6,Rest,Rest,Approach mineral,Rest
+14009,38,650,45,648,other,54,552,0,a6,e,Wait by heat,Wait by heat,Revisit a place,Approach mineral
+14009,38,734,64,731,other,21,602,0,3d,1,Approach heat,Rest,Rest,Rest
+14010,17,358,33,353,other,19,58,0,ba,6,Wander,Wander,Seek cover,Wander
+14011,37,266,3,264,other,8,218,0,bd,1,Wander,Wander,Approach food,Wander
+14101,18,162,5,160,other,2,60,0,bf,f,Revisit a place,Revisit a place,Approach mineral,Approach heat
+14101,98,1160,101,1155,other,61,1099,0,05,c,Carry ember,Rest,Rest,Rest
+14102,46,837,60,835,other,37,537,0,ea,c,Move away from sound,Move away from sound,Approach sound,Revisit a place
+14103,41,413,34,410,other,33,311,0,f1,6,Approach mineral,Rest,Rest,Approach food
+14103,40,642,60,634,none,0,0,0,cc,d,Revisit a place,Approach sound,Approach sound,Wait by heat
+14105,16,253,3,251,other,20,110,0,43,4,Approach sound,Approach sound,Revisit a place,Approach mineral
+14105,38,840,3,833,same,3,823,0,6c,c,Approach another,Approach another,Approach food,Approach food
+14106,8,392,55,390,other,39,311,0,e9,0,Seek cover,Seek cover,Approach another,Approach another
+14106,51,471,8,465,other,49,393,0,9f,3,Move away from sound,Approach sound,Approach sound,Approach mineral
+14107,30,547,8,543,other,20,264,0,6e,0,Revisit a place,Rest,Rest,Approach another
+14107,38,728,70,725,other,7,237,0,74,a,Revisit a place,Revisit a place,Rest,Approach food
+14108,49,1132,91,1130,other,31,796,0,c1,c,Approach mineral,Approach mineral,Approach heat,Approach heat
+14109,30,136,31,133,other,25,126,0,e9,2,Approach heat,Approach heat,Approach mineral,Approach heat
+14109,19,299,22,296,other,12,77,0,38,7,Approach food,Wander,Wander,Wander
+14110,13,165,29,161,none,0,0,0,11,8,Revisit a place,Rest,Rest,Rest
+14110,26,464,33,462,other,5,198,0,a6,6,Bear young,Bear young,Rest,Approach another
+14110,60,601,10,599,same,10,588,1,bb,1,Rest,Rest,Eat,Eat
+14111,21,487,46,482,other,26,96,0,25,7,Approach sound,Revisit a place,Revisit a place,Rest
+14111,37,792,64,790,other,51,573,0,95,7,Approach sound,Approach sound,Revisit a place,Approach mineral
+14111,69,1045,90,1042,none,0,0,0,dd,e,Approach mineral,Rest,Rest,Approach food
+14112,53,756,73,754,other,34,589,0,15,a,Approach mineral,Rest,Rest,Approach another
+14112,46,894,40,892,other,24,515,0,7a,6,Wander,Wander,Approach food,Wander
+14201,63,1544,102,1541,other,62,1307,0,6d,d,Rest,Rest,Seek cover,Seek cover
+14203,21,113,26,107,other,5,33,0,ef,b,Wander,Wander,Approach food,Approach food
+14204,22,513,37,511,same,37,286,0,8b,0,Approach heat,Rest,Rest,Rest
+14204,37,868,71,866,other,56,791,0,59,4,Eat,Eat,Seek cover,Seek cover
+14205,49,452,45,450,other,11,449,1,c3,a,Seek cover,Seek cover,Approach another,Approach another
+14206,9,288,18,286,other,34,194,0,bb,4,Approach another,Approach another,Rest,Approach another
+14206,39,381,15,379,same,15,376,0,31,6,Approach mineral,Approach mineral,Approach heat,Rest
+14207,12,92,3,90,other,6,3,0,e1,9,Move away from sound,Approach sound,Approach sound,Rest
+14208,21,123,4,121,other,7,109,0,d8,8,Move away from sound,Move away from sound,Last seen,Last seen
+14209,48,813,21,811,other,67,753,0,ae,8,Approach another,Approach another,Rest,Approach another
+14209,70,936,82,934,other,55,818,0,95,4,Approach sound,Revisit a place,Revisit a place,Approach food
+14210,15,575,56,573,other,23,133,0,b2,1,Approach mineral,Rest,Rest,Approach another
+14210,65,1159,89,1157,other,14,1069,0,e0,1,Rest,Rest,Seek cover,Seek cover
+14210,99,1227,83,1225,same,83,1194,0,49,3,Move away from sound,Approach sound,Approach sound,Rest
+14212,12,240,37,237,other,25,74,0,d9,0,Approach sound,Revisit a place,Revisit a place,Revisit a place
+14212,54,669,44,664,same,44,614,0,2e,d,Approach food,Approach food,Rest,Approach food
+14212,41,916,76,914,other,42,739,0,7e,b,Approach another,Approach another,Wander,Wander

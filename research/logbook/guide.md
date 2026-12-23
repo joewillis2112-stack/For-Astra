@@ -30,6 +30,8 @@ For the earlier meal, run `node research/log.mjs find --study attention --seed 1
 
 For [food memory](../provision/README.md), use `node research/log.mjs find --study provision --seed 13009 --being 21 --tick 113` and `node research/log.mjs inspect 13009 29 113 14`. The observer knows the sender. A v14 being has only its current acquisition and last meal record. Check the version in the clue table. Version 13 rows show a diagnostic reconstruction. In the offers table, tick means transfer attempt. In the items table it means consumption or death. In windows, `pair` identifies the transferred item used for matching.
 
+For [open exchange and incomplete calls](../exchange/README.md), run `node research/log.mjs find --study exchange --seed 14205 --being 49 --tick 452` and `node research/log.mjs inspect 14205 49 452 15`. The previous and current speakers are searchable too. In a decision, each case gives the action selected with the same draw and its probability vector in the engine’s fixed action order. The first case gives the original distribution. The signed effect depends on which comparison you select. The voice draw is separate. No choice is recorded before a being acts.
+
 ## Collect and review
 
 ```sh

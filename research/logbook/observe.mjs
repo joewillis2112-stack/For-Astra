@@ -1,6 +1,6 @@
 // Pure observer. Data lives outside each being. Never draw from the world RNG.
 import assert from 'node:assert/strict'
-import {World,acts} from '../ablation.mjs'
+import {World,acts,decisionReplay} from '../attention/engine.mjs'
 import {timeline} from './timeline.mjs'
 import {auditTick} from './trace.mjs'
 import {topics,names} from './topics.mjs'
@@ -102,8 +102,9 @@ export function observe(seed,ticks,ledger=[],trace=null) {
 
 // Reconstruct only the requested life on the intact trajectory, including its final tick.
 export function inspect(seed,id,tick,version=11){
-  if(![11,12,13,14].includes(version))throw Error('Unsupported replay version')
-  const w=new World(seed,null,version),heard=new Map()
+  if(![11,12,13,14,15].includes(version))throw Error('Unsupported replay version')
+  const audit=decisionReplay(id,tick)
+  const w=new audit.Model(seed,null,version),heard=new Map()
   let b,previous=0
   while(w.t<tick&&w.beings.length){
     b=w.beings.find(x=>x.id===id)
@@ -119,7 +120,7 @@ export function inspect(seed,id,tick,version=11){
   if(w.t!==tick)throw Error('Population extinct before this tick')
   if(tick===0)b=w.beings.find(x=>x.id===id)
   if(!b)throw Error('Being absent at the requested tick')
-  return {seed,id,tick,...(version===14?{acquisition:b.held,lastMeal:b.lastMeal}:{}),...(version>=13?{watched:b.attention||0,attention:b.gaze.last}:{}),alive:w.beings.includes(b),parent:b.parent,generation:b.gen,age:b.age,
+  return {seed,id,tick,decision:audit.frame,...(version>=14?{acquisition:b.held,lastMeal:b.lastMeal}:{}),...(version>=13?{watched:b.attention||0,attention:b.gaze.last}:{}),alive:w.beings.includes(b),parent:b.parent,generation:b.gen,age:b.age,
     action:tick&&b.age?acts[b.action]:null,x:b.x,y:b.y,energy:b.e,health:b.hp,
     stream:b.stream||'',speaker:b.speaker||0,previousHearingsOfLastSound:b.stream?previous:null,
     emitted:b.tone>=0?b.tone.toString(16):null,carryingFood:Boolean(b.food),rememberedPlaces:b.sites?.length||0}

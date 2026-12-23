@@ -1,0 +1,119 @@
+seed,being,tick,source,why,view,type,ending,known,task,silent,bare,dropped,noForecast
+14001,17,3,19,approach,hidden,single,7,,Approach sound,Approach another,Approach sound,Approach sound,Approach sound
+14001,19,99,20,fragment,visible,newPair,563,56,Approach mineral,Seek cover,Approach mineral,Rest,Approach mineral
+14001,7,121,28,prediction,visible,unknown,07,,Last seen,Revisit a place,Last seen,Last seen,Move away from sound
+14001,14,155,20,offer,visible,unknown,06c,,Share,Rest,Share,Share,Share
+14001,2,170,19,pair,visible,known,91,91,Seek cover,Approach food,Approach another,Seek cover,Seek cover
+14002,21,10,5,approach,hidden,single,7,,Approach sound,Approach mineral,Approach sound,Approach sound,Approach sound
+14002,33,325,29,pair,visible,known,5f5c15c,5c,Rest,Approach food,Approach another,Rest,Rest
+14002,7,327,34,prediction,hidden,single,1,,Rest,Approach food,Rest,Rest,Revisit a place
+14002,29,441,2,offer,visible,single,1,,Approach sound,Share,Approach sound,Approach sound,Approach sound
+14002,2,475,29,fragment,visible,newPair,014,01,Rest,Wander,Rest,Wander,Rest
+14003,7,5,5,approach,hidden,unknown,af3,,Approach sound,Bear young,Approach sound,Approach sound,Approach sound
+14003,20,67,5,offer,visible,unknown,d8,,Revisit a place,Share,Revisit a place,Revisit a place,Revisit a place
+14003,23,77,7,pair,visible,known,03e,3e,Approach another,Approach food,Approach food,Approach another,Approach another
+14003,37,298,16,prediction,visible,unknown,31b,,Wander,Wander,Wander,Wander,Approach food
+14003,56,808,42,fragment,visible,newPair,e21,e2,Rest,Approach another,Rest,Approach another,Rest
+14004,9,4,7,approach,hidden,unknown,80,,Approach sound,Rest,Approach sound,Approach sound,Approach sound
+14004,1,93,14,pair,visible,known,c5,c5,Approach food,Approach food,Rest,Approach food,Approach food
+14004,1,94,14,fragment,visible,newPair,c52,c5,Revisit a place,Rest,Revisit a place,Approach sound,Revisit a place
+14004,1,142,22,offer,visible,known,56c5,c5,Revisit a place,Share,Revisit a place,Revisit a place,Revisit a place
+14004,19,233,13,prediction,hidden,single,5,,Revisit a place,Wait by heat,Revisit a place,Revisit a place,Approach sound
+14005,14,11,15,approach,hidden,single,b,,Approach sound,Bear young,Approach sound,Approach sound,Approach sound
+14005,32,119,5,offer,visible,single,9,,Approach sound,Share,Approach sound,Approach sound,Approach sound
+14005,19,148,1,prediction,visible,single,5,,Approach heat,Rest,Approach heat,Approach heat,Revisit a place
+14005,10,226,7,pair,visible,known,71,71,Rest,Seek cover,Seek cover,Rest,Rest
+14005,7,521,2,fragment,visible,newPair,cd14,d1,Rest,Approach another,Rest,Approach another,Rest
+14006,20,12,12,approach,hidden,single,6,,Approach sound,Approach mineral,Approach sound,Approach sound,Approach sound
+14006,19,72,28,pair,visible,known,f4b,4b,Seek cover,Eat,Eat,Seek cover,Seek cover
+14006,39,332,18,offer,visible,single,d,,Move away from sound,Share,Move away from sound,Move away from sound,Move away from sound
+14006,31,363,38,fragment,visible,newPair,5f569,56,Approach food,Approach food,Approach food,Rest,Approach food
+14006,41,379,19,prediction,visible,single,a,,Rest,Seek cover,Rest,Rest,Seek cover
+14007,15,31,12,approach,hidden,single,c,,Approach sound,Approach mineral,Approach sound,Approach sound,Approach sound
+14007,10,151,16,offer,visible,unknown,fe,,Approach sound,Share,Approach sound,Approach sound,Approach sound
+14007,23,158,13,pair,visible,known,09,09,Revisit a place,Rest,Approach sound,Revisit a place,Revisit a place
+14007,4,367,39,prediction,visible,unknown,fa,,Move away from sound,Revisit a place,Move away from sound,Move away from sound,Approach sound
+14007,39,522,53,fragment,visible,newPair,ef3,ef,Wander,Wander,Wander,Approach food,Wander
+14008,20,5,18,approach,hidden,unknown,734,,Approach sound,Rest,Approach sound,Approach sound,Approach sound
+14008,31,88,10,offer,visible,single,8,,Revisit a place,Share,Revisit a place,Revisit a place,Revisit a place
+14008,9,171,27,pair,visible,known,5bf,bf,Wander,Approach food,Approach food,Wander,Wander
+14008,29,266,22,prediction,visible,unknown,2410,,Approach sound,Rest,Approach sound,Approach sound,Revisit a place
+14008,21,1426,75,fragment,visible,newPair,d03,d0,Revisit a place,Approach mineral,Revisit a place,Approach mineral,Revisit a place
+14009,12,4,15,approach,hidden,single,a,,Approach sound,Bear young,Approach sound,Approach sound,Approach sound
+14009,20,91,3,pair,visible,known,68,68,Revisit a place,Rest,Approach sound,Revisit a place,Revisit a place
+14009,8,113,15,prediction,visible,single,d,,Seek cover,Seek cover,Seek cover,Seek cover,Approach another
+14009,7,180,14,offer,visible,single,6,,Share,Rest,Share,Share,Share
+14009,38,572,54,fragment,visible,newPair,ab76,b7,Rest,Rest,Rest,Approach mineral,Rest
+14010,15,7,3,approach,hidden,unknown,39,,Approach sound,Rest,Approach sound,Approach sound,Approach sound
+14010,20,107,9,prediction,visible,single,1,,Rest,Approach food,Rest,Rest,Approach food
+14010,31,132,22,offer,visible,single,e,,Share,Rest,Share,Share,Share
+14010,38,253,33,pair,visible,known,e64e6,e6,Seek cover,Approach another,Approach another,Seek cover,Seek cover
+14010,17,358,33,fragment,hidden,newPair,cf4ba6,ba,Wander,Wander,Wander,Seek cover,Wander
+14011,10,20,27,approach,hidden,single,3,,Approach sound,Rest,Approach sound,Approach sound,Approach sound
+14011,10,55,21,pair,visible,known,2f,2f,Approach sound,Approach mineral,Revisit a place,Approach sound,Approach sound
+14011,21,87,10,prediction,visible,unknown,4c9b5,,Eat,Eat,Eat,Eat,Rest
+14011,15,102,17,offer,visible,single,a,,Approach mineral,Share,Approach mineral,Approach mineral,Approach mineral
+14011,37,266,3,fragment,visible,newPair,bd1,bd,Wander,Wander,Wander,Approach food,Wander
+14012,5,5,3,approach,hidden,single,2,,Approach sound,Rest,Approach sound,Approach sound,Approach sound
+14012,27,96,17,pair,visible,known,ab3,b3,Approach sound,Rest,Revisit a place,Approach sound,Approach sound
+14012,21,121,2,prediction,visible,single,4,,Move away from sound,Last seen,Move away from sound,Move away from sound,Last seen
+14012,50,627,42,offer,visible,unknown,281,,Share,Rest,Share,Share,Share
+14101,22,13,5,approach,hidden,single,d,,Approach sound,Rest,Approach sound,Approach sound,Approach sound
+14101,33,125,13,offer,visible,single,d,,Revisit a place,Share,Revisit a place,Revisit a place,Revisit a place
+14101,18,162,5,fragment,hidden,newPair,bff,bf,Revisit a place,Approach heat,Revisit a place,Approach mineral,Revisit a place
+14101,21,190,15,prediction,hidden,single,1,,Wander,Wander,Wander,Wander,Approach food
+14101,23,380,45,pair,visible,known,4f0,f0,Approach another,Approach food,Approach food,Approach another,Approach another
+14102,12,15,10,approach,hidden,unknown,d3,,Approach sound,Approach mineral,Approach sound,Approach sound,Approach sound
+14102,15,56,18,pair,visible,known,ddd,dd,Approach mineral,Approach another,Rest,Approach mineral,Approach mineral
+14102,33,215,6,offer,visible,unknown,ec0,,Rest,Share,Rest,Rest,Rest
+14102,26,357,10,prediction,visible,single,f,,Wander,Approach food,Wander,Wander,Approach food
+14102,46,837,60,fragment,visible,newPair,eac,ea,Move away from sound,Revisit a place,Move away from sound,Approach sound,Move away from sound
+14103,20,5,12,approach,hidden,unknown,ca,,Approach sound,Approach mineral,Approach sound,Approach sound,Approach sound
+14103,12,34,31,pair,hidden,known,95,95,Approach another,Approach another,Eat,Approach another,Approach another
+14103,1,75,23,prediction,visible,single,7,,Seek cover,Approach food,Seek cover,Seek cover,Approach food
+14103,41,413,34,fragment,hidden,newPair,9f16,f1,Approach mineral,Approach food,Approach mineral,Rest,Approach mineral
+14103,57,528,16,offer,visible,unknown,bb1164,,Share,Rest,Share,Share,Share
+14104,4,3,10,approach,hidden,single,e,,Approach sound,Approach mineral,Approach sound,Approach sound,Approach sound
+14104,2,57,27,offer,visible,unknown,b3,,Share,Rest,Share,Share,Share
+14104,3,200,29,prediction,visible,unknown,81,,Rest,Seek cover,Rest,Rest,Seek cover
+14104,11,588,42,pair,visible,known,7b,7b,Approach food,Wander,Wander,Approach food,Approach food
+14105,13,5,14,approach,hidden,unknown,88,,Approach sound,Strike stone,Approach sound,Approach sound,Approach sound
+14105,28,69,4,offer,visible,single,9,,Approach heat,Share,Approach heat,Approach heat,Approach heat
+14105,1,154,16,prediction,visible,single,c,,Approach another,Approach food,Approach another,Approach another,Approach food
+14105,16,253,3,fragment,visible,newPair,434,43,Approach sound,Approach mineral,Approach sound,Revisit a place,Approach sound
+14105,37,520,41,pair,visible,known,c0,c0,Wander,Approach food,Approach food,Wander,Wander
+14106,1,9,21,approach,hidden,unknown,0d,,Approach sound,Rest,Approach sound,Approach sound,Approach sound
+14106,17,37,20,offer,visible,single,4,,Approach sound,Share,Approach sound,Approach sound,Approach sound
+14106,9,189,12,prediction,hidden,single,9,,Approach another,Approach another,Approach another,Approach another,Rest
+14106,15,281,40,pair,visible,known,c29,29,Approach another,Approach food,Approach food,Approach another,Approach another
+14106,8,392,55,fragment,visible,newPair,e90,e9,Seek cover,Approach another,Seek cover,Approach another,Seek cover
+14107,12,11,7,approach,hidden,single,5,,Approach sound,Approach mineral,Approach sound,Approach sound,Approach sound
+14107,20,87,23,prediction,visible,single,4,,Approach sound,Approach mineral,Approach sound,Approach sound,Revisit a place
+14107,34,89,2,offer,visible,single,1,,Move away from sound,Share,Move away from sound,Move away from sound,Move away from sound
+14107,18,218,37,pair,visible,known,69,69,Approach another,Approach another,Seek cover,Approach another,Approach another
+14107,30,547,8,fragment,visible,newPair,7c6e0,6e,Revisit a place,Approach another,Revisit a place,Rest,Revisit a place
+14108,4,13,10,approach,hidden,single,d,,Approach sound,Approach mineral,Approach sound,Approach sound,Approach sound
+14108,5,145,1,offer,visible,unknown,0c0286,,Approach heat,Share,Approach heat,Approach heat,Approach heat
+14108,10,169,15,pair,visible,known,73c,3c,Approach mineral,Rest,Approach heat,Approach mineral,Approach mineral
+14108,18,240,16,prediction,hidden,single,1,,Wander,Wander,Wander,Wander,Approach food
+14108,49,1132,91,fragment,visible,newPair,c1c,c1,Approach mineral,Approach heat,Approach mineral,Approach heat,Approach mineral
+14109,4,7,6,approach,hidden,single,4,,Approach sound,Approach another,Approach sound,Approach sound,Approach sound
+14109,30,136,31,fragment,visible,newPair,be92,e9,Approach heat,Approach heat,Approach heat,Approach mineral,Approach heat
+14109,18,180,22,pair,visible,known,347f,7f,Eat,Rest,Approach mineral,Eat,Eat
+14109,27,252,31,offer,visible,single,1,,Revisit a place,Share,Revisit a place,Revisit a place,Revisit a place
+14109,17,276,5,prediction,visible,single,f,,Revisit a place,Rest,Revisit a place,Revisit a place,Approach mineral
+14110,21,11,26,approach,hidden,unknown,5d,,Approach sound,Approach mineral,Approach sound,Approach sound,Approach sound
+14110,27,33,29,offer,visible,single,e,,Approach mineral,Share,Approach mineral,Approach mineral,Approach mineral
+14110,13,165,29,fragment,visible,newPair,51118,11,Revisit a place,Rest,Revisit a place,Rest,Revisit a place
+14110,13,197,37,prediction,hidden,single,f,,Approach another,Approach another,Approach another,Approach another,Rest
+14110,11,282,33,pair,hidden,known,24,24,Wander,Approach food,Approach food,Wander,Wander
+14111,25,11,9,approach,hidden,single,c,,Approach sound,Rest,Approach sound,Approach sound,Approach sound
+14111,1,69,19,offer,visible,unknown,cd,,Share,Rest,Share,Share,Share
+14111,26,241,36,pair,visible,known,ad,ad,Approach another,Approach another,Seek cover,Approach another,Approach another
+14111,21,487,46,fragment,visible,newPair,b68257,25,Approach sound,Rest,Approach sound,Revisit a place,Approach sound
+14111,42,733,53,prediction,hidden,single,2,,Rest,Wander,Rest,Rest,Revisit a place
+14112,6,16,19,approach,hidden,unknown,728,,Approach sound,Rest,Approach sound,Approach sound,Approach sound
+14112,31,217,21,pair,visible,known,a7,a7,Rest,Approach food,Approach food,Rest,Rest
+14112,18,390,34,prediction,visible,single,b,,Last seen,Last seen,Last seen,Last seen,Move away from sound
+14112,69,735,9,offer,visible,unknown,28,,Approach heat,Share,Approach heat,Approach heat,Approach heat
+14112,53,756,73,fragment,visible,newPair,15a,15,Approach mineral,Approach another,Approach mineral,Rest,Approach mineral

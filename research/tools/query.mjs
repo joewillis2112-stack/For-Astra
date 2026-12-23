@@ -11,7 +11,7 @@ function execute({tool,filters={}}){
   if(being!==undefined)assert.ok(bounded(being,1,1e9)&&seed!==undefined,'Give a seed with each being')
   if(tick!==undefined)assert.ok(bounded(tick,0,1e9),'Invalid tick')
   if(tool==='life'){
-    assert.ok([11,12,13,14].includes(version)&&seed!==undefined&&being!==undefined&&tick<=8000,'Supply a seed, being, v11, v12, v13 or v14, and tick from 0 to 8000')
+    assert.ok([11,12,13,14,15].includes(version)&&seed!==undefined&&being!==undefined&&tick<=8000,'Supply a seed, being, v11, v12, v13, v14 or v15, and tick from 0 to 8000')
     return {version,...inspect(seed,being,tick,version)}
   }
   const books=runs(),sources=tables()

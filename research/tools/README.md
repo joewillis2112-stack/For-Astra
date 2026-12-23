@@ -12,6 +12,8 @@ The example returns a record showing that #4 attended to #33 with another known 
 
 For food memory use `find_evidence` with `{"study":"provision","seed":13009,"being":21,"tick":113}` and `inspect_life` with `{"seed":13009,"being":29,"tick":113,"version":14}`. Compare the verified sender with the candidate in the eater’s own record.
 
+For a partially recognized call, use `inspect_life` with `{"seed":14205,"being":49,"tick":452,"version":15}`. The `decision` record describes the conditions before movement, separate from the end-of-tick state. Compare `actual`, `fragment` and `earlier` in `decision.cases`. Search the corresponding rows using `find_evidence` with `{"study":"exchange","seed":14205,"being":49,"tick":452}`.
+
 ## Local use
 
 Tested with Python 3.12, the Python MCP SDK 1.29.0 and Node 24. In a trusted checkout, use a Python environment with the package in [requirements.txt](requirements.txt). To run the end-to-end test from the project root, use `python -B research/tools/test_server.py`. It starts a child process over standard input and output and closes it after the checks. The test neither registers the server nor changes client settings.
@@ -35,7 +37,7 @@ The interface has three fixed operations. Each creates a fresh Node reader. Trea
 
 - The evidence search accepts study or run name, topic, seed, being, tick, arm and case-insensitive text. Use the seed with a being ID. Matches include explicitly indexed counterparts. Check direction and version in the row.
 - The default page has five rows, with a maximum of 20. The reply reports total matches and the next offset. An empty result only tells you about indexed coverage.
-- Replay takes an explicit version of 11, 12, 13 or 14 and a tick from 0 to 8,000. The final action remains available on the death tick. The adapter bounds replay to five years and 90 seconds per request. The command line supports longer runs. Results refer to the rules in the current checkout. Use the study revision to reproduce older versions.
+- Replay takes an explicit version of 11, 12, 13, 14 or 15 and a tick from 0 to 8,000. The final action remains available on the death tick. The adapter bounds replay to five years and 90 seconds per request. The command line supports longer runs. Results refer to the rules in the current checkout. Use the study revision to reproduce older versions.
 
 ## Tool assessment
 
