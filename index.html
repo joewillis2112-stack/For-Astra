@@ -311,6 +311,28 @@ dialog:has(#outcomeView){width:min(484px,94vw);max-height:92dvh}
  #searchButton{font-size:13px}
 }
 @media(max-width:365px){#trailModes{display:grid;grid-template-columns:1fr 1fr}}
+#memoryTools{max-width:calc(100vw - 2 * var(--gap));flex-wrap:wrap}
+#memoryTools #attentionButton,button[data-attend],#seekFocus,#verifyFocus{color:var(--gold)}
+#watchFocus{width:18px;height:18px;flex:none;accent-color:var(--gold)}
+dialog:has(#attentionView){width:min(490px,94vw);max-height:92dvh}
+#attentionMap{display:block;width:100%;height:auto;border-radius:11px}
+#attentionView{font-variant-numeric:tabular-nums}
+#attentionView .row,#attentionView details,#attentionView h3{margin:12px 0}
+#attentionView .grid{margin-top:6px}
+#attentionView .honey{color:var(--gold)}
+#attentionView .sea,#attentionView summary{color:var(--mint)}
+#attentionView summary{cursor:pointer}
+@media(max-width:520px){#memoryTools #searchButton svg,#memoryTools #searchButton span{display:none}}
+@media(max-width:365px){#memoryTools{gap:4px}#memoryTools button{padding:5px}}
+@media(min-width:1051px) and (max-width:1280px){#status{top:calc(var(--bar) + 118px)}}
+#attentionView .grid small{display:block;line-height:1.1}
+#attentionView #focusBody .focusOption{display:grid;grid-template-columns:63px 1fr 57px;align-items:center;text-align:left;width:100%;margin:3px 0;min-height:35px;font-size:13px}
+.focusOption span:last-child{text-align:right}
+.focusBar,.focusBar i{display:block;height:6px;border-radius:6px;background:#70949a45}
+.focusBar i{background:var(--mint)}
+.focusOption[aria-pressed=true]{color:var(--gold);box-shadow:inset 2px 0 currentColor}
+.focusOption[aria-pressed=true] i{background:var(--gold)}
+@media(max-width:520px){#memoryTools button{font-size:12px;padding:7px;gap:3px}#attentionView .row{font-size:13px}dialog:has(#attentionView){padding:16px}}
 </style>
 <canvas id="map" aria-label="Living world. Drag to pan, pinch or scroll to zoom, select a being to inspect."></canvas>
 <header>
@@ -326,7 +348,7 @@ dialog:has(#outcomeView){width:min(484px,94vw);max-height:92dvh}
 <div class="sep"></div><button id="skip" title="Advance time" data-i="skip">Advance</button>
 </div>
 <button id="open" class="panel"></button>
-<div id="memoryTools"><button id="searchButton" class="panel" hidden></button><button id="experienceButton" class="panel" hidden></button></div>
+<div id="memoryTools"><button id="searchButton" class="panel" hidden></button><button id="experienceButton" class="panel" hidden></button><button id="attentionButton" class="panel" hidden></button></div>
 <div id="tip" class="panel" hidden></div><div id="status" class="panel" hidden></div>
 <button id="pin" class="panel" hidden></button><section class="panel" id="watchCard" hidden>
 <button id="inset" aria-label="Return to the whole island"><canvas id="locator" width="260" height="190"></canvas></button>
@@ -454,7 +476,9 @@ class World {
   Object.assign(this,{seed,rng:seed,t:0,serial:0,deaths:0,beings:[],logs:[],history:[],signals:{},rainfall:1,weather:'Clear',temp:17})
   if(!classic)this.places={started:0,social:0,after:0,arrived:0,socialArrivals:0,afterArrivals:0,
    distant:0,ended:0,steered:0,distinct:0,afterDistinct:0,multiple:0,examples:[],recent:[],afterLoss:[]}
-  if(version===12)this.experience={options:0,competed:0,reranked:0,motorChanged:0,returns:0,both:0,
+  if(version===13)this.attending={scenes:0,multiple:0,ignored:0,changed:0,swaps:0,personal:0,
+   farther:0,approaches:0,distant:0,turns:0,first:null,firstTurn:null,scenesLog:[],swapsLog:[],turnsLog:[]}
+  if(version>=12)this.experience={options:0,competed:0,reranked:0,motorChanged:0,returns:0,both:0,
    redirects:0,updates:0,predictions:0,loss:0,baseline:0,first:null,recent:[]}
   if(version>=11)this.searches={started:0,steps:0,seen:0,elapsed:0,switched:0,died:0,absent:0,changed:0,
    recent:[],found:[],missing:[],probes:[]}
@@ -508,6 +532,7 @@ class World {
    e:p?42:55+this.rand()*32,hp:100,cold:0,wet:0,alone:0,food:null,ember:0,lastBirth:-500,
    dir:this.rand()*6.283,action:0,tone:-1,memory:{},callKey:-1,net:[],base:0,gain:0}
   for(let j=0;j<3+Math.floor(g[6]*6);j++)this.neuron(b)
+  if(this.attending)b.gaze={weights:[0,0,0,0],last:null}
   this.beings.push(b)
   if(p)this.note('#'+p.id+' welcomed #'+b.id+' · generation '+b.gen)
  }
@@ -705,6 +730,81 @@ class World {
   for(let i=1;i<steps;i++)if(ground(this.seed,x+(u-x)*i/steps,y+(v-y)*i/steps).h>.5)return false
   return true
  }
+ // Each visible candidate and "nobody" start on equal terms. A separate
+ // deterministic noise sample per option keeps this query pure and makes
+ // comparisons independent of the iteration order of the snapshot.
+ focusNoise(b,id){
+  const key=Math.floor(hash(this.t,b.id,this.seed^0x276bb0b3)*4294967296)
+  const u=hash(key,id,this.seed^0x13ad8347)+.5/4294967296
+  return -Math.log(-Math.log(u))
+ }
+ focusChoice(b,visible){
+  if(!visible.length)return null
+  visible.sort((a,b)=>a.id-b.id)
+  const weights=b.gaze.weights
+  let options=[{id:0,noise:this.focusNoise(b,0),general:0,personal:0}]
+  let nearest=null
+  for(const o of visible){
+   const d2=(b.x-o.x)**2+(b.y-o.y)**2
+   const m=b.contacts?.[o.id],past=this.recognition(b,o)
+   const features=[1,1/(1+Math.sqrt(d2)),past?.familiar||0,past?.outcome||0]
+   const general=features.reduce((s,x,i)=>s+x*weights[i],0)
+   const personal=m?.focus?m.focus.value*Math.exp(-(this.t-m.focus.at)/(DAY*(3+12*b.g[1]))):0
+   const row={id:o.id,x:o.x,y:o.y,d2,prior:m?.n||0,features,general,personal,noise:this.focusNoise(b,o.id)}
+   options.push(row)
+   if(!nearest||row.d2<nearest.d2)nearest=row
+  }
+  const best=score=>options.reduce((a,q)=>score(q)>score(a)?q:a)
+  const neutral=best(q=>q.noise),shared=best(q=>q.noise+q.general)
+  const chosen=best(q=>q.noise+q.general+q.personal)
+  let sum=0
+  for(const q of options)sum+=q.p=Math.exp(q.general+q.personal)
+  for(const q of options)q.p/=sum
+  return {options,chosen,neutral,shared,nearest}
+ }
+ // Update only after the motor choice. Reuse the ordinary advantage. Never
+ // create a contact record for anyone who went unwatched.
+ learnFocus(b,f,advantage){
+  if(!f)return
+  const rate=(.04+.16*b.g[0])*clamp(advantage,-1,1)
+  const gradient=[0,0,0,0]
+  for(const q of f.options){
+   if(!q.id)continue
+   const delta=rate*(Number(q===f.chosen)-q.p)
+   for(let j=0;j<gradient.length;j++)gradient[j]+=delta*q.features[j]
+   const m=b.contacts?.[q.id]
+   if(m)m.focus={at:this.t,value:clamp(q.personal+delta,-2,2)}
+  }
+  const a=b.gaze.weights
+  for(let j=0;j<a.length;j++)a[j]=clamp(.9998*a[j]+gradient[j],-1.5,1.5)
+ }
+ recordFocus(b,f){
+  if(!f){b.gaze.last=null;return}
+  const s=this.attending,{chosen:c,neutral:n,shared,nearest,options}=f
+  const changed=c.id!==n.id,swap=changed&&!!c.id&&!!n.id
+  const approach=b.action===2,farther=!!c.id&&c.d2>nearest.d2
+  s.scenes++
+  if(!c.id)s.ignored++
+  if(options.length>2)s.multiple++
+  if(changed)s.changed++
+  if(swap)s.swaps++
+  if(c.id&&shared.id&&c.id!==shared.id)s.personal++
+  if(farther)s.farther++
+  if(approach)s.approaches++
+  if(approach&&farther)s.distant++
+  const e={tick:this.t,id:b.id,x:b.px,y:b.py,toX:b.x,toY:b.y,
+   selected:c.id,neutral:n.id,shared:shared.id,nearest:nearest.id,action:b.action,options}
+  b.gaze.last=e
+  const keep=list=>{list.unshift(e);if(list.length>24)list.pop()}
+  if(!s.first&&options.length>2)s.first=e
+  if(options.length>2)keep(s.scenesLog)
+  if(swap)keep(s.swapsLog)
+  if(approach&&swap){
+   s.turns++
+   s.firstTurn??=e
+   keep(s.turnsLog)
+  }
+ }
  sense(b){
   let {x,y}=b,range=this.precip?4:6,near=[],dist=[99,99,99,99,99],other=null,site=-1,closest=.9
   const see=(k,u,v,d,n,o)=>{
@@ -721,6 +821,15 @@ class World {
    if(l.cave)see(2,u,v,d,n)
    if(c.fire)see(3,u,v,d,n)
    if(l.ore)see(4,u,v,d,n)
+  }
+  if(this.attending){
+   const visible=this.view.filter(o=>o.id!==b.id&&(o.x-x)**2+(o.y-y)**2<=range*range&&this.visible(x,y,o.x,o.y))
+   const attention=this.focusChoice(b,visible)
+   if(attention?.chosen.id){
+    other=visible.find(o=>o.id===attention.chosen.id)
+    dist[1]=attention.chosen.d2;near[1]=[other.x,other.y,-1]
+   }
+   return {near,dist,other,site,attention}
   }
   for(let o of this.view)if(o.id!==b.id)see(1,o.x,o.y,(o.x-x)**2+(o.y-y)**2,-1,o)
   return {near,dist,other,site}
@@ -1254,7 +1363,7 @@ class World {
    // Compare the next snapshot from two positions. Hold everyone else,
    // weather and terrain fixed even if the other action affected them.
    if(e.step===this.t-1){
-    e.alternative=this.sense({x:e.alt.x,y:e.alt.y,id:b.id}).other?.id||0
+    e.alternative=this.sense({x:e.alt.x,y:e.alt.y,id:b.id,gaze:b.gaze,contacts:b.contacts,g:b.g}).other?.id||0
     e.changed=e.alternative!==e.other
    }
    this.closeSearch(b,'seen')
@@ -1306,10 +1415,11 @@ class World {
   }
  }
  stepBeing(b,observer){
-  let {near,dist:d,other:o,site}=this.sense(b),g=b.g,l=this.location(b.x,b.y)
+  let {near,dist:d,other:o,site,attention}=this.sense(b),g=b.g,l=this.location(b.x,b.y)
   let i=d[3]<.42?near[3][2]:l.ore&&d[4]<.42?near[4][2]:site
   let c=this.cells[i]||{wet:1,fire:0,fuel:0}
   let ear=this.voices?this.hear(b):null,caller=this.voices?ear?.source:o
+  const present=!!(o||attention)
   let kin=o&&o.root===b.root, hungry=1-b.e/110, tone=caller?.tone??-1
   let seen,forecast,seq,delta
   if(this.voices){
@@ -1425,7 +1535,7 @@ class World {
   })
   b.action=a
   // Silence and vocalization compete too. Consecutive calls have no fixed length.
-  scores[M+9]+=g[10]*1.6+(o?0:-1.5)+(b.tone<0?0:.7)-2
+  scores[M+9]+=g[10]*1.6+(present?0:-1.5)+(b.tone<0?0:.7)-2
   let voiceDraw=this.rand()
   let vocalWithout=social?this.pick([scores[M+8]-social[M+8],scores[M+9]-social[M+9]],0,2,.85,voiceDraw):null
   let vocal=this.pick(scores,M+8,M+10,.85,voiceDraw)
@@ -1433,7 +1543,7 @@ class World {
   b.tone=-1;b.callKey=-1
   if(vocal===M+9){
    b.tone=4*(this.pick(scores,M,M+4,.72)-M)+this.pick(scores,M+4,M+8,.72)-(M+4)
-   this.signal(b,d)
+   this.signal(b,d,attention?.nearest.d2)
    if(this.voices)this.outgoing.push({x:b.x,y:b.y,id:b.id,tone:b.tone,callKey:b.callKey,seen})
    this.emission(b,previous,b.callKey>>4)
   }
@@ -1488,7 +1598,7 @@ class World {
   b.wet=l.water?1:clamp(b.wet+(this.precip&&!l.cave?.12:heat?-.25:-.035))
   let exposure=clamp((16-this.temp+24*l.h)/30+b.wet*.55-(l.cave?.55:0)-(heat?1.2:0))
   b.cold=clamp(b.cold*.87+.13*exposure)
-  b.alone=clamp(b.alone+(o?-.12:.016*g[5]))
+  b.alone=clamp(b.alone+(present?-.12:.016*g[5]))
   b.e=Math.max(0,b.e-(a===6?.14:.24)-b.cold*.34-.004*b.net.length)
   b.hp=Math.min(100,b.hp+(b.e>15?.48:0)-(b.e<=0?2:0)-(b.cold>.94?.85:0)-(d[3]<.22&&(this.thermal?c.burning:c.fuel)?4:0)-(l.water?1.2:0))
   b.age++
@@ -1507,6 +1617,10 @@ class World {
   let advantage=reward-b.base;b.base+=.035*advantage
   if(this.encounters&&o)this.encounter(b,o,known,advantage,choice,
    social?vocalWithout===0:b.tone<0,a===7&&!b.food)
+  if(this.attending){
+   this.recordFocus(b,attention)
+   this.learnFocus(b,attention,advantage)
+  }
   if(this.searches)this.recordSearch(b,point,choice)
   if(this.experience)this.learnPlaces(b,advantage,reward,test)
   this.learnSound(b,seq,advantage)
@@ -1550,12 +1664,12 @@ class World {
   ar.years.unshift(yr)
   if(ar.years.length>4)ar.years.pop()
  }
- signal(b,d){
+ signal(b,d,company=d[1]){
   let region=(b.x<W/2?0:1)+(b.y<H/2?0:2),key=region*16+b.tone
   b.callKey=key
   let s=this.signals[key]??={n:0,ctx:[0,0,0,0,0],first:b.id,shared:false,last:0,heard:0,echo:0}
   s.n++;s.last=this.t;s.shared||=s.first!==b.id
-  ;[d[0]<5,d[1]<5,b.e<35,b.cold>.5,d[3]<5].forEach((v,i)=>{if(v)s.ctx[i]++})
+  ;[d[0]<5,company<5,b.e<35,b.cold>.5,d[3]<5].forEach((v,i)=>{if(v)s.ctx[i]++})
  }
  tick(observer){
   this.t++;this.climate();this.ecology()
@@ -1651,6 +1765,10 @@ function passage(w,book,n,unit){
 function progress(w,book,p){
  p.peak=Math.max(p.peak,w.beings.length)
  if(!w.beings.length)return 'Extinction'
+ if(p.watchFocus!==undefined&&w.attending.turns>p.watchFocus){
+  p.focusEvent=w.attending.turnsLog[0]
+  return 'Attention switched between neighbors before an approach'
+ }
  if(p.watchRedirect!==undefined&&w.experience.redirects>p.watchRedirect){
   p.redirect=w.experience.recent[0]
   return 'A learned association redirected a return step'
@@ -1714,6 +1832,47 @@ function turnReplay(e){
     meals:(last?.meals||0)+Number(b.action===5),death:s.beings.includes(b)?null:causeOfDeath(b)})
   }
   if(w.t===e.tick+2*DAY){branch=null;actors=null;move=null}
+ }
+ return {Model,observe,paths,get split(){return split}}
+}
+// Rewind to the beginning of the tick before changing attention. The other
+// target can change what is observed, the motor, and even who receives food.
+// A post-movement position substitution would miss those effects.
+function focusReplay(e){
+ const paths=[[],[]]
+ let branch,actors,split=null
+ class Alternative extends World{
+  focusChoice(b,visible){
+   const f=super.focusChoice(b,visible)
+   if(f&&this.t===e.tick&&b.id===e.id){
+    f.chosen=f.neutral
+    for(const q of f.options)q.p=1/f.options.length
+   }
+   return f
+  }
+ }
+ class Model extends World{
+  tick(observer){
+   if(this.t+1===e.tick){
+    branch=new Alternative(this.seed,JSON.parse(JSON.stringify(this.save())))
+    actors=[this,branch].map(w=>w.beings.find(b=>b.id===e.id))
+   }
+   super.tick(observer)
+  }
+ }
+ function observe(w){
+  if(!branch)return
+  if(branch.beings.length)branch.tick()
+  if(w.t===e.tick&&(!actors[0]||JSON.stringify(actors[0].gaze.last)!==JSON.stringify(e)||
+     actors[1].attention!==e.neutral)){branch=null;return}
+  if(split===null&&branch.rng!==w.rng)split=w.t
+  for(const [i,s] of [w,branch].entries()){
+   const b=actors[i],line=paths[i],last=line.at(-1)
+   if(last?.death){line.push(last);continue}
+   line.push({tick:w.t,x:b.x,y:b.y,action:b.action,attention:b.attention,energy:b.e,hp:Math.max(0,b.hp),
+    meals:(last?.meals||0)+Number(b.action===5),death:s.beings.includes(b)?null:causeOfDeath(b)})
+  }
+  if(w.t===e.tick+2*DAY){branch=null;actors=null}
  }
  return {Model,observe,paths,get split(){return split}}
 }
@@ -2098,7 +2257,7 @@ function updateWatch(){
  }
  let title=b.age&&world.t?acts[b.action]:b.parent?'Newborn':'Founder'
  let o=b.attention,m=b.contacts?.[o]
- let sight=o?'Saw #'+o+(m?' · '+m.n+' sightings':''):'No neighbor in view'
+ let sight=o?'Saw #'+o+(m?' · '+m.n+' sightings':''):b.gaze?.last?'Watched nobody · '+(b.gaze.last.options.length-1)+' in view':'No neighbor in view'
  if(b.action===18&&b.search)sight='Toward #'+b.search.other+'’s last location'
  let voice=b.speaker?'Heard '+b.stream.slice(-5)+' from #'+b.speaker:'No incoming call'
  $('#readout').innerHTML='<b>#'+b.id+'</b> · '+title+'<small>'+sight+'</small><small>'+voice+'</small>'+
@@ -2158,7 +2317,7 @@ function traceGallery(mode=0,index=0,selectedEvent=null,recovered=null){
   return {listener:listener.id,source:source.id,events}
  })
  let result={seen:'Saw #'+e.other+' again',switched:'Chose another memory',died:'Watcher died',elapsed:'No new sighting in one day'}
- let proof=e.changed?'At tick '+e.step+', the choice without this movement was <b>'+acts[e.alt.a]+'</b>. From that position the watcher would see '+(e.alternative?'#'+e.alternative:'no neighbor')+' next. The pink dot marks the alternate position.':''
+ let proof=e.changed?'At tick '+e.step+', the choice without this movement was <b>'+acts[e.alt.a]+'</b>. From that position the watcher would attend to '+(e.alternative?'#'+e.alternative:'no neighbor')+' next. The pink dot marks the alternate position.':''
  $('#paths').innerHTML='<div class="row between"><span class="honey">#'+e.id+' · Watcher</span><span class="sea">#'+e.other+' · Last seen</span></div>'+
   '<canvas width="724" height="450" id="pathMap" aria-label="History of the watcher and remembered position"></canvas>'+
   '<div class="row"><button id="tracePlay">Play</button><input aria-label="Position after tick" type="range" id="pathTick" min="'+first+'" max="'+last+'" value="'+(e.start-1)+'"><output id="pathNow"></output></div>'+
@@ -2291,7 +2450,7 @@ function pairGallery(mode=null,index=0,recovered=null){
  if(mode===null)mode=Math.max(0,sets.findIndex(([,v])=>v.length))
  dialog('Encounters','<section id="pairView"><div class="grid">'+stat('Food given',log.shares)+stat('Reunions',log.returns)+stat('Call changes',log.voice)+'</div>'+
   '<div class="switches" id="eventTypes">'+sets.map(([label])=>'<button>'+label+'</button>').join('')+'</div><div id="playback"></div>'+
-  '<details><summary>What counts as an encounter?</summary><p>Each being watches its nearest visible neighbor. A reunion follows at least one day without watching that individual. Sharing requires food to change hands. Each list keeps up to 40 recent examples.</p>'+
+  '<details><summary>What counts as an encounter?</summary><p>'+(world.attending?'Each being can watch any visible neighbor or nobody. Only the selected individual counts as a sighting.':'Each being watches its nearest visible neighbor.')+' A reunion follows at least one day without watching that individual. Sharing requires food to change hands. Each list keeps up to 40 recent examples.</p>'+
   '<p>Familiarity grows with sightings and fades with time. A being can also associate a neighbor with changes in its own condition. Removing those two inputs while reusing the same draws changed '+log.changed+' actions and '+log.voice+' calls or silences. Neither tells us intent.</p>'+
   '<p>Paths use recorded positions on today’s terrain. The animation interpolates between ticks. Colored marks show recorded positions. The figures separate for visibility. The gold token illustrates a food transfer.</p></details></section>')
  modal.scrollTop=0
@@ -2517,7 +2676,7 @@ function compareTurnPaths(e,track){
   '<input id="pathTime" type="range" min="0" max="'+n+'" value="'+n+'" aria-label="Ticks after the turn">'+
   '<div class="switches"><button id="beginStep">Turn</button><button id="dayStep">Day 1</button><button id="endStep">'+(n===2*DAY?'Day 2':'Latest')+'</button></div>'+
   '<div id="outcomes"></div>'+
-  '<p>A follows the verified history. B is a separate simulation. Only the first movement changed. Both worlds kept learning. Dots mark meals. A cross marks death.</p>'+
+  '<p>A follows the verified history. B is a separate simulation. '+(e.options?'B reset attention scores for #'+e.id+' only at tick '+e.tick+'. The task could also change.':'Only the first movement changed.')+' Both worlds kept learning. Dots mark meals. A cross marks death.</p>'+
   '<small>'+(split===null?'The random states matched at every tick boundary.':'The random states first differed at the end of tick '+split+'. Later differences can also reflect different draws.')+
   ' This comparison cannot establish which direction usually helps.</small>'+
   '<button class="wide" id="backTurn">Back to destinations</button></section>')
@@ -2531,6 +2690,7 @@ function compareTurnPaths(e,track){
    const f=line[i]
    return '<article style="--tone:var('+(k?'--mint':'--gold')+')"><b>'+(k?'B · Alternative':'A · Actual')+'</b>'+
     '<div>'+(f.death?'Died at '+f.tick:acts[f.action])+'</div>'+
+   (e.options?'<small>'+(f.attention?'Watched #'+f.attention:'No one watched')+'</small>':'')+
     '<small>'+(f.death?f.death:'Energy '+f.energy.toFixed(1)+'<br>Health '+f.hp.toFixed(1))+'</small>'+
     '<div>'+f.meals+(f.meals===1?' meal':' meals')+'</div></article>'
   }).join('')
@@ -2542,9 +2702,131 @@ function compareTurnPaths(e,track){
  $('#dayStep').disabled=n<DAY
  $('#dayStep').onclick=()=>show(DAY)
  $('#endStep').onclick=()=>show(n)
- $('#backTurn').onclick=()=>experienceGallery(e)
+ if(e.options)$('#backTurn').textContent='Back to attention'
+ $('#backTurn').onclick=()=>e.options?attentionGallery(e):experienceGallery(e)
  range.oninput=()=>show(+range.value)
- show(n)
+ show(e.options?0:n)
+}
+function validAttention(w){
+ const s=w.attending,num=n=>Number.isFinite(n),id=n=>Number.isSafeInteger(n)&&n>=0
+ function event(e){
+  if(e===null)return true
+  if(!e||![e.id,e.tick,e.selected,e.neutral,e.shared,e.nearest,e.action].every(id)||
+    ![e.x,e.y,e.toX,e.toY].every(num)||!acts[e.action]||e.tick>w.t||!Array.isArray(e.options))return false
+  const ids=new Set(e.options.map(q=>q.id))
+  return ids.size===e.options.length&&[0,e.selected,e.neutral,e.shared,e.nearest].every(i=>ids.has(i))&&
+   e.options.every(q=>id(q.id)&&[q.p,q.noise,q.personal,q.general].every(num)&&q.p>=0&&q.p<=1&&
+    (!q.id||id(q.prior)&&[q.x,q.y,q.d2].every(num)&&q.d2>=0))
+ }
+ return ['scenes','multiple','ignored','changed','swaps','personal','farther','approaches','distant','turns'].every(k=>id(s[k]))&&
+  event(s.first)&&event(s.firstTurn)&&[s.scenesLog,s.swapsLog,s.turnsLog].every(a=>Array.isArray(a)&&a.length<=24&&a.every(e=>e&&event(e)))&&
+  w.beings.every(b=>Array.isArray(b.gaze?.weights)&&b.gaze.weights.length===4&&b.gaze.weights.every(x=>num(x)&&Math.abs(x)<=1.5)
+   &&event(b.gaze.last)&&Object.values(b.contacts||{}).every(m=>!m.focus||num(m.focus.value)&&Math.abs(m.focus.value)<=2&&id(m.focus.at)&&m.focus.at<=w.t))
+}
+function drawAttention(e,highlight){
+ const c=$('#attentionMap'),g=c.getContext('2d'),points=e.options.filter(q=>q.id)
+ const all=[...points,e],xx=all.map(q=>q.x),yy=all.map(q=>q.y)
+ const x=Math.min(...xx),y=Math.min(...yy),dx=Math.max(...xx)-x,dy=Math.max(...yy)-y
+ const z=Math.min(686/Math.max(2,dx),312/Math.max(2,dy))
+ const pos=q=>[430+z*(q.x-x-dx/2),212+z*(q.y-y-dy/2)]
+ const gold='#ffce86',mint='#8bdfbc',dark='#10262c'
+ if(painted!==season())paint()
+ g.fillStyle=dark;g.fillRect(0,0,c.width,c.height)
+ g.drawImage(paper,...pos({x:0,y:0}),W*z,H*z)
+ g.fillStyle='#061d28a6';g.fillRect(0,0,c.width,c.height)
+ const dot=(q,color,r)=>{
+  const [u,v]=pos(q)
+  g.beginPath();g.arc(u,v,r,0,2*Math.PI);g.fillStyle=color;g.fill()
+  g.lineWidth=4;g.strokeStyle=dark;g.stroke()
+  g.textAlign='center';g.font='bold 24px system-ui'
+  g.lineWidth=8;g.strokeText('#'+q.id,u,v-24);g.fillText('#'+q.id,u,v-24)
+ }
+ for(const q of points){
+  g.strokeStyle=q.id===e.selected?gold:q.id===e.neutral?mint:'#ffffff65'
+  g.lineWidth=q.id===e.selected?6:3
+  g.setLineDash(q.id===e.selected?[]:[9,9]);g.beginPath();g.moveTo(...pos(e));g.lineTo(...pos(q));g.stroke()
+ }
+ g.setLineDash([])
+ for(const q of points.sort((a,b)=>Number(a.id===highlight)-Number(b.id===highlight))){
+  if(q.id===highlight){
+   g.beginPath();g.arc(...pos(q),20,0,2*Math.PI);g.lineWidth=3;g.strokeStyle='#fff';g.stroke()
+  }
+  dot(q,q.id===e.selected?gold:q.id===e.neutral?mint:'#bdd0d6',q.id===highlight?14:10)
+ }
+ dot(e,'#fff',13)
+ g.fillStyle='#fff';g.fillRect(22,403,z,4)
+ g.textAlign='left';g.font='21px system-ui';g.fillText('1 unit',22,392)
+}
+$('#attentionButton').onclick=()=>{
+ if(world.attending){attentionGallery();return}
+ dialog('Attention · v13','<p>Each being can watch one visible neighbor or nobody. Experience can change those chances. Compare the actual choice with equal chances and replay what followed.</p>'+
+  '<p>Your current world keeps its own clock. Pause before switching to freeze it. An empty slot starts paused with the same seed.</p>'+
+  (db?'':'<p>Storage is unavailable. Slots last only in this tab. Export to keep a copy.</p>')+
+  '<button class="wide" id="openAttention">Open Attention · v13</button>')
+ $('#openAttention').onclick=()=>switchWorld('attention')
+ modal.scrollTop=0
+}
+function attentionGallery(chosen=null){
+ const s=world.attending
+ if(!s)return
+ freeze();stopAudio()
+ const cases=[chosen,s.firstTurn,...s.turnsLog,...s.swapsLog,s.first,...s.scenesLog].filter((e,i,a)=>
+   e&&a.findIndex(q=>q?.id===e.id&&q.tick===e.tick)===i)
+ dialog('Attention · v13','<section id="attentionView">'+
+  '<div class="grid">'+stat('Several in view',s.multiple)+stat('Switched',s.swaps)+stat('Then approached',s.turns)+'</div>'+
+  '<div id="focusBody"></div>'+
+  '<button class="wide" id="seekFocus"></button>'+
+  '<details><summary>What counts as a switch?</summary><p>Each visible neighbor and nobody start with the same chance. Experience can change how much distance, familiarity and past outcomes matter, along with a separate score for each known individual.</p>'+
+  '<p>We reuse the same random sample for every option. A switch means the actual choice and the equal-chance choice are two different neighbors. The last count includes switches followed by an approach in the actual world. Replay to see whether the alternative also approached.</p>'+
+  '<p>In '+s.scenes+' moments with someone in view, beings watched nobody '+s.ignored+' times. They approached someone farther than the nearest neighbor '+s.distant+' times in '+s.approaches+' approaches. Removing only the individual scores switched neighbors '+s.personal+' times.</p>'+
+  '<p>First approach switch and first group sighting are retained, plus the most recent 24 of each category. Positions are from the start of the tick, on the current terrain. Chance changes alone cannot establish intention.</p></details></section>')
+ const seek=$('#seekFocus')
+ seek.disabled=!world.beings.length||!!manual
+ seek.textContent=s.firstTurn?'Advance to next approach switch':'Advance to first approach switch'
+ seek.onclick=()=>{
+  $('#skip').click();$('#watchFocus').checked=true
+  $('#length').value=10;$('#length').oninput()
+ }
+ const body=$('#focusBody'),name=id=>id?'#'+id:'Nobody'
+ function display(i){
+  const e=cases[i]
+  if(!e){
+   body.innerHTML='<p>Watch for a being with two neighbors in sight. Advance time to pause when learning changes whom a being watches before an approach.</p>'
+   return
+  }
+  const list=e.options.slice().sort((a,b)=>b.p-a.p)
+  const different=e.selected!==e.neutral
+  const pct=p=>(p*100).toFixed(1)+'%'
+  body.innerHTML='<div class="row between"><button id="focusPrev" aria-label="Previous example">‹</button><b>#'+e.id+' · Tick '+e.tick+' · '+(i+1)+' / '+cases.length+'</b><button id="focusNext" aria-label="Next example">›</button></div>'+
+   '<canvas width="860" height="428" id="attentionMap" aria-label="Visible individuals at the start of the decision tick"></canvas>'+
+   '<div class="row between"><b class="honey">Watched · '+name(e.selected)+'</b><b class="sea">Equal · '+name(e.neutral)+'</b></div>'+
+   '<small>Nearest '+name(e.nearest)+' · Actual task · '+acts[e.action]+'</small>'+
+   (different?'<button class="wide" id="verifyFocus">Replay both decisions</button>':'<p>Learned and equal scores selected the same option.</p>')+
+   (different&&world.t<e.tick+40&&world.beings.length&&!manual?'<button class="wide" id="followFocus">Advance to compare paths</button>':'')+
+   '<h3>Chance of watching · equal '+pct(1/list.length)+'</h3>'+
+   list.map(q=>'<button class="focusOption" data-face-id="'+q.id+'"><span>'+name(q.id)+'</span><span class="focusBar"><i style="width:'+pct(q.p)+'"></i></span><span>'+pct(q.p)+'</span></button>').join('')+
+   '<p id="focusDetail"></p><button id="focusLife" class="wide">Inspect #'+e.id+' at this tick</button>'
+  const move=(n)=>{display((i+n+cases.length)%cases.length);modal.scrollTop=0}
+  $('#focusPrev').onclick=()=>move(-1);$('#focusNext').onclick=()=>move(1)
+  $('#focusPrev').disabled=$('#focusNext').disabled=cases.length===1
+  if($('#verifyFocus'))$('#verifyFocus').onclick=()=>verify(0,null,false,null,e)
+  if($('#followFocus'))$('#followFocus').onclick=()=>{
+   $('#skip').click()
+   $('#length').value=Math.ceil((e.tick+40-world.t)/DAY);$('#length').oninput()
+   $('#go').followTurn=e
+  }
+  $('#focusLife').onclick=()=>book.lives[e.id]&&book.lives[e.id].start<=e.tick?lives(e.id,e.tick):verify(e.id,e.tick)
+  function detail(id){
+   const q=list.find(t=>t.id===id)
+   all('.focusOption').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.faceId===id)))
+   drawAttention(e,id)
+   $('#focusDetail').textContent=(id?'#'+id+' · '+Math.sqrt(q.d2).toFixed(2)+' units away · '+q.prior+' prior sightings. General score '+q.general.toFixed(3)+' · Individual '+q.personal.toFixed(3)+'. ':'The option to watch nobody has a score of zero. ')+
+    'Without individual scores · '+name(e.shared)+'.'
+  }
+  all('.focusOption').forEach(b=>b.onclick=()=>detail(+b.dataset.faceId))
+  detail(e.selected)
+ }
+ display(0);modal.scrollTop=0
 }
 function experienceGallery(chosen=null){
  const f=world.experience
@@ -2859,6 +3141,7 @@ function summary(){
  pair('<small>'+stamp(w.history[0][0])+'</small>','<small>Now</small>')+
  '<div class="grid">'+stat('Births',w.serial-w.founders)+stat('Deaths',w.deaths)+stat('Lineages',new Set(w.beings.map(b=>b.root)).size)+'</div>'+
  '<button class="wide" data-lives>'+icon('being')+'Life archive <span>Gen '+book.high+' ›</span></button>'+
+ (w.attending?'<button class="wide" data-attend>'+icon('eye')+'Attention · '+w.attending.swaps+' switches ›</button>':'')+
  (w.experience?'<button class="wide" data-experience>'+icon('fit')+'Place learning · '+w.experience.redirects+' turns ›</button>':'')+
  (w.encounters?'<button class="wide" id="encounterList">'+icon('eye')+'Encounters · '+w.encounters.shares+' gifts</button>':'')+
  hearingButton(w)+
@@ -2893,6 +3176,7 @@ function life(){
   '<button class="wide" data-show-sites>'+(drawSites?'Hide':'Show')+' places on map</button>'+
   (drawSites?'<p>Gold marks personal experience. Mint marks witnessed acts. The dashed line shows the active route.</p>':'')+
   '<button class="wide" data-personal>Browse routes · '+(book.lives[b.id].routes?.length||0)+'</button>':'')+
+ (world.attending?'<button class="wide" data-attend="last">'+(b.gaze.last?'Inspect attention at tick '+b.gaze.last.tick:'Browse attention')+' ›</button>':'')+
  (world.encounters?relationshipList(b):'')+
  memoryCard(b)+
  '<hr>'+pair('<h2>Mind & genes</h2>','<small>'+b.net.length+' neurons</small>')+
@@ -3177,8 +3461,10 @@ function update(){
  dirty=false
  $('#date').innerHTML=icon('sprout')+names[season()]+' <span class="smallhide">· Year '+(1+Math.floor(world.t/YEAR))+'</span> · Day '+(Math.floor(world.t/DAY)%80+1)
  $('#weather').innerHTML=icon(world.precip?'rain':'sun')+'<span class="smallhide">'+world.weather+'</span> '+Math.round(world.temp)+'°C'
+ $('#attentionButton').hidden=false
+ $('#attentionButton').textContent=world.attending?'Attention':'Try v13'
  $('#experienceButton').hidden=!world.experience&&(!db||!world.searches)
- $('#experienceButton').textContent=world.experience?'Place learning · '+world.experience.redirects:'Try v12'
+ $('#experienceButton').textContent=world.experience?(world.attending&&innerWidth<=520?'Places':'Place learning · '+world.experience.redirects):'Try v12'
  $('#searchButton').hidden=!world.searches&&!db
  $('#searchButton').innerHTML=icon('fit')+(world.searches?'Last seen <span>'+world.searches.seen+'</span>':'Open v11')
  $('#layer').innerHTML=icon('layers')+lenses[layer][0]+icon('down')
@@ -3225,6 +3511,7 @@ $('#info').onclick=e=>{
  if(b.id==='regional')regionalAtlas()
  if(b.hasAttribute('data-study'))openStudy()
  if(b.hasAttribute('data-experience'))experienceGallery()
+ if(b.hasAttribute('data-attend'))attentionGallery(b.dataset.attend?find(selected)?.gaze?.last:null)
  if(b.hasAttribute('data-places'))placeGallery()
  if(b.hasAttribute('data-fire'))fireJournal(+b.dataset.fire)
  if(b.hasAttribute('data-personal'))placeGallery(book.lives[selected])
@@ -3324,6 +3611,7 @@ $('#guide').onclick=()=>dialog('Field guide',`
 <h3>Reading the land</h3><p>Orange fruit grows on land. Tap Terrain for Food & fish for yellow fruit and blue fish, or to Caves & pyrite for white shelters and gold minerals.</p>
 <h3>Time</h3><p>One day takes five seconds at 1×. Each season lasts 20 days. Speed controls run the same ticks. Pause before closing to leave time still. Otherwise this browser replays time away at 1× when you return. Long absences can take a while.</p>
 <h3>Embers</h3><p>Version 8 adds finite heat. Tap a site on the Heat layer to trace a flame or a glowing coal. World → Fire journal opens recorded transfers and pauses the clock. Older slots keep their rules.</p>
+<h3>Attention · v13</h3><p>Choose Try v13 or open Attention from World &amp; saves. Each being can watch one visible individual or nobody. Compare what happened with a replay that gives all the options an equal chance for a single decision.</p>
 <h3>Place learning · v12</h3><p>Use World &amp; saves to open this separate slot. A being can favor or avoid a location after experiences there. Choose Place learning to compare the actual step with the step it could have taken without the association. Advance can stop at the next change of direction.</p>
 <h3>Last seen</h3><p>Open Last seen to compare a remembered location with the paths of two individuals. A mint ring marks the previous sighting. The number on the map button counts returns to view within one day. Open Advance to pause when this happens.</p>
 <h3>Place memory</h3><p>New worlds let beings remember places where they acted or saw a neighbor act. Select a being and show places on the map. Open World → Place memory to compare a recorded route with an alternative final step. The comparison cannot establish intent.</p>
@@ -3336,11 +3624,11 @@ function snapshot(){
  account()
  return {version:modelVersion(world),book,journey,report,runId,manual,state:world.save(),at:last,paused,speed,owed}
 }
-const versions={associations:12,trails:11,ties:10,voices:9,hearth:8,places:7,world:6}
-const worlds={associations:'Place learning · v12',trails:'Last seen · v11',ties:'Encounters · v10',voices:'Voices · v9',hearth:'Embers · v8',places:'Place memory · v7',world:'Classic · v6'}
-const slot=w=>w.experience?'associations':w.searches?'trails':w.encounters?'ties':w.voices?'voices':w.thermal?'hearth':w.places?'places':'world'
+const versions={attention:13,associations:12,trails:11,ties:10,voices:9,hearth:8,places:7,world:6}
+const worlds={attention:'Attention · v13',associations:'Place learning · v12',trails:'Last seen · v11',ties:'Encounters · v10',voices:'Voices · v9',hearth:'Embers · v8',places:'Place memory · v7',world:'Classic · v6'}
+const slot=w=>w.attending?'attention':w.experience?'associations':w.searches?'trails':w.encounters?'ties':w.voices?'voices':w.thermal?'hearth':w.places?'places':'world'
 const modelVersion=w=>versions[slot(w)]
-const clockKey=w=>w.experience?'inlet-clock-12':w.searches?'inlet-clock-11':w.encounters?'inlet-clock-10':w.voices?'inlet-clock-9':w.thermal?'inlet-clock-8':w.places?'inlet-clock-7':'inlet-clock'
+const clockKey=w=>w.attending?'inlet-clock-13':w.experience?'inlet-clock-12':w.searches?'inlet-clock-11':w.encounters?'inlet-clock-10':w.voices?'inlet-clock-9':w.thermal?'inlet-clock-8':w.places?'inlet-clock-7':'inlet-clock'
 let switching=false
 let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32Array(2)).join('-')
 // A tab may close before an IndexedDB transaction finishes. Journal the small
@@ -3393,13 +3681,22 @@ function load(s){
 }
 // Keep the old storage key compatible with v6. A change of worlds first
 // commits the outgoing checkpoint, then restores the other world's clock.
+// Without durable storage, keep independent slots in this tab only.
+const temporarySlots=new Map()
+function emptySlot(target){
+ const fresh=new World(world.seed,null,versions[target])
+ return {state:fresh.save(),book:census(fresh),version:modelVersion(fresh),at:Date.now(),paused:true,manual:0,owed:0,speed:1}
+}
 function switchWorld(target,replacement=null){
  if(switching)return
+ if(!Object.hasOwn(versions,target)||target===slot(world))return
  if(!db){
-  if(replacement){load(replacement);resetUI();if(journey)travelDialog()}
+  temporarySlots.set(slot(world),structuredClone(snapshot()))
+  load(replacement||temporarySlots.get(target)||emptySlot(target))
+  temporarySlots.delete(target)
+  resetUI();if(journey)travelDialog()
   return
  }
- if(!Object.hasOwn(versions,target)||target===slot(world))return
  journal()
  switching=true
  try{
@@ -3407,11 +3704,7 @@ function switchWorld(target,replacement=null){
   store.put(snapshot(),slot(world))
   let next=store.get(target)
   next.onsuccess=()=>{
-   let s=replacement||next.result
-   if(!s){
-    let fresh=new World(world.seed,null,versions[target])
-    s={state:fresh.save(),book:census(fresh),version:modelVersion(fresh),at:Date.now(),paused:true,manual:0,owed:0,speed:1}
-   }
+   let s=replacement||next.result||emptySlot(target)
    if(!next.result||replacement)store.put(s,target)
    store.put(target,'active')
    tx.oncomplete=()=>{
@@ -3431,7 +3724,7 @@ $('#options').onclick=()=>{
  <section id="otherWorld"></section>
  <hr><h3>New world</h3><p>Start fresh replaces only this slot, keeping its rules. An import replaces the slot for that save’s rules. Export first to keep a copy.</p>
  <div class="row"><input type="number" min="0" max="4294967295" aria-label="Seed" id="seed"><button id="new">Start fresh</button></div><p id="problem"></p>`)
- if(db){
+ {
   $('#otherWorld').innerHTML='<hr><h3>Separate worlds</h3><p>Each keeps its own clock. Pause before switching to freeze this world. The first visit to an empty slot starts the same seed paused.</p>'+
    Object.keys(versions).filter(k=>k!==slot(world)).map(k=>'<button class="wide" data-slot="'+k+'">Open '+worlds[k]+'</button>').join('')
   all('[data-slot]').forEach(b=>b.onclick=()=>switchWorld(b.dataset.slot))
@@ -3452,8 +3745,9 @@ $('#options').onclick=()=>{
  $('#file').onchange=async e=>{
   try{
    let s=JSON.parse(await e.target.files[0].text()),w=s.state
-   if(![5,6,7,8,9,10,11,12].includes(s.version)||(w.experience&&!w.searches)||(w.searches&&!w.encounters)||(w.encounters&&!w.voices)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
+   if(![5,6,7,8,9,10,11,12,13].includes(s.version)||(w.attending&&!w.experience)||(w.experience&&!w.searches)||(w.searches&&!w.encounters)||(w.encounters&&!w.voices)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
    if(/[<>&]/.test(JSON.stringify(s))||['__proto__','tick','save','rand','land'].some(k=>Object.hasOwn(w,k)))throw Error()
+   if(w.attending&&!validAttention(w))throw Error()
    let test=new World(w.seed,structuredClone(w))
    if(s.version===5){delete s.book;delete s.journey;delete s.report}
    if(s.version>=6){
@@ -3471,7 +3765,7 @@ $('#options').onclick=()=>{
    if(s.journey&&(!s.paused||s.journey.until-w.t!==s.manual||!s.manual))throw Error()
    if(!confirm('Replace the '+worlds[slot(w)]+' slot with this save?'))return
    delete s.runId
-   if(slot(w)!==slot(world)&&db){switchWorld(slot(w),s);return}
+   if(slot(w)!==slot(world)){switchWorld(slot(w),s);return}
    load(s);resetUI();if(journey)travelDialog()
   }catch{$('#problem').textContent='Use an Inlet save here. Earlier worlds open in the v4 release.'}
  }
@@ -3543,7 +3837,7 @@ function verify(id=0,at=null,exchange=false,pairRequest=null,turn=null){
  let recovered=null,hearing=null,pairRecords=null
  freeze()
  const t=world.t,state=JSON.stringify(world.save()),records=JSON.stringify(book)
- const track=turn?turnReplay(turn):null
+ const track=turn?.options?focusReplay(turn):turn?turnReplay(turn):null
  const trial=replay(world.seed,book.since,modelVersion(world),track)
  dialog('Replay from seed','<p>Rebuilding seed '+world.seed+' independently. Your world stays paused.</p><progress id="checkProgress"></progress><p id="checkInfo" role="status"></p>')
  modal.scrollTop=0
@@ -3622,12 +3916,14 @@ function showReport(){
   '<div class="grid">'+stat('Living',j.initial+' → '+j.living)+stat('Born',j.born)+stat('Died',j.lost)+'</div>'+
   '<p>Peak population '+j.peak+' · Generation '+j.high+' → '+j.gen+'<br>'+(j.to-j.from)+' ticks processed.</p>'+
   (j.followTurn&&world.t>j.from?'<button class="wide" id="comparePaths">Compare paths of #'+j.followTurn.id+'</button>':'')+
+  (j.focusEvent&&world.attending?'<button class="wide" id="showFocus">Compare attention</button>':'')+
   (j.redirect&&world.experience?'<button class="wide" id="showRedirect">Compare destinations</button>':'')+
   (j.searchEvent&&world.searches?'<button class="wide" id="showSearch">Compare both paths</button>':'')+
   (j.voiceAt&&world.voices?.gaps.some(e=>e.at===j.voiceAt)?'<button class="wide" id="showVoice">Replay the exchange</button>':'')+
   (j.fireId&&world.thermal?.nodes[j.fireId]?'<button class="wide" id="showCatch">Trace the ember</button>':'')+
   '<button class="wide" id="inspect">Browse lives</button><button class="wide" id="verify">Replay from seed</button>')
  if($('#comparePaths'))$('#comparePaths').onclick=()=>verify(0,null,false,null,j.followTurn)
+ if($('#showFocus'))$('#showFocus').onclick=()=>attentionGallery(j.focusEvent)
  if($('#showRedirect'))$('#showRedirect').onclick=()=>experienceGallery(j.redirect)
  if($('#showSearch'))$('#showSearch').onclick=()=>traceGallery(1,0,j.searchEvent)
  if($('#showVoice'))$('#showVoice').onclick=()=>soundField(j.voiceAt)
@@ -3643,6 +3939,7 @@ $('#skip').onclick=()=>{
  '<div class="switches" id="units"><button class="on">Days</button><button>Years</button><button>Generations</button></div>'+
  '<div class="row between period"><input id="length" type="range" min="1" max="80" value="1" aria-label="Duration"><output for="length" id="amount"></output></div>'+
  '<p id="target"></p>'+
+ (world.attending?'<label class="fireStop"><input id="watchFocus" type="checkbox">Pause at an approach where learned attention switched between two neighbors</label>':'')+
  (world.experience?'<label class="fireStop"><input id="watchRedirect" type="checkbox">Pause when personal experience redirects a return step</label>':'')+
  (world.searches?'<label class="fireStop"><input id="watchSearch" type="checkbox">Pause at the next sighting after a step toward a remembered individual</label>':'')+
  (world.voices?'<label class="fireStop"><input id="watchVoice" type="checkbox">Pause after an unseen call with a forecast for something only the caller saw</label>':'')+
@@ -3665,6 +3962,7 @@ $('#skip').onclick=()=>{
  $('#go').onclick=()=>{
   journey=passage(world,book,+range.value,unit);manual=journey.until-world.t
   if($('#go').followTurn)journey.followTurn=$('#go').followTurn
+  if($('#watchFocus')?.checked)journey.watchFocus=world.attending.turns
   if($('#watchRedirect')?.checked)journey.watchRedirect=world.experience.redirects
   if($('#watchSearch')?.checked)journey.watchSearch=world.searches.seen
   if($('#watchVoice')?.checked)journey.watchVoice=world.voices.different

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="570" viewBox="0 0 1024 570" font-family="DejaVu Sans, sans-serif">
+<title>Being #13 approaches #8 with learned attention and #21 with equal chances</title>
+<desc>Map of the same choice replayed twice. Rings show the neighbors. Solid dots show where each first step ended. The bars show the chances under learned attention.</desc>
+<rect x="0" y="0" width="1024" height="570" rx="18" fill="#0b202b"/>
+<text x="40" y="44" font-size="15" font-weight="700" fill="#7de0c4" text-anchor="start">THE INLET    /    ATTENTION     +     V13</text>
+<text x="984" y="44" font-size="15" font-weight="700" fill="#afc5cc" text-anchor="end">SEED 73421     /     TICK 97</text>
+<text x="38" y="96" font-size="39" font-weight="700" fill="#f2f5ec" text-anchor="start">One approach, two directions</text>
+<path d="M40,122 L984,122" stroke="#35525e" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M492,149 L492,488" stroke="#35525e" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M109,362 L178.39,467.19" stroke="#ffca83" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+<path d="M109,362 L126.02,380.5" stroke="#ffca83" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="126.02" cy="380.5" r="4" fill="#ffca83" stroke="#ffca83" stroke-width="3"/>
+<circle cx="178.39" cy="467.19" r="10" fill="#0b202b" stroke="#ffca83" stroke-width="3"/>
+<text x="198.39" y="474.19" font-size="21" font-weight="700" fill="#ffca83" text-anchor="start">#8</text>
+<path d="M109,362 L363.11,166.93" stroke="#7de0c4" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+<path d="M109,362 L131.46,348.1" stroke="#7de0c4" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="131.46" cy="348.1" r="4" fill="#7de0c4" stroke="#7de0c4" stroke-width="3"/>
+<circle cx="363.11" cy="166.93" r="10" fill="#0b202b" stroke="#7de0c4" stroke-width="3"/>
+<text x="383.11" y="173.93" font-size="21" font-weight="700" fill="#7de0c4" text-anchor="start">#21</text>
+<circle cx="109" cy="362" r="7" fill="#f2f5ec" stroke="#f2f5ec" stroke-width="3"/>
+<text x="92" y="368" font-size="19" font-weight="700" fill="#f2f5ec" text-anchor="end">#13</text>
+<text x="40" y="165" font-size="21" font-weight="700" fill="#f2f5ec" text-anchor="start">First step of #13</text>
+<text x="40" y="194" font-size="16" font-weight="400" fill="#afc5cc" text-anchor="start">The rings mark neighbors.</text>
+<text x="40" y="218" font-size="16" font-weight="400" fill="#afc5cc" text-anchor="start">The dots mark step endings.</text>
+<path d="M359,474 L438,474" stroke="#afc5cc" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="399" y="460" font-size="15" font-weight="400" fill="#afc5cc" text-anchor="middle">1 unit</text>
+<text x="528" y="165" font-size="21" font-weight="700" fill="#f2f5ec" text-anchor="start">Chance of watching</text>
+<text x="529" y="217" font-size="17" font-weight="700" fill="#ffca83" text-anchor="start">#8</text>
+<rect x="622" y="202" width="272" height="16" rx="5" fill="#203d48"/>
+<rect x="622" y="202" width="232.02" height="16" rx="5" fill="#ffca83"/>
+<text x="984" y="217" font-size="17" font-weight="700" fill="#ffca83" text-anchor="end">42.7%</text>
+<text x="529" y="266" font-size="17" font-weight="700" fill="#7de0c4" text-anchor="start">#21</text>
+<rect x="622" y="251" width="272" height="16" rx="5" fill="#203d48"/>
+<rect x="622" y="251" width="184.85" height="16" rx="5" fill="#7de0c4"/>
+<text x="984" y="266" font-size="17" font-weight="700" fill="#7de0c4" text-anchor="end">34.0%</text>
+<text x="529" y="315" font-size="17" font-weight="700" fill="#afc5cc" text-anchor="start">Nobody</text>
+<rect x="622" y="300" width="272" height="16" rx="5" fill="#203d48"/>
+<rect x="622" y="300" width="127.12" height="16" rx="5" fill="#afc5cc"/>
+<text x="984" y="315" font-size="17" font-weight="700" fill="#afc5cc" text-anchor="end">23.4%</text>
+<path d="M803.33,189 L803.33,332" stroke="#f2f5ec" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>
+<text x="803.33" y="356" font-size="16" font-weight="400" fill="#afc5cc" text-anchor="middle">Equal chances · 33.3%</text>
+<path d="M528,379 L984,379" stroke="#35525e" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="528" y="416" font-size="18" font-weight="700" fill="#ffca83" text-anchor="start">Learned scores</text>
+<text x="984" y="416" font-size="19" font-weight="700" fill="#ffca83" text-anchor="end">Approach #8</text>
+<text x="528" y="451" font-size="18" font-weight="700" fill="#7de0c4" text-anchor="start">Equal scores</text>
+<text x="984" y="451" font-size="19" font-weight="700" fill="#7de0c4" text-anchor="end">Approach #21</text>
+<text x="528" y="483" font-size="16" font-weight="400" fill="#afc5cc" text-anchor="start">The same random draws were used in both cases.</text>
+<path d="M40,509 L984,509" stroke="#35525e" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="40" y="546" font-size="17" font-weight="400" fill="#f2f5ec" text-anchor="start">#13 had watched #8 20 times and #21 42 times. Removing only the individual scores also picked #21.</text>
+</svg>

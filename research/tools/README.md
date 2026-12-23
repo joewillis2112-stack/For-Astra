@@ -33,7 +33,7 @@ The interface has three fixed operations. Each creates a fresh Node reader. Trea
 
 - The evidence search accepts study or run name, topic, seed, being, tick, arm and case-insensitive text. Use the seed with a being ID. Matches include explicitly indexed counterparts. Check direction and version in the row.
 - The default page has five rows, with a maximum of 20. The reply reports total matches and the next offset. An empty result only tells you about indexed coverage.
-- Replay takes an explicit version of 11 or 12 and a tick from 0 to 8,000. The final action remains available on the death tick. The adapter bounds replay to five years and 90 seconds per request. The command line supports longer runs. Results refer to the rules in the current checkout. Use the study revision to reproduce older versions.
+- Replay takes an explicit version of 11, 12 or 13 and a tick from 0 to 8,000. The final action remains available on the death tick. The adapter bounds replay to five years and 90 seconds per request. The command line supports longer runs. Results refer to the rules in the current checkout. Use the study revision to reproduce older versions.
 
 ## Tool assessment
 

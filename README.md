@@ -10,7 +10,7 @@ Eighteen founders on a wooded island. A stream bends around a ridge, opens into 
 
 [Follow the 97 decisions of being #20](https://github.com/joewillis2112-stack/For-Astra/raw/refs/heads/main/research/motives/life.html) in the offline replay. At tick 13, it gave its parent food despite an 81.86% chance of eating it. See how removing one influence changes the odds and the choice. The [motivation study](research/motives/README.md#when-an-average-hides-an-influence) also follows what happens when a being sees someone after a day alone.
 
-**Whom can a being approach?** After a day without seeing another being, #4 approached a stranger with its offspring still in view. Nine ticks later it approached the offspring. The order followed which neighbor was nearest. [See both moments and the 32-world comparison](research/reunions/README.md).
+**Whom can a being approach in v12?** After a day without seeing another being, #4 approached a stranger with its offspring still in view. Nine ticks later it approached the offspring. The order followed which neighbor was nearest. [See both moments and the 32-world comparison](research/reunions/README.md).
 
 ## Design commitments
 
@@ -23,9 +23,23 @@ Astra is an independent world. The Plot was an earlier experiment that raised us
 
 These are ongoing design constraints. Shared meaning, lasting culture and long-term survival remain open questions.
 
+## Version 13 · Attention
+
+[Download The Inlet](https://github.com/joewillis2112-stack/For-Astra/raw/refs/heads/main/index.html) and open it in a browser. Choose **Try v13 → Open Attention · v13** or use **World & saves**. Each version keeps its own clock and save. Pause before switching to keep a world still. If local storage is unavailable, slots last only in the open tab. Export to keep them. **Last seen · v11** remains the default.
+
+Each being can watch one visible neighbor or nobody. All options begin with equal chances. The being's experiences can change those chances, including its response to a particular individual. The task of approaching someone now targets the person being watched.
+
+**Try two decisions on the starter island.** In a fresh v13 slot on seed 73421, choose **Attention → Advance to first approach switch → Advance → Compare attention → Replay both decisions**. At tick 57, #6 approaches #26. With equal attention scores, #6 watches #30 and seeks cover. Select **Back to attention → Advance to next approach switch → Advance → Compare attention**. At tick 97, #13 approaches someone in both replays. Only the target changes.
+
+![The two directions taken by #13 in the same scene](research/attention/decision.svg)
+
+Tap a neighbor in the list to inspect prior sightings and learned scores. Choose **Advance to compare paths → Advance → Compare paths of #13** for two more days. Scrub between the two histories. Only the gold one is saved. The dashed green alternative resets the attention scores of that one being for that one decision. A replay must match the saved world and its life archive before the viewer presents a comparison.
+
+In [32 paired worlds](research/attention/README.md), 13,180 choices switched between two visible individuals when we removed the learned scores for a moment. We traced [one approach to a meal](research/attention/README.md#one-meal) that the watcher had gathered for itself. The population results varied across groups. This version remains optional.
+
 ## Version 12 · Place learning
 
-In this optional world, each being can favor or avoid a remembered place based on what happened to it nearby. A being can learn from an event it witnessed only through its own experience there. The default is still **Last seen · v11**. The two worlds have independent clocks and saves.
+In this optional world, each being can favor or avoid a remembered place based on what happened to it nearby. A being can learn from an event it witnessed only through its own experience there. The default is still **Last seen · v11**. Versions 11 and 12 have independent clocks and saves.
 
 **Follow one turn.** On the v11 map choose **Try v12 → Open Place learning · v12**. From any other version use **World & saves**. Pause the old world first if you want it to stay still. In a fresh v12 world on seed 73421, choose **Place learning → Advance to first turn → Advance → Compare destinations**. At tick 38, being #5 turns toward one of two former meal locations. Switch between **Destinations** and **One step** to see the effect of momentum. **View event** opens the life behind a memory.
 
@@ -80,7 +94,7 @@ Choose **Terrain → Encounters**. A line joins each being to the neighbor it wa
 
 ### What a being remembers
 
-Each being starts with no acquaintances. It attends to its nearest visible neighbor. Earlier sightings of that individual supply two inputs to the network, familiarity and an association with changes in the observer’s own condition. The second input uses the same difference between current reward and expected reward that drives learning. A good meal near someone can leave a favorable association even if they had nothing to do with it. These memories are directional. Children start fresh.
+Each being starts with no acquaintances. Through v12 it attends to its nearest visible neighbor. Earlier sightings of that individual supply two inputs to the network, familiarity and an association with changes in the observer’s own condition. The second input uses the same difference between current reward and expected reward that drives learning. A good meal near someone can leave a favorable association even if they had nothing to do with it. These memories are directional. Children start fresh.
 
 Familiarity is 1 − exp(−sightings / 12). Both signals fade with time since the last sighting, with a time constant of 3 to 15 days based on the existing foresight trait. After acting, the observer updates the association with a learning rate of 0.04 to 0.20 based on its inherited learning trait. No action gets a bonus for familiarity. Hearing someone alone cannot add a sighting.
 
@@ -220,7 +234,7 @@ The Inlet uses a 52 by 38 coordinate range, about 22% of the area of the previou
 
 Positions, headings, velocity, shorelines and elevation are continuous. Beings turn toward visible locations, retaining some momentum and steering apart at close range. A being can stop anywhere. Resource patches, caves and minerals occupy irregular points. Fishing and gathering use physical distance. Fish recruitment and flames can travel between nearby patches in any direction. Simulation time still advances in discrete ticks. A smooth display interpolates positions between ticks.
 
-**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. The Embers slot includes place memory and writes v8 checkpoints. Voices adds independent hearing and writes v9 checkpoints. Encounters adds individual recognition and writes v10 checkpoints. Last seen adds remembered locations of individuals and writes v11 checkpoints. Place learning adds personal outcomes and writes v12 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
+**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. The Embers slot includes place memory and writes v8 checkpoints. Voices adds independent hearing and writes v9 checkpoints. Encounters adds individual recognition and writes v10 checkpoints. Last seen adds remembered locations of individuals and writes v11 checkpoints. Place learning adds personal outcomes and writes v12 checkpoints. Attention adds individual attention scores and writes v13 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
 
 ## When part of a call is unfamiliar
 

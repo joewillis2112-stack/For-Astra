@@ -1,6 +1,6 @@
 # Does recognition draw a being closer?
 
-**After at least a day without seeing anyone, accumulated isolation consistently raised the chance of approaching the nearest neighbor. Recognition of that particular individual had a much smaller and inconsistent effect.** The current world gives a being a choice of tasks. The approach task automatically targets the nearest visible neighbor. That distinction limits what we can infer about preference.
+**After at least a day without seeing anyone, accumulated isolation consistently raised the chance of approaching the nearest neighbor. Recognition of that particular individual had a much smaller and inconsistent effect.** The v12 world gives a being a choice of tasks. The approach task automatically targets the nearest visible neighbor. That distinction limits what we can infer about preference.
 
 [Study plan](plan.md) · [First 16 worlds](initial.csv) · [Next 16 worlds](repeat.csv) · [Estimates by group](summary.csv) · [Look up a decision](../tools/README.md)
 
@@ -80,4 +80,4 @@ node --test research/*/test.mjs
 node research/log.mjs check
 ```
 
-The next design question is whether beings can learn whom to attend to when more than one individual is visible. A useful test would give several visible neighbors equal access to attention, preserve the option to ignore all of them and offer no reward simply for choosing a familiar being. The current simulation is unchanged.
+The next design question is whether beings can learn whom to attend to when more than one individual is visible. A useful test would give several visible neighbors equal access to attention, preserve the option to ignore all of them and offer no reward simply for choosing a familiar being. Version 12 keeps its original behavior. [The v13 experiment](../attention/README.md) tests this question in a separate world.
