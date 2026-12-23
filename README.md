@@ -10,7 +10,7 @@ Eighteen founders on a wooded island. A stream bends around a ridge, opens into 
 
 ![One listener heard the same pair from two speakers before a new ending. The same draw crossed an action boundary.](research/exchange/call.svg)
 
-**Try any being in v11–v15.** Select a being or scrub to an action in **Life archive → Why this action?** Replay rebuilds the world from its seed and checks the saved state and life archive. Gold shows the recorded odds and mint shows one change with the same draw. Check **Where the draw landed** for a close decision. **Body, memory and voice** separates the decision to call from the task. You can also inspect a final action after death.
+**Try any being in v11–v16.** Select a being or scrub to an action in **Life archive → Why this action?** Replay rebuilds the world from its seed and checks the saved state and life archive. Gold shows the recorded odds and mint shows one change with the same draw. Check **Where the draw landed** for a close decision. **Body, memory and voice** separates the decision to call from the task. You can also inspect a final action after death.
 
 ## How the islands and their inhabitants vary
 
@@ -31,6 +31,12 @@ Astra is an independent world. The Plot was an earlier experiment that raised us
 
 These are ongoing design constraints. Shared meaning, lasting culture and long-term survival remain open questions.
 
+## Version 16 · Listening by ear
+
+**Try Signals → Four voices, one pair · #24.** A listener grouped two tones from two different speakers. When two more beings produced the same combination, the remembered pair changed the listener’s choice. [See which voices it heard and the 16-island comparison](research/hearing/README.md).
+
+**World & saves → Open Listening by ear · v16** starts an independent slot. The listener now decides whether two sounds belong together from their estimated direction and loudness. It can make mistakes. Open **Signals → Who called?** to see both bearings and check them against the actual speakers. The **Changed** tab follows cases where the pair’s learned weights changed a choice. Last seen · v11 remains the default.
+
 ## Version 15 · Open exchange
 
 Choose **World & saves → Open exchange · v15**. The first visit starts paused on your current seed. Last seen · v11 remains the default. In v15, a being holding food may try to give it to any watched neighbor within reach. An occupied hand still blocks the transfer. A successful handoff adds no automatic learning reward. A shared founder still raises the sharing score. Nothing requires a return.
@@ -45,7 +51,7 @@ Across 24 islands, 112 meals made the trip back to a previous giver on a differe
 
 **Try it in your own world.** Choose **World & saves → Open Food memory · v14**. An empty slot starts paused on the same seed. Each being can notice when it has acquired food between actions. It considers the neighbors within reach in its previous and current views. A single recognizable candidate can become associated with the outcome of eating that item. A harmful meal can lower the candidate’s score. Multiple possible sources leave the question open. The [food memory study](research/provision/README.md) explains what the simulation supplies and what the beings learn.
 
-**Follow a real item.** In v13–v15, choose **World → Food trails → Find next transfer** and advance. This can take up to one simulated year. Choose **Follow the food** in the passage report. If the item is still held, advance time and reopen Food trails. Inspect the item number, gatherer, attempts, sender and meal. **Replay without this attention update** keeps the meal and other learning. If fewer than 40 ticks have passed, **Advance to compare two days** runs the remaining time rounded up to whole days. The alternative runs only in a copy.
+**Follow a real item.** In v13–v16, choose **World → Food trails → Find next transfer** and advance. This can take up to one simulated year. Choose **Follow the food** in the passage report. If the item is still held, advance time and reopen Food trails. Inspect the item number, gatherer, attempts, sender and meal. **Replay without this attention update** keeps the meal and other learning. If fewer than 40 ticks have passed, **Advance to compare two days** runs the remaining time rounded up to whole days. The alternative runs only in a copy.
 
 Food memory is experimental. Last seen · v11 remains the default. The [matched comparisons](research/provision/README.md#the-population-check) include an island where both v14 runs went extinct.
 
@@ -260,7 +266,7 @@ The Inlet uses a 52 by 38 coordinate range, about 22% of the area of the previou
 
 Positions, headings, velocity, shorelines and elevation are continuous. Beings turn toward visible locations, retaining some momentum and steering apart at close range. A being can stop anywhere. Resource patches, caves and minerals occupy irregular points. Fishing and gathering use physical distance. Fish recruitment and flames can travel between nearby patches in any direction. Simulation time still advances in discrete ticks. A smooth display interpolates positions between ticks.
 
-**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. The Embers slot includes place memory and writes v8 checkpoints. Voices adds independent hearing and writes v9 checkpoints. Encounters adds individual recognition and writes v10 checkpoints. Last seen adds remembered locations of individuals and writes v11 checkpoints. Place learning adds personal outcomes and writes v12 checkpoints. Attention adds individual attention scores and writes v13 checkpoints. Food memory adds local acquisition records and writes v14 checkpoints. Open exchange writes v15 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
+**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. The Embers slot includes place memory and writes v8 checkpoints. Voices adds independent hearing and writes v9 checkpoints. Encounters adds individual recognition and writes v10 checkpoints. Last seen adds remembered locations of individuals and writes v11 checkpoints. Place learning adds personal outcomes and writes v12 checkpoints. Attention adds individual attention scores and writes v13 checkpoints. Food memory adds local acquisition records and writes v14 checkpoints. Open exchange writes v15 checkpoints. Listening by ear adds acoustic continuity and writes v16 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
 
 ## When part of a call is unfamiliar
 
@@ -296,7 +302,7 @@ For a consistent browser storage origin, serve the repository locally with `pyth
 
 ## Persistence
 
-The browser stores ten independent worlds in IndexedDB. The classic slot uses the original storage key so existing saves keep their rules. New installations open Last seen. The other slots keep their original physics. Use **World & saves** to switch. Each world has its own clock. Pause before switching to hold a world still. Unpaused worlds replay elapsed time at 1× when reopened. A small localStorage record helps recover progress if a tab closes during a write. Keep backups. Private browsing, clearing storage, an abrupt crash, or moving a file may lose local progress. There is no cloud synchronization.
+The browser stores eleven independent worlds in IndexedDB. The classic slot uses the original storage key so existing saves keep their rules. New installations open Last seen. The other slots keep their original physics. Use **World & saves** to switch. Each world has its own clock. Pause before switching to hold a world still. Unpaused worlds replay elapsed time at 1× when reopened. A small localStorage record helps recover progress if a tab closes during a write. Keep backups. Private browsing, clearing storage, an abrupt crash, or moving a file may lose local progress. There is no cloud synchronization.
 
 Closing the browser stops computation. Reopening an unpaused save adds elapsed time at 1× to the queue. Importing an unpaused export also includes elapsed time. Pause before exporting to preserve a particular moment. Acceleration and catch-up both call the same tick function. Long absences may take substantial time to replay. Determinism is tested within one JavaScript runtime and version. Cross-engine floating point equivalence is unverified.
 
@@ -356,9 +362,9 @@ Open **Signals → Regional atlas**. Select a quadrant, browse current or comple
 
 ## Listening room
 
-Open **Signals → Listening room**. Choose **Runs** for stretches of calls from one speaker. **Swaps** shows examples where a listener chose differently in a comparison. **Familiar** narrows this to cases where the listener had previously heard both orders and removing the learned pair also changed the choice. Refresh updates the snapshot. Each column is a call, with the green note followed by the gold note. Audio is an optional rendering for observers. It never enters the simulation.
+Open **Signals → Listening room**. Choose **Runs** for stretches of calls grouped by one listener. **Swaps** shows examples where a listener chose differently in a comparison. **Familiar** narrows this to cases where the listener had previously heard both orders and removing the learned pair also changed the choice. Refresh updates the snapshot. Each column is a call, with the green note followed by the gold note. Audio is an optional rendering for observers. It never enters the simulation.
 
-The same speaker must remain audible on consecutive ticks. Through v8 only the nearest visible neighbor could be heard. Silence or losing the speaker ends the run. Each being starts with no sound associations. When it hears a pair it can store an action weight, updated from its own immediate and delayed rewards. Repeated suffixes allow longer associations. There is no assigned meaning, fixed phrase length or inherited vocabulary.
+Through v15 the same speaker must remain audible on consecutive ticks. Through v8 only the nearest visible neighbor could be heard. In v16 the listener estimates continuity from bearing and loudness, so a run can mix speakers. Silence always ends the run. Each being starts with no sound associations. When it hears a pair it can store an action weight, updated from its own immediate and delayed rewards. Repeated suffixes allow longer associations. There is no assigned meaning, fixed phrase length or inherited vocabulary.
 
 The order comparison substitutes the reversed pair's learned weights for the last pair's weights in a single decision. A second comparison removes those weights. Both preserve the sensory input, recurrent state, longer associations, action availability, demonstrations and random draw. The audible swap is for inspection only. The experiment does not replay a lifetime with the sounds reversed. Counts represent listener decisions, so one speaker may reach multiple listeners and consecutive pairs may overlap.
 

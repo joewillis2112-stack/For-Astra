@@ -54,6 +54,9 @@ class LogbookTools(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(audit["action"], audit["decision"]["cases"][0]["action"])
             fragment = await ask("find_evidence", study="exchange", seed=14205, being=11, tick=452)
             self.assertTrue(any("lastSource=11" in row["detail"] for row in fragment["rows"]))
+            mix = await ask("inspect_life", seed=15107, being=24, tick=113, version=16)
+            self.assertEqual((mix["action"], mix["decision"]["boundary"]["mixed"]), ("Wander", 1))
+            self.assertEqual(mix["decision"]["actionOrder"][1], "Approach food")
             missing = await ask("find_evidence", study="reunions", seed=73421)
             self.assertEqual(missing["matches"], 0)
             self.assertIn("selective", missing["coverage"])
@@ -62,7 +65,7 @@ class LogbookTools(unittest.IsolatedAsyncioTestCase):
                 ("find_evidence", dict(being=20)),
                 ("find_evidence", dict(study="../")),
                 ("find_evidence", dict(limit=21)),
-                ("inspect_life", dict(seed=1, being=1, tick=1, version=16)),
+                ("inspect_life", dict(seed=1, being=1, tick=1, version=17)),
                 ("inspect_life", dict(seed=73421, being=17, tick=130, version=11)),
             ]:
                 self.assertTrue((await client.call_tool(name, values)).isError)

@@ -1,0 +1,96 @@
+seed,being,tick,source,previous,tones,action,without,single,mixed,firstTick,firstA,firstB
+15001,22,178,25,34,33,Approach food,Wander,0,1,46,2,1
+15001,20,876,77,73,f6,Revisit a place,Approach sound,1,0,62,4,4
+15001,20,877,42,77,60,Approach mineral,Rest,1,0,47,4,4
+15001,97,1190,86,84,23,Move away from sound,Approach sound,2,0,1143,94,94
+15002,6,615,46,41,ff,Approach food,Wander,0,1,23,10,5
+15002,46,716,55,6,df,Approach mineral,Approach heat,1,0,431,28,28
+15002,60,846,47,58,3f,Rest,Approach heat,1,0,763,47,47
+15002,58,923,47,65,74,Approach heat,Approach mineral,0,1,827,37,47
+15002,6,924,64,47,46,Rest,Seek cover,2,0,707,55,55
+15002,64,970,37,46,b3,Approach another,Wander,1,0,901,46,46
+15002,6,1026,46,41,2f,Move away from sound,Approach sound,1,1,160,14,14
+15002,1,1156,66,79,9d,Approach mineral,Revisit a place,1,0,360,37,37
+15003,18,59,28,16,6e,Approach another,Approach food,1,0,11,28,28
+15003,15,580,12,51,de,Approach sound,Revisit a place,1,0,501,24,24
+15003,46,786,51,58,de,Set down ember,Seek cover,2,1,501,24,24
+15003,58,1011,64,51,dd,Approach another,Wander,0,1,993,41,64
+15003,49,1100,15,78,ab,Wander,Rest,1,0,714,51,51
+15003,58,1164,46,74,89,Approach food,Seek cover,1,0,768,51,51
+15004,18,129,23,27,ff,Approach food,Wander,0,1,11,23,14
+15004,27,224,14,29,65,Wander,Approach food,1,0,222,29,29
+15004,23,303,33,21,c1,Rest,Approach food,1,0,173,24,24
+15004,40,699,8,33,11,Approach sound,Revisit a place,1,0,624,46,46
+15004,32,1107,55,60,ed,Approach mineral,Rest,1,0,887,29,29
+15005,25,241,21,38,11,Approach food,Wander,1,0,10,4,4
+15005,14,263,11,39,33,Rest,Approach food,1,1,188,33,21
+15005,29,595,49,54,91,Approach another,Approach food,0,1,290,27,44
+15005,56,888,63,67,8c,Approach another,Wander,2,0,599,43,43
+15005,56,1042,70,47,99,Eat,Wander,2,0,586,43,43
+15005,36,1056,82,55,f8,Approach heat,Rest,4,0,345,2,2
+15006,19,194,30,9,88,Set down ember,Rest,0,1,117,34,26
+15006,44,491,46,42,5e,Eat,Rest,1,0,324,30,30
+15006,50,685,59,43,49,Seek cover,Approach food,1,0,554,54,54
+15006,20,717,56,61,d2,Rest,Seek cover,1,0,33,7,7
+15006,19,943,72,60,aa,Approach sound,Revisit a place,0,1,529,50,43
+15006,55,968,64,66,44,Approach mineral,Rest,1,0,762,41,41
+15006,41,1034,83,78,fa,Rest,Approach another,1,0,675,55,55
+15006,69,1073,71,82,11,Approach another,Rest,0,3,894,65,43
+15006,43,1531,77,90,99,Move away from sound,Approach sound,1,0,1137,48,48
+15007,42,619,54,52,dd,Approach food,Wander,1,0,618,52,52
+15007,48,672,54,52,84,Approach another,Approach food,1,0,476,17,17
+15007,52,1059,55,77,37,Approach another,Approach food,1,0,794,48,48
+15007,28,1060,24,41,3b,Approach food,Wander,0,1,1026,74,45
+15007,84,1558,91,64,bb,Approach another,Seek cover,1,0,1299,83,83
+15008,18,27,31,9,d1,Approach food,Wander,1,0,18,31,31
+15008,41,1161,65,53,3f,Rest,Approach food,1,0,902,43,43
+15101,34,379,41,27,00,Approach sound,Revisit a place,1,0,268,6,6
+15101,20,466,41,45,22,Approach another,Approach food,0,1,303,34,6
+15101,22,466,41,45,22,Approach heat,Bear young,0,2,303,34,6
+15101,47,605,14,48,d1,Approach sound,Move away from sound,1,1,496,48,14
+15101,22,1113,53,59,6a,Revisit a place,Approach sound,0,1,682,58,53
+15102,12,313,40,34,04,Wander,Approach food,2,0,28,28,28
+15102,33,322,44,11,ef,Eat,Wander,1,0,230,20,20
+15102,33,876,56,1,e3,Approach food,Wander,1,0,298,43,43
+15102,59,932,69,51,68,Approach sound,Move away from sound,1,0,889,69,69
+15102,53,1367,70,85,cc,Approach another,Seek cover,0,1,1366,47,85
+15102,96,1529,59,95,dd,Approach another,Seek cover,0,1,1528,59,95
+15103,42,386,30,44,21,Rest,Seek cover,1,0,374,46,46
+15103,37,773,64,33,88,Approach heat,Rest,1,1,713,53,53
+15103,67,843,74,44,dd,Rest,Seek cover,0,1,763,69,56
+15103,51,868,50,55,85,Revisit a place,Approach mineral,1,0,735,70,70
+15103,44,875,55,70,ba,Approach food,Approach another,2,0,361,47,47
+15103,48,912,72,71,46,Move away from sound,Approach sound,1,1,515,44,55
+15103,30,961,44,55,3a,Rest,Seek cover,1,2,612,51,45
+15103,49,992,80,59,85,Seek cover,Rest,0,1,844,59,80
+15103,62,1013,59,91,8d,Rest,Approach mineral,1,0,649,53,53
+15103,87,1047,62,73,db,Move away from sound,Approach sound,1,0,910,80,80
+15103,24,1315,77,101,73,Last seen,Move away from sound,1,0,119,21,21
+15103,50,1348,86,92,30,Seek cover,Approach another,0,2,978,34,88
+15104,18,488,58,54,55,Move away from sound,Approach sound,1,0,40,23,23
+15104,50,801,35,18,64,Move away from sound,Approach sound,0,1,510,56,35
+15104,3,916,101,69,e1,Approach mineral,Rest,3,0,53,29,29
+15104,40,919,60,86,07,Move away from sound,Approach sound,1,0,225,36,36
+15104,35,951,95,84,77,Last seen,Move away from sound,1,1,739,54,54
+15104,87,1006,59,61,17,Approach another,Seek cover,1,0,814,6,6
+15104,66,1030,29,90,eb,Rest,Approach another,2,0,599,61,61
+15104,6,1417,29,10,48,Approach another,Approach food,1,1,305,35,35
+15106,35,875,69,59,88,Seek cover,Approach another,0,1,330,33,2
+15106,55,1016,2,58,8d,Revisit a place,Approach mineral,1,0,773,63,63
+15106,75,1031,79,56,99,Approach food,Seek cover,1,1,949,34,34
+15106,43,1188,77,56,de,Approach mineral,Approach heat,0,1,618,33,41
+15106,80,1399,33,77,ae,Approach food,Wander,1,1,1055,66,66
+15107,24,113,1,33,8a,Wander,Approach food,0,1,40,27,9
+15107,54,709,56,39,46,Eat,Rest,1,0,692,56,56
+15107,53,720,17,58,6f,Revisit a place,Rest,1,0,649,48,48
+15107,52,924,59,56,32,Approach mineral,Rest,1,0,643,43,43
+15107,72,1211,84,68,32,Seek cover,Approach food,0,1,1107,79,52
+15108,41,426,32,20,08,Revisit a place,Approach mineral,1,0,424,32,32
+15108,40,500,47,10,df,Approach another,Rest,1,0,331,25,25
+15108,46,553,52,41,59,Approach another,Approach food,0,1,386,32,40
+15108,37,804,51,49,96,Eat,Rest,1,0,675,51,51
+15108,62,819,67,61,34,Approach food,Seek cover,1,0,800,45,45
+15108,34,867,45,25,d4,Move away from sound,Approach sound,2,0,130,25,25
+15108,62,1123,70,45,ba,Approach mineral,Revisit a place,1,0,719,51,51
+15108,61,1207,53,67,46,Seek cover,Rest,1,0,867,67,67
+15108,45,1547,75,87,12,Approach heat,Rest,2,0,417,25,25

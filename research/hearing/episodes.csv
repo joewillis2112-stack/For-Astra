@@ -1,0 +1,145 @@
+seed,version,being,tick,source,previous,view,why,tones,prior,action,without,angle,ratio
+15001,16,10,3,3,5,outside,merged,5d,0,Gather,Gather,45,1.27459
+15001,16,3,3,11,5,visible,merged,55,0,Eat,Eat,45,1.19259
+15001,16,19,4,12,12,visible,split,98,0,Approach another,Approach another,112.5,1.01509
+15001,16,22,178,25,34,visible,effect,33,1,Approach food,Wander,45,1.18099
+15001,16,20,876,77,73,outside,effect,f6,1,Revisit a place,Approach sound,0,1.27579
+15001,16,20,877,42,77,outside,effect,60,1,Approach mineral,Rest,0,1.06411
+15001,16,97,1190,86,84,visible,effect,23,2,Move away from sound,Approach sound,0,1.49144
+15002,16,14,5,5,10,outside,merged,3e,0,Approach food,Approach food,22.5,1.49647
+15002,16,21,9,8,8,visible,split,17,0,Approach food,Approach food,157.5,1.02956
+15002,16,26,15,5,20,visible,merged,1d,0,Approach food,Approach food,22.5,1.00933
+15002,16,6,615,46,41,outside,effect,ff,1,Approach food,Wander,45,1.19404
+15002,16,46,716,55,6,outside,effect,df,1,Approach mineral,Approach heat,0,1.04585
+15002,16,60,846,47,58,outside,effect,3f,1,Rest,Approach heat,45,1.10039
+15002,16,58,923,47,65,outside,effect,74,1,Approach heat,Approach mineral,45,1.22726
+15002,16,6,924,64,47,outside,effect,46,2,Rest,Seek cover,45,1.30102
+15002,16,64,970,37,46,visible,effect,b3,1,Approach another,Wander,45,1.11653
+15002,16,6,1026,46,41,visible,effect,2f,2,Move away from sound,Approach sound,0,1.02497
+15002,16,1,1156,66,79,visible,effect,9d,1,Approach mineral,Revisit a place,22.5,1.25261
+15003,16,10,3,20,17,visible,merged,51,0,Eat,Eat,22.5,1.21287
+15003,16,16,5,10,1,outside,merged,3b,0,Gather,Gather,0,1.03624
+15003,16,26,8,10,10,visible,split,45,0,Approach food,Approach food,67.5,1.01346
+15003,16,18,59,28,16,visible,effect,6e,1,Approach another,Approach food,45,1.0075
+15003,16,15,580,12,51,outside,effect,de,1,Approach sound,Revisit a place,22.5,1.08709
+15003,16,46,786,51,58,outside,effect,de,3,Set down ember,Seek cover,22.5,1.22748
+15003,16,58,1011,64,51,visible,effect,dd,1,Approach another,Wander,45,1.01176
+15003,16,49,1100,15,78,outside,effect,ab,1,Wander,Rest,45,1.38578
+15003,16,58,1164,46,74,outside,effect,89,1,Approach food,Seek cover,0,1.46843
+15004,16,12,8,9,14,outside,merged,a9,0,Approach food,Approach food,0,1.28605
+15004,16,21,8,9,14,visible,merged,a9,0,Approach food,Approach food,22.5,1.41496
+15004,16,27,24,5,5,visible,split,2c,0,Approach food,Approach food,67.5,1.03302
+15004,16,18,129,23,27,outside,effect,ff,1,Approach food,Wander,45,1.39444
+15004,16,27,224,14,29,outside,effect,65,1,Wander,Approach food,0,1.31118
+15004,16,23,303,33,21,visible,effect,c1,1,Rest,Approach food,0,1.0267
+15004,16,40,699,8,33,visible,effect,11,1,Approach sound,Revisit a place,0,1.14547
+15004,16,32,1107,55,60,outside,effect,ed,1,Approach mineral,Rest,45,1.04787
+15005,16,16,3,13,1,outside,merged,12,0,Gather,Gather,45,1.17708
+15005,16,6,6,18,15,visible,merged,99,0,Bear young,Bear young,45,1.07363
+15005,16,27,12,10,10,visible,split,d6,0,Approach food,Approach food,90,1.02068
+15005,16,25,241,21,38,outside,effect,11,1,Approach food,Wander,45,1.23344
+15005,16,14,263,11,39,visible,effect,33,2,Rest,Approach food,0,1.07583
+15005,16,29,595,49,54,outside,effect,91,1,Approach another,Approach food,0,1.1394
+15005,16,56,888,63,67,outside,effect,8c,2,Approach another,Wander,0,1.19313
+15005,16,56,1042,70,47,outside,effect,99,2,Eat,Wander,45,1.40681
+15005,16,36,1056,82,55,visible,effect,f8,4,Approach heat,Rest,22.5,1.11501
+15006,16,2,3,10,16,outside,merged,e2,0,Wander,Wander,45,1.06213
+15006,16,10,7,16,19,visible,merged,1d,0,Wander,Wander,22.5,1.20745
+15006,16,26,14,17,17,visible,split,1f,0,Eat,Eat,135,1.00094
+15006,16,19,194,30,9,visible,effect,88,1,Set down ember,Rest,0,1.00658
+15006,16,44,491,46,42,visible,effect,5e,1,Eat,Rest,22.5,1.3427
+15006,16,50,685,59,43,visible,effect,49,1,Seek cover,Approach food,45,1.05853
+15006,16,20,717,56,61,outside,effect,d2,1,Rest,Seek cover,22.5,1.04285
+15006,16,19,943,72,60,outside,effect,aa,1,Approach sound,Revisit a place,0,1.42444
+15006,16,55,968,64,66,outside,effect,44,1,Approach mineral,Rest,22.5,1.08489
+15006,16,41,1034,83,78,visible,effect,fa,1,Rest,Approach another,22.5,1.05669
+15006,16,69,1073,71,82,visible,effect,11,3,Approach another,Rest,0,1.20041
+15006,16,43,1531,77,90,outside,effect,99,1,Move away from sound,Approach sound,22.5,1.00494
+15007,16,18,4,14,7,outside,merged,d8,0,Gather,Gather,0,1.21597
+15007,16,5,7,19,2,visible,merged,6e,0,Approach food,Approach food,22.5,1.00056
+15007,16,10,11,24,24,visible,split,89,0,Approach food,Approach food,157.5,1.03373
+15007,16,42,619,54,52,visible,effect,dd,1,Approach food,Wander,45,1.45625
+15007,16,48,672,54,52,outside,effect,84,1,Approach another,Approach food,22.5,1.0369
+15007,16,52,1059,55,77,outside,effect,37,1,Approach another,Approach food,45,1.11978
+15007,16,28,1060,24,41,visible,effect,3b,1,Approach food,Wander,0,1.40168
+15007,16,84,1558,91,64,visible,effect,bb,1,Approach another,Seek cover,0,1.46897
+15008,16,20,6,18,18,visible,split,82,0,Wander,Wander,67.5,1.04292
+15008,16,8,7,13,15,outside,merged,10,0,Approach food,Approach food,0,1.16486
+15008,16,22,8,23,6,visible,merged,82,0,Approach food,Approach food,0,1
+15008,16,18,27,31,9,outside,effect,d1,1,Approach food,Wander,0,1.02281
+15008,16,41,1161,65,53,outside,effect,3f,1,Rest,Approach food,0,1.0721
+15101,16,18,6,14,16,outside,merged,47,0,Approach food,Approach food,45,1.17041
+15101,16,22,9,20,17,visible,merged,dd,0,Approach food,Approach food,22.5,1.11191
+15101,16,23,10,4,4,visible,split,ec,0,Eat,Eat,135,1.04354
+15101,16,34,379,41,27,outside,effect,00,1,Approach sound,Revisit a place,0,1.13207
+15101,16,20,466,41,45,visible,effect,22,1,Approach another,Approach food,0,1.02609
+15101,16,22,466,41,45,visible,effect,22,2,Approach heat,Bear young,0,1.42199
+15101,16,47,605,14,48,outside,effect,d1,2,Approach sound,Move away from sound,0,1.15321
+15101,16,22,1113,53,59,outside,effect,6a,1,Revisit a place,Approach sound,0,1.1943
+15102,16,15,3,1,17,outside,merged,e6,0,Wander,Wander,22.5,1.18349
+15102,16,10,4,14,15,visible,merged,1c,0,Approach food,Approach food,45,1.16081
+15102,16,19,14,16,16,visible,split,c6,0,Approach food,Approach food,67.5,1.02192
+15102,16,12,313,40,34,outside,effect,04,2,Wander,Approach food,0,1.25429
+15102,16,33,322,44,11,visible,effect,ef,1,Eat,Wander,22.5,1.26018
+15102,16,33,876,56,1,outside,effect,e3,1,Approach food,Wander,45,1.00332
+15102,16,59,932,69,51,outside,effect,68,1,Approach sound,Move away from sound,45,1.29444
+15102,16,53,1367,70,85,visible,effect,cc,1,Approach another,Seek cover,0,1.20627
+15102,16,96,1529,59,95,outside,effect,dd,1,Approach another,Seek cover,0,1.1129
+15103,16,27,7,9,9,visible,split,34,0,Approach food,Approach food,135,1.04902
+15103,16,22,8,27,9,outside,merged,43,0,Approach food,Approach food,0,1.11628
+15103,16,7,12,23,6,visible,merged,39,0,Eat,Eat,22.5,1.4315
+15103,16,42,386,30,44,outside,effect,21,1,Rest,Seek cover,0,1.24078
+15103,16,56,682,53,53,outside,split,f0,0,Approach food,Approach food,0,1.62034
+15103,16,37,773,64,33,visible,effect,88,2,Approach heat,Rest,0,1.39885
+15103,16,67,843,74,44,visible,effect,dd,1,Rest,Seek cover,22.5,1.17615
+15103,16,51,868,50,55,visible,effect,85,1,Revisit a place,Approach mineral,0,1.43095
+15103,16,44,875,55,70,visible,effect,ba,2,Approach food,Approach another,0,1.29844
+15103,16,48,912,72,71,visible,effect,46,2,Move away from sound,Approach sound,45,1.19854
+15103,16,30,961,44,55,visible,effect,3a,3,Rest,Seek cover,0,1.36589
+15103,16,49,992,80,59,visible,effect,85,1,Seek cover,Rest,45,1.16336
+15103,16,62,1013,59,91,visible,effect,8d,1,Rest,Approach mineral,0,1.05813
+15103,16,87,1047,62,73,visible,effect,db,1,Move away from sound,Approach sound,45,1.07172
+15103,16,24,1315,77,101,visible,effect,73,1,Last seen,Move away from sound,22.5,1.39785
+15103,16,50,1348,86,92,visible,effect,30,2,Seek cover,Approach another,22.5,1.04078
+15104,16,19,6,6,6,visible,split,db,0,Rest,Rest,157.5,1.01423
+15104,16,11,11,24,5,outside,merged,3d,0,Approach another,Approach another,22.5,1.04335
+15104,16,14,14,20,4,visible,merged,e6,0,Eat,Eat,45,1.00063
+15104,16,18,488,58,54,visible,effect,55,1,Move away from sound,Approach sound,45,1.14617
+15104,16,50,801,35,18,outside,effect,64,1,Move away from sound,Approach sound,45,1.11579
+15104,16,3,916,101,69,visible,effect,e1,3,Approach mineral,Rest,22.5,1.14278
+15104,16,40,919,60,86,visible,effect,07,1,Move away from sound,Approach sound,22.5,1.32569
+15104,16,35,951,95,84,visible,effect,77,2,Last seen,Move away from sound,45,1.28865
+15104,16,87,1006,59,61,visible,effect,17,1,Approach another,Seek cover,45,1.12961
+15104,16,66,1030,29,90,visible,effect,eb,2,Rest,Approach another,22.5,1.46387
+15104,16,6,1417,29,10,outside,effect,48,2,Approach another,Approach food,22.5,1.15064
+15105,16,6,3,1,7,outside,merged,57,0,Eat,Eat,45,1.17248
+15105,16,21,13,6,6,visible,split,ba,0,Approach food,Approach food,157.5,1.15835
+15105,16,19,14,10,2,visible,merged,e8,0,Gather,Gather,45,1.09534
+15106,16,10,4,19,5,visible,merged,44,0,Eat,Eat,0,1
+15106,16,17,5,11,18,outside,merged,c6,0,Approach food,Approach food,0,1.17213
+15106,16,23,8,14,14,visible,split,95,0,Eat,Eat,67.5,1.03
+15106,16,35,875,69,59,visible,effect,88,1,Seek cover,Approach another,22.5,1.15258
+15106,16,55,1016,2,58,outside,effect,8d,1,Revisit a place,Approach mineral,45,1.11333
+15106,16,75,1031,79,56,visible,effect,99,2,Approach food,Seek cover,22.5,1.25911
+15106,16,43,1188,77,56,outside,effect,de,1,Approach mineral,Approach heat,0,1.33008
+15106,16,80,1399,33,77,outside,effect,ae,2,Approach food,Wander,45,1.05797
+15107,16,9,3,21,7,visible,merged,65,0,Approach food,Approach food,0,1.01299
+15107,16,12,3,20,3,outside,merged,fd,0,Gather,Gather,0,1
+15107,16,19,3,8,8,visible,split,4c,0,Approach food,Approach food,90,1.03357
+15107,16,24,113,1,33,outside,effect,8a,1,Wander,Approach food,0,1.10536
+15107,16,54,709,56,39,outside,effect,46,1,Eat,Rest,45,1.09944
+15107,16,53,720,17,58,outside,effect,6f,1,Revisit a place,Rest,45,1.06231
+15107,16,52,924,59,56,visible,effect,32,1,Approach mineral,Rest,0,1.48252
+15107,16,72,1211,84,68,visible,effect,32,1,Seek cover,Approach food,0,1.46048
+15108,16,19,3,8,8,visible,split,be,0,Approach food,Approach food,67.5,1.0156
+15108,16,15,4,7,3,outside,merged,ef,0,Approach food,Approach food,22.5,1.38813
+15108,16,14,8,19,8,visible,merged,a5,0,Approach food,Approach food,0,1.15359
+15108,16,41,426,32,20,outside,effect,08,1,Revisit a place,Approach mineral,0,1.14452
+15108,16,40,500,47,10,outside,effect,df,1,Approach another,Rest,0,1.10617
+15108,16,46,553,52,41,outside,effect,59,1,Approach another,Approach food,22.5,1.19561
+15108,16,37,804,51,49,outside,effect,96,1,Eat,Rest,0,1.27316
+15108,16,62,819,67,61,outside,effect,34,1,Approach food,Seek cover,0,1.0984
+15108,16,34,867,45,25,outside,effect,d4,2,Move away from sound,Approach sound,0,1.02703
+15108,16,62,1123,70,45,visible,effect,ba,1,Approach mineral,Revisit a place,45,1.13973
+15108,16,61,1207,53,67,visible,effect,46,1,Seek cover,Rest,22.5,1.06397
+15108,16,45,1547,75,87,outside,effect,12,2,Approach heat,Rest,22.5,1.07753

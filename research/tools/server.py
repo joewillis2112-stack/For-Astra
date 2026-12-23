@@ -57,9 +57,9 @@ def find_evidence(
 @app.tool(annotations=readonly)
 def inspect_life(
     seed: Seed, being: Being, tick: Annotated[int, Field(ge=0, le=8000, strict=True)],
-    version: Literal[11, 12, 13, 14, 15],
+    version: Literal[11, 12, 13, 14, 15, 16],
 ) -> str:
-    """Replay a fresh v11, v12, v13, v14 or v15 world to the end of a tick. The last living action
+    """Replay a fresh v11, v12, v13, v14, v15 or v16 world to the end of a tick. The last living action
     remains available on the death tick. No browser or user save is accessed.
     """
     return query("life", seed=seed, being=being, tick=tick, version=version)

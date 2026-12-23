@@ -32,6 +32,8 @@ For [food memory](../provision/README.md), use `node research/log.mjs find --stu
 
 For [open exchange and incomplete calls](../exchange/README.md), run `node research/log.mjs find --study exchange --seed 14205 --being 49 --tick 452` and `node research/log.mjs inspect 14205 49 452 15`. The previous and current speakers are searchable too. In a decision, each case gives the action selected with the same draw and its probability vector in the engine’s fixed action order. The first case gives the original distribution. The signed effect depends on which comparison you select. The voice draw is separate. No choice is recorded before a being acts.
 
+For [voice grouping](../hearing/README.md), run `node research/log.mjs inspect 15107 24 113 16`. Read `decision.boundary` for the two measured cues, real speakers and earlier examples. The `actionOrder` array labels all case probabilities. Search with `node research/log.mjs find --study hearing --seed 15107 --being 27 --tick 113` to find a contributor to the first pair by ID.
+
 ## Collect and review
 
 ```sh

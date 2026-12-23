@@ -369,6 +369,16 @@ dialog:has(#decision){width:min(480px,95vw);max-height:92dvh}
 #decision .oddsRow i+i{background:var(--mint)}
 #decision small{display:block;margin-top:6px;color:var(--dim)}
 @media(max-width:360px){#decision .oddsRow{font-size:12px;grid-template-columns:1fr 5.6em 5.6em}}
+#decision .origin{background:#0c1d22;border-radius:12px;padding:12px;margin:10px 0;font-size:14px}
+#decision #bearings svg{max-width:99px}
+#directions .row,#directions details{margin:14px 0}
+#directions button[aria-pressed=true],#directions summary,#directions #inspectBoundary{color:var(--mint);cursor:pointer}
+#directions h3,#directions #bearings+p{text-align:center}
+#bearings{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:center}
+#bearings svg{display:block;max-width:138px;width:100%;margin:auto}
+#bearings .meter{max-width:120px;margin:0 auto 4px}
+#directions #playBoundary .phrase{margin:0}
+@media(max-width:360px){#directions button{font-size:12px}}
 </style>
 <canvas id="map" aria-label="Living world. Drag to pan, pinch or scroll to zoom, select a being to inspect."></canvas>
 <header>
@@ -495,6 +505,11 @@ function compareYears(first,last){
 }
 const forecastStats=()=>({n:0,hits:0,base:0,model:0})
 const perceptionMask=d=>[0,2,3,4].reduce((m,j,k)=>d[j]<99?m|(1<<k):m,0)
+function sameBearing(a,b){
+ // Two small errors in the quantized bearings can span 45 degrees.
+ return Math.cos(a.direction-b.direction)>=Math.SQRT1_2-1e-12&&
+  Math.max(a.volume,b.volume)<=1.5*Math.min(a.volume,b.volume)
+}
 class World {
  get motors(){return this.searches?acts.length:this.voices?18:this.places?16:oldMotors}
  constructor(seed,saved,version=11){
@@ -512,7 +527,8 @@ class World {
   Object.assign(this,{seed,rng:seed,t:0,serial:0,deaths:0,beings:[],logs:[],history:[],signals:{},rainfall:1,weather:'Clear',temp:17})
   if(!classic)this.places={started:0,social:0,after:0,arrived:0,socialArrivals:0,afterArrivals:0,
    distant:0,ended:0,steered:0,distinct:0,afterDistinct:0,multiple:0,examples:[],recent:[],afterLoss:[]}
-  if(version===15)this.openExchange=true
+  if(version===16)this.acoustics={same:0,changed:0,merged:0,split:0,known:0,shifted:0,merges:[],splits:[],effects:[]}
+  if(version>=15)this.openExchange=true
   if(version>=14)this.attribution={gathered:0,unknown:0,crowded:0,unseen:0,single:0,up:0,down:0}
   if(version>=13)this.attending={scenes:0,multiple:0,ignored:0,changed:0,swaps:0,personal:0,
    farther:0,approaches:0,distant:0,turns:0,first:null,firstTurn:null,scenesLog:[],swapsLog:[],turnsLog:[]}
@@ -1213,16 +1229,41 @@ class World {
   if(choice.a===16||choice.a===17)log.turns++
   ;(b.pendingCalls??=[]).push(e)
  }
- // Hearing is local. Gaps and changes of speaker break the stream.
- listen(b,o){
+ // An observer can score the guess against the real source later. The
+ // grouping rule has only the two acoustic measurements, including their error.
+ boundary(b,ear){
+  const prior=b.cue
+  if(!ear?.source){b.cue=null;return null}
+  b.cue={direction:ear.direction,volume:ear.volume}
+  if(!prior)return null
+  const joined=sameBearing(prior,b.cue)
+  return {joined,same:b.speaker===ear.source.id,previous:b.speaker,source:ear.source.id,
+   first:b.stream.at(-1),next:ear.source.tone.toString(16),before:prior,now:b.cue}
+ }
+ recordBoundary(b,e,seq,choice){
+  if(!e)return
+  const s=this.acoustics
+  if(e.same)s.same++;else s.changed++
+  if(e.joined===e.same)return
+  const shift=e.joined&&choice.bare!==choice.a
+  if(e.joined){s.merged++;if(seq.prior)s.known++;if(shift)s.shifted++}
+  else s.split++
+  const row={...e,id:b.id,tick:this.t,prior:seq?.prior||0,action:choice.a,without:choice.bare}
+  const list=shift?s.effects:e.joined?s.merges:s.splits
+  list.unshift(row)
+  if(list.length>16)list.pop()
+ }
+ // Silence always breaks a stream. Through v15, a new speaker does too.
+ listen(b,o,joined){
   if(!o||o.tone<0){
    b.stream='';b.speaker=0;b.recognized=null
    return null
   }
-  if(b.speaker!==o.id)b.recognized=null
+  const continuation=this.acoustics?joined:b.speaker===o.id
+  if(!continuation)b.recognized=null
   let newTone=!(b.heardMask&(1<<o.tone))
   b.heardMask=(b.heardMask||0)|(1<<o.tone)
-  b.stream=(b.speaker===o.id?b.stream||'':'')+o.tone.toString(16)
+  b.stream=(continuation?b.stream||'':'')+o.tone.toString(16)
   b.speaker=o.id
   let stream=b.stream
   if(stream.length<2)return null
@@ -1495,11 +1536,14 @@ class World {
   if(this.attribution&&b.food&&!b.held)b.held=this.acquisition(b,attention)
   const present=!!(o||attention)
   let kin=o&&o.root===b.root, hungry=1-b.e/110, tone=caller?.tone??-1
-  let seen,forecast,seq,delta
+  let seen,forecast,seq,delta,boundary
   if(this.voices){
    seen=perceptionMask(d)
    this.finishHearing(b,seen)
-   seq=this.listen(b,caller)
+   if(this.acoustics){
+    boundary=this.boundary(b,ear)
+    seq=this.listen(b,caller,boundary?.joined)
+   }else seq=this.listen(b,caller)
    if(ear?.masked)this.voices.masked++
    if(caller){
     forecast=this.forecast(b,seen)
@@ -1603,6 +1647,7 @@ class World {
   if(seq)this.applySound(b,seq,scores)
   let choice=this.choose(b,scores,context,muted,seq,delta,social,placeDelta)
   let {a,recall,alternative}=choice
+  if(this.acoustics)this.recordBoundary(b,boundary,seq,choice)
   if(forecast)this.heardEvent(b,ear,seen,forecast,choice)
   if(seq)this.recordSound(b,seq,choice)
   if(observer&&seq?.fragment)observer.lives[b.id].fragments.push({
@@ -1996,7 +2041,7 @@ function soundHistory(){
 // Observations belong to this replay alone. Capture before sampling mutates
 // scores, before a transfer changes hands and before the neuron updates.
 function decisionReplay(id,tick){
- const original=new WeakMap(),sounds=soundHistory()
+ const original=new WeakMap(),sounds=soundHistory(),history=new Map()
  let scene=null,frame=null
  const match=(w,b)=>w.t===tick&&b.id===id
  class Model extends World{
@@ -2007,6 +2052,16 @@ function decisionReplay(id,tick){
   learnSound(b,seq,advantage){
    if(b.id===id&&this.t<tick)sounds.beforeLearning(b,seq,this.t)
    super.learnSound(b,seq,advantage)
+  }
+  recordBoundary(b,e,seq,c){
+   super.recordBoundary(b,e,seq,c)
+   if(!e||b.id!==id||this.t>tick)return
+   const tones=e.first+e.next
+   const old=history.get(tones)||{single:0,mixed:0,firstTick:this.t,firstA:e.previous,firstB:e.source}
+   if(match(this,b))frame.boundary={...e,tones,...old}
+   if(!e.joined)return
+   if(e.same)old.single++;else old.mixed++
+   history.set(tones,old)
   }
   readScene(b,bias,ear,o,present){
    if(!match(this,b))return
@@ -2553,7 +2608,7 @@ function updateWatch(){
  let o=b.attention,m=b.contacts?.[o]
  let sight=o?'Saw #'+o+(m?' · '+m.n+' sightings':''):b.gaze?.last?'Watched nobody · '+(b.gaze.last.options.length-1)+' in view':'No neighbor in view'
  if(b.action===18&&b.search)sight='Toward #'+b.search.other+'’s last location'
- let voice=b.speaker?'Heard '+b.stream.slice(-5)+' from #'+b.speaker:'No incoming call'
+ let voice=b.speaker?'Heard '+b.stream.slice(-5)+(world.acoustics?' · last #':' from #')+b.speaker:'No incoming call'
  $('#readout').innerHTML='<b>#'+b.id+'</b> · '+title+'<small>'+sight+'</small><small>'+voice+'</small>'+
   '<div class="fuel" role="img" aria-label="Energy '+percent(b.e/110)+' · Health '+percent(b.hp/100)+'"><i style="--n:'+percent(clamp(b.e/110))+';--tint:var(--gold)"></i><i style="--n:'+percent(clamp(b.hp/100))+';--tint:var(--mint)"></i></div>'
 }
@@ -3662,6 +3717,67 @@ async function sing(code,strip){
   cursor()
  }catch{let status=$('#soundStatus');if(status)status.textContent='Audio unavailable here. The pitch diagram is still available.'}
 }
+function validHearing(w){
+ const s=w.acoustics,integer=x=>Number.isSafeInteger(x)&&x>=0
+ const cue=c=>c&&Number.isFinite(c.direction)&&Math.abs(c.direction)<=Math.PI&&c.volume>0&&c.volume<=1&&Number.isFinite(c.volume)
+ if(!w.openExchange||!s||!['same','changed','merged','split','known','shifted'].every(k=>integer(s[k])))return false
+ if(s.merged>s.changed||s.split>s.same||s.known>s.merged||s.shifted>s.known)return false
+ if(!w.beings.every(b=>b.cue==null?!b.stream:cue(b.cue)&&!!b.stream))return false
+ return ['merges','splits','effects'].every((k,i)=>{
+  const count=[s.merged-s.shifted,s.split,s.shifted][i]
+  return Array.isArray(s[k])&&s[k].length===Math.min(16,count)&&s[k].every(e=>
+   e&&[e.id,e.source,e.previous,e.tick,e.prior,e.action,e.without].every(integer)&&e.tick<=w.t&&
+   e.action<acts.length&&e.without<acts.length&&[e.first,e.next].every(x=>typeof x==='string'&&/^[a-f0-9]$/.test(x))&&
+   cue(e.before)&&cue(e.now)&&e.joined===(i!==1)&&e.same===(i===1)&&e.same===(e.previous===e.source)&&
+   sameBearing(e.before,e.now)===e.joined&&(e.action!==e.without)===(i===2))
+ })
+}
+function voiceCompass(c,name,color){
+ const x=64+44*Math.cos(c.direction),y=64+44*Math.sin(c.direction)
+ return '<div><small>'+name+'</small><svg viewBox="0 0 128 128" aria-hidden="true">'+
+  '<circle cx="64" cy="64" r="50" fill="#0c1d22" stroke="#426366"/>'+
+  '<path d="M14 64H114M64 14V114" stroke="#345259" stroke-dasharray="2 4"/>'+
+  '<path d="M64 64L'+x+' '+y+'" stroke="'+color+'" stroke-width="3"/>'+
+  '<circle cx="64" cy="64" r="4" fill="#e6f2eb"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="'+color+'"/></svg>'+
+  '<div class="meter"><div style="background:'+color+';width:'+c.volume*100+'%"></div></div>'+
+  '<small>Level '+c.volume.toFixed(3)+'</small></div>'
+}
+function voiceGallery(){
+ freeze();stopAudio()
+ const s=world.acoustics
+ let mode=s.effects.length?0:s.merges.length?1:2,index=0
+ dialog('Who called?', '<section id="directions">'+
+  '<p>Out of '+(s.same+s.changed)+' consecutive hearings, listeners joined '+s.merged+' changes of speaker and split '+s.split+' continuations.</p>'+
+  '<p>Of the mistaken joins, '+s.known+' activated a familiar pair. Removing its learned weights changed '+s.shifted+' choices.</p>'+
+  '<div class="switches" id="earModes"><button>Changed</button><button>Joined</button><button>Split</button></div>'+
+  '<section id="boundaryCase"></section><small id="soundStatus"></small>'+
+  '<details><summary>What reaches the listener?</summary><p>Each dot gives an estimated bearing. The bar below it shows loudness. Calls on adjacent ticks stay together within 45° and a level ratio of 1.5 or less. Silence or a masked call starts a gap. Speaker numbers come from the observer. The grouping rule receives no names or positions.</p>'+
+  '<p>Changed shows mistaken joins where removing the final pair’s weights changed the action. Joined shows other mistaken joins. Split shows one voice mistaken for two. Each tab keeps at most 16 recent cases. Playback renders the pitches alone.</p></details></section>')
+ modal.scrollTop=0
+ const tabs=all('#earModes button'),box=$('#boundaryCase')
+ function display(){
+  stopAudio()
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)))
+  const rows=[s.effects,s.merges,s.splits][mode],e=rows[index]
+  if(!e){box.innerHTML='<p>No cases in this group yet. Advance the world and check again.</p>';return}
+  const angle=Math.acos(clamp(Math.cos(e.before.direction-e.now.direction),-1,1))*180/Math.PI
+  const ratio=Math.max(e.before.volume,e.now.volume)/Math.min(e.before.volume,e.now.volume)
+  box.innerHTML='<div class="row between"><button id="prevBoundary" aria-label="Previous case">‹</button><small>Listener #'+e.id+' · Tick '+e.tick+' · '+(index+1)+' / '+rows.length+'</small><button id="nextBoundary" aria-label="Next case">›</button></div>'+
+   '<h3>'+(e.joined?'Two voices heard as one':'One voice heard as two')+'</h3>'+
+   '<div id="bearings">'+voiceCompass(e.before,'#'+e.previous+' · '+e.first,'#ffce86')+
+   voiceCompass(e.now,'#'+e.source+' · '+e.next,'#8bdfbc')+'</div>'+
+   '<p>'+angle.toFixed(1)+'° apart · level ratio '+ratio.toFixed(2)+'×</p>'+
+   '<button id="playBoundary" class="wide">Play '+e.first+e.next+notes(e.first+e.next)+'</button>'+
+   '<p>Chose <b>'+acts[e.action]+'</b>.'+(e.joined?' Earlier hearings of this pair · '+e.prior+'. Without the pair weights · '+acts[e.without]+'.':' The listener began a new stream on the second call.')+'</p>'+
+   '<button id="inspectBoundary" class="wide">Why this action? ›</button>'
+  $('#prevBoundary').onclick=()=>{index=(index+rows.length-1)%rows.length;display()}
+  $('#nextBoundary').onclick=()=>{index=(index+1)%rows.length;display()}
+  $('#playBoundary').onclick=()=>sing(e.first+e.next,$('#playBoundary .phrase'))
+  $('#inspectBoundary').onclick=()=>{stopAudio();verify(e.id,e.tick,false,null,{kind:'decision'})}
+ }
+ tabs.forEach((b,i)=>b.onclick=()=>{mode=i;index=0;display()})
+ display()
+}
 function room(){
  stopAudio()
  let log=structuredClone(world.listening),pairs=Object.entries(log.pairs)
@@ -3676,7 +3792,7 @@ function room(){
   '<p>On '+log.partial+' occasions a familiar fragment led into a new pair. In '+log.novel+' cases the final call itself was new to the listener. Keeping the fragment briefly changed '+log.retained+' choices.</p>'+
   '<div class="switches"><button>Partial</button><button>Familiar</button><button>Swaps</button><button>Runs</button></div>'+
   '<section id="player"></section><small id="soundStatus"></small>'+
-  '<details><summary>How to read the evidence</summary><p>Partial shows a previously heard fragment followed by an unfamiliar pair. The fragment can still influence one decision at reduced strength. Swaps change learned pair memory while holding the raw sound and random draw fixed. Pairs count consecutive calls heard from one speaker. Swaps exclude identical pitches across the two calls. A change means the sampled action differed after the swap.</p>'+
+  '<details><summary>How to read the evidence</summary><p>Partial shows a previously heard fragment followed by an unfamiliar pair. The fragment can still influence one decision at reduced strength. Swaps change learned pair memory while holding the raw sound and random draw fixed. Pairs count consecutive calls grouped by the listener. In v16 a stream may mix voices. Swaps exclude identical pitches across the two calls. A change means the sampled action differed after the swap.</p>'+
   '<p>Both orders were familiar in '+total('known')+' trials. In '+total('strict')+' of those, both swapping and removing the pair changed the choice. The gallery keeps one example per pair and prioritizes these cases.</p>'+
   '<p>Runs shows the longest and recent stretches of three or more calls, including overlapping stretches. Playback maps each call to two notes. The beings hear numbers. These tests cannot establish shared meaning.</p></details>')
  modal.scrollTop=0
@@ -3691,7 +3807,7 @@ function room(){
   if(mode<0){el.innerHTML='<p>Waiting for a run of three calls or a choice that changes in the swap test. Refresh for a new snapshot.</p>';return}
   let list=pages[mode],e=list[index],code=e.stream,key=code.slice(-2),r=log.pairs[key]
   el.innerHTML='<article><div class="row between"><button id="prev" aria-label="Previous example">‹</button><small>'+ (index+1)+' / '+list.length+' · '+stamp(e.at)+'</small><button id="next" aria-label="Next example">›</button></div>'+
-   '<h3>'+regions[e.region]+' · #'+e.speaker+' → #'+e.id+'</h3>'+
+   '<h3>'+regions[e.region]+' · '+(world.acoustics?'last ':'')+'#'+e.speaker+' → #'+e.id+'</h3>'+
    notes(code)+'<div class="row between"><button id="playNotes">'+icon('play')+'Hear '+code.length+' calls</button><button id="swapNotes" '+(key[0]===key[1]?'disabled':'')+'>Swap last two</button></div>'+
    '<small id="caption">Recorded order · each column is one call</small><hr>'+
    pair('Observed',acts[e.a])+(e.fragment?pair('Without fragment',acts[e.alone])+
@@ -3837,7 +3953,7 @@ function soundField(at=null,archived=null){
   }
   let code=e.stream.slice(-12)
   box.innerHTML='<div class="row between" id="earNav"><button id="newer" aria-label="Newer hearing">‹</button><span>Tick '+e.at+' · '+(tab===3?'Verified':(i+1)+' of '+rows.length)+'</span><button id="older" aria-label="Older hearing">›</button></div>'+
-   '<div class="switches"><button id="caller">Caller #'+e.speaker+' ›</button><button id="listener">Listener #'+e.id+' ›</button></div>'+
+   '<div class="switches"><button id="caller">Last caller #'+e.speaker+' ›</button><button id="listener">Listener #'+e.id+' ›</button></div>'+
    '<canvas id="acoustic" width="720" height="384" aria-label="Call origin, approximate bearing and listener route"></canvas>'+
    '<div class="row between"><small>'+e.weather+' · '+(e.blocked?'Behind ridge':e.hidden?'Beyond sight':'In sight')+'</small><small id="earTime"></small></div>'+
    '<input type="range" id="earTimebar" min="0" max="8" value="8" aria-label="Ticks since hearing">'+
@@ -3880,7 +3996,7 @@ function hearingButton(w){
 }
 function signals(){
  let list=Object.entries(world.signals).filter(([k])=>region===-1||Math.floor(k/16)===region).sort((a,b)=>b[1].n-a[1].n)
- let out='<h2>Signal notebook</h2>'+hearingButton(world)+'<button class="wide" id="room">'+icon('wave')+'Listening room ›</button><button class="wide" id="regional">Regional atlas ›</button><p>Two pitches make one call. Previous exposure tells us that a sound is familiar. Its meaning remains open.</p><button id="region" class="wide">'+icon('globe')+(regions[region]||'All regions')+' ›</button>'
+ let out='<h2>Signal notebook</h2><button class="wide" id="hearExample">'+icon('wave')+'Four voices, one pair · #24 ›</button>'+(world.acoustics?'<button class="wide" id="earMistakes">'+icon('wave')+'Who called? · '+(world.acoustics.merged+world.acoustics.split)+' errors ›</button>':'')+hearingButton(world)+'<button class="wide" id="room">'+icon('wave')+'Listening room ›</button><button class="wide" id="regional">Regional atlas ›</button><p>Two pitches make one call. Previous exposure tells us that a sound is familiar. Its meaning remains open.</p><button id="region" class="wide">'+icon('globe')+(regions[region]||'All regions')+' ›</button>'
  if(!list.length)return out+'<p>No calls heard yet.</p>'
  for(let [k,s] of list){
   let label=['food nearby','company nearby','low energy','cold','fire nearby'],j=s.ctx.indexOf(Math.max(...s.ctx))
@@ -3945,6 +4061,8 @@ $('#info').onclick=e=>{
  if(b.hasAttribute('data-lives'))lives(tab==='life'?selected:0)
  if(b.hasAttribute('data-report'))showReport()
  if(b.hasAttribute('data-hearing'))soundField()
+ if(b.id==='hearExample')decisionExample('blend')
+ if(b.id==='earMistakes')voiceGallery()
  if(b.id==='room')room()
  if(b.id==='encounterList'||b.id==='firstPair')pairGallery()
  if(b.id==='regional')regionalAtlas()
@@ -4055,6 +4173,7 @@ $('#guide').onclick=()=>dialog('Field guide',`
 <h3>Time</h3><p>One day takes five seconds at 1×. Each season lasts 20 days. Speed controls run the same ticks. Pause before closing to leave time still. Otherwise this browser replays time away at 1× when you return. Long absences can take a while.</p>
 <h3>Embers</h3><p>Version 8 adds finite heat. Tap a site on the Heat layer to trace a flame or a glowing coal. World → Fire journal opens recorded transfers and pauses the clock. Older slots keep their rules.</p>
 <h3>Why this action?</h3><p>In v11 and later, choose a being or an action in the life archive. Replay a single decision with the same random draw. Gold shows the original odds, mint the comparison. Try World → Replay a call to hear what #19 heard.</p>
+<h3>Listening by ear · v16</h3><p>Consecutive sounds can now blend across speakers or split within a single voice. In Signals → Who called? compare the listener’s two bearings and levels with the true speakers. In Listening room the label identifies the last caller. The life archive still records actual emitters.</p>
 <h3>Open exchange · v15</h3><p>In this separate world a being holding food can offer it to any watched neighbor in reach. Occupied hands block a transfer. A handoff earns no automatic reward. Family preferences and the ability to learn from a meal remain.</p>
 <h3>Food memory · v14</h3><p>World &amp; saves offers a separate experiment. A being can use changes in its own hands and two nearby views to associate a meal with a possible giver. Crowds leave the source uncertain. In v13 and v14, choose World → Food trails to verify where each offered item went and replay an eater’s attention with and without one update.</p>
 <h3>Attention · v13</h3><p>Choose Try v13 or open Attention from World &amp; saves. Each being can watch one visible individual or nobody. Compare what happened with a replay that gives all the options an equal chance for a single decision.</p>
@@ -4070,11 +4189,11 @@ function snapshot(){
  account()
  return {version:modelVersion(world),book,journey,report,runId,manual,state:world.save(),at:last,paused,speed,owed}
 }
-const versions={exchange:15,meals:14,attention:13,associations:12,trails:11,ties:10,voices:9,hearth:8,places:7,world:6}
-const worlds={exchange:'Open exchange · v15',meals:'Food memory · v14',attention:'Attention · v13',associations:'Place learning · v12',trails:'Last seen · v11',ties:'Encounters · v10',voices:'Voices · v9',hearth:'Embers · v8',places:'Place memory · v7',world:'Classic · v6'}
-const slot=w=>w.openExchange?'exchange':w.attribution?'meals':w.attending?'attention':w.experience?'associations':w.searches?'trails':w.encounters?'ties':w.voices?'voices':w.thermal?'hearth':w.places?'places':'world'
+const versions={hearing:16,exchange:15,meals:14,attention:13,associations:12,trails:11,ties:10,voices:9,hearth:8,places:7,world:6}
+const worlds={hearing:'Listening by ear · v16',exchange:'Open exchange · v15',meals:'Food memory · v14',attention:'Attention · v13',associations:'Place learning · v12',trails:'Last seen · v11',ties:'Encounters · v10',voices:'Voices · v9',hearth:'Embers · v8',places:'Place memory · v7',world:'Classic · v6'}
+const slot=w=>w.acoustics?'hearing':w.openExchange?'exchange':w.attribution?'meals':w.attending?'attention':w.experience?'associations':w.searches?'trails':w.encounters?'ties':w.voices?'voices':w.thermal?'hearth':w.places?'places':'world'
 const modelVersion=w=>versions[slot(w)]
-const clockKey=w=>w.openExchange?'inlet-clock-15':w.attribution?'inlet-clock-14':w.attending?'inlet-clock-13':w.experience?'inlet-clock-12':w.searches?'inlet-clock-11':w.encounters?'inlet-clock-10':w.voices?'inlet-clock-9':w.thermal?'inlet-clock-8':w.places?'inlet-clock-7':'inlet-clock'
+const clockKey=w=>w.acoustics?'inlet-clock-16':w.openExchange?'inlet-clock-15':w.attribution?'inlet-clock-14':w.attending?'inlet-clock-13':w.experience?'inlet-clock-12':w.searches?'inlet-clock-11':w.encounters?'inlet-clock-10':w.voices?'inlet-clock-9':w.thermal?'inlet-clock-8':w.places?'inlet-clock-7':'inlet-clock'
 let switching=false
 let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32Array(2)).join('-')
 // A tab may close before an IndexedDB transaction finishes. Journal the small
@@ -4191,8 +4310,8 @@ $('#options').onclick=()=>{
  $('#file').onchange=async e=>{
   try{
    let s=JSON.parse(await e.target.files[0].text()),w=s.state
-   if(![5,6,7,8,9,10,11,12,13,14,15].includes(s.version)||(Object.hasOwn(w,'openExchange')&&(w.openExchange!==true||!w.attribution))||(w.attribution&&!w.attending)||(w.attending&&!w.experience)||(w.experience&&!w.searches)||(w.searches&&!w.encounters)||(w.encounters&&!w.voices)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
-   if(/[<>&]/.test(JSON.stringify(s))||['__proto__','tick','save','rand','land','canOffer','sharingBias','transferCredit','readScene','readMotor','readVoice'].some(k=>Object.hasOwn(w,k)))throw Error()
+   if(![5,6,7,8,9,10,11,12,13,14,15,16].includes(s.version)||(Object.hasOwn(w,'acoustics')&&!validHearing(w))||(Object.hasOwn(w,'openExchange')&&(w.openExchange!==true||!w.attribution))||(w.attribution&&!w.attending)||(w.attending&&!w.experience)||(w.experience&&!w.searches)||(w.searches&&!w.encounters)||(w.encounters&&!w.voices)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
+   if(/[<>&]/.test(JSON.stringify(s))||['__proto__','tick','save','rand','land','boundary','recordBoundary','canOffer','sharingBias','transferCredit','readScene','readMotor','readVoice'].some(k=>Object.hasOwn(w,k)))throw Error()
    if(w.attending&&!validAttention(w)||w.attribution&&!validFoodMemory(w))throw Error()
    let test=new World(w.seed,structuredClone(w))
    if(s.version===5){delete s.book;delete s.journey;delete s.report}
@@ -4286,21 +4405,27 @@ function showDecision(f,version,example=false){
   earlier:'Use the fragment before this exchange',forecast:'Remove hearing predictions',
   recognition:'Remove recognition inputs',place:'Use the alternative place',cutoff:'Restore the low-energy cutoff'}
  const actual=f.cases[0],alts=f.cases.slice(1),ev=f.evidence,pct=p=>p>0&&p<.0001?'&lt;0.01%':(100*p).toFixed(2)+'%'
- const initial=alts.find(c=>c.code==='fragment')||alts.find(c=>c.action!==actual.action)||alts[0]
+ const q=f.boundary
+ const initial=(q?.joined&&!q.same&&alts.find(c=>c.code==='pair'))||alts.find(c=>c.code==='fragment')||alts.find(c=>c.action!==actual.action)||alts[0]
  const sorted=f.options.slice().sort((a,b)=>actual.p[b]-actual.p[a])
  const selected=acts.indexOf(actual.action)
  const describe=v=>(v.called?'Call':'Quiet')+' · '+pct(v.p)+' call'
- const origin=ev?.source?'Last heard from #'+ev.source+' at tick '+ev.tick+'.':'First acquired in this exchange.'
+ const origin=ev?.source?(version>=16?'Earlier pattern ended with #':'Last heard from #')+ev.source+' at tick '+ev.tick+'.':'First acquired in this exchange.'
  const scene=(f.target?'Watching #'+f.target+(f.kin?' · same family line':''):'Watching nobody')+
   (f.food?' · holding food':' · empty hands')+(f.transfer===null?'':f.transfer?' · handed it over':' · blocked by full hands')
  dialog('Why this action?','<section id="decision"><small>'+(example?'Example · ':'')+'Seed '+f.seed+' · v'+version+' · #'+f.id+' · Tick '+f.tick+'</small>'+
   '<h2>'+actual.action+' <span>'+pct(actual.p[selected])+'</span></h2>'+
   '<p>'+scene+'</p>'+
   (f.caller?'<div id="heardClip"><button id="playDecision">Play '+f.ending+'</button>'+notes(f.ending)+'</div><small id="soundStatus"></small>'+
-   '<p>Heard #'+f.caller+(f.hidden?' from outside the visible area':'')+'. '+
+   '<p>'+(version>=16?'Last call from #':'Heard #')+f.caller+(f.hidden?' from outside the visible area':'')+'. '+
    (ev?'Recognized <b>'+f.fragment+'</b> before <b>'+f.ending.at(-1)+'</b>. '+origin+
      (f.novel?' The final sound was entirely new.':' The final sound was familiar in a new pair.'):
     f.known?'Recognized <b>'+f.known+'</b>.':'')+'</p>':f.masked?'<p>Overlapping calls masked one another.</p>':'')+
+  (q?'<div class="origin"><b>'+(q.joined?'Joined':'Separated')+' '+q.first+' and '+q.next+'</b> · '+(q.same?'one speaker':'two speakers')+
+   '<div id="bearings">'+voiceCompass(q.before,'#'+q.previous+' · '+q.first,'#ffce86')+voiceCompass(q.now,'#'+q.source+' · '+q.next,'#8bdfbc')+'</div>'+
+   (q.joined?'<p>Earlier hearings of <b>'+q.tones+'</b> · '+q.single+' with one speaker, '+q.mixed+' with two.'+
+   (q.single+q.mixed?' First pair at ticks '+(q.firstTick-1)+'–'+q.firstTick+' from #'+q.firstA+' and #'+q.firstB+'.':'')+'</p>':'')+
+   '<small>Dots show bearing, bars show loudness. Only the observer gets the speaker numbers.</small></div>':'')+
   '<label for="contrast">Replay the same draw</label><select id="contrast">'+alts.map(c=>
    '<option value="'+c.code+'"'+(c===initial?' selected':'')+'>'+labels[c.code]+'</option>').join('')+'</select>'+
   '<div id="odds" aria-live="polite"></div>'+
@@ -4311,7 +4436,7 @@ function showDecision(f,version,example=false){
   Object.entries(f.voice).map(([key,v])=>v?pair(({actual:'Recorded',drive:'No inherited drive',audience:'No solitude penalty',continuation:'No continuation bonus'})[key],describe(v)):'').join('')+
   '<p>Voice uses its own draw. These comparisons only change the chance of calling.</p></details>'+
   '<p>One choice at a time. Earlier experience stays fixed. Several influences can change the same decision. The odds describe the model’s actions and cannot establish intent.</p>'+
-  (example?'<button class="wide" id="nextDecision">'+(f.id===19?'Hear #49 encounter a new sound':'Hear #19 recognize a fragment')+' ›</button>':'')+
+  (example?'<button class="wide" id="nextDecision">'+(f.id===19?'Hear #49 encounter a new sound':f.id===49?'Hear #24 combine two voices':'Hear #19 recognize a fragment')+' ›</button>':'')+
   '<button class="wide" id="backDecision">'+(example?'Close example':'‹ Life of #'+f.id+' at tick '+f.tick)+'</button></section>')
  modal.scrollTop=0
  const menu=$('#contrast')
@@ -4348,7 +4473,7 @@ function showDecision(f,version,example=false){
  }
  menu.onchange=compare
  compare()
- if(example)$('#nextDecision').onclick=()=>decisionExample(f.id===19)
+ if(example)$('#nextDecision').onclick=()=>decisionExample(f.id===49?'blend':f.id===19)
  if(f.caller)$('#playDecision').onclick=()=>sing(f.ending,$('#heardClip .phrase'))
  $('#backDecision').onclick=()=>{
   stopAudio()
@@ -4359,9 +4484,9 @@ function showDecision(f,version,example=false){
 }
 function decisionExample(novel=false){
  freeze();stopAudio()
- const [seed,id,tick]=novel?[14205,49,452]:[14001,19,99]
- const track=decisionReplay(id,tick),a=replay(seed,0,15,track),b=replay(seed,0,15)
- dialog('Two speakers, one listener','<p>Replaying #'+id+' on seed '+seed+'. Your island stays paused.</p><progress id="decisionProgress" max="'+tick+'"></progress>')
+ const [seed,id,tick,version]=novel==='blend'?[15107,24,113,16]:novel?[14205,49,452,15]:[14001,19,99,15]
+ const track=decisionReplay(id,tick),a=replay(seed,0,version,track),b=replay(seed,0,version)
+ dialog('One listener','<p>Replaying #'+id+' on seed '+seed+'. Your island stays paused.</p><progress id="decisionProgress" max="'+tick+'"></progress>')
  const bar=$('#decisionProgress')
  function step(){
   if(!modal.open||!bar.isConnected)return
@@ -4372,7 +4497,7 @@ function decisionExample(novel=false){
   if(!track.frame||!a.matches(JSON.stringify(b.copy.save()),JSON.stringify(b.book))){
    dialog('Replay mismatch','<p>Could not verify this example.</p>');return
   }
-  showDecision(track.frame,15,true)
+  showDecision(track.frame,version,true)
  }
  step()
 }
