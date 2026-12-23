@@ -28,6 +28,8 @@ For [selective attention](../attention/README.md), use `node research/log.mjs fi
 
 For the earlier meal, run `node research/log.mjs find --study attention --seed 11002 --being 12 --tick 94`. In `meal.csv`, the arm names the update suppressed at tick 73 and `source` identifies the neighbor watched at tick 94.
 
+For [food memory](../provision/README.md), use `node research/log.mjs find --study provision --seed 13009 --being 21 --tick 113` and `node research/log.mjs inspect 13009 29 113 14`. The observer knows the sender. A v14 being has only its current acquisition and last meal record. Check the version in the clue table. Version 13 rows show a diagnostic reconstruction. In the offers table, tick means transfer attempt. In the items table it means consumption or death. In windows, `pair` identifies the transferred item used for matching.
+
 ## Collect and review
 
 ```sh
@@ -53,10 +55,10 @@ node research/log.mjs find --topic calls --text fragment
 node research/log.mjs inspect 73421 17 118
 ```
 
-- Use `--study` with `controllers`, `returns`, `places`, `specificity`, `journeys`, `motives`, `reunions`, `attention` or a run name. Filter on a topic, seed, being, tick, exact arm or a case-insensitive text fragment. Supply the seed with an ID. Results include the focal being and explicitly recorded sources or counterparts. Tick means the focal decision tick, even for a row naming an earlier source. Summary tables cannot answer a life-specific query.
+- Use `--study` with `controllers`, `returns`, `places`, `specificity`, `journeys`, `motives`, `reunions`, `attention`, `provision` or a run name. Filter on a topic, seed, being, tick, exact arm or a case-insensitive text fragment. Supply the seed with an ID. Results include the focal being and explicitly recorded sources or counterparts. Tick means the focal decision tick, even for a row naming an earlier source. Summary tables cannot answer a life-specific query.
 - Results are grouped by file with a count and examples. Add `--all` for every matching row. For CSVs, line 1 is the header. The field `j=0` in futures denotes the original random stream. All other futures are experimental. Grouped hits across files can describe a single decision.
 - Write one tagged observation per line in notes, for example `@73421/17/118` followed by the observation. Untagged text remains searchable. Search always reads the latest notes, even before the GitHub summary is rebuilt.
-- The full summary shows first examples. For runs with a timeline, search also reads the individual events listed below. A first example can appear in both sources. Older runs have only the original examples. A missing example does not imply that nothing happened. Use `inspect` to replay any available intact v11, v12 or v13 life at a specific tick, including its final one. This command cannot recover an edited world or an alternate branch.
+- The full summary shows first examples. For runs with a timeline, search also reads the individual events listed below. A first example can appear in both sources. Older runs have only the original examples. A missing example does not imply that nothing happened. Use `inspect` to replay any available intact v11, v12, v13 or v14 life at a specific tick, including its final one. This command cannot recover an edited world or an alternate branch.
 
 ## What the short review preserves
 

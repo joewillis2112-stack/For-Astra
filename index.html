@@ -313,7 +313,7 @@ dialog:has(#outcomeView){width:min(484px,94vw);max-height:92dvh}
 @media(max-width:365px){#trailModes{display:grid;grid-template-columns:1fr 1fr}}
 #memoryTools{max-width:calc(100vw - 2 * var(--gap));flex-wrap:wrap}
 #memoryTools #attentionButton,button[data-attend],#seekFocus,#verifyFocus{color:var(--gold)}
-#watchFocus{width:18px;height:18px;flex:none;accent-color:var(--gold)}
+#watchFood,#watchFocus{width:18px;height:18px;flex:none;accent-color:var(--gold)}
 dialog:has(#attentionView){width:min(490px,94vw);max-height:92dvh}
 #attentionMap{display:block;width:100%;height:auto;border-radius:11px}
 #attentionView{font-variant-numeric:tabular-nums}
@@ -333,6 +333,24 @@ dialog:has(#attentionView){width:min(490px,94vw);max-height:92dvh}
 .focusOption[aria-pressed=true]{color:var(--gold);box-shadow:inset 2px 0 currentColor}
 .focusOption[aria-pressed=true] i{background:var(--gold)}
 @media(max-width:520px){#memoryTools button{font-size:12px;padding:7px;gap:3px}#attentionView .row{font-size:13px}dialog:has(#attentionView){padding:16px}}
+dialog:has(#foodView){width:min(494px,94vw);max-height:92dvh}
+#foodView{font-variant-numeric:tabular-nums}
+#foodView .grid,#foodView .row,#foodView details{margin:12px 0}
+#foodView ol{margin:14px 0 0;padding:0;list-style:none}
+#foodView li{display:grid;grid-template-columns:58px 1fr;position:relative;font-size:14px}
+#foodView time{font-size:12px;color:var(--dim);padding:2px 12px 0 0;text-align:right}
+#foodView li div{border-left:2px solid #9ccdb84d;padding:0 0 16px 14px}
+#foodView li:last-child div{border-color:transparent}
+#foodView li:before{content:'';position:absolute;width:10px;height:10px;border-radius:50%;left:54px;top:4px;background:currentColor;box-shadow:0 0 0 3px #13262b}
+#foodView small{display:block;margin-top:4px;line-height:1.4;color:var(--dim)}
+#foodView .gift,#foodView summary,#foodView button[aria-pressed=true],#pairFood{color:var(--mint)}
+#foodView button[aria-pressed=true]{box-shadow:inset 0 -2px currentColor}
+#foodView summary{cursor:pointer}
+#foodView .ate,#foodView #mealTest,#foodView #nextFood,button[data-food]{color:var(--gold)}
+#foodView .foodLearn{border:1px solid var(--line);padding:12px;background:#0d1e24;border-radius:12px}
+#foodView .foodLearn h3{margin:0}
+#foodView .foodLearn p{margin:8px 0}
+@media(max-width:520px){dialog:has(#foodView){padding:14px}#foodView .row{font-size:13px}#foodKinds button{padding:4px;font-size:11px;white-space:normal}}
 </style>
 <canvas id="map" aria-label="Living world. Drag to pan, pinch or scroll to zoom, select a being to inspect."></canvas>
 <header>
@@ -476,7 +494,8 @@ class World {
   Object.assign(this,{seed,rng:seed,t:0,serial:0,deaths:0,beings:[],logs:[],history:[],signals:{},rainfall:1,weather:'Clear',temp:17})
   if(!classic)this.places={started:0,social:0,after:0,arrived:0,socialArrivals:0,afterArrivals:0,
    distant:0,ended:0,steered:0,distinct:0,afterDistinct:0,multiple:0,examples:[],recent:[],afterLoss:[]}
-  if(version===13)this.attending={scenes:0,multiple:0,ignored:0,changed:0,swaps:0,personal:0,
+  if(version===14)this.attribution={gathered:0,unknown:0,crowded:0,unseen:0,single:0,up:0,down:0}
+  if(version>=13)this.attending={scenes:0,multiple:0,ignored:0,changed:0,swaps:0,personal:0,
    farther:0,approaches:0,distant:0,turns:0,first:null,firstTurn:null,scenesLog:[],swapsLog:[],turnsLog:[]}
   if(version>=12)this.experience={options:0,competed:0,reranked:0,motorChanged:0,returns:0,both:0,
    redirects:0,updates:0,predictions:0,loss:0,baseline:0,first:null,recent:[]}
@@ -533,6 +552,7 @@ class World {
    dir:this.rand()*6.283,action:0,tone:-1,memory:{},callKey:-1,net:[],base:0,gain:0}
   for(let j=0;j<3+Math.floor(g[6]*6);j++)this.neuron(b)
   if(this.attending)b.gaze={weights:[0,0,0,0],last:null}
+  if(this.attribution){b.held=null;b.lastMeal=null}
   this.beings.push(b)
   if(p)this.note('#'+p.id+' welcomed #'+b.id+' · generation '+b.gen)
  }
@@ -761,6 +781,36 @@ class World {
   for(const q of options)sum+=q.p=Math.exp(q.general+q.personal)
   for(const q of options)q.p/=sum
   return {options,chosen,neutral,shared,nearest}
+ }
+ // A new item can arrive before or after the recipient acts. Only use
+ // local snapshots available when the change in possession is noticed.
+ acquisition(b,f){
+  const near=new Set()
+  for(const view of [b.gaze.last,f]){
+   for(const q of view?.options||[])if(q.id&&q.d2<2)near.add(q.id)
+  }
+  const [id]=near
+  const kind=!near.size?'unseen':near.size>1?'crowded':
+   b.contacts?.[id]||f?.chosen.id===id?'single':'unknown'
+  return {kind,at:this.t,count:near.size,who:kind==='single'?id:0}
+ }
+ // The direct meal update can affect one remembered candidate. Losing the
+ // item ends this association. The next holder has to infer its origin anew.
+ learnMeal(b,advantage){
+  const h=b.held,s=this.attribution
+  s[h.kind]++
+  let change=0
+  if(h.who){
+   const m=b.contacts[h.who],retention=DAY*(3+12*b.g[1])
+   const prior=m.focus?m.focus.value*Math.exp(-(this.t-m.focus.at)/retention):0
+   const rate=(.04+.16*b.g[0])*Math.exp(-(this.t-h.at)/retention)
+   const value=clamp(prior+rate*clamp(advantage,-1,1),-2,2)
+   m.focus={at:this.t,value}
+   change=value-prior
+   if(change>0)s.up++
+   if(change<0)s.down++
+  }
+  b.lastMeal={...h,tick:this.t,change}
  }
  // Update only after the motor choice. Reuse the ordinary advantage. Never
  // create a contact record for anyone who went unwatched.
@@ -1419,6 +1469,7 @@ class World {
   let i=d[3]<.42?near[3][2]:l.ore&&d[4]<.42?near[4][2]:site
   let c=this.cells[i]||{wet:1,fire:0,fuel:0}
   let ear=this.voices?this.hear(b):null,caller=this.voices?ear?.source:o
+  if(this.attribution&&b.food&&!b.held)b.held=this.acquisition(b,attention)
   const present=!!(o||attention)
   let kin=o&&o.root===b.root, hungry=1-b.e/110, tone=caller?.tone??-1
   let seen,forecast,seq,delta
@@ -1619,7 +1670,12 @@ class World {
    social?vocalWithout===0:b.tone<0,a===7&&!b.food)
   if(this.attending){
    this.recordFocus(b,attention)
-   this.learnFocus(b,attention,advantage)
+   if(this.attribution&&a===5)this.learnMeal(b,advantage)
+   else this.learnFocus(b,attention,advantage)
+   if(this.attribution){
+    if(!b.food)b.held=null
+    else if(a===4)b.held={kind:'gathered',at:this.t,count:0,who:0}
+   }
   }
   if(this.searches)this.recordSearch(b,point,choice)
   if(this.experience)this.learnPlaces(b,advantage,reward,test)
@@ -1765,6 +1821,10 @@ function passage(w,book,n,unit){
 function progress(w,book,p){
  p.peak=Math.max(p.peak,w.beings.length)
  if(!w.beings.length)return 'Extinction'
+ if(p.watchFood!==undefined&&w.encounters.shares>p.watchFood){
+  p.transfer=true
+  return 'Food changed hands'
+ }
  if(p.watchFocus!==undefined&&w.attending.turns>p.watchFocus){
   p.focusEvent=w.attending.turnsLog[0]
   return 'Attention switched between neighbors before an approach'
@@ -1839,12 +1899,18 @@ function turnReplay(e){
 // target can change what is observed, the motor, and even who receives food.
 // A post-movement position substitution would miss those effects.
 function focusReplay(e){
- const paths=[[],[]]
+ const meal=e.kind==='meal',paths=[[],[]]
  let branch,actors,split=null
  class Alternative extends World{
+  learnFocus(b,f,value){
+   super.learnFocus(b,f,meal&&this.t===e.tick&&b.id===e.id?0:value)
+  }
+  learnMeal(b,value){
+   super.learnMeal(b,meal&&this.t===e.tick&&b.id===e.id?0:value)
+  }
   focusChoice(b,visible){
    const f=super.focusChoice(b,visible)
-   if(f&&this.t===e.tick&&b.id===e.id){
+   if(!meal&&f&&this.t===e.tick&&b.id===e.id){
     f.chosen=f.neutral
     for(const q of f.options)q.p=1/f.options.length
    }
@@ -1863,8 +1929,8 @@ function focusReplay(e){
  function observe(w){
   if(!branch)return
   if(branch.beings.length)branch.tick()
-  if(w.t===e.tick&&(!actors[0]||JSON.stringify(actors[0].gaze.last)!==JSON.stringify(e)||
-     actors[1].attention!==e.neutral)){branch=null;return}
+  if(w.t===e.tick&&(!actors[0]||JSON.stringify(actors[0].gaze.last)!==JSON.stringify(meal?e.event:e)||
+     actors[1].attention!==(meal?e.watched:e.neutral)||meal&&actors.some(b=>b.action!==5))){branch=null;return}
   if(split===null&&branch.rng!==w.rng)split=w.t
   for(const [i,s] of [w,branch].entries()){
    const b=actors[i],line=paths[i],last=line.at(-1)
@@ -1876,14 +1942,105 @@ function focusReplay(e){
  }
  return {Model,observe,paths,get split(){return split}}
 }
+// Follow physical items in a fresh replay only. All identities and records
+// belong to the observer. Neither the food nor the being gains a label.
+function foodReplay(onMeal=null){
+ const items=new WeakMap(),acted=new WeakMap(),offers=[],own=[]
+ const totals={gathered:0,attempts:0,failed:0,moved:0,distinct:0,returned:0,eaten:0,
+  delivered:0,original:0,bad:0,lost:0,carried:0}
+ let advantage
+ const point=(w,b)=>({tick:w.t,id:b.id,x:b.x,y:b.y})
+ function item(food,id){
+  const r=items.get(food)
+  if(!r||r.owner!==id||r.end)throw Error('Broken food history')
+  return r
+ }
+ class Model extends World{
+  learnMeal(b,value){
+   advantage=value
+   super.learnMeal(b,value)
+  }
+  learnFocus(b,f,value){
+   advantage=value
+   super.learnFocus(b,f,value)
+  }
+  stepBeing(b,observer){
+   const food=b.food
+   advantage=null
+   super.stepBeing(b,observer)
+   acted.set(b,this.t)
+   if(b.action===4){
+    if(food||!b.food||items.has(b.food))throw Error('Duplicate gather')
+    items.set(b.food,{number:++totals.gathered,start:point(this,b),fish:b.food.fish,
+     owner:b.id,tries:[],last:null,end:null})
+   }
+   if(!food)return
+   const r=item(food,b.id),last=r.last
+   // A transfer can only appear as a demonstration one tick later.
+   // Check before finalizing an item eaten or passed on this turn.
+   if(last&&last.tick===this.t-1&&b.memory[7]?.at===this.t&&b.memory[7].source===last.id)last.seen=true
+   if(b.action===7){
+    const o=this.byId.get(b.attention),sent=!b.food
+    if(!o||!o.food||(o.food===food)!==sent)throw Error('Invalid handoff')
+    const event={...point(this,b),to:o.id,u:o.x,v:o.y,sent,after:acted.get(o)===this.t,seen:false}
+    if(!r.tries.length)offers.push(r)
+    r.tries.push(event)
+    totals.attempts++
+    if(!sent){totals.failed++;return}
+    if(!last)totals.distinct++
+    if(last?.id===o.id)totals.returned++
+    totals.moved++
+    r.owner=o.id;r.last=event
+   }else if(b.action===5){
+    if(b.food||advantage===null)throw Error('Missing meal information')
+    const e=b.gaze.last,options=e?.options||[]
+    const changes=id=>{
+     const q=id&&options.find(x=>x.id===id),m=b.contacts?.[id]?.focus
+     if(this.attribution)return id&&id===b.lastMeal.who?b.lastMeal.change:0
+     return q&&m?.at===this.t?m.value-q.personal:0
+    }
+    const bad=food.age>85||(food.toxic&&food.cook<3)
+    r.end={...point(this,b),kind:'meal',age:food.age,cook:food.cook,bad,gain:b.gain,advantage,
+     watched:b.attention,change:changes(b.attention),senderChange:changes(last?.id),clue:b.lastMeal||null,
+     inView:!!last&&options.some(q=>q.id===last.id),event:e}
+    totals.eaten++
+    if(bad)totals.bad++
+    if(last){totals.delivered++;if(b.id===r.start.id)totals.original++}
+    else if(e?.selected){
+     own.unshift(r)
+     if(own.length>24)own.pop()
+    }
+    if(onMeal)onMeal(r)
+   }else if(b.food!==food)throw Error('Food disappeared')
+  }
+  tick(observer){
+   const before=this.beings.slice()
+   super.tick(observer)
+   for(const b of before)if(b.food&&(b.hp<=0||b.age>=b.life)){
+    item(b.food,b.id).end={...point(this,b),kind:'lost'}
+    totals.lost++
+   }
+   let carrying=0
+   for(const b of this.beings)if(b.food){item(b.food,b.id);carrying++}
+   totals.carried=carrying
+   if(totals.gathered!==totals.eaten+totals.lost+carrying||
+    totals.attempts!==totals.failed+totals.moved||totals.moved!==this.encounters.shares)throw Error('Food totals disagree')
+  }
+ }
+ return {Model,observe(){},totals,offers,own}
+}
 const $=s=>document.querySelector(s), all=s=>document.querySelectorAll(s)
-const canvas=$('#map'),ctx=canvas.getContext('2d'),paper=document.createElement('canvas'),pen=paper.getContext('2d')
+const canvas=$('#map'),ctx=canvas.getContext('2d'),paper=document.createElement('canvas')
 const P=24
 paper.width=W*P;paper.height=H*P
 let book,journey=null,report=null,world,zoom=1,cx=W/2,cy=H/2,scale,ox,oy,layer=0,selected=0,following=false,painted=-1,ratio
 const season=()=>Math.floor(world.t%YEAR/(YEAR/4))
 function paint(){
  painted=season()
+ paintIsland(world,painted,paper)
+}
+function paintIsland(world,painted,paper){
+ const pen=paper.getContext("2d")
  let seed=world.seed,autumn=painted===2,winter=painted===3
  let w=paper.width,h=paper.height,buf=pen.createImageData(w,h)
  let palette=['143c50','1a4c60','23687a','318797','53abae','85c9b7','d2ebcb','efd59b','d6b87d',
@@ -2449,11 +2606,13 @@ function pairGallery(mode=null,index=0,recovered=null){
  let sets=[['Sharing',log.gifts],['Reunions',log.meetings],['Choices',log.effects]]
  if(mode===null)mode=Math.max(0,sets.findIndex(([,v])=>v.length))
  dialog('Encounters','<section id="pairView"><div class="grid">'+stat('Food given',log.shares)+stat('Reunions',log.returns)+stat('Call changes',log.voice)+'</div>'+
+  (world.attending?'<button class="wide" id="pairFood">Follow the food ›</button>':'')+
   '<div class="switches" id="eventTypes">'+sets.map(([label])=>'<button>'+label+'</button>').join('')+'</div><div id="playback"></div>'+
   '<details><summary>What counts as an encounter?</summary><p>'+(world.attending?'Each being can watch any visible neighbor or nobody. Only the selected individual counts as a sighting.':'Each being watches its nearest visible neighbor.')+' A reunion follows at least one day without watching that individual. Sharing requires food to change hands. Each list keeps up to 40 recent examples.</p>'+
   '<p>Familiarity grows with sightings and fades with time. A being can also associate a neighbor with changes in its own condition. Removing those two inputs while reusing the same draws changed '+log.changed+' actions and '+log.voice+' calls or silences. Neither tells us intent.</p>'+
   '<p>Paths use recorded positions on today’s terrain. The animation interpolates between ticks. Colored marks show recorded positions. The figures separate for visibility. The gold token illustrates a food transfer.</p></details></section>')
  modal.scrollTop=0
+ if($('#pairFood'))$('#pairFood').onclick=()=>openFood()
  all('#eventTypes button').forEach((b,i)=>{
   b.classList.toggle('on',i===mode)
   b.onclick=()=>pairGallery(i)
@@ -2612,19 +2771,19 @@ function drawVisit(e,points,cursor,zoomed){
 }
 // The two destinations and both one-step projections come from a single
 // recorded choice. Only the gold position entered the actual world.
-function drawOutcome(e,closeUp,paths=null,i=0){
+function drawOutcome(e,closeUp,paths=null,i=0,surface=paper){
  const c=$('#outcomeMap'),g=c.getContext('2d')
  const gold='#ffce86',mint='#8bdfbc',start={x:e.x,y:e.y}
  const a={x:e.toX,y:e.toY},b={x:e.otherX,y:e.otherY}
  const A=paths?paths[0][i]:closeUp?a:e.chosen,B=paths?paths[1][i]:closeUp?b:e.original
- const bounds=paths?[start,...paths.flat()]:[start,A,B]
+ const bounds=paths?[start,...paths.flatMap(line=>e.kind==='meal'?line.slice(0,Math.max(6,i+1)):line)]:[start,A,B]
  const xs=bounds.map(p=>p.x),ys=bounds.map(p=>p.y)
  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys)
  const z=Math.min(650/Math.max(.15,x1-x0),332/Math.max(.15,y1-y0))
  const pos=p=>[430+(p.x-(x0+x1)/2)*z,224+(p.y-(y0+y1)/2)*z]
  const [x,y]=pos(start)
  g.fillStyle='#123345';g.fillRect(0,0,c.width,c.height)
- g.drawImage(paper,...pos({x:0,y:0}),W*z,H*z)
+ g.drawImage(surface,...pos({x:0,y:0}),W*z,H*z)
  g.fillStyle='#071d27a6';g.fillRect(0,0,c.width,c.height)
  function line(p,color,dash,width){
   g.beginPath();g.moveTo(x,y);g.lineTo(...pos(p));g.setLineDash(dash)
@@ -2669,14 +2828,22 @@ function drawOutcome(e,closeUp,paths=null,i=0){
 }
 function compareTurnPaths(e,track){
  const {paths,split}=track,n=paths[0].length-1
- dialog('After the turn','<section id="outcomeView">'+
+ const meal=e.kind==='meal',example=track.example
+ const difference=meal?paths[0].findIndex((a,i)=>{
+  const b=paths[1][i]
+  return a.action!==b.action||a.attention!==b.attention||a.death!==b.death||a.x!==b.x||a.y!==b.y
+ }):-1
+ dialog(meal?'After the meal':'After the turn','<section id="outcomeView">'+
   '<div class="row between"><b>#'+e.id+' · Tick '+e.tick+'</b><span class="verified">Replay matched</span></div>'+
+  (example?'<p>Example · v14 · Seed '+example.seed+'<br>#'+example.original+' gathered food at tick '+example.gather+'. #'+example.giver+' gave it to #'+e.id+', who watched #'+e.watched+' while eating. Only #'+e.clue.who+' was within reach across the two views. Its score changed by '+e.clue.change.toFixed(3)+'.</p>':'')+
+  (meal?'<p>'+(difference>=0?'First difference in attention, task, position or death at +'+difference+' ticks.':'Attention, task, position and survival matched through +'+n+' ticks.')+'</p>':'')+
   '<canvas id="outcomeMap" width="860" height="448" aria-label="Actual movement in gold, simulated alternative in dashed green"></canvas>'+
   '<div class="row between"><button id="beforeStep" aria-label="Previous tick">‹</button><output id="atStep" for="pathTime"></output><button id="afterStep" aria-label="Next tick">›</button></div>'+
   '<input id="pathTime" type="range" min="0" max="'+n+'" value="'+n+'" aria-label="Ticks after the turn">'+
-  '<div class="switches"><button id="beginStep">Turn</button><button id="dayStep">Day 1</button><button id="endStep">'+(n===2*DAY?'Day 2':'Latest')+'</button></div>'+
+  '<div class="switches"><button id="beginStep">'+(meal?'Meal':'Turn')+'</button><button id="dayStep">Day 1</button><button id="endStep">'+(n===2*DAY?'Day 2':'Latest')+'</button></div>'+
+  (difference>=0?'<button class="wide" id="difference">Jump to first difference</button>':'')+
   '<div id="outcomes"></div>'+
-  '<p>A follows the verified history. B is a separate simulation. '+(e.options?'B reset attention scores for #'+e.id+' only at tick '+e.tick+'. The task could also change.':'Only the first movement changed.')+' Both worlds kept learning. Dots mark meals. A cross marks death.</p>'+
+  '<p>A follows the verified history. B is a separate simulation. '+(meal?'B kept the meal and omitted only its attention update for #'+e.id+'.':e.options?'B reset attention scores for #'+e.id+' only at tick '+e.tick+'. The task could also change.':'Only the first movement changed.')+' Both worlds kept learning. Dots mark meals. A cross marks death.</p>'+
   '<small>'+(split===null?'The random states matched at every tick boundary.':'The random states first differed at the end of tick '+split+'. Later differences can also reflect different draws.')+
   ' This comparison cannot establish which direction usually helps.</small>'+
   '<button class="wide" id="backTurn">Back to destinations</button></section>')
@@ -2690,11 +2857,11 @@ function compareTurnPaths(e,track){
    const f=line[i]
    return '<article style="--tone:var('+(k?'--mint':'--gold')+')"><b>'+(k?'B · Alternative':'A · Actual')+'</b>'+
     '<div>'+(f.death?'Died at '+f.tick:acts[f.action])+'</div>'+
-   (e.options?'<small>'+(f.attention?'Watched #'+f.attention:'No one watched')+'</small>':'')+
+   (e.options||meal?'<small>'+(f.attention?'Watched #'+f.attention:'No one watched')+'</small>':'')+
     '<small>'+(f.death?f.death:'Energy '+f.energy.toFixed(1)+'<br>Health '+f.hp.toFixed(1))+'</small>'+
     '<div>'+f.meals+(f.meals===1?' meal':' meals')+'</div></article>'
   }).join('')
-  drawOutcome(e,false,paths,i)
+  drawOutcome(e,false,paths,i,track.surface)
  }
  $('#beforeStep').onclick=()=>show(+range.value-1)
  $('#afterStep').onclick=()=>show(+range.value+1)
@@ -2702,10 +2869,140 @@ function compareTurnPaths(e,track){
  $('#dayStep').disabled=n<DAY
  $('#dayStep').onclick=()=>show(DAY)
  $('#endStep').onclick=()=>show(n)
- if(e.options)$('#backTurn').textContent='Back to attention'
- $('#backTurn').onclick=()=>e.options?attentionGallery(e):experienceGallery(e)
+ if(difference>=0)$('#difference').onclick=()=>show(difference)
+ if(meal||e.options)$('#backTurn').textContent=meal?'Back to food trails':'Back to attention'
+ $('#backTurn').onclick=()=>meal?(track.back?track.back():openFood(e.number)):e.options?attentionGallery(e):experienceGallery(e)
+ if(example){
+  $('#backTurn').textContent='Close example'
+  $('#backTurn').onclick=()=>modal.close()
+ }
  range.oninput=()=>show(+range.value)
- show(e.options?0:n)
+ show(e.options||meal?0:n)
+}
+// A short, read-only reference run is available from every slot. Both
+// copies start from the seed. No replacing, exporting or rewinding a save.
+function mealExample(){
+ freeze();stopAudio()
+ const seed=13009,until=153,ledger=foodReplay(),first=replay(seed,0,14,ledger)
+ let trial=null,track=null,e=null
+ dialog('A meal on another island','<p>Rebuilding seed 13009 in Food memory · v14. Your own world stays paused.</p>'+
+  '<progress id="mealProgress" max="'+2*until+'"></progress><p id="mealStatus" role="status"></p>')
+ modal.scrollTop=0
+ const bar=$('#mealProgress'),status=$('#mealStatus')
+ function frame(){
+  if(!modal.open||!bar.isConnected)return
+  const end=performance.now()+12
+  while(performance.now()<end){
+   if(first.copy.t<until){first.step();continue}
+   if(!trial){
+    const r=ledger.offers.find(r=>r.end?.tick===113&&r.end?.id===29)
+    if(!r?.last||r.end.kind!=='meal'){status.textContent='Reference meal unavailable in this build.';return}
+    e=r.end
+    track=focusReplay(e)
+    track.example={seed,giver:r.last.id,gather:r.start.tick,original:r.start.id}
+    trial=replay(seed,0,14,track)
+   }
+   if(trial.copy.t<until){trial.step();continue}
+   if(!trial.matches(JSON.stringify(first.copy.save()),JSON.stringify(first.book))||!track.paths[0].length){
+    status.textContent='The two reference replays disagreed. Comparison withheld.';return
+   }
+   track.surface=document.createElement('canvas')
+   track.surface.width=paper.width;track.surface.height=paper.height
+   paintIsland(first.copy,0,track.surface)
+   compareTurnPaths(e,track)
+   return
+  }
+  bar.value=first.copy.t+(trial?.copy.t||0)
+  status.textContent=(trial?'Verifying':'Tracing the food')+' · Tick '+(trial||first).copy.t+' of '+until
+  requestAnimationFrame(frame)
+ }
+ frame()
+}
+function openFood(number=null){
+ if(!world.attending)return
+ stopAudio()
+ verify(0,null,false,null,{kind:'food',number})
+}
+function foodGallery(track,number=null){
+ const {totals:s,offers,own}=track
+ const sets=[['Transferred',offers.filter(r=>r.last).sort((a,b)=>b.last.tick-a.last.tick||b.number-a.number)],
+  ['Blocked',offers.filter(r=>r.tries.some(t=>!t.sent)).reverse()],['Gathered',own]]
+ let group=sets.findIndex(([,rows])=>rows.some(r=>r.number===number))
+ if(group<0)group=Math.max(0,sets.findIndex(([,rows])=>rows.length))
+ let i=Math.max(0,sets[group][1].findIndex(r=>r.number===number))
+ dialog('Food trails','<section id="foodView"><div class="row between"><b>Seed '+world.seed+' · Tick '+world.t+'</b>'+
+  '<span class="verified">Replay matched</span></div>'+
+  '<div class="grid">'+stat('Gathered',s.gathered)+stat('Eaten',s.eaten)+stat('Lost',s.lost)+'</div>'+
+  '<p>'+s.carried+' still carried · '+s.moved+' transfers of '+s.distinct+' distinct items · '+s.failed+' blocked attempts</p>'+
+  '<div class="switches" id="foodKinds">'+sets.map(([name,rows])=>'<button>'+name+' · '+rows.length+'</button>').join('')+'</div>'+
+  '<div id="foodCase"></div><button class="wide" id="nextFood">Find next transfer · up to one year</button>'+
+  '<details><summary>What can a being know?</summary><p>Each trail follows one item, even when it changes hands several times. The observer sees the chain. The recipient knows when its hands are full. '+
+  (world.attribution?'A new item triggers a check of the previous and current views for people within reach. Only one recognizable candidate can be linked to the meal. The result can raise or lower an individual attention score.':
+   'In v13, the ordinary attention update at a meal depends on the neighbors in view and whom the eater watched.')+
+  '</p><p>Blocked means the intended recipient already held food. Gathered shows up to 24 recent meals eaten by the gatherer without a transfer while watching someone. A blocked attempt can also appear in the other lists. Lost items were carried at death.</p></details></section>')
+ const buttons=all('#foodKinds button'),body=$('#foodCase')
+ const fmt=x=>(x>0?'+':'')+x.toFixed(3)
+ const label=id=>id?'#'+id:'nobody'
+ const step=(t,what,detail,tone='')=>'<li class="'+tone+'"><time>'+t+'</time><div><b>'+what+'</b><small>'+detail+'</small></div></li>'
+ function display(){
+  modal.scrollTop=0
+  buttons.forEach((btn,k)=>btn.setAttribute('aria-pressed',String(group===k)))
+  const rows=sets[group][1],r=rows[i]
+  if(!r){body.innerHTML='<p>No matching items yet. Advance runs up to one year and pauses early at the next transfer.</p>';return}
+  const e=r.end,m=e?.kind==='meal',h=e?.clue
+  let note=''
+  if(m){
+   const who=r.last?.id
+   const clue=h?({gathered:'The eater gathered this food.',unseen:'Nobody was in reach.',unknown:'The one candidate was unfamiliar.',
+    crowded:h.count+' neighbors were in reach. The source stayed uncertain.',single:'The sole candidate was #'+h.who+'.'})[h.kind]:''
+   note='<section class="foodLearn"><h3>What #'+e.id+' learned</h3>'+
+    '<p>Watched '+label(e.watched)+' while eating. '+(h?clue:who?(e.inView?'The sender was visible.':'The sender was out of view.'):'The eater gathered this food.')+'</p>'+
+    (who?pair('Sender #'+who,fmt(e.senderChange)):'')+
+    (e.watched&&e.watched!==who?pair('Watched #'+e.watched,fmt(e.change)):'')+
+    (h?.who&&h.who!==who&&h.who!==e.watched?pair('Inferred #'+h.who,fmt(h.change)):'')+
+    '<small>Change in individual attention score from this meal. Learning signal '+fmt(e.advantage)+'.</small></section>'+
+    (e.event?'<button class="wide" id="seeMeal">Inspect the eater’s view</button>':'')+
+    '<button class="wide" id="mealTest">Replay without this attention update</button>'+
+    (world.t<e.tick+40&&world.beings.length&&!manual?'<button class="wide" id="followMeal">Advance to compare two days</button>':'')
+  }
+  body.innerHTML='<div class="row between"><button id="earlierFood" aria-label="Previous item">‹</button>'+
+   '<b>'+(r.fish?'Fish':'Fruit')+' '+r.number+' · '+(i+1)+' / '+rows.length+'</b><button id="laterFood" aria-label="Next item">›</button></div>'+
+   '<ol>'+step(r.start.tick,'#'+r.start.id+' gathered it','Tick of collection')+
+   r.tries.map(t=>step(t.tick,'#'+t.id+(t.sent?' gave it to ':' tried to give it to ')+'#'+t.to,
+    !t.sent?'Blocked · hands already full':t.seen?'Recipient recorded a sharing demonstration before parting with the item.':'No matching demonstration recorded so far.','gift')).join('')+
+   (m?step(e.tick,'#'+e.id+' ate it',fmt(e.gain)+' net energy · '+(e.bad?'Food caused damage':'No food damage'),'ate'):
+    e?step(e.tick,'Lost with #'+e.id,'Carrier died'):step(world.t,'Carried by #'+r.owner,'Still held at this tick'))+
+   '</ol>'+note
+  $('#earlierFood').disabled=$('#laterFood').disabled=rows.length<=1
+  $('#earlierFood').onclick=()=>{i=(i+rows.length-1)%rows.length;display()}
+  $('#laterFood').onclick=()=>{i=(i+1)%rows.length;display()}
+  if(!m)return
+  if(e.event)$('#seeMeal').onclick=()=>attentionGallery(e.event)
+  const turn={...e,number:r.number}
+  $('#mealTest').onclick=()=>verify(0,null,false,null,turn,()=>foodGallery(track,r.number))
+  if($('#followMeal'))$('#followMeal').onclick=()=>{
+   $('#skip').click()
+   $('#length').value=Math.ceil((e.tick+40-world.t)/DAY);$('#length').oninput()
+   $('#go').followTurn=turn
+  }
+ }
+ buttons.forEach((btn,k)=>btn.onclick=()=>{group=k;i=0;display()})
+ $('#nextFood').disabled=!world.beings.length||!!manual
+ $('#nextFood').onclick=()=>{
+  $('#skip').click();$('#watchFood').checked=true
+  $('#length').value=80;$('#length').oninput()
+ }
+ display()
+}
+function validFoodMemory(w){
+ const s=w.attribution,n=x=>Number.isSafeInteger(x)&&x>=0
+ if(!['gathered','unseen','crowded','unknown','single','up','down'].every(k=>n(s[k]))||s.up+s.down>s.single)return false
+ const clue=(h,b)=>h===null||h&&n(h.at)&&h.at<=w.t&&n(h.count)&&n(h.who)&&
+  (h.kind==='single'?h.count===1&&h.who>0&&!!b.contacts?.[h.who]:
+   !h.who&&(h.kind==='unknown'?h.count===1:h.kind==='crowded'?h.count>1:
+    ['gathered','unseen'].includes(h.kind)&&!h.count))
+ return w.beings.every(b=>clue(b.held,b)&&(!b.held||!!b.food)&&clue(b.lastMeal,b)&&
+  (!b.lastMeal||n(b.lastMeal.tick)&&b.lastMeal.tick>=b.lastMeal.at&&b.lastMeal.tick<=w.t&&Number.isFinite(b.lastMeal.change)))
 }
 function validAttention(w){
  const s=w.attending,num=n=>Number.isFinite(n),id=n=>Number.isSafeInteger(n)&&n>=0
@@ -2772,8 +3069,9 @@ function attentionGallery(chosen=null){
  freeze();stopAudio()
  const cases=[chosen,s.firstTurn,...s.turnsLog,...s.swapsLog,s.first,...s.scenesLog].filter((e,i,a)=>
    e&&a.findIndex(q=>q?.id===e.id&&q.tick===e.tick)===i)
- dialog('Attention · v13','<section id="attentionView">'+
+ dialog(world.attribution?'Attention · v14':'Attention · v13','<section id="attentionView">'+
   '<div class="grid">'+stat('Several in view',s.multiple)+stat('Switched',s.swaps)+stat('Then approached',s.turns)+'</div>'+
+  (world.attribution?'<p>Eating can change an individual score only when one familiar or newly watched neighbor was the sole plausible source. Food trails show the evidence.</p>':'')+
   '<div id="focusBody"></div>'+
   '<button class="wide" id="seekFocus"></button>'+
   '<details><summary>What counts as a switch?</summary><p>Each visible neighbor and nobody start with the same chance. Experience can change how much distance, familiarity and past outcomes matter, along with a separate score for each known individual.</p>'+
@@ -3141,6 +3439,8 @@ function summary(){
  pair('<small>'+stamp(w.history[0][0])+'</small>','<small>Now</small>')+
  '<div class="grid">'+stat('Births',w.serial-w.founders)+stat('Deaths',w.deaths)+stat('Lineages',new Set(w.beings.map(b=>b.root)).size)+'</div>'+
  '<button class="wide" data-lives>'+icon('being')+'Life archive <span>Gen '+book.high+' ›</span></button>'+
+ '<button class="wide" data-example>'+icon('eye')+'Replay a meal · #29 ›</button>'+
+ (w.attending?'<button class="wide" data-food>'+icon('book')+'Food trails · '+w.encounters.shares+' transfers ›</button>':'')+
  (w.attending?'<button class="wide" data-attend>'+icon('eye')+'Attention · '+w.attending.swaps+' switches ›</button>':'')+
  (w.experience?'<button class="wide" data-experience>'+icon('fit')+'Place learning · '+w.experience.redirects+' turns ›</button>':'')+
  (w.encounters?'<button class="wide" id="encounterList">'+icon('eye')+'Encounters · '+w.encounters.shares+' gifts</button>':'')+
@@ -3511,6 +3811,8 @@ $('#info').onclick=e=>{
  if(b.id==='regional')regionalAtlas()
  if(b.hasAttribute('data-study'))openStudy()
  if(b.hasAttribute('data-experience'))experienceGallery()
+ if(b.hasAttribute('data-example'))mealExample()
+ if(b.hasAttribute('data-food'))openFood()
  if(b.hasAttribute('data-attend'))attentionGallery(b.dataset.attend?find(selected)?.gaze?.last:null)
  if(b.hasAttribute('data-places'))placeGallery()
  if(b.hasAttribute('data-fire'))fireJournal(+b.dataset.fire)
@@ -3611,6 +3913,7 @@ $('#guide').onclick=()=>dialog('Field guide',`
 <h3>Reading the land</h3><p>Orange fruit grows on land. Tap Terrain for Food & fish for yellow fruit and blue fish, or to Caves & pyrite for white shelters and gold minerals.</p>
 <h3>Time</h3><p>One day takes five seconds at 1×. Each season lasts 20 days. Speed controls run the same ticks. Pause before closing to leave time still. Otherwise this browser replays time away at 1× when you return. Long absences can take a while.</p>
 <h3>Embers</h3><p>Version 8 adds finite heat. Tap a site on the Heat layer to trace a flame or a glowing coal. World → Fire journal opens recorded transfers and pauses the clock. Older slots keep their rules.</p>
+<h3>Food memory · v14</h3><p>World &amp; saves offers a separate experiment. A being can use changes in its own hands and two nearby views to associate a meal with a possible giver. Crowds leave the source uncertain. In v13 and v14, choose World → Food trails to verify where each offered item went and replay an eater’s attention with and without one update.</p>
 <h3>Attention · v13</h3><p>Choose Try v13 or open Attention from World &amp; saves. Each being can watch one visible individual or nobody. Compare what happened with a replay that gives all the options an equal chance for a single decision.</p>
 <h3>Place learning · v12</h3><p>Use World &amp; saves to open this separate slot. A being can favor or avoid a location after experiences there. Choose Place learning to compare the actual step with the step it could have taken without the association. Advance can stop at the next change of direction.</p>
 <h3>Last seen</h3><p>Open Last seen to compare a remembered location with the paths of two individuals. A mint ring marks the previous sighting. The number on the map button counts returns to view within one day. Open Advance to pause when this happens.</p>
@@ -3624,11 +3927,11 @@ function snapshot(){
  account()
  return {version:modelVersion(world),book,journey,report,runId,manual,state:world.save(),at:last,paused,speed,owed}
 }
-const versions={attention:13,associations:12,trails:11,ties:10,voices:9,hearth:8,places:7,world:6}
-const worlds={attention:'Attention · v13',associations:'Place learning · v12',trails:'Last seen · v11',ties:'Encounters · v10',voices:'Voices · v9',hearth:'Embers · v8',places:'Place memory · v7',world:'Classic · v6'}
-const slot=w=>w.attending?'attention':w.experience?'associations':w.searches?'trails':w.encounters?'ties':w.voices?'voices':w.thermal?'hearth':w.places?'places':'world'
+const versions={meals:14,attention:13,associations:12,trails:11,ties:10,voices:9,hearth:8,places:7,world:6}
+const worlds={meals:'Food memory · v14',attention:'Attention · v13',associations:'Place learning · v12',trails:'Last seen · v11',ties:'Encounters · v10',voices:'Voices · v9',hearth:'Embers · v8',places:'Place memory · v7',world:'Classic · v6'}
+const slot=w=>w.attribution?'meals':w.attending?'attention':w.experience?'associations':w.searches?'trails':w.encounters?'ties':w.voices?'voices':w.thermal?'hearth':w.places?'places':'world'
 const modelVersion=w=>versions[slot(w)]
-const clockKey=w=>w.attending?'inlet-clock-13':w.experience?'inlet-clock-12':w.searches?'inlet-clock-11':w.encounters?'inlet-clock-10':w.voices?'inlet-clock-9':w.thermal?'inlet-clock-8':w.places?'inlet-clock-7':'inlet-clock'
+const clockKey=w=>w.attribution?'inlet-clock-14':w.attending?'inlet-clock-13':w.experience?'inlet-clock-12':w.searches?'inlet-clock-11':w.encounters?'inlet-clock-10':w.voices?'inlet-clock-9':w.thermal?'inlet-clock-8':w.places?'inlet-clock-7':'inlet-clock'
 let switching=false
 let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32Array(2)).join('-')
 // A tab may close before an IndexedDB transaction finishes. Journal the small
@@ -3745,9 +4048,9 @@ $('#options').onclick=()=>{
  $('#file').onchange=async e=>{
   try{
    let s=JSON.parse(await e.target.files[0].text()),w=s.state
-   if(![5,6,7,8,9,10,11,12,13].includes(s.version)||(w.attending&&!w.experience)||(w.experience&&!w.searches)||(w.searches&&!w.encounters)||(w.encounters&&!w.voices)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
+   if(![5,6,7,8,9,10,11,12,13,14].includes(s.version)||(w.attribution&&!w.attending)||(w.attending&&!w.experience)||(w.experience&&!w.searches)||(w.searches&&!w.encounters)||(w.encounters&&!w.voices)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
    if(/[<>&]/.test(JSON.stringify(s))||['__proto__','tick','save','rand','land'].some(k=>Object.hasOwn(w,k)))throw Error()
-   if(w.attending&&!validAttention(w))throw Error()
+   if(w.attending&&!validAttention(w)||w.attribution&&!validFoodMemory(w))throw Error()
    let test=new World(w.seed,structuredClone(w))
    if(s.version===5){delete s.book;delete s.journey;delete s.report}
    if(s.version>=6){
@@ -3833,11 +4136,11 @@ function boot(){
 function freeze(){
  account();paused=true;controls();save()
 }
-function verify(id=0,at=null,exchange=false,pairRequest=null,turn=null){
+function verify(id=0,at=null,exchange=false,pairRequest=null,turn=null,returnToFood=null){
  let recovered=null,hearing=null,pairRecords=null
  freeze()
  const t=world.t,state=JSON.stringify(world.save()),records=JSON.stringify(book)
- const track=turn?.options?focusReplay(turn):turn?turnReplay(turn):null
+ const track=turn?.kind==='food'?foodReplay():(turn?.options||turn?.kind==='meal')?focusReplay(turn):turn?turnReplay(turn):null
  const trial=replay(world.seed,book.since,modelVersion(world),track)
  dialog('Replay from seed','<p>Rebuilding seed '+world.seed+' independently. Your world stays paused.</p><progress id="checkProgress"></progress><p id="checkInfo" role="status"></p>')
  modal.scrollTop=0
@@ -3865,6 +4168,8 @@ function verify(id=0,at=null,exchange=false,pairRequest=null,turn=null){
   if(trial.copy.t<t){requestAnimationFrame(run);return}
   let ok=trial.matches(state,records)
   if(ok&&track){
+   if(turn.kind==='food'){foodGallery(track,turn.number);return}
+   track.back=returnToFood
    if(track.paths[0].length)compareTurnPaths(turn,track)
    else info.textContent='This turn has no surviving position to compare in the replay.'
    return
@@ -3916,6 +4221,7 @@ function showReport(){
   '<div class="grid">'+stat('Living',j.initial+' → '+j.living)+stat('Born',j.born)+stat('Died',j.lost)+'</div>'+
   '<p>Peak population '+j.peak+' · Generation '+j.high+' → '+j.gen+'<br>'+(j.to-j.from)+' ticks processed.</p>'+
   (j.followTurn&&world.t>j.from?'<button class="wide" id="comparePaths">Compare paths of #'+j.followTurn.id+'</button>':'')+
+  (j.transfer&&world.attending?'<button class="wide" id="trackMeal">Follow the food</button>':'')+
   (j.focusEvent&&world.attending?'<button class="wide" id="showFocus">Compare attention</button>':'')+
   (j.redirect&&world.experience?'<button class="wide" id="showRedirect">Compare destinations</button>':'')+
   (j.searchEvent&&world.searches?'<button class="wide" id="showSearch">Compare both paths</button>':'')+
@@ -3923,6 +4229,7 @@ function showReport(){
   (j.fireId&&world.thermal?.nodes[j.fireId]?'<button class="wide" id="showCatch">Trace the ember</button>':'')+
   '<button class="wide" id="inspect">Browse lives</button><button class="wide" id="verify">Replay from seed</button>')
  if($('#comparePaths'))$('#comparePaths').onclick=()=>verify(0,null,false,null,j.followTurn)
+ if($('#trackMeal'))$('#trackMeal').onclick=()=>openFood()
  if($('#showFocus'))$('#showFocus').onclick=()=>attentionGallery(j.focusEvent)
  if($('#showRedirect'))$('#showRedirect').onclick=()=>experienceGallery(j.redirect)
  if($('#showSearch'))$('#showSearch').onclick=()=>traceGallery(1,0,j.searchEvent)
@@ -3939,6 +4246,7 @@ $('#skip').onclick=()=>{
  '<div class="switches" id="units"><button class="on">Days</button><button>Years</button><button>Generations</button></div>'+
  '<div class="row between period"><input id="length" type="range" min="1" max="80" value="1" aria-label="Duration"><output for="length" id="amount"></output></div>'+
  '<p id="target"></p>'+
+ (world.attending?'<label class="fireStop"><input id="watchFood" type="checkbox">Pause when food changes hands</label>':'')+
  (world.attending?'<label class="fireStop"><input id="watchFocus" type="checkbox">Pause at an approach where learned attention switched between two neighbors</label>':'')+
  (world.experience?'<label class="fireStop"><input id="watchRedirect" type="checkbox">Pause when personal experience redirects a return step</label>':'')+
  (world.searches?'<label class="fireStop"><input id="watchSearch" type="checkbox">Pause at the next sighting after a step toward a remembered individual</label>':'')+
@@ -3962,6 +4270,7 @@ $('#skip').onclick=()=>{
  $('#go').onclick=()=>{
   journey=passage(world,book,+range.value,unit);manual=journey.until-world.t
   if($('#go').followTurn)journey.followTurn=$('#go').followTurn
+  if($('#watchFood')?.checked)journey.watchFood=world.encounters.shares
   if($('#watchFocus')?.checked)journey.watchFocus=world.attending.turns
   if($('#watchRedirect')?.checked)journey.watchRedirect=world.experience.redirects
   if($('#watchSearch')?.checked)journey.watchSearch=world.searches.seen

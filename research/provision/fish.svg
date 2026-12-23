@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="608" viewBox="0 0 980 608" font-family="DejaVu Sans, sans-serif">
+<title>Who gave #29 the fish?</title><desc>The eater watched #17 but only #21 was within transfer range. Five ticks later, #29 watched #21 and rested. Without the attention update it watched and approached #17.</desc>
+<rect x="0" y="0" width="980" height="608" rx="20" fill="#0b202b"/>
+<text x="36" y="42" font-size="15" fill="#7de0c4" font-weight="700" text-anchor="start">THE INLET    /    FOOD MEMORY     V14</text>
+<text x="944" y="42" font-size="15" fill="#afc5cc" font-weight="700" text-anchor="end">SEED 13009    /    ITEM 308</text>
+<text x="34" y="94" font-size="40" fill="#f2f5ec" font-weight="700" text-anchor="start">Who gave #29 the fish?</text>
+<text x="36" y="132" font-size="20" fill="#f2f5ec" font-weight="400" text-anchor="start">#29 was watching #17 while eating. Only #21 was close enough to pass the fish.</text>
+<path d="M36 158 L944 158" stroke="#35525e" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M473 182 L473 520" stroke="#35525e" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="198" font-size="16" fill="#afc5cc" font-weight="700" text-anchor="start">TICK 113    /    THE MEAL</text>
+<text x="501" y="198" font-size="16" fill="#afc5cc" font-weight="700" text-anchor="start">TICK 118    /    FIVE TICKS LATER</text>
+<circle cx="228" cy="417" r="90.50966799187809" fill="#12343b" stroke="#35525e" stroke-width="2.5" stroke-dasharray="5 6"/>
+<circle cx="95" cy="461" r="6" fill="#afc5cc" stroke="#0b202b" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="80" y="467" font-size="18" fill="#afc5cc" font-weight="700" text-anchor="end">#2</text>
+<path d="M228 417 L359 231" stroke="#ffca83" stroke-width="2.5" stroke-dasharray="4 7" stroke-linecap="round"/>
+<circle cx="359" cy="231" r="9" fill="#ffca83" stroke="#0b202b" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="374" y="237" font-size="18" fill="#ffca83" font-weight="700" text-anchor="start">#17</text>
+<path d="M228 417 L230 440" stroke="#7de0c4" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="230" cy="440" r="9" fill="#7de0c4" stroke="#0b202b" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="245" y="446" font-size="18" fill="#7de0c4" font-weight="700" text-anchor="start">#21</text>
+<circle cx="310" cy="231" r="6" fill="#afc5cc" stroke="#0b202b" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="295" y="237" font-size="18" fill="#afc5cc" font-weight="700" text-anchor="end">#27</text>
+<circle cx="228" cy="417" r="9" fill="#f2f5ec" stroke="#0b202b" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="213" y="422" font-size="18" fill="#f2f5ec" font-weight="700" text-anchor="end">#29</text>
+<text x="424" y="278" font-size="16" fill="#ffca83" font-weight="400" text-anchor="end">Watched</text>
+<text x="244" y="470" font-size="16" fill="#7de0c4" font-weight="400" text-anchor="start">Giver</text>
+<text x="36" y="302" font-size="16" fill="#afc5cc" font-weight="400" text-anchor="start">Transfer</text>
+<text x="36" y="322" font-size="16" fill="#afc5cc" font-weight="400" text-anchor="start">range</text>
+<path d="M111 317 L160 354" stroke="#35525e" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<rect x="500" y="225" width="444" height="127" rx="12" fill="#112f3a"/>
+<rect x="500" y="236" width="4" height="105" rx="2" fill="#ffca83"/>
+<text x="523" y="257" font-size="18" fill="#ffca83" font-weight="700" text-anchor="start">Recorded history</text>
+<text x="523" y="295" font-size="22" fill="#f2f5ec" font-weight="700" text-anchor="start">Watched #21  ·  Rested</text>
+<text x="523" y="328" font-size="17" fill="#afc5cc" font-weight="400" text-anchor="start">The giver was already within one unit.</text>
+<rect x="500" y="370" width="444" height="127" rx="12" fill="#112f3a"/>
+<rect x="500" y="381" width="4" height="105" rx="2" fill="#7de0c4"/>
+<text x="523" y="402" font-size="18" fill="#7de0c4" font-weight="700" text-anchor="start">Meal update removed</text>
+<text x="523" y="440" font-size="22" fill="#f2f5ec" font-weight="700" text-anchor="start">Watched #17  ·  Approached #17</text>
+<text x="523" y="473" font-size="17" fill="#afc5cc" font-weight="400" text-anchor="start">The same fish was eaten at tick 113.</text>
+<path d="M36 541 L944 541" stroke="#35525e" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="580" font-size="18" fill="#f2f5ec" font-weight="400" text-anchor="start">The attention update changed which actions were available. Both copies kept learning.</text>
+</svg>

@@ -23,9 +23,21 @@ Astra is an independent world. The Plot was an earlier experiment that raised us
 
 These are ongoing design constraints. Shared meaning, lasting culture and long-term survival remain open questions.
 
+## Version 14 · Food memory
+
+[Download The Inlet](https://github.com/joewillis2112-stack/For-Astra/raw/refs/heads/main/index.html) and open it in a browser. On the **World** tab, choose **Replay a meal · #29 → Jump to first difference**. This pauses your world and rebuilds a separate example from seed 13009. You can do this from any version without changing slots. The two replays must agree on the original saved state and life archive before the comparison opens.
+
+![The giver and the neighbor being watched were different individuals](research/provision/fish.svg)
+
+**Try it in your own world.** Choose **World & saves → Open Food memory · v14**. An empty slot starts paused on the same seed. Each being can notice when it has acquired food between actions. It considers the neighbors within reach in its previous and current views. A single recognizable candidate can become associated with the outcome of eating that item. A harmful meal can lower the candidate’s score. Multiple possible sources leave the question open. The [food memory study](research/provision/README.md) explains what the simulation supplies and what the beings learn.
+
+**Follow a real item.** In v13 or v14, choose **World → Food trails → Find next transfer** and advance. This can take up to one simulated year. Choose **Follow the food** in the passage report. If the item is still held, advance time and reopen Food trails. Inspect the item number, gatherer, attempts, sender and meal. **Replay without this attention update** keeps the meal and other learning. If fewer than 40 ticks have passed, **Advance to compare two days** runs the remaining time rounded up to whole days. The alternative runs only in a copy.
+
+Food memory is experimental. Last seen · v11 remains the default. The [matched comparisons](research/provision/README.md#the-population-check) include an island where both v14 runs went extinct.
+
 ## Version 13 · Attention
 
-[Download The Inlet](https://github.com/joewillis2112-stack/For-Astra/raw/refs/heads/main/index.html) and open it in a browser. Choose **Try v13 → Open Attention · v13** or use **World & saves**. Each version keeps its own clock and save. Pause before switching to keep a world still. If local storage is unavailable, slots last only in the open tab. Export to keep them. **Last seen · v11** remains the default.
+Choose **Try v13 → Open Attention · v13** or use **World & saves**. Each version keeps its own clock and save. Pause before switching to keep a world still. If local storage is unavailable, slots last only in the open tab. Export to keep them. **Last seen · v11** remains the default.
 
 Each being can watch one visible neighbor or nobody. All options begin with equal chances. The being's experiences can change those chances, including its response to a particular individual. The task of approaching someone now targets the person being watched.
 
@@ -234,7 +246,7 @@ The Inlet uses a 52 by 38 coordinate range, about 22% of the area of the previou
 
 Positions, headings, velocity, shorelines and elevation are continuous. Beings turn toward visible locations, retaining some momentum and steering apart at close range. A being can stop anywhere. Resource patches, caves and minerals occupy irregular points. Fishing and gathering use physical distance. Fish recruitment and flames can travel between nearby patches in any direction. Simulation time still advances in discrete ticks. A smooth display interpolates positions between ticks.
 
-**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. The Embers slot includes place memory and writes v8 checkpoints. Voices adds independent hearing and writes v9 checkpoints. Encounters adds individual recognition and writes v10 checkpoints. Last seen adds remembered locations of individuals and writes v11 checkpoints. Place learning adds personal outcomes and writes v12 checkpoints. Attention adds individual attention scores and writes v13 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
+**Save compatibility.** Versions 5 and 6 load into the classic slot. It keeps the original behavior and writes v6 checkpoints. The place memory slot writes v7 checkpoints. The Embers slot includes place memory and writes v8 checkpoints. Voices adds independent hearing and writes v9 checkpoints. Encounters adds individual recognition and writes v10 checkpoints. Last seen adds remembered locations of individuals and writes v11 checkpoints. Place learning adds personal outcomes and writes v12 checkpoints. Attention adds individual attention scores and writes v13 checkpoints. Food memory adds local acquisition records and writes v14 checkpoints. Starting fresh retains the current slot’s rules. Imports replace the slot for the imported version after confirmation. Loading a large world into these coordinates would change its ecology. Earlier worlds remain available in the [version 4 build](https://github.com/joewillis2112-stack/For-Astra/tree/51b86c247505e5c4620d11a7db4d0bfdcf018700). Use the original browser and address to access earlier automatic saves, or import their JSON files in that build.
 
 ## When part of a call is unfamiliar
 

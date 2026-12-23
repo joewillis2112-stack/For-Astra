@@ -78,6 +78,19 @@ const sources=[
  ['reunions/attention','Follow-up sightings and deaths',['social','population']],
  ['reunions/comparisons','Recognition effects by world',['social','memory']],
  ['reunions/summary','Recognition estimates',['social','memory']],
+ ['provision/worlds','Item balance by world',['food','population']],
+ ['provision/offers','Attempted food transfers',['food','social']],
+ ['provision/items','Outcomes of offered items',['food','social']],
+ ['provision/windows','Removing one meal update',['food','memory','learning','social']],
+ ['provision/births','Birth eligibility and outcomes',['population']],
+ ['provision/clues','Perceived sources and actual senders',['food','social','memory']],
+ ['provision/harm','A harmful meal and three later choices',['social','food','learning']],
+ ['provision/choices','Tasks when food could go back',['social','food','learning']],
+ ['provision/chances','Later opportunities to give food back',['social','food','learning']],
+ ['provision/exception','Extinction on seed 13003',['population','social','food']],
+ ['provision/exposure','Attention and demonstrations across three models',['social','learning','population']],
+ ['provision/pairs','Food memory compared with a disabled update',['food','learning','population']],
+ ['provision/estimates','Birth and food memory comparisons',['population','learning']],
  ['attention/worlds','Attention and equal scores',['social','population','learning','calls']],
  ['attention/meal','Attention after a self-gathered meal',['social','food','learning']],
  ['attention/steps','Paired attention replays',['social','memory','learning','food']],
@@ -100,7 +113,7 @@ export function tables(){
 const link=(text,path)=>'['+text+']('+path+')'
 export function indexText(books,tables){
   const out=['# The Inlet · Research logbook','',
-    'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md), [remembered journeys](../returns/README.md), [place learning](../places/README.md), [place versus action history](../specificity/README.md), [journey decisions](../journeys/README.md), [task motivations](../motives/README.md), [recognition after isolation](../reunions/README.md) and [attention choices](../attention/README.md).','',
+    'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md), [remembered journeys](../returns/README.md), [place learning](../places/README.md), [place versus action history](../specificity/README.md), [journey decisions](../journeys/README.md), [task motivations](../motives/README.md), [recognition after isolation](../reunions/README.md), [attention choices](../attention/README.md) and [food memory](../provision/README.md).','',
     '## Runs','',
     '| Question | Focus | Seeds | Tick limit | Evidence | Notes |','|---|---|---|---:|---|---|']
   for(const {id,plan:p,results:r,timeline} of books){
@@ -130,6 +143,7 @@ export function indexText(books,tables){
     out.push(`| ${t.study} | ${link(t.title,'../'+t.path)} | ${t.data.length} | ${seeds.size||'Aggregate'} |`)
   }
   out.push('','## Cases to revisit','',
+    '- [Seed 13009, being 29, tick 113](../provision/README.md#the-fish) · the giver, the watched neighbor and a task change five ticks later.',
     '- [Seed 11002, being 12, tick 94](../attention/README.md#one-meal) · a meal at tick 73 changed whom this being later approached.',
     '- [Seed 73421, being 13, tick 97](../attention/README.md) · replaying one attention decision changed whom the being approached.',
     '- [Seed 10111, being 4, tick 187](../reunions/README.md) · a previously seen neighbor was in view when a closer stranger received attention.',
@@ -150,7 +164,8 @@ export function indexText(books,tables){
 export function find(q,books,sources){
   const hits=[]
   function match(path,line,study,keys,row,detail){
-    const seed=row.seed,who=[row.being,row.watcher,row.id,row.source,study==='attention'?row.without:undefined].filter(x=>Number(x)>0)
+    const seed=row.seed,who=[row.being,row.watcher,row.id,row.source,study==='attention'?row.without:undefined,
+      ...(study==='provision'?[row.gatherer,row.inferred,row.actor]:[])].filter(x=>Number(x)>0)
     const arm=row.arm??row.controller??row.name
     if(q.study&&q.study!==study||q.topic&&!keys.includes(q.topic))return
     if(q.seed!==undefined&&String(seed)!==q.seed)return

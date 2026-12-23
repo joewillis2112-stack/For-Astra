@@ -46,6 +46,10 @@ class LogbookTools(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((case["watched"], case["attention"]["neutral"]), (8, 21))
             meal = await ask("find_evidence", study="attention", seed=11002, being=12, tick=94, arm="all")
             self.assertIn("source=27", meal["rows"][0]["detail"])
+            ledger = await ask("find_evidence", study="provision", seed=13009, being=21, tick=113)
+            self.assertTrue(any("inferred=21" in r["detail"] for r in ledger["rows"]))
+            recipient = await ask("inspect_life", seed=13009, being=29, tick=113, version=14)
+            self.assertEqual((recipient["watched"], recipient["lastMeal"]["who"]), (17, 21))
             missing = await ask("find_evidence", study="reunions", seed=73421)
             self.assertEqual(missing["matches"], 0)
             self.assertIn("selective", missing["coverage"])
@@ -54,7 +58,7 @@ class LogbookTools(unittest.IsolatedAsyncioTestCase):
                 ("find_evidence", dict(being=20)),
                 ("find_evidence", dict(study="../")),
                 ("find_evidence", dict(limit=21)),
-                ("inspect_life", dict(seed=1, being=1, tick=1, version=14)),
+                ("inspect_life", dict(seed=1, being=1, tick=1, version=15)),
                 ("inspect_life", dict(seed=73421, being=17, tick=130, version=11)),
             ]:
                 self.assertTrue((await client.call_tool(name, values)).isError)
