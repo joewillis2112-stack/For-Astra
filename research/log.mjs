@@ -17,7 +17,7 @@ const help=`node research/log.mjs
   run <name> [--trace FILE]
   brief <name>
   find [--study ID] [--topic TOPIC] [--seed N] [--being N] [--tick N] [--arm NAME] [--text STRING] [--all]
-  inspect <seed> <being> <tick>
+  inspect <seed> <being> <tick> [11|12]
   index | check
 Topics and seeds are comma-separated. Topics include ${names.join(', ')}.
 See research/logbook/guide.md for the workflow.`
@@ -27,7 +27,7 @@ function integer(n,min=0,max=Number.MAX_SAFE_INTEGER){
   return Number(n)
 }
 function validate(id,p){
-  assert.ok(/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)&&!['controllers','returns','places','specificity','journeys','motives'].includes(id),'Invalid or reserved run name')
+  assert.ok(/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)&&!['controllers','returns','places','specificity','journeys','motives','reunions'].includes(id),'Invalid or reserved run name')
   assert.ok(p.question.trim()&&!/[\r\n]/.test(p.question),'One question required')
   assert.equal(p.version,11)
   for(const items of [p.seeds,p.topics])assert.ok(Array.isArray(items)&&items.length&&new Set(items).size===items.length,'Empty or duplicate seed or topic')
@@ -128,8 +128,10 @@ try{
     assert.ok(book,'Unknown run')
     process.stdout.write(review(book))
   }else if(cmd==='inspect'){
-    assert.equal(args.length,3,help)
-    console.log(json(inspect(integer(args[0],0,4294967295),integer(args[1],1),integer(args[2]))))
+    assert.ok(args.length===3||args.length===4,help)
+    const version=integer(args[3]??11,11,12)
+    const life=inspect(integer(args[0],0,4294967295),integer(args[1],1),integer(args[2]),version)
+    console.log(json(args.length===4?{version,...life}:life))
   }else if(cmd==='find'){
     const options=Object.fromEntries(['topic','seed','being','tick','arm','text','study'].map(k=>[k,{type:'string'}]))
     const {values:q}=parseArgs({args,options:{...options,all:{type:'boolean'}}})

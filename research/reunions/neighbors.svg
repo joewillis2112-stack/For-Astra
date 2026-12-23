@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="637" viewBox="0 0 1120 637" font-family="DejaVu Sans,sans-serif">
+<title>Who could being 4 approach?</title>
+<desc>At tick 187 the nearest visible individual was stranger 33. At tick 196 it was offspring 28. Both were in range at both moments. The task targets the nearest individual automatically.</desc>
+<rect width="1120" height="637" fill="#0d2029"/>
+<text x="36" y="38" fill="#7fe0ce" font-size="15" font-weight="700" text-anchor="start">THE INLET     /     SEED 10111     /     V12</text>
+<text x="36" y="80" fill="#f4f4e9" font-size="33" font-weight="700" text-anchor="start">Who could #4 approach?</text>
+<text x="36" y="110" fill="#b7ced2" font-size="19" font-weight="400" text-anchor="start">Both neighbors were in sight. The approach action always targeted the nearest one.</text>
+<g transform="translate(36,134)">
+<text x="0" y="19" fill="#f4f4e9" font-size="20" font-weight="700" text-anchor="start">Tick 187</text>
+<text x="504" y="19" fill="#ffc277" font-size="18" font-weight="700" text-anchor="end">Target   #33</text>
+<g transform="translate(0,38)"><rect width="504" height="357" rx="8" fill="#153540"/>
+<path d="M133.96 262.98L238.61 58.79" fill="none" stroke="#ffc277" stroke-width="3.5" />
+<path d="M133.96 262.98L370.78 307.44" fill="none" stroke="#b7ced2" stroke-width="1.6" stroke-dasharray="6 6"/>
+<circle cx="133.96035501109006" cy="262.9824749109831" r="21" fill="#7fe0ce" stroke="#0d2029" stroke-width="3"/>
+<text x="133.96035501109006" y="267.9824749109831" fill="#0d2029" font-size="15" font-weight="700" text-anchor="middle">#4</text>
+<circle cx="238.60537606201063" cy="58.78877129291304" r="21" fill="#ffc277" stroke="#0d2029" stroke-width="3"/>
+<text x="238.60537606201063" y="63.78877129291304" fill="#0d2029" font-size="15" font-weight="700" text-anchor="middle">#33</text>
+<circle cx="370.778176193964" cy="307.4396690125082" r="21" fill="#b7ced2" stroke="#0d2029" stroke-width="3"/>
+<text x="370.778176193964" y="312.4396690125082" fill="#0d2029" font-size="15" font-weight="700" text-anchor="middle">#28</text>
+<path d="M20 322v7h42v-7" stroke="#b7ced2" fill="none" stroke-width="2"/>
+<text x="73" y="334" fill="#b7ced2" font-size="14" font-weight="400" text-anchor="start">1 unit</text>
+</g>
+<text x="0" y="426" fill="#ffc277" font-size="17" font-weight="400" text-anchor="start">#33   ·   Stranger at first sight</text>
+<text x="504" y="426" fill="#ffc277" font-size="17" font-weight="700" text-anchor="end">5.46 units</text>
+<text x="0" y="457" fill="#b7ced2" font-size="17" font-weight="400" text-anchor="start">#28   ·   Offspring of #4</text>
+<text x="504" y="457" fill="#b7ced2" font-size="17" font-weight="700" text-anchor="end">5.74 units</text>
+</g>
+<g transform="translate(580,134)">
+<text x="0" y="19" fill="#f4f4e9" font-size="20" font-weight="700" text-anchor="start">Tick 196</text>
+<text x="504" y="19" fill="#ffc277" font-size="18" font-weight="700" text-anchor="end">Target   #28</text>
+<g transform="translate(0,38)"><rect width="504" height="357" rx="8" fill="#153540"/>
+<path d="M218.94 216.43L318.61 153.51" fill="none" stroke="#b7ced2" stroke-width="1.6" stroke-dasharray="6 6"/>
+<path d="M218.94 216.43L304.48 291.88" fill="none" stroke="#ffc277" stroke-width="3.5" />
+<path d="M133.96 262.98L144.00 251.58L158.94 248.13L158.94 248.13L168.57 236.32L168.57 236.32L182.59 228.60L195.06 217.89L207.07 223.41L218.94 216.43" stroke="#7fe0ce" stroke-width="2" opacity=".42" fill="none"/>
+<circle cx="133.96" cy="262.98" r="3" fill="#7fe0ce" opacity=".65"/>
+<circle cx="144.00" cy="251.58" r="3" fill="#7fe0ce" opacity=".65"/>
+<circle cx="158.94" cy="248.13" r="3" fill="#7fe0ce" opacity=".65"/>
+<circle cx="158.94" cy="248.13" r="3" fill="#7fe0ce" opacity=".65"/>
+<circle cx="168.57" cy="236.32" r="3" fill="#7fe0ce" opacity=".65"/>
+<circle cx="168.57" cy="236.32" r="3" fill="#7fe0ce" opacity=".65"/>
+<circle cx="182.59" cy="228.60" r="3" fill="#7fe0ce" opacity=".65"/>
+<circle cx="195.06" cy="217.89" r="3" fill="#7fe0ce" opacity=".65"/>
+<circle cx="207.07" cy="223.41" r="3" fill="#7fe0ce" opacity=".65"/>
+<circle cx="218.9424458176823" cy="216.4342807333655" r="21" fill="#7fe0ce" stroke="#0d2029" stroke-width="3"/>
+<text x="218.9424458176823" y="221.4342807333655" fill="#0d2029" font-size="15" font-weight="700" text-anchor="middle">#4</text>
+<path d="M238.61 58.79L234.98 76.40L231.31 93.96L227.66 111.35L238.21 121.09L252.89 128.36L268.84 134.85L285.23 141.09L301.85 147.30L318.61 153.51" stroke="#b7ced2" stroke-width="2" opacity=".42" fill="none"/>
+<circle cx="238.61" cy="58.79" r="3" fill="#b7ced2" opacity=".65"/>
+<circle cx="234.98" cy="76.40" r="3" fill="#b7ced2" opacity=".65"/>
+<circle cx="231.31" cy="93.96" r="3" fill="#b7ced2" opacity=".65"/>
+<circle cx="227.66" cy="111.35" r="3" fill="#b7ced2" opacity=".65"/>
+<circle cx="238.21" cy="121.09" r="3" fill="#b7ced2" opacity=".65"/>
+<circle cx="252.89" cy="128.36" r="3" fill="#b7ced2" opacity=".65"/>
+<circle cx="268.84" cy="134.85" r="3" fill="#b7ced2" opacity=".65"/>
+<circle cx="285.23" cy="141.09" r="3" fill="#b7ced2" opacity=".65"/>
+<circle cx="301.85" cy="147.30" r="3" fill="#b7ced2" opacity=".65"/>
+<circle cx="318.6089314208958" cy="153.50516215312695" r="21" fill="#b7ced2" stroke="#0d2029" stroke-width="3"/>
+<text x="318.6089314208958" y="158.50516215312695" fill="#0d2029" font-size="15" font-weight="700" text-anchor="middle">#33</text>
+<path d="M370.78 307.44L354.80 310.77L338.68 314.30L322.61 317.89L322.61 317.89L322.61 317.89L323.44 308.36L329.24 295.31L319.08 292.03L304.48 291.88" stroke="#ffc277" stroke-width="2" opacity=".42" fill="none"/>
+<circle cx="370.78" cy="307.44" r="3" fill="#ffc277" opacity=".65"/>
+<circle cx="354.80" cy="310.77" r="3" fill="#ffc277" opacity=".65"/>
+<circle cx="338.68" cy="314.30" r="3" fill="#ffc277" opacity=".65"/>
+<circle cx="322.61" cy="317.89" r="3" fill="#ffc277" opacity=".65"/>
+<circle cx="322.61" cy="317.89" r="3" fill="#ffc277" opacity=".65"/>
+<circle cx="322.61" cy="317.89" r="3" fill="#ffc277" opacity=".65"/>
+<circle cx="323.44" cy="308.36" r="3" fill="#ffc277" opacity=".65"/>
+<circle cx="329.24" cy="295.31" r="3" fill="#ffc277" opacity=".65"/>
+<circle cx="319.08" cy="292.03" r="3" fill="#ffc277" opacity=".65"/>
+<circle cx="304.48268925539566" cy="291.87769811730584" r="21" fill="#ffc277" stroke="#0d2029" stroke-width="3"/>
+<text x="304.48268925539566" y="296.87769811730584" fill="#0d2029" font-size="15" font-weight="700" text-anchor="middle">#28</text>
+<path d="M20 322v7h42v-7" stroke="#b7ced2" fill="none" stroke-width="2"/>
+<text x="73" y="334" fill="#b7ced2" font-size="14" font-weight="400" text-anchor="start">1 unit</text>
+</g>
+<text x="0" y="426" fill="#b7ced2" font-size="17" font-weight="400" text-anchor="start">#33   ·   Stranger at first sight</text>
+<text x="504" y="426" fill="#b7ced2" font-size="17" font-weight="700" text-anchor="end">2.81 units</text>
+<text x="0" y="457" fill="#ffc277" font-size="17" font-weight="400" text-anchor="start">#28   ·   Offspring of #4</text>
+<text x="504" y="457" fill="#ffc277" font-size="17" font-weight="700" text-anchor="end">2.72 units</text>
+</g>
+<text x="36" y="624" fill="#b7ced2" font-size="16" font-weight="400" text-anchor="start">The gold line shows the selected neighbor. Dots trace the preceding nine steps at the same scale.</text>
+</svg>

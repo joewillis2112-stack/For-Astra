@@ -2,13 +2,15 @@
 
 Eighteen founders on a wooded island. A stream bends around a ridge, opens into a pool and meets the sea. Select a being to watch its route form in gold. That trace holds up to two simulated days since selection. It belongs to the observer and never guides a being.
 
-[Research logbook](research/logbook/README.md) · [Review checklist](research/logbook/checklist.md)
+[Research logbook](research/logbook/README.md) · [Review checklist](research/logbook/checklist.md) · [Read-only MCP tools](research/tools/README.md)
 
 ## How the islands and their inhabitants vary
 
 [Compare three maps and the first year of 32 fresh worlds](research/motives/README.md). The starter island uses seed 73421. **World & saves → Start fresh** suggests a random seed. Every island uses the same dimensions and continuous movement. Each seed changes the terrain, resources and founding population.
 
 [Follow the 97 decisions of being #20](https://github.com/joewillis2112-stack/For-Astra/raw/refs/heads/main/research/motives/life.html) in the offline replay. At tick 13, it gave its parent food despite an 81.86% chance of eating it. See how removing one influence changes the odds and the choice. The [motivation study](research/motives/README.md#when-an-average-hides-an-influence) also follows what happens when a being sees someone after a day alone.
+
+**Whom can a being approach?** After a day without seeing another being, #4 approached a stranger with its offspring still in view. Nine ticks later it approached the offspring. The order followed which neighbor was nearest. [See both moments and the 32-world comparison](research/reunions/README.md).
 
 ## Design commitments
 

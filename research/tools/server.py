@@ -1,0 +1,69 @@
+"""Optional local, read-only logbook tools. Start with python research/tools/server.py."""
+import json
+from pathlib import Path
+import subprocess
+from typing import Annotated, Literal
+
+from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
+from pydantic import Field
+
+app = FastMCP("Astra logbook")
+readonly = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)
+root = Path(__file__).resolve().parents[2]
+Seed = Annotated[int, Field(ge=0, le=4294967295, strict=True)]
+Being = Annotated[int, Field(ge=1, le=10**9, strict=True)]
+Label = Annotated[str, Field(min_length=1, max_length=180)]
+
+
+def query(tool, **filters):
+    request = {"tool": tool, "filters": {k: v for k, v in filters.items() if v is not None}}
+    result = subprocess.run(
+        ["node", "research/tools/query.mjs"], cwd=root, input=json.dumps(request),
+        text=True, capture_output=True, timeout=90, check=False,
+    )
+    if result.returncode:
+        if result.stdout:
+            raise ValueError(json.loads(result.stdout)["error"])
+        raise RuntimeError("The local query failed. Check Node and the repository files.")
+    return result.stdout.strip()
+
+
+@app.tool(annotations=readonly)
+def research_index() -> str:
+    """List searchable studies, logbook run names and topics in this checkout."""
+    return query("index")
+
+
+@app.tool(annotations=readonly)
+def find_evidence(
+    study: Label | None = None,
+    seed: Seed | None = None,
+    being: Being | None = None,
+    tick: Annotated[int, Field(ge=0, le=10**9, strict=True)] | None = None,
+    topic: Label | None = None,
+    arm: Label | None = None,
+    text: Label | None = None,
+    offset: Annotated[int, Field(ge=0, le=10**9)] = 0,
+    limit: Annotated[int, Field(ge=1, le=20)] = 5,
+) -> str:
+    """Return matching evidence with paths, line numbers, total matches and next offset.
+    Give the seed with any being ID. Matches include recorded counterparts.
+    Filters are exact except for case-insensitive text. An empty result is inconclusive.
+    """
+    return query("find", **locals())
+
+
+@app.tool(annotations=readonly)
+def inspect_life(
+    seed: Seed, being: Being, tick: Annotated[int, Field(ge=0, le=8000, strict=True)],
+    version: Literal[11, 12],
+) -> str:
+    """Replay a fresh v11 or v12 world to the end of a tick. The last living action
+    remains available on the death tick. No browser or user save is accessed.
+    """
+    return query("life", seed=seed, being=being, tick=tick, version=version)
+
+
+if __name__ == "__main__":
+    app.run(transport="stdio")

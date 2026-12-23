@@ -101,8 +101,9 @@ export function observe(seed,ticks,ledger=[],trace=null) {
 }
 
 // Reconstruct only the requested life on the intact trajectory, including its final tick.
-export function inspect(seed,id,tick){
-  const w=new World(seed,null,11),heard=new Map()
+export function inspect(seed,id,tick,version=11){
+  if(version!==11&&version!==12)throw Error('Unsupported replay version')
+  const w=new World(seed,null,version),heard=new Map()
   let b,previous=0
   while(w.t<tick&&w.beings.length){
     b=w.beings.find(x=>x.id===id)

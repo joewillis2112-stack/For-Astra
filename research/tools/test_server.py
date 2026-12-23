@@ -1,0 +1,60 @@
+"""Exercise the local MCP connection, including errors and both simulation versions."""
+import json
+from pathlib import Path
+import sys
+import unittest
+
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+
+class LogbookTools(unittest.IsolatedAsyncioTestCase):
+    async def test_stdio(self):
+        server = Path(__file__).with_name("server.py").resolve()
+        args = StdioServerParameters(command=sys.executable, args=["-B", str(server)])
+        async with stdio_client(args) as pipes, ClientSession(*pipes) as client:
+            await client.initialize()
+            tools = (await client.list_tools()).tools
+            self.assertEqual({t.name for t in tools}, {"research_index", "find_evidence", "inspect_life"})
+            self.assertTrue(all(t.annotations.readOnlyHint for t in tools))
+
+            async def ask(name, **values):
+                reply = await client.call_tool(name, values)
+                self.assertFalse(reply.isError, reply.content)
+                return json.loads(reply.content[0].text)
+
+            index = await ask("research_index")
+            self.assertIn("reunions", index["studies"])
+            gift = dict(study="motives", seed=73421, being=20, tick=13, arm="trait", limit=1)
+            one = await ask("find_evidence", **gift)
+            two = await ask("find_evidence", **gift, offset=one["next"])
+            self.assertEqual((one["matches"], one["next"], two["next"]), (2, 1, None))
+            for page, version in [(one, 11), (two, 12)]:
+                row = page["rows"][0]
+                self.assertIn(f"version={version}", row["detail"])
+                self.assertIn("task=Share", row["detail"])
+                self.assertTrue(row["line"] > 1)
+            life = await ask("inspect_life", seed=73421, being=20, tick=13, version=11)
+            self.assertEqual((life["parent"], life["action"]), (15, "Share"))
+
+            # Query by the counterpart, then replay the focal being independently.
+            reunion = await ask("find_evidence", study="reunions", seed=10111, being=33, tick=187)
+            self.assertTrue(any("being=4 tick=187 source=33" in r["detail"] for r in reunion["rows"]))
+            life = await ask("inspect_life", seed=10111, being=4, tick=187, version=12)
+            self.assertEqual((life["version"], life["action"]), (12, "Approach another"))
+            missing = await ask("find_evidence", study="reunions", seed=73421)
+            self.assertEqual(missing["matches"], 0)
+            self.assertIn("selective", missing["coverage"])
+
+            for name, values in [
+                ("find_evidence", dict(being=20)),
+                ("find_evidence", dict(study="../")),
+                ("find_evidence", dict(limit=21)),
+                ("inspect_life", dict(seed=1, being=1, tick=1, version=13)),
+                ("inspect_life", dict(seed=73421, being=17, tick=130, version=11)),
+            ]:
+                self.assertTrue((await client.call_tool(name, values)).isError)
+
+
+if __name__ == "__main__":
+    unittest.main()

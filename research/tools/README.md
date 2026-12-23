@@ -1,0 +1,40 @@
+# Read the Astra logbook through MCP
+
+An optional local client can look up an observation, check its source and replay a life from the seed. The server uses the repository's own [search](../logbook/catalog.mjs) and [replay](../logbook/observe.mjs). It does not connect to GitHub, read a browser save, open a listening port or change a simulation. The ordinary [Node commands](../logbook/guide.md) work without Python.
+
+| Tool | Use | Example arguments |
+|---|---|---|
+| `research_index` | Discover studies, run names and topics | `{}` |
+| `find_evidence` | Look up the recorded moment with its path and row | `{"study":"reunions","seed":10111,"being":4,"tick":187}` |
+| `inspect_life` | Rebuild a single life at the end of that tick | `{"seed":10111,"being":4,"tick":187,"version":12}` |
+
+The example returns a record showing that #4 attended to #33 with another known individual in view. The replay independently returns the action **Approach another** and the body's state after moving. The complete experiment, code and diagram are [here](../reunions/README.md).
+
+## Local use
+
+Tested with Python 3.12, the Python MCP SDK 1.29.0 and Node 24. In a trusted checkout, use a Python environment with the package in [requirements.txt](requirements.txt). To run the end-to-end test from the project root, use `python -B research/tools/test_server.py`. It starts a child process over standard input and output and closes it after the checks. The test neither registers the server nor changes client settings.
+
+For clients that support local stdio servers, an example entry looks like this. Use paths to the chosen interpreter and checkout, with Node on the child process's PATH.
+
+```json
+{
+  "mcpServers": {
+    "astra-logbook": {
+      "command": "/absolute/path/to/python",
+      "args": ["-B", "/absolute/path/to/For-Astra/research/tools/server.py"]
+    }
+  }
+}
+```
+
+The interface has three fixed operations. Each creates a fresh Node reader. Treat a checkout as executable code because replay loads the local simulation. No credentials, account configuration or remote database are needed. Only use a client that may receive the returned research records.
+
+## Reading results
+
+- The evidence search accepts study or run name, topic, seed, being, tick, arm and case-insensitive text. Use the seed with a being ID. Matches include explicitly indexed counterparts. Check direction and version in the row.
+- The default page has five rows, with a maximum of 20. The reply reports total matches and the next offset. An empty result only tells you about indexed coverage.
+- Replay takes an explicit version of 11 or 12 and a tick from 0 to 8,000. The final action remains available on the death tick. The adapter bounds replay to five years and 90 seconds per request. The command line supports longer runs. Results refer to the rules in the current checkout. Use the study revision to reproduce older versions.
+
+## Tool assessment
+
+The GitHub connector already handles scoped repository reads, commits and verification. Local Node runs can retain full event records while the MCP tools return short, addressable excerpts. A separate hosted analytics store would introduce a second copy of the evidence. The browser and hosting integrations reviewed for this pass did not supply a necessary capability for these offline experiments. No account connections, scheduled jobs or hosted services were added.

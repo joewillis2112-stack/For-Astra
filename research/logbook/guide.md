@@ -12,13 +12,17 @@ node research/log.mjs new call-order calls,learning 5011,5012,5013 1600 "What fo
 
 Write predictions, comparisons and exceptions in the new notes file. Use 20 ticks for one day and 1,600 for one year. Extinction ends a run early. Seeds refer to fresh v11 worlds. The same seed under another controller or version can describe different lives.
 
-The [place learning study](../places/README.md) uses a separate v12 comparison. Its tables are indexed here. In those tables, `tick` is the turn. For the two illustrated paths, `at` is the sample tick and the arm is `actual` or `alternate`. For the fresh cohort each follow-up row includes both arms. A missing branch means that step was outside the sampling rule. The regular `inspect` command always replays v11.
+The [place learning study](../places/README.md) uses a separate v12 comparison. Its tables are indexed here. In those tables, `tick` is the turn. For the two illustrated paths, `at` is the sample tick and the arm is `actual` or `alternate`. For the fresh cohort each follow-up row includes both arms. A missing branch means that step was outside the sampling rule. The `inspect` command defaults to v11. Add a final argument of `12` for a fresh v12 world.
 
 The [place and action study](../specificity/README.md) uses `--study specificity`. Start with `--arm primary` for action history with and without place, or `--arm allTargets` for arrivals at the intended memory. The indexed examples include both successful and unsuccessful forecasts. Reconstruct a particular re-entry with `node research/specificity/inspect.mjs 7101 19 50`. A missing indexed case can still be present in the simulation.
 
-For [task motivations](../motives/README.md), run `node research/log.mjs find --study motives --seed 73421 --being 20 --tick 13 --arm trait`. A row in the examples table shows the first changed choice for a task and contribution in that world. Check the version. Only the two reference runs share a seed. The regular inspect command replays the default version. The route examples are a separate sample.
+For [task motivations](../motives/README.md), run `node research/log.mjs find --study motives --seed 73421 --being 20 --tick 13 --arm trait`. A row in the examples table shows the first changed choice for a task and contribution in that world. Check the version. Only the two reference runs share a seed. Specify the version when replaying an example. The route examples are a separate sample.
 
-For the [journey study](../journeys/README.md), use `--study journeys`. Departure examples are the first instance of each ending per evaluation world. The paired table includes all 1,248 sampled opportunities. Use `--text "natural=Revisit a place"` to locate the 33 decisions also shown in the offline replay. The regular inspect command replays v11, while these studies use v12.
+For the [journey study](../journeys/README.md), use `--study journeys`. Departure examples are the first instance of each ending per evaluation world. The paired table includes all 1,248 sampled opportunities. Use `--text "natural=Revisit a place"` to locate the 33 decisions also shown in the offline replay. These studies use v12.
+
+For [recognition after isolation](../reunions/README.md), use `node research/log.mjs find --study reunions --seed 10111 --being 4 --tick 187` and `node research/log.mjs inspect 10111 4 187 12`. The evidence table shows the state at decision time. The replay returns the end of that tick. In the table, `being` watched `source`. The search matches either ID.
+
+The optional [read-only MCP tools](../tools/README.md) provide the same indexed search and life replay to a local client. The ordinary Node commands work independently.
 
 ## Collect and review
 
@@ -45,10 +49,10 @@ node research/log.mjs find --topic calls --text fragment
 node research/log.mjs inspect 73421 17 118
 ```
 
-- Use `--study` with `controllers`, `returns`, `places`, `specificity`, `journeys`, `motives` or a run name. Filter on a topic, seed, being, tick, exact arm or a case-insensitive text fragment. Supply the seed with an ID. Results include the focal being and explicitly recorded sources or counterparts. Tick means the focal decision tick, even for a row naming an earlier source. Summary tables cannot answer a life-specific query.
+- Use `--study` with `controllers`, `returns`, `places`, `specificity`, `journeys`, `motives`, `reunions` or a run name. Filter on a topic, seed, being, tick, exact arm or a case-insensitive text fragment. Supply the seed with an ID. Results include the focal being and explicitly recorded sources or counterparts. Tick means the focal decision tick, even for a row naming an earlier source. Summary tables cannot answer a life-specific query.
 - Results are grouped by file with a count and examples. Add `--all` for every matching row. For CSVs, line 1 is the header. The field `j=0` in futures denotes the original random stream. All other futures are experimental. Grouped hits across files can describe a single decision.
 - Write one tagged observation per line in notes, for example `@73421/17/118` followed by the observation. Untagged text remains searchable. Search always reads the latest notes, even before the GitHub summary is rebuilt.
-- The full summary shows first examples. For runs with a timeline, search also reads the individual events listed below. A first example can appear in both sources. Older runs have only the original examples. A missing example does not imply that nothing happened. Use `inspect` to replay any available intact v11 life at a specific tick, including its final one. This command cannot recover an edited world or an alternate branch.
+- The full summary shows first examples. For runs with a timeline, search also reads the individual events listed below. A first example can appear in both sources. Older runs have only the original examples. A missing example does not imply that nothing happened. Use `inspect` to replay any available intact v11 or v12 life at a specific tick, including its final one. This command cannot recover an edited world or an alternate branch.
 
 ## What the short review preserves
 
