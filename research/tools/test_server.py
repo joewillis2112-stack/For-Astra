@@ -1,4 +1,4 @@
-"""Exercise the local MCP connection, including errors and both simulation versions."""
+"""Exercise the local MCP connection, including errors and supported simulation versions."""
 import json
 from pathlib import Path
 import sys
@@ -15,7 +15,7 @@ class LogbookTools(unittest.IsolatedAsyncioTestCase):
         async with stdio_client(args) as pipes, ClientSession(*pipes) as client:
             await client.initialize()
             tools = (await client.list_tools()).tools
-            self.assertEqual({t.name for t in tools}, {"research_index", "find_evidence", "inspect_life"})
+            self.assertEqual({t.name for t in tools}, {"research_index", "find_evidence", "inspect_life", "follow_call"})
             self.assertTrue(all(t.annotations.readOnlyHint for t in tools))
 
             async def ask(name, **values):
@@ -57,11 +57,17 @@ class LogbookTools(unittest.IsolatedAsyncioTestCase):
             mix = await ask("inspect_life", seed=15107, being=24, tick=113, version=16)
             self.assertEqual((mix["action"], mix["decision"]["boundary"]["mixed"]), ("Wander", 1))
             self.assertEqual(mix["decision"]["actionOrder"][1], "Approach food")
+            result = await ask("follow_call", seed=15107, being=24, tick=113, version=16, omit="pair")
+            self.assertEqual(result["ordinary"]["firstRandomStateDifference"], 113)
+            self.assertEqual(result["matched"]["through"], 153)
+            self.assertLess(result["matched"]["snapshots"][-1]["distance"], .1)
             missing = await ask("find_evidence", study="reunions", seed=73421)
             self.assertEqual(missing["matches"], 0)
             self.assertIn("selective", missing["coverage"])
 
             for name, values in [
+                ("follow_call", dict(seed=15107, being=24, tick=113, version=16, omit="pair", horizon=41)),
+                ("follow_call", dict(seed=15107, being=24, tick=113, version=16, omit="fragment")),
                 ("find_evidence", dict(being=20)),
                 ("find_evidence", dict(study="../")),
                 ("find_evidence", dict(limit=21)),

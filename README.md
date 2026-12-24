@@ -4,6 +4,12 @@ Eighteen founders on a wooded island. A stream bends around a ridge, opens into 
 
 [Research logbook](research/logbook/README.md) · [Review checklist](research/logbook/checklist.md) · [Read-only MCP tools](research/tools/README.md)
 
+## Two days after a call
+
+Open **Signals → Four voices, one pair · #24 → Follow both paths**. Compare ordinary and shared draws. Continue to **#43** to see why the route with an extra meal ended with lower health. You can jump to the first meal difference or the first injury difference. A live comparison ends at the last recorded tick.
+
+[Follow 268 decisions on 32 islands](research/consequences/README.md). In the fresh sample the number of two-day meal differences fell from 67 to 37 across the same 133 comparisons when both paths shared draws for corresponding events.
+
 ## Replay a choice
 
 [Download The Inlet](https://github.com/joewillis2112-stack/For-Astra/raw/refs/heads/main/index.html) and open it in a browser. Choose **World → Replay a call · #19**. Play the three sounds, then choose **Hear #49 encounter a new sound**. Both examples run on separate seeds and leave your island paused.

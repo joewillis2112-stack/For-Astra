@@ -7,14 +7,17 @@ An optional local client can look up an observation, check its source and replay
 | `research_index` | Discover studies, run names and topics | `{}` |
 | `find_evidence` | Look up the recorded moment with its path and row | `{"study":"reunions","seed":10111,"being":4,"tick":187}` |
 | `inspect_life` | Rebuild a single life at the end of that tick | `{"seed":10111,"being":4,"tick":187,"version":12}` |
+| `follow_call` | Follow one pair or fragment omission for up to two days | `{"seed":16003,"being":43,"tick":889,"version":16,"omit":"pair"}` |
 
-The example returns a record showing that #4 attended to #33 with another known individual in view. The replay independently returns the action **Approach another** and the body's state after moving. The complete experiment, code and diagram are [here](../reunions/README.md).
+The #4 example returns a record showing that #4 attended to #33 with another known individual in view. The replay independently returns the action **Approach another** and the body's state after moving. The complete experiment, code and diagram are [here](../reunions/README.md).
 
 For food memory use `find_evidence` with `{"study":"provision","seed":13009,"being":21,"tick":113}` and `inspect_life` with `{"seed":13009,"being":29,"tick":113,"version":14}`. Compare the verified sender with the candidate in the eater’s own record.
 
 For a partially recognized call, use `inspect_life` with `{"seed":14205,"being":49,"tick":452,"version":15}`. The `decision` record describes the conditions before movement, separate from the end-of-tick state. Compare `actual`, `fragment` and `earlier` in `decision.cases`. Search the corresponding rows using `find_evidence` with `{"study":"exchange","seed":14205,"being":49,"tick":452}`.
 
 For the [mixed pair](../hearing/README.md), use `inspect_life` with `{"seed":15107,"being":24,"tick":113,"version":16}`. The fields in `decision.boundary` distinguish the previous and current sources from the first two that produced this pairing. Use `decision.actionOrder` to read each case’s probability vector.
+
+For the [two-day follow-up](../consequences/README.md), `follow_call` accepts `omit` of `pair` or `fragment` and an optional `horizon` from 0 to 40. Tick plus horizon must fit in 8,000. It returns a short comparison at the decision, day one and the endpoint, including observed losses and recovery. Event times are absolute ticks. An unavailable learned influence returns an error. A shared run can stop earlier than an ordinary one.
 
 ## Local use
 
@@ -33,7 +36,7 @@ For clients that support local stdio servers, an example entry looks like this. 
 }
 ```
 
-The interface has three fixed operations. Each creates a fresh Node reader. Treat a checkout as executable code because replay loads the local simulation. No credentials, account configuration or remote database are needed. Only use a client that may receive the returned research records.
+The interface has four fixed operations. Each creates a fresh Node reader. Treat a checkout as executable code because replay loads the local simulation. No credentials, account configuration or remote database are needed. Only use a client that may receive the returned research records.
 
 ## Reading results
 

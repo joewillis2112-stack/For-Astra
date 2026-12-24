@@ -1,0 +1,1609 @@
+seed,being,tick,source,previous,tones,prior,action,without,arm,horizon,stop,reason,split,additional,task,voice,neighbor,firstDeath,otherDeath,meals,otherMeals,gather,otherGather,energy,health,distance,alive,otherAlive
+15001,22,178,25,34,33,mixed,Approach food,Wander,ordinary,20,20,complete,0,0,1,3,0,,,2,0,2,0,13.7371,0,2.9773,1,1
+15001,22,178,25,34,33,mixed,Approach food,Wander,matched,20,20,complete,0,3,,19,15,,,2,2,2,2,-0.00076,0,0.10911,1,1
+15001,22,178,25,34,33,mixed,Approach food,Wander,alternate,20,20,complete,0,8,1,13,2,,,2,1,2,1,0.69966,0,0.57613,1,1
+15001,22,178,25,34,33,mixed,Approach food,Wander,ordinary,40,40,complete,0,0,1,3,0,,,2,0,2,0,12.95381,0,1.75482,1,1
+15001,22,178,25,34,33,mixed,Approach food,Wander,matched,40,40,complete,0,9,21,19,15,,,2,2,2,2,0.22474,0,0.09381,1,1
+15001,22,178,25,34,33,mixed,Approach food,Wander,alternate,40,40,complete,0,26,1,13,2,,,2,1,2,1,0.67618,0,0.32033,1,1
+15001,20,876,77,73,f6,single,Revisit a place,Approach sound,ordinary,20,20,complete,10,0,8,10,8,,,1,1,1,1,0.00016,0,2.26031,1,1
+15001,20,876,77,73,f6,single,Revisit a place,Approach sound,matched,20,20,complete,10,1,8,,9,,,1,1,1,1,-0.00763,0,0.62762,1,1
+15001,20,876,77,73,f6,single,Revisit a place,Approach sound,alternate,20,20,complete,10,1,8,,9,,,1,1,1,1,-0.00763,0,0.62762,1,1
+15001,20,876,77,73,f6,single,Revisit a place,Approach sound,ordinary,40,40,complete,10,0,8,10,8,,,1,2,1,2,-13.01728,16.72,5.26498,1,1
+15001,20,876,77,73,f6,single,Revisit a place,Approach sound,matched,40,40,complete,10,9,8,23,9,,,1,1,1,1,-0.00659,0,0.83878,1,1
+15001,20,876,77,73,f6,single,Revisit a place,Approach sound,alternate,40,40,complete,10,9,8,23,9,,,1,1,1,1,-0.0069,0,0.58727,1,1
+15001,20,877,42,77,60,single,Approach mineral,Rest,ordinary,20,20,complete,9,0,7,9,7,,,1,1,1,1,-0.3569,2.16,3.52526,1,1
+15001,20,877,42,77,60,single,Approach mineral,Rest,matched,20,20,complete,9,1,7,,8,,,1,1,1,1,-0.2522,0,0.49943,1,1
+15001,20,877,42,77,60,single,Approach mineral,Rest,alternate,20,20,complete,9,1,7,,8,,,1,1,1,1,-0.2522,0,0.49943,1,1
+15001,20,877,42,77,60,single,Approach mineral,Rest,ordinary,40,40,complete,9,0,7,9,7,,,1,3,1,3,-24.87277,2.16,9.20769,1,1
+15001,20,877,42,77,60,single,Approach mineral,Rest,matched,40,40,complete,9,8,7,22,8,,,1,1,1,1,-0.24873,0,0.26705,1,1
+15001,20,877,42,77,60,single,Approach mineral,Rest,alternate,40,40,complete,9,8,7,22,8,,,1,1,1,1,-0.24873,0,0.2541,1,1
+15001,97,1190,86,84,23,single,Move away from sound,Approach sound,ordinary,20,20,complete,14,0,4,15,5,,,2,1,2,1,13.00625,2.88,1.34822,1,1
+15001,97,1190,86,84,23,single,Move away from sound,Approach sound,matched,20,20,complete,14,5,4,20,5,,,2,1,2,1,12.82828,2.88,0.81404,1,1
+15001,97,1190,86,84,23,single,Move away from sound,Approach sound,alternate,20,20,complete,14,5,4,20,5,,,2,1,2,1,12.90835,2.88,0.61279,1,1
+15001,97,1190,86,84,23,single,Move away from sound,Approach sound,ordinary,40,40,complete,14,0,4,15,5,,,2,2,2,2,-0.5241,5.28,1.0017,1,1
+15001,97,1190,86,84,23,single,Move away from sound,Approach sound,matched,40,40,complete,14,14,4,20,5,,,2,1,2,1,6.38096,27.28,2.01174,1,1
+15001,97,1190,86,84,23,single,Move away from sound,Approach sound,alternate,40,40,complete,14,14,4,20,5,,,2,1,2,1,6.38096,27.28,1.71662,1,1
+15002,6,615,46,41,ff,mixed,Approach food,Wander,ordinary,20,20,complete,0,0,2,2,0,,,1,0,1,0,4.15207,12,1.93751,1,1
+15002,6,615,46,41,ff,mixed,Approach food,Wander,matched,20,20,complete,0,12,1,,5,,,1,0,1,0,4.77207,24,0.56561,1,1
+15002,6,615,46,41,ff,mixed,Approach food,Wander,alternate,20,6,roster,0,153,1,,5,,,0,0,1,0,48,12,1.20367,1,1
+15002,6,615,46,41,ff,mixed,Approach food,Wander,ordinary,40,40,complete,0,0,2,2,0,,,3,0,3,0,30.82602,2.56,0.89933,1,1
+15002,6,615,46,41,ff,mixed,Approach food,Wander,matched,40,40,complete,0,40,1,39,5,,,3,2,3,2,4.54216,14.56,3.02788,1,1
+15002,6,615,46,41,ff,mixed,Approach food,Wander,alternate,40,6,roster,0,153,1,,5,,,0,0,1,0,48,12,1.20367,1,1
+15002,46,716,55,6,df,single,Approach mineral,Approach heat,ordinary,20,20,complete,6,0,6,,8,,,1,1,1,1,0.04,0,0.81272,1,1
+15002,46,716,55,6,df,single,Approach mineral,Approach heat,matched,20,20,complete,6,2,6,,,,,1,1,1,1,10.14,7.76,0.62828,1,1
+15002,46,716,55,6,df,single,Approach mineral,Approach heat,alternate,20,20,complete,6,2,6,,,,,1,1,1,1,10.14,7.76,0.62828,1,1
+15002,46,716,55,6,df,single,Approach mineral,Approach heat,ordinary,40,40,complete,6,0,6,39,8,,,3,3,3,3,0.03885,0,1.69699,1,1
+15002,46,716,55,6,df,single,Approach mineral,Approach heat,matched,40,30,roster,6,7,6,,29,,,2,2,3,3,-37.72,2.96,0.15548,1,1
+15002,46,716,55,6,df,single,Approach mineral,Approach heat,alternate,40,30,roster,6,7,6,,29,,,2,2,3,3,-37.72,2.96,0.15548,1,1
+15002,60,846,47,58,3f,single,Rest,Approach heat,ordinary,20,20,complete,3,0,3,10,3,,,1,1,1,1,-1.29937,0.4,4.42396,1,1
+15002,60,846,47,58,3f,single,Rest,Approach heat,matched,20,20,complete,3,3,3,,11,,,1,1,1,1,-0.01464,0,0.28511,1,1
+15002,60,846,47,58,3f,single,Rest,Approach heat,alternate,20,20,complete,3,3,3,,11,,,1,1,1,1,-0.01464,0,0.28511,1,1
+15002,60,846,47,58,3f,single,Rest,Approach heat,ordinary,40,40,complete,3,0,3,10,3,,,2,1,2,1,8.94596,40.8,3.89712,1,1
+15002,60,846,47,58,3f,single,Rest,Approach heat,matched,40,40,complete,3,15,3,,11,,,2,3,2,3,-6.86658,-3.6,0.65721,1,1
+15002,60,846,47,58,3f,single,Rest,Approach heat,alternate,40,40,complete,3,43,3,,11,,,2,3,2,3,-6.85636,-3.6,0.75965,1,1
+15002,58,923,47,65,74,mixed,Approach heat,Approach mineral,ordinary,20,20,complete,,0,8,14,,,,0,0,0,0,0.02131,0,1.71146,1,1
+15002,58,923,47,65,74,mixed,Approach heat,Approach mineral,matched,20,20,complete,,0,8,14,,,,0,0,0,0,0.02131,0,1.71146,1,1
+15002,58,923,47,65,74,mixed,Approach heat,Approach mineral,alternate,20,20,complete,,0,8,14,,,,0,0,0,0,0.02131,0,1.71146,1,1
+15002,58,923,47,65,74,mixed,Approach heat,Approach mineral,ordinary,40,40,complete,22,0,8,14,22,,,1,1,1,1,0.46088,0,2.33945,1,1
+15002,58,923,47,65,74,mixed,Approach heat,Approach mineral,matched,40,40,complete,22,2,8,14,22,,,1,1,1,1,-0.05589,0,0.99781,1,1
+15002,58,923,47,65,74,mixed,Approach heat,Approach mineral,alternate,40,40,complete,22,2,8,14,22,,,1,1,1,1,-0.05589,0,0.99781,1,1
+15002,6,924,64,47,46,single,Rest,Seek cover,ordinary,20,20,complete,,0,,,,,,1,1,1,1,0.23637,0,0.10893,1,1
+15002,6,924,64,47,46,single,Rest,Seek cover,matched,20,20,complete,,0,,,,,,1,1,1,1,0.23637,0,0.10893,1,1
+15002,6,924,64,47,46,single,Rest,Seek cover,alternate,20,20,complete,,0,,,,,,1,1,1,1,0.23637,0,0.10893,1,1
+15002,6,924,64,47,46,single,Rest,Seek cover,ordinary,40,40,complete,,0,,,,,,1,1,1,1,0.23504,0,0.07332,1,1
+15002,6,924,64,47,46,single,Rest,Seek cover,matched,40,40,complete,,0,,,,,,1,1,1,1,0.23504,0,0.07332,1,1
+15002,6,924,64,47,46,single,Rest,Seek cover,alternate,40,40,complete,,0,,,,,,1,1,1,1,0.23504,0,0.07332,1,1
+15002,64,970,37,46,b3,single,Approach another,Wander,ordinary,20,20,complete,5,0,5,9,0,,,0,0,0,0,1.06435,-25.68,2.91688,1,1
+15002,64,970,37,46,b3,single,Approach another,Wander,matched,20,20,complete,5,13,7,6,7,,,0,0,0,1,0.13218,-25.68,2.55359,1,1
+15002,64,970,37,46,b3,single,Approach another,Wander,alternate,20,20,complete,5,12,7,6,7,,,0,0,0,0,0.5401,-25.68,2.47481,1,1
+15002,64,970,37,46,b3,single,Approach another,Wander,ordinary,40,40,complete,5,0,5,9,0,,,0,0,0,0,1.52435,-32.08,5.46554,1,1
+15002,64,970,37,46,b3,single,Approach another,Wander,matched,40,39,roster,5,276,7,6,7,,,0,2,0,2,-25.1827,-28.56,9.67028,1,1
+15002,64,970,37,46,b3,single,Approach another,Wander,alternate,40,38,roster,5,276,7,6,7,,,0,2,0,2,-25.52623,-25.04,8.68629,1,1
+15002,6,1026,46,41,2f,both,Move away from sound,Approach sound,ordinary,20,20,complete,1,0,1,4,1,,,1,1,1,1,-2.17739,28.32,5.81233,1,1
+15002,6,1026,46,41,2f,both,Move away from sound,Approach sound,matched,20,20,complete,1,7,1,,1,,,1,1,1,1,-1.49135,4.8,0.98496,1,1
+15002,6,1026,46,41,2f,both,Move away from sound,Approach sound,alternate,20,20,complete,1,5,1,,1,,,1,1,1,1,-1.49163,4.8,0.97612,1,1
+15002,6,1026,46,41,2f,both,Move away from sound,Approach sound,ordinary,40,40,complete,1,0,1,4,1,,,1,2,1,2,-20.81505,18.72,4.83734,1,1
+15002,6,1026,46,41,2f,both,Move away from sound,Approach sound,matched,40,20,roster,1,7,1,,1,,,1,1,1,1,-1.49135,4.8,0.98496,1,1
+15002,6,1026,46,41,2f,both,Move away from sound,Approach sound,alternate,40,40,complete,1,21,1,38,1,,,1,1,1,1,-1.45281,0,0.49426,1,1
+15002,1,1156,66,79,9d,single,Approach mineral,Revisit a place,ordinary,20,20,complete,2,0,1,2,1,,,0,0,0,0,0.42547,0,1.11411,1,1
+15002,1,1156,66,79,9d,single,Approach mineral,Revisit a place,matched,20,20,complete,2,6,1,14,15,,,0,0,0,0,-0.16396,0,0.27213,1,1
+15002,1,1156,66,79,9d,single,Approach mineral,Revisit a place,alternate,20,20,complete,2,4,1,15,16,,,0,0,0,0,-0.16396,0,0.27252,1,1
+15002,1,1156,66,79,9d,single,Approach mineral,Revisit a place,ordinary,40,40,complete,2,0,1,2,1,,,0,0,0,0,1.58083,0,1.43922,1,1
+15002,1,1156,66,79,9d,single,Approach mineral,Revisit a place,matched,40,40,complete,2,35,1,14,15,,,0,0,0,0,-0.58373,0,0.723,1,1
+15002,1,1156,66,79,9d,single,Approach mineral,Revisit a place,alternate,40,40,complete,2,28,1,15,16,,,0,0,0,0,-0.82373,0,1.42176,1,1
+15003,18,59,28,16,6e,single,Approach another,Approach food,ordinary,20,20,complete,20,0,20,,20,,,0,0,0,1,0.09141,0,0.35789,1,1
+15003,18,59,28,16,6e,single,Approach another,Approach food,matched,20,20,complete,20,1,20,,,,,0,0,0,1,0.09141,0,0.35789,1,1
+15003,18,59,28,16,6e,single,Approach another,Approach food,alternate,20,20,complete,20,1,20,,,,,0,0,0,1,0.09141,0,0.35789,1,1
+15003,18,59,28,16,6e,single,Approach another,Approach food,ordinary,40,40,complete,20,0,20,24,20,38,38,2,2,2,2,,,,0,0
+15003,18,59,28,16,6e,single,Approach another,Approach food,matched,40,40,complete,20,2,20,27,,38,38,2,2,2,2,,,,0,0
+15003,18,59,28,16,6e,single,Approach another,Approach food,alternate,40,40,complete,20,2,20,27,,38,38,2,2,2,2,,,,0,0
+15003,15,580,12,51,de,single,Approach sound,Revisit a place,ordinary,20,20,complete,1,0,1,2,1,,,4,3,4,4,1.05603,-10.16,0.44835,1,1
+15003,15,580,12,51,de,single,Approach sound,Revisit a place,matched,20,20,complete,1,3,1,,8,,,4,4,4,4,0,-10.16,0.24147,1,1
+15003,15,580,12,51,de,single,Approach sound,Revisit a place,alternate,20,20,complete,1,7,1,,8,,,4,4,4,4,0.79697,-10.16,0.82108,1,1
+15003,15,580,12,51,de,single,Approach sound,Revisit a place,ordinary,40,40,complete,1,0,1,2,1,,,7,7,8,7,0.14,18.8,0.26623,1,1
+15003,15,580,12,51,de,single,Approach sound,Revisit a place,matched,40,40,complete,1,10,1,33,8,,,7,7,8,7,0.14,-0.56,0.79112,1,1
+15003,15,580,12,51,de,single,Approach sound,Revisit a place,alternate,40,40,complete,1,16,1,33,8,,,7,9,8,9,0.14,-0.56,1.27284,1,1
+15003,46,786,51,58,de,both,Set down ember,Seek cover,ordinary,20,20,complete,1,0,2,2,1,,,1,1,1,1,0.62,-12,0.23251,1,1
+15003,46,786,51,58,de,both,Set down ember,Seek cover,matched,20,20,complete,1,7,11,13,15,,,1,0,1,0,13.52,4,6.85067,1,1
+15003,46,786,51,58,de,both,Set down ember,Seek cover,alternate,20,20,complete,1,7,11,13,15,,,1,0,1,0,13.52,4,6.85067,1,1
+15003,46,786,51,58,de,both,Set down ember,Seek cover,ordinary,40,40,complete,1,0,2,2,1,,,4,2,5,2,17.32,-21.6,1.41815,1,1
+15003,46,786,51,58,de,both,Set down ember,Seek cover,matched,40,39,roster,1,60,11,13,15,,,4,1,4,1,30.08,-10,9.3857,1,1
+15003,46,786,51,58,de,both,Set down ember,Seek cover,alternate,40,39,roster,1,55,11,13,15,,,4,1,4,1,30.08,-10,9.28589,1,1
+15003,58,1011,64,51,dd,mixed,Approach another,Wander,ordinary,20,20,complete,11,0,2,12,0,,,0,0,0,0,-0.17357,0,0.53069,1,1
+15003,58,1011,64,51,dd,mixed,Approach another,Wander,matched,20,20,complete,11,4,2,,6,,,0,0,0,0,0.25634,0,0.42788,1,1
+15003,58,1011,64,51,dd,mixed,Approach another,Wander,alternate,20,20,complete,11,11,2,13,4,,,0,0,0,0,0.2521,0,0.35038,1,1
+15003,58,1011,64,51,dd,mixed,Approach another,Wander,ordinary,40,40,complete,11,0,2,12,0,,,0,1,0,1,-12.23485,-6,4.49315,1,1
+15003,58,1011,64,51,dd,mixed,Approach another,Wander,matched,40,40,complete,11,18,2,24,6,,,0,0,0,0,0,2,0.42928,1,1
+15003,58,1011,64,51,dd,mixed,Approach another,Wander,alternate,40,40,complete,11,56,2,13,4,,,0,0,0,0,0,2,0.16406,1,1
+15003,49,1100,15,78,ab,single,Wander,Rest,ordinary,20,20,complete,6,0,5,7,0,,,0,0,0,0,-0.20968,0,0.47153,1,1
+15003,49,1100,15,78,ab,single,Wander,Rest,matched,20,20,complete,6,1,5,,20,,,0,0,0,0,0.02241,-0.85,0.2469,1,1
+15003,49,1100,15,78,ab,single,Wander,Rest,alternate,20,20,complete,6,1,5,,20,,,0,0,0,0,-0.11617,-1.33,0.193,1,1
+15003,49,1100,15,78,ab,single,Wander,Rest,ordinary,40,40,complete,6,0,5,7,0,,,1,0,1,0,9.12584,14.29,3.491,1,1
+15003,49,1100,15,78,ab,single,Wander,Rest,matched,40,40,complete,6,7,5,31,20,,,1,0,1,0,9.12584,14.59,3.50101,1,1
+15003,49,1100,15,78,ab,single,Wander,Rest,alternate,40,40,complete,6,5,5,31,20,,,1,1,1,1,-0.13143,-2.29,0.25126,1,1
+15003,58,1164,46,74,89,single,Approach food,Seek cover,ordinary,20,20,complete,,0,,,,,,1,1,1,1,0.024,0,0.02194,1,1
+15003,58,1164,46,74,89,single,Approach food,Seek cover,matched,20,20,complete,,0,,,,,,1,1,1,1,0.024,0,0.02194,1,1
+15003,58,1164,46,74,89,single,Approach food,Seek cover,alternate,20,20,complete,,0,,,,,,1,1,1,1,0.024,0,0.02194,1,1
+15003,58,1164,46,74,89,single,Approach food,Seek cover,ordinary,40,40,complete,34,0,38,38,34,,,2,2,2,2,0.03208,0,0.6543,1,1
+15003,58,1164,46,74,89,single,Approach food,Seek cover,matched,40,40,complete,34,0,,,,,,2,2,2,2,0.03189,0,0.02425,1,1
+15003,58,1164,46,74,89,single,Approach food,Seek cover,alternate,40,40,complete,34,0,,,,,,2,2,2,2,0.03189,0,0.02425,1,1
+15004,18,129,23,27,ff,mixed,Approach food,Wander,ordinary,20,20,complete,0,0,1,2,0,,,1,2,1,2,-4.08967,0,2.80146,1,1
+15004,18,129,23,27,ff,mixed,Approach food,Wander,matched,20,20,complete,0,1,,,,,,1,1,1,1,-0.05587,0,0.18059,1,1
+15004,18,129,23,27,ff,mixed,Approach food,Wander,alternate,20,20,complete,0,1,,,,,,1,1,1,1,-0.05268,0,0.17236,1,1
+15004,18,129,23,27,ff,mixed,Approach food,Wander,ordinary,40,40,complete,0,0,1,2,0,,,3,4,3,4,-0.18135,6.8,3.61368,1,1
+15004,18,129,23,27,ff,mixed,Approach food,Wander,matched,40,40,complete,0,2,21,,,,,3,3,3,3,-0.00589,4.88,0.27327,1,1
+15004,18,129,23,27,ff,mixed,Approach food,Wander,alternate,40,40,complete,0,4,21,,,,,3,3,3,4,0.89242,0,0.37169,1,1
+15004,27,224,14,29,65,single,Wander,Approach food,ordinary,20,20,complete,0,0,3,13,0,,,3,3,3,3,4.70154,2.4,1.59263,1,1
+15004,27,224,14,29,65,single,Wander,Approach food,matched,20,20,complete,0,3,3,,,,,3,4,3,4,-0.0008,2.4,0.66201,1,1
+15004,27,224,14,29,65,single,Wander,Approach food,alternate,20,20,complete,0,4,3,,,,,3,4,3,4,-1.1095,16.4,0.52913,1,1
+15004,27,224,14,29,65,single,Wander,Approach food,ordinary,40,40,complete,0,0,3,13,0,,,5,3,5,3,15.23618,21.6,4.45932,1,1
+15004,27,224,14,29,65,single,Wander,Approach food,matched,40,40,complete,0,11,3,,29,,,5,6,5,6,-0.59065,-2.4,0.62025,1,1
+15004,27,224,14,29,65,single,Wander,Approach food,alternate,40,40,complete,0,9,3,,33,,,5,6,5,6,-0.58152,12.8,0.87064,1,1
+15004,23,303,33,21,c1,single,Rest,Approach food,ordinary,20,20,complete,3,0,2,7,3,,,1,1,1,1,-1.17888,-1.2,0.78526,1,1
+15004,23,303,33,21,c1,single,Rest,Approach food,matched,20,20,complete,3,6,2,7,3,,,1,0,1,1,18.34286,0,0.92304,1,1
+15004,23,303,33,21,c1,single,Rest,Approach food,alternate,20,20,complete,3,5,2,7,3,,,1,0,1,1,18.64498,0,0.55003,1,1
+15004,23,303,33,21,c1,single,Rest,Approach food,ordinary,40,40,complete,3,0,2,7,3,,,1,1,1,1,-1.94091,-4.4,0.87837,1,1
+15004,23,303,33,21,c1,single,Rest,Approach food,matched,40,40,complete,3,11,2,7,3,,,1,0,1,1,17.42107,-4.8,0.68228,1,1
+15004,23,303,33,21,c1,single,Rest,Approach food,alternate,40,40,complete,3,10,2,7,3,,,1,0,1,1,17.58932,0,0.89129,1,1
+15004,40,699,8,33,11,single,Approach sound,Revisit a place,ordinary,20,20,complete,,0,,,,,,1,1,1,1,0,0,0.0257,1,1
+15004,40,699,8,33,11,single,Approach sound,Revisit a place,matched,20,20,complete,,0,,,,,,1,1,1,1,0,0,0.0257,1,1
+15004,40,699,8,33,11,single,Approach sound,Revisit a place,alternate,20,20,complete,,0,,,,,,1,1,1,1,0,0,0.0257,1,1
+15004,40,699,8,33,11,single,Approach sound,Revisit a place,ordinary,40,40,complete,25,0,26,25,25,,,2,1,2,1,13.14,-5.6,3.18029,1,1
+15004,40,699,8,33,11,single,Approach sound,Revisit a place,matched,40,40,complete,25,3,,,25,,,2,2,2,2,0,0,0.00479,1,1
+15004,40,699,8,33,11,single,Approach sound,Revisit a place,alternate,40,40,complete,25,3,,,25,,,2,2,2,2,0,0,0.00479,1,1
+15004,32,1107,55,60,ed,single,Approach mineral,Rest,ordinary,20,20,complete,3,0,1,3,3,,,0,1,0,1,-14.00958,0,0.13199,1,1
+15004,32,1107,55,60,ed,single,Approach mineral,Rest,matched,20,20,complete,3,4,1,20,3,,,0,0,0,0,-1.1244,0,0.49118,1,1
+15004,32,1107,55,60,ed,single,Approach mineral,Rest,alternate,20,20,complete,3,6,1,12,3,,,0,0,0,0,-0.40575,0,0.79674,1,1
+15004,32,1107,55,60,ed,single,Approach mineral,Rest,ordinary,40,40,complete,3,0,1,3,3,,,0,1,0,1,-14.91334,5.6,2.02976,1,1
+15004,32,1107,55,60,ed,single,Approach mineral,Rest,matched,40,40,complete,3,7,1,20,3,,,0,1,0,2,-14.76904,0,1.05423,1,1
+15004,32,1107,55,60,ed,single,Approach mineral,Rest,alternate,40,40,complete,3,13,1,12,3,,,0,2,0,2,-26.40961,0,1.63897,1,1
+15005,25,241,21,38,11,single,Approach food,Wander,ordinary,20,20,complete,0,0,1,18,0,,,2,2,3,2,4.43136,-9.6,2.06053,1,1
+15005,25,241,21,38,11,single,Approach food,Wander,matched,20,20,complete,0,2,18,,,,,2,2,3,2,-0.4113,0,0.05622,1,1
+15005,25,241,21,38,11,single,Approach food,Wander,alternate,20,20,complete,0,2,18,,,,,2,2,3,2,3.53929,14,0.05865,1,1
+15005,25,241,21,38,11,single,Approach food,Wander,ordinary,40,40,complete,0,0,1,18,0,,,6,4,7,4,-1.04444,-16.8,0.7623,1,1
+15005,25,241,21,38,11,single,Approach food,Wander,matched,40,40,complete,0,6,18,,40,,,6,6,7,6,-0.95469,14,0.11532,1,1
+15005,25,241,21,38,11,single,Approach food,Wander,alternate,40,40,complete,0,8,18,,,,,6,6,7,6,-1.19541,28,0.16126,1,1
+15005,14,263,11,39,33,both,Rest,Approach food,ordinary,20,20,complete,,0,,4,,,,0,0,0,0,0.26627,2.4,0.06411,1,1
+15005,14,263,11,39,33,both,Rest,Approach food,matched,20,20,complete,,2,,4,,,,0,0,0,0,0.26627,2.4,0.06411,1,1
+15005,14,263,11,39,33,both,Rest,Approach food,alternate,20,20,complete,,2,,4,,,,0,0,0,0,0.26627,2.4,0.06411,1,1
+15005,14,263,11,39,33,both,Rest,Approach food,ordinary,40,40,complete,,0,,4,,,,0,0,0,0,0.2639,2.4,0.01272,1,1
+15005,14,263,11,39,33,both,Rest,Approach food,matched,40,40,complete,,2,,4,,,,0,0,0,0,0.2639,2.4,0.01272,1,1
+15005,14,263,11,39,33,both,Rest,Approach food,alternate,40,40,complete,,2,,4,,,,0,0,0,0,0.2639,2.4,0.01272,1,1
+15005,29,595,49,54,91,mixed,Approach another,Approach food,ordinary,20,20,complete,,0,,9,,,,2,2,2,2,0.00243,0,0.02309,1,1
+15005,29,595,49,54,91,mixed,Approach another,Approach food,matched,20,20,complete,,0,,9,,,,2,2,2,2,0.00243,0,0.02309,1,1
+15005,29,595,49,54,91,mixed,Approach another,Approach food,alternate,20,20,complete,,0,,9,,,,2,2,2,2,0.00243,0,0.02309,1,1
+15005,29,595,49,54,91,mixed,Approach another,Approach food,ordinary,40,40,complete,,0,,9,,,,4,4,4,4,0.00442,0,0.00949,1,1
+15005,29,595,49,54,91,mixed,Approach another,Approach food,matched,40,40,complete,,0,,9,,,,4,4,4,4,0.00442,0,0.00949,1,1
+15005,29,595,49,54,91,mixed,Approach another,Approach food,alternate,40,40,complete,,0,,9,,,,4,4,4,4,0.00442,0,0.00949,1,1
+15005,56,888,63,67,8c,single,Approach another,Wander,ordinary,20,20,complete,0,0,1,2,1,,,0,0,0,1,-0.07827,0,4.24657,1,1
+15005,56,888,63,67,8c,single,Approach another,Wander,matched,20,20,complete,0,1,4,3,,,,0,0,0,0,-0.23927,0,0.06741,1,1
+15005,56,888,63,67,8c,single,Approach another,Wander,alternate,20,20,complete,0,1,4,3,,,,0,0,0,0,-0.22592,0,0.03632,1,1
+15005,56,888,63,67,8c,single,Approach another,Wander,ordinary,40,40,complete,0,0,1,2,1,,,1,1,1,1,-1.19652,2.16,5.796,1,1
+15005,56,888,63,67,8c,single,Approach another,Wander,matched,40,40,complete,0,2,4,3,38,,,1,1,1,1,-0.23612,0,0.06152,1,1
+15005,56,888,63,67,8c,single,Approach another,Wander,alternate,40,40,complete,0,1,4,3,,,,1,1,1,1,-0.22371,0,0.0084,1,1
+15005,56,1042,70,47,99,single,Eat,Wander,ordinary,20,20,complete,1,0,1,1,0,,,2,2,1,1,-47.42086,0,0.90318,1,1
+15005,56,1042,70,47,99,single,Eat,Wander,matched,20,20,complete,1,2,1,16,14,,,2,2,1,1,-46.91622,7.2,5.69645,1,1
+15005,56,1042,70,47,99,single,Eat,Wander,alternate,20,20,complete,1,1,1,18,19,,,2,2,1,1,0.00618,0,0.28847,1,1
+15005,56,1042,70,47,99,single,Eat,Wander,ordinary,40,40,complete,1,0,1,1,0,,,2,3,1,2,-13.85113,0,2.40473,1,1
+15005,56,1042,70,47,99,single,Eat,Wander,matched,40,20,roster,1,2,1,16,14,,,2,2,1,1,-46.91622,7.2,5.69645,1,1
+15005,56,1042,70,47,99,single,Eat,Wander,alternate,40,40,complete,1,9,1,18,19,,,2,2,1,1,0.02546,0,0.49918,1,1
+15005,36,1056,82,55,f8,single,Approach heat,Rest,ordinary,20,20,complete,19,0,,19,19,,,0,0,0,0,0,0,0.17326,1,1
+15005,36,1056,82,55,f8,single,Approach heat,Rest,matched,20,20,complete,19,0,,,19,,,0,0,0,0,0,0,0.17326,1,1
+15005,36,1056,82,55,f8,single,Approach heat,Rest,alternate,20,20,complete,19,0,,,19,,,0,0,0,0,0,0,0.17326,1,1
+15005,36,1056,82,55,f8,single,Approach heat,Rest,ordinary,40,40,complete,19,0,22,19,19,,26,1,0,1,0,,,,1,0
+15005,36,1056,82,55,f8,single,Approach heat,Rest,matched,40,40,complete,19,7,29,,19,,,1,1,1,1,-0.00311,0,0.32431,1,1
+15005,36,1056,82,55,f8,single,Approach heat,Rest,alternate,40,40,complete,19,6,29,,19,,,1,1,1,1,-0.00311,0,0.32431,1,1
+15006,19,194,30,9,88,mixed,Set down ember,Rest,ordinary,20,20,complete,10,0,1,10,10,,,0,2,0,2,-11.00531,0,1.23921,1,1
+15006,19,194,30,9,88,mixed,Set down ember,Rest,matched,20,20,complete,10,1,1,,,,,0,1,0,1,-11.68694,0,1.15559,1,1
+15006,19,194,30,9,88,mixed,Set down ember,Rest,alternate,20,20,complete,10,1,1,,,,,0,1,0,1,-11.68694,0,1.15559,1,1
+15006,19,194,30,9,88,mixed,Set down ember,Rest,ordinary,40,40,complete,10,0,1,10,10,,,1,4,1,4,-3.28772,11.68,0.25119,1,1
+15006,19,194,30,9,88,mixed,Set down ember,Rest,matched,40,38,roster,10,16,1,29,26,,,1,5,1,5,-6.12529,0,2.67937,1,1
+15006,19,194,30,9,88,mixed,Set down ember,Rest,alternate,40,38,roster,10,16,1,29,26,,,1,5,1,5,-6.12529,0,2.7005,1,1
+15006,44,491,46,42,5e,single,Eat,Rest,ordinary,20,20,complete,3,0,1,2,1,,,5,5,4,4,-0.71064,-28,0.4331,1,1
+15006,44,491,46,42,5e,single,Eat,Rest,matched,20,20,complete,3,3,1,2,10,,,5,5,4,4,-0.95288,0,0.46606,1,1
+15006,44,491,46,42,5e,single,Eat,Rest,alternate,20,20,complete,3,3,1,2,,,,5,5,4,4,-0.95288,0,0.46606,1,1
+15006,44,491,46,42,5e,single,Eat,Rest,ordinary,40,40,complete,3,0,1,2,1,,,9,10,8,10,0.28767,-28,0.34469,1,1
+15006,44,491,46,42,5e,single,Eat,Rest,matched,40,40,complete,3,8,1,2,10,,,9,7,8,6,1.67901,-14,0.55594,1,1
+15006,44,491,46,42,5e,single,Eat,Rest,alternate,40,40,complete,3,10,1,2,28,,,9,7,8,7,0.71572,-14,0.21824,1,1
+15006,50,685,59,43,49,single,Seek cover,Approach food,ordinary,20,20,complete,2,0,1,1,1,,,1,2,1,2,-2.22659,0,3.43478,1,1
+15006,50,685,59,43,49,single,Seek cover,Approach food,matched,20,20,complete,2,9,1,1,2,,,1,1,1,1,1.37395,0,1.84873,1,1
+15006,50,685,59,43,49,single,Seek cover,Approach food,alternate,20,20,complete,2,9,1,1,2,,,1,1,1,1,1.37395,0,1.87678,1,1
+15006,50,685,59,43,49,single,Seek cover,Approach food,ordinary,40,40,complete,2,0,1,1,1,,,3,5,3,5,0.57788,0,8.08834,1,1
+15006,50,685,59,43,49,single,Seek cover,Approach food,matched,40,34,roster,2,213,1,1,2,,,2,2,2,2,3.43204,0,6.07496,1,1
+15006,50,685,59,43,49,single,Seek cover,Approach food,alternate,40,34,roster,2,167,1,1,2,,,2,2,2,2,3.43204,0,6.09315,1,1
+15006,20,717,56,61,d2,single,Rest,Seek cover,ordinary,20,20,complete,3,0,3,5,3,,,0,1,0,1,-3.29294,9.84,0.56961,1,1
+15006,20,717,56,61,d2,single,Rest,Seek cover,matched,20,3,roster,3,1,3,,,,,0,0,0,1,-47.75882,0,0.33017,1,1
+15006,20,717,56,61,d2,single,Rest,Seek cover,alternate,20,3,roster,3,1,3,,,,,0,0,0,1,-47.75882,0,0.33017,1,1
+15006,20,717,56,61,d2,single,Rest,Seek cover,ordinary,40,40,complete,3,0,3,5,3,,,1,1,1,1,7.30058,0.24,0.95432,1,1
+15006,20,717,56,61,d2,single,Rest,Seek cover,matched,40,3,roster,3,1,3,,,,,0,0,0,1,-47.75882,0,0.33017,1,1
+15006,20,717,56,61,d2,single,Rest,Seek cover,alternate,40,3,roster,3,1,3,,,,,0,0,0,1,-47.75882,0,0.33017,1,1
+15006,19,943,72,60,aa,mixed,Approach sound,Revisit a place,ordinary,20,20,complete,4,0,4,9,4,,,1,0,1,0,13.22465,0,1.4119,1,1
+15006,19,943,72,60,aa,mixed,Approach sound,Revisit a place,matched,20,20,complete,4,0,4,,,,,1,1,1,1,-0.02529,0,0.04439,1,1
+15006,19,943,72,60,aa,mixed,Approach sound,Revisit a place,alternate,20,20,complete,4,0,4,,,,,1,1,1,1,-0.02529,0,0.04439,1,1
+15006,19,943,72,60,aa,mixed,Approach sound,Revisit a place,ordinary,40,40,complete,4,0,4,9,4,,,2,2,2,2,-0.2578,0,3.14788,1,1
+15006,19,943,72,60,aa,mixed,Approach sound,Revisit a place,matched,40,40,complete,4,1,4,,33,,,2,2,2,2,-0.02802,0,0.01368,1,1
+15006,19,943,72,60,aa,mixed,Approach sound,Revisit a place,alternate,40,40,complete,4,1,4,,33,,,2,2,2,2,-0.02802,0,0.01368,1,1
+15006,55,968,64,66,44,single,Approach mineral,Rest,ordinary,20,20,complete,4,0,4,8,4,,,2,1,2,1,5.88289,22.8,0.61587,1,1
+15006,55,968,64,66,44,single,Approach mineral,Rest,matched,20,20,complete,4,28,4,7,8,,,2,2,2,2,-2.24361,6.8,0.29271,1,1
+15006,55,968,64,66,44,single,Approach mineral,Rest,alternate,20,20,complete,4,20,4,20,,,,2,1,2,1,3.52513,5.12,1.18312,1,1
+15006,55,968,64,66,44,single,Approach mineral,Rest,ordinary,40,40,complete,4,0,4,8,4,,,3,2,3,2,53.64961,13.2,1.19155,1,1
+15006,55,968,64,66,44,single,Approach mineral,Rest,matched,40,27,roster,4,253,4,7,8,,,2,2,2,2,-2.37721,3.44,0.65375,1,1
+15006,55,968,64,66,44,single,Approach mineral,Rest,alternate,40,39,roster,4,407,4,20,30,,,3,3,3,3,47.16107,0,0.85999,1,1
+15006,41,1034,83,78,fa,single,Rest,Approach another,ordinary,20,20,complete,15,0,6,14,5,,,0,0,0,0,0.12659,0,1.9691,1,1
+15006,41,1034,83,78,fa,single,Rest,Approach another,matched,20,20,complete,15,4,6,14,5,,,0,0,0,0,0.12515,0,0.13602,1,1
+15006,41,1034,83,78,fa,single,Rest,Approach another,alternate,20,20,complete,15,4,6,14,5,,,0,0,0,0,0.12515,0,0.13602,1,1
+15006,41,1034,83,78,fa,single,Rest,Approach another,ordinary,40,40,complete,15,0,6,14,5,,,1,0,1,0,12.4897,0,12.74687,1,1
+15006,41,1034,83,78,fa,single,Rest,Approach another,matched,40,32,roster,15,336,6,14,5,,,0,1,0,1,-3.13166,11.6,1.13083,1,1
+15006,41,1034,83,78,fa,single,Rest,Approach another,alternate,40,32,roster,15,291,6,14,5,,,0,1,0,1,-13.13008,0,1.04222,1,1
+15006,69,1073,71,82,11,mixed,Approach another,Rest,ordinary,20,20,complete,10,0,9,11,10,,,0,0,0,0,-0.14,12,1.83947,1,1
+15006,69,1073,71,82,11,mixed,Approach another,Rest,matched,20,20,complete,10,11,9,,,,,0,0,0,0,-0.28,16,0.45837,1,1
+15006,69,1073,71,82,11,mixed,Approach another,Rest,alternate,20,20,complete,10,13,9,,,,,0,0,0,0,-0.28,16,0.45837,1,1
+15006,69,1073,71,82,11,mixed,Approach another,Rest,ordinary,40,40,complete,10,0,9,11,10,,,0,0,0,0,1.67501,-32,2.38945,1,1
+15006,69,1073,71,82,11,mixed,Approach another,Rest,matched,40,40,complete,10,35,9,,35,,,0,0,0,0,-0.14,-4,0.11507,1,1
+15006,69,1073,71,82,11,mixed,Approach another,Rest,alternate,40,40,complete,10,81,9,,35,,,0,0,0,0,-0.14,-4,0.11507,1,1
+15006,43,1531,77,90,99,single,Move away from sound,Approach sound,ordinary,20,20,complete,2,0,2,7,2,,,1,1,1,1,48.32877,0,2.37946,1,1
+15006,43,1531,77,90,99,single,Move away from sound,Approach sound,matched,20,20,complete,2,3,2,,,,,1,1,1,1,0.23177,0,2.1756,1,1
+15006,43,1531,77,90,99,single,Move away from sound,Approach sound,alternate,20,20,complete,2,3,2,,,,,1,1,1,1,0.21952,0,2.18789,1,1
+15006,43,1531,77,90,99,single,Move away from sound,Approach sound,ordinary,40,40,complete,2,0,2,7,2,,,1,2,1,2,-10.60874,-20,9.47161,1,1
+15006,43,1531,77,90,99,single,Move away from sound,Approach sound,matched,40,21,roster,2,3,2,,,,,1,1,1,1,-47.63163,0,2.40536,1,1
+15006,43,1531,77,90,99,single,Move away from sound,Approach sound,alternate,40,21,roster,2,3,2,,,,,1,1,1,1,-47.6444,0,2.42187,1,1
+15007,42,619,54,52,dd,single,Approach food,Wander,ordinary,20,20,complete,0,0,1,1,1,,,1,0,1,0,13.4847,0,1.61383,1,1
+15007,42,619,54,52,dd,single,Approach food,Wander,matched,20,20,complete,0,1,,,,,,1,1,1,1,-0.0002,0,0.01928,1,1
+15007,42,619,54,52,dd,single,Approach food,Wander,alternate,20,20,complete,0,2,11,,20,,,1,1,1,1,-0.1011,-1.2,0.27087,1,1
+15007,42,619,54,52,dd,single,Approach food,Wander,ordinary,40,40,complete,0,0,1,1,1,,,1,1,1,2,0.51542,3.2,4.21798,1,1
+15007,42,619,54,52,dd,single,Approach food,Wander,matched,40,40,complete,0,1,,,,,,1,1,1,1,-0.00022,0,0.01194,1,1
+15007,42,619,54,52,dd,single,Approach food,Wander,alternate,40,40,complete,0,25,11,34,20,,,1,1,1,1,-0.00147,11.2,1.46811,1,1
+15007,48,672,54,52,84,single,Approach another,Approach food,ordinary,20,20,complete,2,0,2,3,3,,,3,3,3,3,0.00541,0,1.35333,1,1
+15007,48,672,54,52,84,single,Approach another,Approach food,matched,20,20,complete,2,8,2,13,3,,,3,3,3,3,0.91497,0,1.10711,1,1
+15007,48,672,54,52,84,single,Approach another,Approach food,alternate,20,20,complete,2,8,2,11,3,,,3,3,3,3,2.77792,8.24,1.08008,1,1
+15007,48,672,54,52,84,single,Approach another,Approach food,ordinary,40,40,complete,2,0,2,3,3,,,5,4,6,4,1.24105,0,1.10424,1,1
+15007,48,672,54,52,84,single,Approach another,Approach food,matched,40,40,complete,2,20,2,13,3,,,5,5,6,6,0.24457,0,0.28238,1,1
+15007,48,672,54,52,84,single,Approach another,Approach food,alternate,40,40,complete,2,21,2,11,3,,,5,5,6,6,0.24544,0,0.36098,1,1
+15007,52,1059,55,77,37,single,Approach another,Approach food,ordinary,20,20,complete,13,0,1,11,4,,,0,0,0,0,-1.41488,0,1.78612,1,1
+15007,52,1059,55,77,37,single,Approach another,Approach food,matched,20,20,complete,13,16,1,11,4,,,0,0,0,0,-0.85881,0,1.99527,1,1
+15007,52,1059,55,77,37,single,Approach another,Approach food,alternate,20,20,complete,13,16,1,11,4,,,0,0,0,0,-0.85881,0,1.99527,1,1
+15007,52,1059,55,77,37,single,Approach another,Approach food,ordinary,40,40,complete,13,0,1,11,4,,,1,1,1,1,-3.00767,0,0.69014,1,1
+15007,52,1059,55,77,37,single,Approach another,Approach food,matched,40,40,complete,13,64,1,11,4,,,1,2,1,3,-15.15185,0,1.2665,1,1
+15007,52,1059,55,77,37,single,Approach another,Approach food,alternate,40,40,complete,13,54,1,11,4,,,1,2,1,2,-14.82927,0,1.48956,1,1
+15007,28,1060,24,41,3b,mixed,Approach food,Wander,ordinary,20,20,complete,0,0,1,3,0,,,1,1,1,1,-2.92093,12,4.78568,1,1
+15007,28,1060,24,41,3b,mixed,Approach food,Wander,matched,20,20,complete,0,1,,,19,,,1,1,1,1,0.0006,0,0.10021,1,1
+15007,28,1060,24,41,3b,mixed,Approach food,Wander,alternate,20,20,complete,0,5,,7,,,,1,1,1,1,0.02157,0,0.109,1,1
+15007,28,1060,24,41,3b,mixed,Approach food,Wander,ordinary,40,40,complete,0,0,1,3,0,,,2,2,2,3,-13.17314,-9.2,4.40333,1,1
+15007,28,1060,24,41,3b,mixed,Approach food,Wander,matched,40,40,complete,0,4,28,40,19,,,2,2,2,2,-9.98404,-14,0.83708,1,1
+15007,28,1060,24,41,3b,mixed,Approach food,Wander,alternate,40,40,complete,0,15,28,7,25,,,2,1,2,2,0.40203,-2,0.14281,1,1
+15007,84,1558,91,64,bb,single,Approach another,Seek cover,ordinary,20,20,complete,11,0,6,18,6,,,1,0,1,0,14.41738,0,0.79712,1,1
+15007,84,1558,91,64,bb,single,Approach another,Seek cover,matched,20,20,complete,11,1,6,11,12,,,1,0,1,0,13.83788,0,0.5952,1,1
+15007,84,1558,91,64,bb,single,Approach another,Seek cover,alternate,20,20,complete,11,1,6,11,12,,,1,0,1,0,14.12357,0,4.04988,1,1
+15007,84,1558,91,64,bb,single,Approach another,Seek cover,ordinary,40,40,complete,11,0,6,18,6,,,2,0,3,0,26.21777,-1.11,2.68849,1,1
+15007,84,1558,91,64,bb,single,Approach another,Seek cover,matched,40,40,complete,11,20,6,11,12,,,2,1,3,1,14.2346,-1.11,1.04678,1,1
+15007,84,1558,91,64,bb,single,Approach another,Seek cover,alternate,40,40,complete,11,21,6,11,12,,,2,1,3,1,13.79224,-1.11,1.76536,1,1
+15008,18,27,31,9,d1,single,Approach food,Wander,ordinary,20,20,complete,0,0,1,1,0,,,2,2,2,3,-0.00821,0,2.35103,1,1
+15008,18,27,31,9,d1,single,Approach food,Wander,matched,20,20,complete,0,1,,,,,,2,2,2,2,-0.00342,0,0.0466,1,1
+15008,18,27,31,9,d1,single,Approach food,Wander,alternate,20,20,complete,0,19,12,17,1,,,2,2,2,2,-0.06757,0,2.43792,1,1
+15008,18,27,31,9,d1,single,Approach food,Wander,ordinary,40,40,complete,0,0,1,1,0,,,5,5,5,5,6.82901,11.92,0.61476,1,1
+15008,18,27,31,9,d1,single,Approach food,Wander,matched,40,40,complete,0,3,,,28,,,5,5,5,5,-0.00079,0,0.02475,1,1
+15008,18,27,31,9,d1,single,Approach food,Wander,alternate,40,40,complete,0,108,12,17,1,,,5,2,5,2,36.22595,0,5.0812,1,1
+15008,41,1161,65,53,3f,single,Rest,Approach food,ordinary,20,20,complete,1,0,1,3,1,,,1,1,1,1,48.12094,0,0.34302,1,1
+15008,41,1161,65,53,3f,single,Rest,Approach food,matched,20,20,complete,1,5,1,10,8,,,1,2,1,3,-13.17502,0,0.29599,1,1
+15008,41,1161,65,53,3f,single,Rest,Approach food,alternate,20,20,complete,1,6,1,7,8,,,1,2,1,2,-3.03501,4.88,0.41147,1,1
+15008,41,1161,65,53,3f,single,Rest,Approach food,ordinary,40,40,complete,1,0,1,3,1,,,3,3,3,3,-0.41711,0,1.34899,1,1
+15008,41,1161,65,53,3f,single,Rest,Approach food,matched,40,40,complete,1,15,1,10,8,,,3,3,3,3,0.23511,0,0.8948,1,1
+15008,41,1161,65,53,3f,single,Rest,Approach food,alternate,40,24,roster,1,7,1,7,8,,,2,3,2,3,-51.13467,2.96,0.41416,1,1
+15101,34,379,41,27,00,single,Approach sound,Revisit a place,ordinary,20,20,complete,6,0,2,6,6,,,0,1,0,1,-13.1,-20,3.65069,1,1
+15101,34,379,41,27,00,single,Approach sound,Revisit a place,matched,20,20,complete,6,1,2,6,,,,0,0,0,0,0.42,-20,2.64254,1,1
+15101,34,379,41,27,00,single,Approach sound,Revisit a place,alternate,20,20,complete,6,1,2,6,,,,0,0,0,0,0.42,-20,2.63867,1,1
+15101,34,379,41,27,00,single,Approach sound,Revisit a place,ordinary,40,40,complete,6,0,2,6,6,,,0,2,0,2,-26.2503,-44,3.35166,1,1
+15101,34,379,41,27,00,single,Approach sound,Revisit a place,matched,40,40,complete,6,15,2,6,21,,,0,1,0,1,-12.48,-44,6.44579,1,1
+15101,34,379,41,27,00,single,Approach sound,Revisit a place,alternate,40,40,complete,6,15,2,6,21,,,0,1,0,1,-12.48,-44,6.37163,1,1
+15101,20,466,41,45,22,mixed,Approach another,Approach food,ordinary,20,20,complete,,0,4,2,,,,0,0,0,0,0,0,0.03706,1,1
+15101,20,466,41,45,22,mixed,Approach another,Approach food,matched,20,20,complete,,0,4,2,,,,0,0,0,0,0,0,0.03706,1,1
+15101,20,466,41,45,22,mixed,Approach another,Approach food,alternate,20,20,complete,,0,4,2,,,,0,0,0,0,0,0,0.03706,1,1
+15101,20,466,41,45,22,mixed,Approach another,Approach food,ordinary,40,40,complete,,0,4,2,26,,,2,2,2,2,0.00007,0,0.01016,1,1
+15101,20,466,41,45,22,mixed,Approach another,Approach food,matched,40,40,complete,,1,4,2,26,,,2,2,2,2,0.00007,0,0.01016,1,1
+15101,20,466,41,45,22,mixed,Approach another,Approach food,alternate,40,40,complete,,1,4,2,26,,,2,2,2,2,0.00007,0,0.01016,1,1
+15101,22,466,41,45,22,mixed,Approach heat,Bear young,ordinary,20,20,complete,0,0,1,2,0,,,1,1,1,1,48.34,0,9.21139,1,1
+15101,22,466,41,45,22,mixed,Approach heat,Bear young,matched,20,0,roster,0,374,,,,,,0,0,0,0,47.86,0,0.389,1,1
+15101,22,466,41,45,22,mixed,Approach heat,Bear young,alternate,20,0,roster,0,374,,,,,,0,0,0,0,47.86,0,0.389,1,1
+15101,22,466,41,45,22,mixed,Approach heat,Bear young,ordinary,40,40,complete,0,0,1,2,0,,,3,4,3,4,25.06,-9.68,14.86012,1,1
+15101,22,466,41,45,22,mixed,Approach heat,Bear young,matched,40,0,roster,0,374,,,,,,0,0,0,0,47.86,0,0.389,1,1
+15101,22,466,41,45,22,mixed,Approach heat,Bear young,alternate,40,0,roster,0,374,,,,,,0,0,0,0,47.86,0,0.389,1,1
+15101,47,605,14,48,d1,both,Approach sound,Move away from sound,ordinary,20,20,complete,20,0,5,14,14,,,2,1,1,1,7.036,0,0.47445,1,1
+15101,47,605,14,48,d1,both,Approach sound,Move away from sound,matched,20,20,complete,20,4,5,14,15,,,2,2,1,1,0,0,0.15421,1,1
+15101,47,605,14,48,d1,both,Approach sound,Move away from sound,alternate,20,20,complete,20,4,5,14,15,,,2,2,1,1,0,0,0.15421,1,1
+15101,47,605,14,48,d1,both,Approach sound,Move away from sound,ordinary,40,40,complete,20,0,5,14,14,,,3,3,2,2,0.78441,-7.2,5.60049,1,1
+15101,47,605,14,48,d1,both,Approach sound,Move away from sound,matched,40,40,complete,20,9,5,14,15,,,3,3,2,2,-0.00076,0,0.04633,1,1
+15101,47,605,14,48,d1,both,Approach sound,Move away from sound,alternate,40,40,complete,20,6,5,14,15,,,3,3,2,2,-0.00084,0,0.0176,1,1
+15101,22,1113,53,59,6a,mixed,Revisit a place,Approach sound,ordinary,20,20,complete,5,0,4,12,5,,,1,0,1,0,13.13266,0,2.66992,1,1
+15101,22,1113,53,59,6a,mixed,Revisit a place,Approach sound,matched,20,20,complete,5,2,4,,5,,,1,1,1,1,-0.15489,0,2.6315,1,1
+15101,22,1113,53,59,6a,mixed,Revisit a place,Approach sound,alternate,20,20,complete,5,3,4,,5,,,1,1,1,1,-0.15489,0,2.6315,1,1
+15101,22,1113,53,59,6a,mixed,Revisit a place,Approach sound,ordinary,40,40,complete,5,0,4,12,5,,,3,1,4,1,17.26113,-10.64,7.30836,1,1
+15101,22,1113,53,59,6a,mixed,Revisit a place,Approach sound,matched,40,40,complete,5,11,4,,5,,,3,2,4,2,4.49911,-10.64,9.5701,1,1
+15101,22,1113,53,59,6a,mixed,Revisit a place,Approach sound,alternate,40,40,complete,5,13,4,,5,,,3,1,4,1,17.74362,-10.64,11.28475,1,1
+15102,12,313,40,34,04,single,Wander,Approach food,ordinary,20,20,complete,0,0,1,1,0,,10,1,1,2,1,,,,1,0
+15102,12,313,40,34,04,single,Wander,Approach food,matched,20,20,complete,0,0,,,,,,1,1,2,2,-0.00062,0,0.04363,1,1
+15102,12,313,40,34,04,single,Wander,Approach food,alternate,20,20,complete,0,0,,,,,,1,1,2,2,-0.00062,0,0.04363,1,1
+15102,12,313,40,34,04,single,Wander,Approach food,ordinary,40,40,complete,0,0,1,1,0,23,10,3,1,3,1,,,,0,0
+15102,12,313,40,34,04,single,Wander,Approach food,matched,40,40,complete,0,0,,,,23,23,3,3,3,3,,,,0,0
+15102,12,313,40,34,04,single,Wander,Approach food,alternate,40,40,complete,0,0,,,,23,23,3,3,3,3,,,,0,0
+15102,33,322,44,11,ef,single,Eat,Wander,ordinary,20,20,complete,0,0,1,1,0,,,3,2,2,2,22.72618,0,1.13658,1,1
+15102,33,322,44,11,ef,single,Eat,Wander,matched,20,20,complete,0,15,1,1,9,,,3,2,2,1,12.69352,0,2.10467,1,1
+15102,33,322,44,11,ef,single,Eat,Wander,alternate,20,20,complete,0,20,1,1,8,,,3,2,2,2,12.42464,0,1.71149,1,1
+15102,33,322,44,11,ef,single,Eat,Wander,ordinary,40,40,complete,0,0,1,1,0,,,6,3,5,2,45.87082,0,3.08736,1,1
+15102,33,322,44,11,ef,single,Eat,Wander,matched,40,40,complete,0,29,1,1,9,,,6,3,5,2,35.69202,0,0.81327,1,1
+15102,33,322,44,11,ef,single,Eat,Wander,alternate,40,34,roster,0,33,1,1,8,,,5,3,4,3,25.70927,0,1.64393,1,1
+15102,33,876,56,1,e3,single,Approach food,Wander,ordinary,20,20,complete,0,0,1,1,0,,,1,1,1,1,-10.2999,-11.6,2.84683,1,1
+15102,33,876,56,1,e3,single,Approach food,Wander,matched,20,20,complete,0,1,2,4,,,,1,1,1,1,0.24173,0,0.06433,1,1
+15102,33,876,56,1,e3,single,Approach food,Wander,alternate,20,20,complete,0,2,15,,16,,,1,0,1,0,3.27123,-11.6,0.61306,1,1
+15102,33,876,56,1,e3,single,Approach food,Wander,ordinary,40,40,complete,0,0,1,1,0,,,1,3,1,3,-36.96676,-2,3.70922,1,1
+15102,33,876,56,1,e3,single,Approach food,Wander,matched,40,40,complete,0,2,2,4,37,,,1,1,1,1,0.24021,0,0.00747,1,1
+15102,33,876,56,1,e3,single,Approach food,Wander,alternate,40,40,complete,0,10,15,32,16,,,1,1,1,1,-10.07812,-2,1.82425,1,1
+15102,59,932,69,51,68,single,Approach sound,Move away from sound,ordinary,20,20,complete,2,0,3,1,1,,,0,1,0,1,-12.88478,0,3.90605,1,1
+15102,59,932,69,51,68,single,Approach sound,Move away from sound,matched,20,20,complete,2,0,3,1,4,,,0,0,0,0,-0.13667,0,1.81401,1,1
+15102,59,932,69,51,68,single,Approach sound,Move away from sound,alternate,20,20,complete,2,0,3,1,4,,,0,0,0,0,-0.13667,0,1.81401,1,1
+15102,59,932,69,51,68,single,Approach sound,Move away from sound,ordinary,40,40,complete,2,0,3,1,1,,,0,1,0,1,-13.23388,0,5.5039,1,1
+15102,59,932,69,51,68,single,Approach sound,Move away from sound,matched,40,40,complete,2,5,3,1,4,,,0,0,0,0,0.1593,0,2.54152,1,1
+15102,59,932,69,51,68,single,Approach sound,Move away from sound,alternate,40,40,complete,2,3,3,1,4,,,0,0,0,0,-0.16719,3.52,1.72379,1,1
+15102,53,1367,70,85,cc,mixed,Approach another,Seek cover,ordinary,20,20,complete,20,0,20,20,16,,,0,0,0,0,-0.00043,0,0.36087,1,1
+15102,53,1367,70,85,cc,mixed,Approach another,Seek cover,matched,20,20,complete,20,1,,,16,,,0,0,0,0,-0.00085,0,0.17447,1,1
+15102,53,1367,70,85,cc,mixed,Approach another,Seek cover,alternate,20,20,complete,20,1,,,16,,,0,0,0,0,-0.00108,0,0.08693,1,1
+15102,53,1367,70,85,cc,mixed,Approach another,Seek cover,ordinary,40,40,complete,20,0,20,20,16,,,1,0,1,0,7.38254,21.4,2.01626,1,1
+15102,53,1367,70,85,cc,mixed,Approach another,Seek cover,matched,40,40,complete,20,1,,,16,,,1,1,1,1,0.09883,0,0.01452,1,1
+15102,53,1367,70,85,cc,mixed,Approach another,Seek cover,alternate,40,40,complete,20,1,,,16,,,1,1,1,1,0.09662,0,0.03176,1,1
+15102,96,1529,59,95,dd,mixed,Approach another,Seek cover,ordinary,20,20,complete,8,0,1,9,8,,,0,0,0,0,0.04508,26.24,4.52391,1,1
+15102,96,1529,59,95,dd,mixed,Approach another,Seek cover,matched,20,20,complete,8,14,1,,,,,0,0,0,1,0.02227,0,4.27924,1,1
+15102,96,1529,59,95,dd,mixed,Approach another,Seek cover,alternate,20,20,complete,8,14,1,,,,,0,0,0,1,0.02227,0,4.27924,1,1
+15102,96,1529,59,95,dd,mixed,Approach another,Seek cover,ordinary,40,40,complete,8,0,1,9,8,,,0,1,0,1,-16.84482,16.64,6.19945,1,1
+15102,96,1529,59,95,dd,mixed,Approach another,Seek cover,matched,40,40,complete,8,38,1,26,28,,,0,2,0,2,-27.77242,0,7.08077,1,1
+15102,96,1529,59,95,dd,mixed,Approach another,Seek cover,alternate,40,40,complete,8,26,1,26,28,,,0,2,0,2,-27.25437,0,7.12954,1,1
+15103,42,386,30,44,21,single,Rest,Seek cover,ordinary,20,20,complete,7,0,5,10,7,,,1,0,1,0,7.3232,0,3.54683,1,1
+15103,42,386,30,44,21,single,Rest,Seek cover,matched,20,20,complete,7,3,5,,7,,,1,0,1,0,7.8032,0,0.92502,1,1
+15103,42,386,30,44,21,single,Rest,Seek cover,alternate,20,20,complete,7,3,5,,7,,,1,0,1,0,7.8032,0,0.92502,1,1
+15103,42,386,30,44,21,single,Rest,Seek cover,ordinary,40,40,complete,7,0,5,10,7,,,2,0,2,0,18.61525,0,6.96532,1,1
+15103,42,386,30,44,21,single,Rest,Seek cover,matched,40,40,complete,7,12,5,31,7,,,2,1,2,1,2.69116,0,0.58778,1,1
+15103,42,386,30,44,21,single,Rest,Seek cover,alternate,40,40,complete,7,15,5,31,7,,,2,1,2,1,2.69116,0,0.58778,1,1
+15103,37,773,64,33,88,both,Approach heat,Rest,ordinary,20,20,complete,3,0,3,5,3,,,0,4,1,4,-53.22,0,0.52049,1,1
+15103,37,773,64,33,88,both,Approach heat,Rest,matched,20,20,complete,3,3,3,,3,,,0,1,1,1,-13.38,0,1.53528,1,1
+15103,37,773,64,33,88,both,Approach heat,Rest,alternate,20,20,complete,3,3,3,,3,,,0,1,1,1,-13.38,0,1.53528,1,1
+15103,37,773,64,33,88,both,Approach heat,Rest,ordinary,40,40,complete,3,0,3,5,3,,,5,6,5,7,-13.8,0,1.97625,1,1
+15103,37,773,64,33,88,both,Approach heat,Rest,matched,40,40,complete,3,30,3,34,3,,,5,3,5,4,26.42048,0,1.75689,1,1
+15103,37,773,64,33,88,both,Approach heat,Rest,alternate,40,40,complete,3,38,3,34,3,,,5,4,5,4,13.28,0,0.08282,1,1
+15103,67,843,74,44,dd,mixed,Rest,Seek cover,ordinary,20,20,complete,6,0,7,7,6,,,0,0,0,0,0.02897,0,2.57575,1,1
+15103,67,843,74,44,dd,mixed,Rest,Seek cover,matched,20,20,complete,6,0,,7,7,,,0,0,0,0,0.24526,0,0.08224,1,1
+15103,67,843,74,44,dd,mixed,Rest,Seek cover,alternate,20,20,complete,6,0,,7,7,,,0,0,0,0,0.24526,0,0.08224,1,1
+15103,67,843,74,44,dd,mixed,Rest,Seek cover,ordinary,40,40,complete,6,0,7,7,6,,,0,0,0,0,0.27453,0,5.98874,1,1
+15103,67,843,74,44,dd,mixed,Rest,Seek cover,matched,40,39,roster,6,6,,7,7,,,0,0,0,0,0.24474,0,0.33475,1,1
+15103,67,843,74,44,dd,mixed,Rest,Seek cover,alternate,40,39,roster,6,6,,7,7,,,0,0,0,0,0.24474,0,0.33475,1,1
+15103,51,868,50,55,85,single,Revisit a place,Approach mineral,ordinary,20,20,complete,,0,,,,,,1,1,1,1,-0.00428,0,0.36674,1,1
+15103,51,868,50,55,85,single,Revisit a place,Approach mineral,matched,20,20,complete,,0,,,,,,1,1,1,1,-0.00428,0,0.36674,1,1
+15103,51,868,50,55,85,single,Revisit a place,Approach mineral,alternate,20,20,complete,,0,,,,,,1,1,1,1,-0.00428,0,0.36674,1,1
+15103,51,868,50,55,85,single,Revisit a place,Approach mineral,ordinary,40,40,complete,21,0,21,23,21,,,2,1,2,1,13.10386,0,2.88247,1,1
+15103,51,868,50,55,85,single,Revisit a place,Approach mineral,matched,40,30,roster,21,5,21,,22,,,1,1,1,1,-0.0459,7.04,2.17499,1,1
+15103,51,868,50,55,85,single,Revisit a place,Approach mineral,alternate,40,30,roster,21,6,21,,22,,,1,1,1,1,-0.0459,3.52,2.2708,1,1
+15103,44,875,55,70,ba,single,Approach food,Approach another,ordinary,20,20,complete,,0,,,,,,1,1,1,1,0.00008,0,0.00403,1,1
+15103,44,875,55,70,ba,single,Approach food,Approach another,matched,20,20,complete,,0,,,,,,1,1,1,1,0.00008,0,0.00403,1,1
+15103,44,875,55,70,ba,single,Approach food,Approach another,alternate,20,20,complete,,0,,,,,,1,1,1,1,0.00008,0,0.00403,1,1
+15103,44,875,55,70,ba,single,Approach food,Approach another,ordinary,40,40,complete,,0,,,,,,3,3,3,3,-0.00003,0,0.00505,1,1
+15103,44,875,55,70,ba,single,Approach food,Approach another,matched,40,40,complete,,0,,,,,,3,3,3,3,-0.00003,0,0.00505,1,1
+15103,44,875,55,70,ba,single,Approach food,Approach another,alternate,40,40,complete,,0,,,,,,3,3,3,3,-0.00003,0,0.00505,1,1
+15103,48,912,72,71,46,both,Move away from sound,Approach sound,ordinary,20,20,complete,5,0,6,2,2,,,0,0,0,0,0.37272,8,1.64271,1,1
+15103,48,912,72,71,46,both,Move away from sound,Approach sound,matched,20,20,complete,5,4,14,2,11,,,0,0,0,0,-0.2105,0,2.73267,1,1
+15103,48,912,72,71,46,both,Move away from sound,Approach sound,alternate,20,20,complete,5,4,14,2,11,,,0,0,0,0,-0.2105,0,2.73267,1,1
+15103,48,912,72,71,46,both,Move away from sound,Approach sound,ordinary,40,40,complete,5,0,6,2,2,,,0,0,0,0,0.55447,-20,3.18817,1,1
+15103,48,912,72,71,46,both,Move away from sound,Approach sound,matched,40,40,complete,5,32,14,2,11,,,0,0,0,0,-0.47785,-28,3.35703,1,1
+15103,48,912,72,71,46,both,Move away from sound,Approach sound,alternate,40,40,complete,5,31,14,2,11,,,0,0,0,0,-0.47344,-28,3.76354,1,1
+15103,30,961,44,55,3a,both,Rest,Seek cover,ordinary,20,20,complete,10,0,8,10,6,,,0,0,0,0,-0.47777,0,1.67919,1,1
+15103,30,961,44,55,3a,both,Rest,Seek cover,matched,20,20,complete,10,4,8,19,6,,,0,0,0,0,-0.36715,0,0.26084,1,1
+15103,30,961,44,55,3a,both,Rest,Seek cover,alternate,20,20,complete,10,4,8,19,6,,,0,0,0,0,-0.36715,0,0.26084,1,1
+15103,30,961,44,55,3a,both,Rest,Seek cover,ordinary,40,40,complete,10,0,8,10,6,,,0,0,0,0,-1.10143,0,3.45458,1,1
+15103,30,961,44,55,3a,both,Rest,Seek cover,matched,40,40,complete,10,28,8,19,6,,,0,1,0,1,-5.17294,6.32,2.20871,1,1
+15103,30,961,44,55,3a,both,Rest,Seek cover,alternate,40,40,complete,10,25,8,19,6,,,0,1,0,1,-15.39545,0,3.38727,1,1
+15103,49,992,80,59,85,mixed,Seek cover,Rest,ordinary,20,20,complete,13,0,15,14,3,,,0,0,0,0,0,0,1.33751,1,1
+15103,49,992,80,59,85,mixed,Seek cover,Rest,matched,20,20,complete,13,10,19,,3,,,0,0,0,0,0,0,0.84167,1,1
+15103,49,992,80,59,85,mixed,Seek cover,Rest,alternate,20,20,complete,13,10,19,,3,,,0,0,0,0,0,0,0.84785,1,1
+15103,49,992,80,59,85,mixed,Seek cover,Rest,ordinary,40,40,complete,13,0,15,14,3,,,0,0,0,0,0,0,2.69587,1,1
+15103,49,992,80,59,85,mixed,Seek cover,Rest,matched,40,31,roster,13,30,19,,3,,,0,0,0,0,0,0,0.45343,1,1
+15103,49,992,80,59,85,mixed,Seek cover,Rest,alternate,40,31,roster,13,34,19,,3,,,0,0,0,0,0,0,0.30553,1,1
+15103,62,1013,59,91,8d,single,Rest,Approach mineral,ordinary,20,20,complete,7,0,6,7,7,,,1,1,1,1,-0.76,8,0.41061,1,1
+15103,62,1013,59,91,8d,single,Rest,Approach mineral,matched,20,20,complete,7,11,6,7,9,,,1,1,1,1,-0.18,-20,3.73163,1,1
+15103,62,1013,59,91,8d,single,Rest,Approach mineral,alternate,20,20,complete,7,10,6,7,9,,,1,1,1,1,-0.18,-20,3.73163,1,1
+15103,62,1013,59,91,8d,single,Rest,Approach mineral,ordinary,40,40,complete,7,0,6,7,7,,,1,1,1,1,-1.48,4,2.59012,1,1
+15103,62,1013,59,91,8d,single,Rest,Approach mineral,matched,40,40,complete,7,70,6,7,9,,,1,1,1,1,0.7005,-20,2.92307,1,1
+15103,62,1013,59,91,8d,single,Rest,Approach mineral,alternate,40,40,complete,7,53,6,7,9,,,1,1,1,1,1.61874,-18.8,2.87974,1,1
+15103,87,1047,62,73,db,single,Move away from sound,Approach sound,ordinary,20,20,complete,18,0,14,,9,,,0,0,0,0,-0.41002,0,0.15674,1,1
+15103,87,1047,62,73,db,single,Move away from sound,Approach sound,matched,20,20,complete,18,1,14,,9,,,0,0,0,0,-0.07002,0,0.39798,1,1
+15103,87,1047,62,73,db,single,Move away from sound,Approach sound,alternate,20,20,complete,18,1,14,,9,,,0,0,0,0,-0.07002,0,0.39798,1,1
+15103,87,1047,62,73,db,single,Move away from sound,Approach sound,ordinary,40,40,complete,18,0,14,23,9,,,0,0,0,0,-1.26896,0,2.05192,1,1
+15103,87,1047,62,73,db,single,Move away from sound,Approach sound,matched,40,40,complete,18,24,14,25,9,,,0,1,0,1,-13.05831,0,1.59791,1,1
+15103,87,1047,62,73,db,single,Move away from sound,Approach sound,alternate,40,40,complete,18,25,14,25,9,,,0,1,0,1,-13.95099,0,2.39914,1,1
+15103,24,1315,77,101,73,single,Last seen,Move away from sound,ordinary,20,20,complete,,0,1,,,10,10,0,0,0,0,,,,0,0
+15103,24,1315,77,101,73,single,Last seen,Move away from sound,matched,20,20,complete,,0,1,,,10,10,0,0,0,0,,,,0,0
+15103,24,1315,77,101,73,single,Last seen,Move away from sound,alternate,20,20,complete,,0,1,,,10,10,0,0,0,0,,,,0,0
+15103,24,1315,77,101,73,single,Last seen,Move away from sound,ordinary,40,40,complete,,0,1,,,10,10,0,0,0,0,,,,0,0
+15103,24,1315,77,101,73,single,Last seen,Move away from sound,matched,40,40,complete,,0,1,,,10,10,0,0,0,0,,,,0,0
+15103,24,1315,77,101,73,single,Last seen,Move away from sound,alternate,40,40,complete,,0,1,,,10,10,0,0,0,0,,,,0,0
+15103,50,1348,86,92,30,mixed,Seek cover,Approach another,ordinary,20,20,complete,7,0,3,7,7,13,,0,1,0,1,,,,0,1
+15103,50,1348,86,92,30,mixed,Seek cover,Approach another,matched,20,20,complete,7,0,3,7,8,13,13,0,0,0,0,,,,0,0
+15103,50,1348,86,92,30,mixed,Seek cover,Approach another,alternate,20,20,complete,7,0,3,7,8,13,13,0,0,0,0,,,,0,0
+15103,50,1348,86,92,30,mixed,Seek cover,Approach another,ordinary,40,40,complete,7,0,3,7,7,13,34,0,1,0,1,,,,0,0
+15103,50,1348,86,92,30,mixed,Seek cover,Approach another,matched,40,40,complete,7,0,3,7,8,13,13,0,0,0,0,,,,0,0
+15103,50,1348,86,92,30,mixed,Seek cover,Approach another,alternate,40,40,complete,7,0,3,7,8,13,13,0,0,0,0,,,,0,0
+15104,18,488,58,54,55,single,Move away from sound,Approach sound,ordinary,20,20,complete,11,0,11,13,12,,,2,2,2,2,0.12862,0,0.65945,1,1
+15104,18,488,58,54,55,single,Move away from sound,Approach sound,matched,20,20,complete,11,3,11,18,12,,,2,2,2,2,0.12862,0,0.60006,1,1
+15104,18,488,58,54,55,single,Move away from sound,Approach sound,alternate,20,20,complete,11,3,11,18,12,,,2,2,2,2,10.12862,12.56,0.55653,1,1
+15104,18,488,58,54,55,single,Move away from sound,Approach sound,ordinary,40,40,complete,11,0,11,13,12,,,4,4,4,4,-10.22585,-6.8,1.37498,1,1
+15104,18,488,58,54,55,single,Move away from sound,Approach sound,matched,40,40,complete,11,43,11,18,12,,,4,4,4,4,-9.64594,-6.8,0.27948,1,1
+15104,18,488,58,54,55,single,Move away from sound,Approach sound,alternate,40,40,complete,11,42,11,18,12,,,4,5,4,5,-13.15888,-3.84,1.01955,1,1
+15104,50,801,35,18,64,mixed,Move away from sound,Approach sound,ordinary,20,20,complete,4,0,4,5,4,,,1,2,1,2,-5.00997,0,6.37192,1,1
+15104,50,801,35,18,64,mixed,Move away from sound,Approach sound,matched,20,20,complete,4,5,4,,,,,1,1,1,1,-0.73533,0,3.08785,1,1
+15104,50,801,35,18,64,mixed,Move away from sound,Approach sound,alternate,20,20,complete,4,5,4,,,,,1,1,1,1,-0.73523,0,3.008,1,1
+15104,50,801,35,18,64,mixed,Move away from sound,Approach sound,ordinary,40,40,complete,4,0,4,5,4,,,3,3,3,3,-1.79111,0,8.14972,1,1
+15104,50,801,35,18,64,mixed,Move away from sound,Approach sound,matched,40,35,roster,4,12,4,35,30,,,3,2,3,2,-45.49896,0,2.25261,1,1
+15104,50,801,35,18,64,mixed,Move away from sound,Approach sound,alternate,40,35,roster,4,12,4,35,30,,,3,2,3,2,-45.49013,0,2.24214,1,1
+15104,3,916,101,69,e1,single,Approach mineral,Rest,ordinary,20,20,complete,14,0,15,11,5,,,1,1,1,1,0.05603,0,6.43118,1,1
+15104,3,916,101,69,e1,single,Approach mineral,Rest,matched,20,20,complete,14,3,16,11,5,,,1,2,1,2,-13.46519,0,4.96738,1,1
+15104,3,916,101,69,e1,single,Approach mineral,Rest,alternate,20,20,complete,14,3,16,11,5,,,1,2,1,2,-13.46519,0,4.96738,1,1
+15104,3,916,101,69,e1,single,Approach mineral,Rest,ordinary,40,40,complete,14,0,15,11,5,,,3,1,3,1,26.60242,0,9.90958,1,1
+15104,3,916,101,69,e1,single,Approach mineral,Rest,matched,40,40,complete,14,42,16,11,5,,,3,4,3,4,-13.50196,0,9.34616,1,1
+15104,3,916,101,69,e1,single,Approach mineral,Rest,alternate,40,40,complete,14,44,16,11,5,,,3,3,3,3,-0.07816,0,6.03715,1,1
+15104,40,919,60,86,07,single,Move away from sound,Approach sound,ordinary,20,20,complete,6,0,3,15,4,,,1,1,1,1,1.42615,0,1.307,1,1
+15104,40,919,60,86,07,single,Move away from sound,Approach sound,matched,20,20,complete,6,9,3,11,5,,,1,1,1,1,1.41312,0,0.36573,1,1
+15104,40,919,60,86,07,single,Move away from sound,Approach sound,alternate,20,20,complete,6,9,3,11,5,,,1,1,1,1,1.41312,0,0.36573,1,1
+15104,40,919,60,86,07,single,Move away from sound,Approach sound,ordinary,40,40,complete,6,0,3,15,4,,,1,2,1,2,-9.69492,0,1.13232,1,1
+15104,40,919,60,86,07,single,Move away from sound,Approach sound,matched,40,40,complete,6,17,3,11,5,,,1,1,1,1,1.18376,0,0.55893,1,1
+15104,40,919,60,86,07,single,Move away from sound,Approach sound,alternate,40,40,complete,6,15,3,11,5,,,1,1,1,1,1.18376,0,0.55893,1,1
+15104,35,951,95,84,77,both,Last seen,Move away from sound,ordinary,20,20,complete,13,0,13,15,12,,,0,0,0,0,-0.11504,0,0.62833,1,1
+15104,35,951,95,84,77,both,Last seen,Move away from sound,matched,20,20,complete,13,10,14,,12,,,0,0,0,0,-0.03033,0,1.03073,1,1
+15104,35,951,95,84,77,both,Last seen,Move away from sound,alternate,20,20,complete,13,8,14,,12,,,0,0,0,0,-0.02985,0,0.97435,1,1
+15104,35,951,95,84,77,both,Last seen,Move away from sound,ordinary,40,40,complete,13,0,13,15,12,,,0,1,0,1,-13.60989,0,1.57551,1,1
+15104,35,951,95,84,77,both,Last seen,Move away from sound,matched,40,40,complete,13,36,14,28,12,,,0,0,0,0,0.08937,0,0.98085,1,1
+15104,35,951,95,84,77,both,Last seen,Move away from sound,alternate,40,40,complete,13,46,14,28,12,,,0,0,0,0,0.00473,0,0.89919,1,1
+15104,87,1006,59,61,17,single,Approach another,Seek cover,ordinary,20,20,complete,,0,,,,,,0,0,0,0,0,0,0.1854,1,1
+15104,87,1006,59,61,17,single,Approach another,Seek cover,matched,20,20,complete,,0,,,,,,0,0,0,0,0,0,0.1854,1,1
+15104,87,1006,59,61,17,single,Approach another,Seek cover,alternate,20,20,complete,,0,,,,,,0,0,0,0,0,0,0.1854,1,1
+15104,87,1006,59,61,17,single,Approach another,Seek cover,ordinary,40,40,complete,26,0,22,29,25,,,0,0,0,0,0,0,2.93897,1,1
+15104,87,1006,59,61,17,single,Approach another,Seek cover,matched,40,40,complete,26,4,22,,25,,,0,0,0,0,0,0,0.06227,1,1
+15104,87,1006,59,61,17,single,Approach another,Seek cover,alternate,40,40,complete,26,4,22,,25,,,0,0,0,0,0,0,0.06227,1,1
+15104,66,1030,29,90,eb,single,Rest,Approach another,ordinary,20,20,complete,,0,,,,,,1,1,1,1,0.19996,0,0.07256,1,1
+15104,66,1030,29,90,eb,single,Rest,Approach another,matched,20,20,complete,,0,,,,,,1,1,1,1,0.19996,0,0.07256,1,1
+15104,66,1030,29,90,eb,single,Rest,Approach another,alternate,20,20,complete,,0,,,,,,1,1,1,1,0.19996,0,0.07256,1,1
+15104,66,1030,29,90,eb,single,Rest,Approach another,ordinary,40,40,complete,30,0,30,31,30,,,1,1,1,1,-0.0384,0,0.74092,1,1
+15104,66,1030,29,90,eb,single,Rest,Approach another,matched,40,40,complete,30,1,30,,38,,,1,1,1,1,-0.07824,0,0.51197,1,1
+15104,66,1030,29,90,eb,single,Rest,Approach another,alternate,40,40,complete,30,1,30,,38,,,1,1,1,1,-0.07824,0,0.51197,1,1
+15104,6,1417,29,10,48,both,Approach another,Approach food,ordinary,20,20,complete,4,0,2,15,4,,,2,2,2,2,0.42433,0,2.15859,1,1
+15104,6,1417,29,10,48,both,Approach another,Approach food,matched,20,11,roster,4,287,2,11,,,,1,1,2,1,48.23582,0,0.65037,1,1
+15104,6,1417,29,10,48,both,Approach another,Approach food,alternate,20,11,roster,4,287,2,11,,,,1,1,2,1,48.23582,0,0.65037,1,1
+15104,6,1417,29,10,48,both,Approach another,Approach food,ordinary,40,40,complete,4,0,2,15,4,,,4,2,4,2,26.66481,-3.4,2.75861,1,1
+15104,6,1417,29,10,48,both,Approach another,Approach food,matched,40,11,roster,4,287,2,11,,,,1,1,2,1,48.23582,0,0.65037,1,1
+15104,6,1417,29,10,48,both,Approach another,Approach food,alternate,40,11,roster,4,287,2,11,,,,1,1,2,1,48.23582,0,0.65037,1,1
+15106,35,875,69,59,88,mixed,Seek cover,Approach another,ordinary,20,20,complete,,0,,,,,,0,0,0,0,-0.00462,0,0.02342,1,1
+15106,35,875,69,59,88,mixed,Seek cover,Approach another,matched,20,20,complete,,0,,,,,,0,0,0,0,-0.00462,0,0.02342,1,1
+15106,35,875,69,59,88,mixed,Seek cover,Approach another,alternate,20,20,complete,,0,,,,,,0,0,0,0,-0.00462,0,0.02342,1,1
+15106,35,875,69,59,88,mixed,Seek cover,Approach another,ordinary,40,40,complete,,0,,,,,,1,1,1,1,-0.00917,0,0.01275,1,1
+15106,35,875,69,59,88,mixed,Seek cover,Approach another,matched,40,40,complete,,0,,,,,,1,1,1,1,-0.00917,0,0.01275,1,1
+15106,35,875,69,59,88,mixed,Seek cover,Approach another,alternate,40,40,complete,,0,,,,,,1,1,1,1,-0.00917,0,0.01275,1,1
+15106,55,1016,2,58,8d,single,Revisit a place,Approach mineral,ordinary,20,20,complete,7,0,3,7,7,,,1,0,1,0,13.0412,0,1.69729,1,1
+15106,55,1016,2,58,8d,single,Revisit a place,Approach mineral,matched,20,20,complete,7,6,3,7,7,,,1,1,1,1,-0.21241,0,0.21849,1,1
+15106,55,1016,2,58,8d,single,Revisit a place,Approach mineral,alternate,20,20,complete,7,6,3,7,7,,,1,1,1,1,0.39898,0,0.61216,1,1
+15106,55,1016,2,58,8d,single,Revisit a place,Approach mineral,ordinary,40,40,complete,7,0,3,7,7,,,1,0,1,0,12.32595,0,4.0588,1,1
+15106,55,1016,2,58,8d,single,Revisit a place,Approach mineral,matched,40,40,complete,7,37,3,7,7,,,1,2,1,2,-14.07418,0,1.14083,1,1
+15106,55,1016,2,58,8d,single,Revisit a place,Approach mineral,alternate,40,40,complete,7,43,3,7,7,,,1,3,1,3,-26.18743,0,0.48068,1,1
+15106,75,1031,79,56,99,both,Approach food,Seek cover,ordinary,20,20,complete,15,0,2,15,11,,,0,0,0,0,-0.11449,0,3.29195,1,1
+15106,75,1031,79,56,99,both,Approach food,Seek cover,matched,20,20,complete,15,3,2,15,11,,,0,0,0,0,0.05018,0,3.09585,1,1
+15106,75,1031,79,56,99,both,Approach food,Seek cover,alternate,20,20,complete,15,3,2,15,11,,,0,0,0,0,0.05018,0,3.09495,1,1
+15106,75,1031,79,56,99,both,Approach food,Seek cover,ordinary,40,40,complete,15,0,2,15,11,,,0,0,0,0,0.97834,0.74,2.87197,1,1
+15106,75,1031,79,56,99,both,Approach food,Seek cover,matched,40,40,complete,15,19,2,15,11,,,0,0,0,0,0.4622,0,1.79204,1,1
+15106,75,1031,79,56,99,both,Approach food,Seek cover,alternate,40,40,complete,15,19,2,15,11,,,0,0,0,0,0.43926,0,4.31459,1,1
+15106,43,1188,77,56,de,mixed,Approach mineral,Approach heat,ordinary,20,20,complete,,0,11,,,,,0,0,0,0,-0.90483,0,0.85293,1,1
+15106,43,1188,77,56,de,mixed,Approach mineral,Approach heat,matched,20,20,complete,,0,11,,,,,0,0,0,0,-0.90483,0,0.85293,1,1
+15106,43,1188,77,56,de,mixed,Approach mineral,Approach heat,alternate,20,20,complete,,0,11,,,,,0,0,0,0,-0.90483,0,0.85293,1,1
+15106,43,1188,77,56,de,mixed,Approach mineral,Approach heat,ordinary,40,40,complete,21,0,11,23,21,,,1,2,1,2,-13.30414,-23.68,0.7525,1,1
+15106,43,1188,77,56,de,mixed,Approach mineral,Approach heat,matched,40,40,complete,21,7,11,31,30,,,1,2,1,2,-13.55939,-23.68,1.05492,1,1
+15106,43,1188,77,56,de,mixed,Approach mineral,Approach heat,alternate,40,40,complete,21,7,11,31,30,,,1,2,1,2,-12.58801,-23.68,2.5849,1,1
+15106,80,1399,33,77,ae,both,Approach food,Wander,ordinary,20,20,complete,0,0,1,1,1,,,2,1,2,1,19.69017,14,4.46547,1,1
+15106,80,1399,33,77,ae,both,Approach food,Wander,matched,20,20,complete,0,6,1,,7,,,2,2,2,2,-0.00099,0,0.09749,1,1
+15106,80,1399,33,77,ae,both,Approach food,Wander,alternate,20,20,complete,0,8,1,,6,,,2,2,2,2,-0.2374,0,0.75745,1,1
+15106,80,1399,33,77,ae,both,Approach food,Wander,ordinary,40,40,complete,0,0,1,1,1,,,3,2,3,3,18.57618,14,4.78438,1,1
+15106,80,1399,33,77,ae,both,Approach food,Wander,matched,40,40,complete,0,27,1,,7,,,3,2,3,3,13.36652,0,1.32158,1,1
+15106,80,1399,33,77,ae,both,Approach food,Wander,alternate,40,40,complete,0,22,1,,6,,,3,3,3,3,0.06378,0,1.76985,1,1
+15107,24,113,1,33,8a,mixed,Wander,Approach food,ordinary,20,20,complete,0,0,1,1,0,,,1,0,1,0,12.81393,0,2.3404,1,1
+15107,24,113,1,33,8a,mixed,Wander,Approach food,matched,20,20,complete,0,2,,9,,,,1,1,1,1,0.01591,0,0.02651,1,1
+15107,24,113,1,33,8a,mixed,Wander,Approach food,alternate,20,20,complete,0,2,,9,,,,1,1,1,1,0.01591,0,0.02651,1,1
+15107,24,113,1,33,8a,mixed,Wander,Approach food,ordinary,40,40,complete,0,0,1,1,0,,,2,2,2,2,10.12841,7.28,1.18399,1,1
+15107,24,113,1,33,8a,mixed,Wander,Approach food,matched,40,40,complete,0,2,,9,,,,2,2,2,2,0.02091,0,0.017,1,1
+15107,24,113,1,33,8a,mixed,Wander,Approach food,alternate,40,40,complete,0,2,,9,,,,2,2,2,2,0.02091,0,0.017,1,1
+15107,54,709,56,39,46,single,Eat,Rest,ordinary,20,20,complete,11,0,3,,11,,,2,3,1,2,-2.06119,0,1.40458,1,1
+15107,54,709,56,39,46,single,Eat,Rest,matched,20,20,complete,11,3,3,,,,,2,2,1,1,0.2431,10.64,0.82871,1,1
+15107,54,709,56,39,46,single,Eat,Rest,alternate,20,20,complete,11,3,3,,,,,2,2,1,1,-0.00087,0,0.39169,1,1
+15107,54,709,56,39,46,single,Eat,Rest,ordinary,40,40,complete,11,0,3,37,11,,,5,4,4,3,-0.40689,0,3.77811,1,1
+15107,54,709,56,39,46,single,Eat,Rest,matched,40,40,complete,11,5,3,,,,,5,5,4,4,-0.00047,1.04,0.45539,1,1
+15107,54,709,56,39,46,single,Eat,Rest,alternate,40,40,complete,11,6,3,,,,,5,4,4,4,2.30916,0,0.10706,1,1
+15107,53,720,17,58,6f,single,Revisit a place,Rest,ordinary,20,20,complete,12,0,14,11,12,,,1,1,1,1,0.47829,0,0.44402,1,1
+15107,53,720,17,58,6f,single,Revisit a place,Rest,matched,20,20,complete,12,6,18,11,13,,,1,1,1,1,-0.00098,0,0.16911,1,1
+15107,53,720,17,58,6f,single,Revisit a place,Rest,alternate,20,20,complete,12,6,18,11,13,,,1,1,1,1,-0.001,0,0.16123,1,1
+15107,53,720,17,58,6f,single,Revisit a place,Rest,ordinary,40,40,complete,12,0,14,11,12,,,5,5,5,5,1.66278,14,0.14502,1,1
+15107,53,720,17,58,6f,single,Revisit a place,Rest,matched,40,34,roster,12,14,18,11,13,,,2,2,3,3,-0.00452,0,0.17765,1,1
+15107,53,720,17,58,6f,single,Revisit a place,Rest,alternate,40,40,complete,12,13,18,11,13,,,5,5,5,5,-0.00047,0,0.06427,1,1
+15107,52,924,59,56,32,single,Approach mineral,Rest,ordinary,20,20,complete,10,0,4,12,10,,,1,1,1,1,-0.01135,0,2.51996,1,1
+15107,52,924,59,56,32,single,Approach mineral,Rest,matched,20,20,complete,10,1,4,,,,,1,1,1,1,-0.01067,0,0.02896,1,1
+15107,52,924,59,56,32,single,Approach mineral,Rest,alternate,20,20,complete,10,1,4,,,,,1,1,1,1,-0.00618,0,0.09451,1,1
+15107,52,924,59,56,32,single,Approach mineral,Rest,ordinary,40,40,complete,10,0,4,12,10,,,2,3,2,3,2.0753,0,6.11152,1,1
+15107,52,924,59,56,32,single,Approach mineral,Rest,matched,40,40,complete,10,1,4,37,37,,,2,1,2,1,11.29924,0,1.59243,1,1
+15107,52,924,59,56,32,single,Approach mineral,Rest,alternate,40,40,complete,10,3,4,36,26,,,2,2,2,2,0.0036,0,0.3663,1,1
+15107,72,1211,84,68,32,mixed,Seek cover,Approach food,ordinary,20,20,complete,1,0,2,1,1,,,0,0,0,0,2.53254,0,1.75631,1,1
+15107,72,1211,84,68,32,mixed,Seek cover,Approach food,matched,20,20,complete,1,10,5,1,2,,,0,0,0,0,-0.70229,0,0.44157,1,1
+15107,72,1211,84,68,32,mixed,Seek cover,Approach food,alternate,20,20,complete,1,9,5,1,2,,,0,0,0,0,-0.08229,0,0.67225,1,1
+15107,72,1211,84,68,32,mixed,Seek cover,Approach food,ordinary,40,40,complete,1,0,2,1,1,,,0,0,0,0,3.84694,-19.84,4.66086,1,1
+15107,72,1211,84,68,32,mixed,Seek cover,Approach food,matched,40,30,roster,1,35,5,1,2,,,0,1,0,1,-14.08788,-10.56,0.28599,1,1
+15107,72,1211,84,68,32,mixed,Seek cover,Approach food,alternate,40,30,roster,1,30,5,1,2,,,0,0,0,0,0.43926,-24.64,0.14004,1,1
+15108,41,426,32,20,08,single,Revisit a place,Approach mineral,ordinary,20,20,complete,,0,,,,,,1,1,1,1,0,0,0.04654,1,1
+15108,41,426,32,20,08,single,Revisit a place,Approach mineral,matched,20,20,complete,,0,,,,,,1,1,1,1,0,0,0.04654,1,1
+15108,41,426,32,20,08,single,Revisit a place,Approach mineral,alternate,20,20,complete,,0,,,,,,1,1,1,1,0,0,0.04654,1,1
+15108,41,426,32,20,08,single,Revisit a place,Approach mineral,ordinary,40,40,complete,,0,,,,,,3,3,3,3,0.00016,0,0.03576,1,1
+15108,41,426,32,20,08,single,Revisit a place,Approach mineral,matched,40,40,complete,,0,,,,,,3,3,3,3,0.00016,0,0.03576,1,1
+15108,41,426,32,20,08,single,Revisit a place,Approach mineral,alternate,40,40,complete,,0,,,,,,3,3,3,3,0.00016,0,0.03576,1,1
+15108,40,500,47,10,df,single,Approach another,Rest,ordinary,20,20,complete,3,0,2,11,3,,,3,3,3,3,1.29769,11.12,0.41618,1,1
+15108,40,500,47,10,df,single,Approach another,Rest,matched,20,20,complete,3,3,2,,,,,3,4,3,4,-0.78403,24.64,0.41013,1,1
+15108,40,500,47,10,df,single,Approach another,Rest,alternate,20,20,complete,3,3,2,,,,,3,4,3,4,-0.78403,0,0.4227,1,1
+15108,40,500,47,10,df,single,Approach another,Rest,ordinary,40,40,complete,3,0,2,11,3,,,7,5,8,5,52.28261,0.8,0.48667,1,1
+15108,40,500,47,10,df,single,Approach another,Rest,matched,40,40,complete,3,7,2,,,,,7,7,8,8,0.01136,19.12,0.28378,1,1
+15108,40,500,47,10,df,single,Approach another,Rest,alternate,40,40,complete,3,6,2,,,,,7,8,8,8,0.1168,-1.44,0.11928,1,1
+15108,46,553,52,41,59,mixed,Approach another,Approach food,ordinary,20,20,complete,8,0,4,13,8,,,0,1,0,1,-13.38,0,1.44756,1,1
+15108,46,553,52,41,59,mixed,Approach another,Approach food,matched,20,20,complete,8,3,4,20,15,,,0,1,0,1,-18.24,2.08,1.49947,1,1
+15108,46,553,52,41,59,mixed,Approach another,Approach food,alternate,20,20,complete,8,3,4,20,15,,,0,1,0,1,-18.24,2.08,1.49947,1,1
+15108,46,553,52,41,59,mixed,Approach another,Approach food,ordinary,40,40,complete,8,0,4,13,8,,,1,2,1,2,-9.1,-35.36,3.53106,1,1
+15108,46,553,52,41,59,mixed,Approach another,Approach food,matched,40,40,complete,8,50,4,20,15,,,1,2,1,2,-18.24,-35.36,1.77304,1,1
+15108,46,553,52,41,59,mixed,Approach another,Approach food,alternate,40,40,complete,8,48,4,20,15,,,1,2,1,2,-18.24,-35.36,1.78974,1,1
+15108,37,804,51,49,96,single,Eat,Rest,ordinary,20,20,complete,7,0,3,5,7,,,2,2,1,1,-2.4,-36,1.1183,1,1
+15108,37,804,51,49,96,single,Eat,Rest,matched,20,20,complete,7,1,3,5,,,,2,2,1,1,-3,-36,1.33588,1,1
+15108,37,804,51,49,96,single,Eat,Rest,alternate,20,20,complete,7,1,3,5,,,,2,2,1,1,-3,-36,1.33588,1,1
+15108,37,804,51,49,96,single,Eat,Rest,ordinary,40,40,complete,7,0,3,5,7,,,3,2,2,3,53.21586,-32,3.7816,1,1
+15108,37,804,51,49,96,single,Eat,Rest,matched,40,37,roster,7,378,3,5,28,,,3,4,2,3,44.56,-28,0.82725,1,1
+15108,37,804,51,49,96,single,Eat,Rest,alternate,40,37,roster,7,333,3,5,28,,,3,4,2,3,44.56,-28,0.82725,1,1
+15108,62,819,67,61,34,single,Approach food,Seek cover,ordinary,20,20,complete,,0,,,,,,1,1,1,1,-0.00154,0,0.01647,1,1
+15108,62,819,67,61,34,single,Approach food,Seek cover,matched,20,20,complete,,0,,,,,,1,1,1,1,-0.00154,0,0.01647,1,1
+15108,62,819,67,61,34,single,Approach food,Seek cover,alternate,20,20,complete,,0,,,,,,1,1,1,1,-0.00154,0,0.01647,1,1
+15108,62,819,67,61,34,single,Approach food,Seek cover,ordinary,40,40,complete,,0,38,,,,,2,2,2,2,0.23765,0,0.32308,1,1
+15108,62,819,67,61,34,single,Approach food,Seek cover,matched,40,40,complete,,0,38,,,,,2,2,2,2,0.23765,0,0.32308,1,1
+15108,62,819,67,61,34,single,Approach food,Seek cover,alternate,40,40,complete,,0,38,,,,,2,2,2,2,0.23765,0,0.32308,1,1
+15108,34,867,45,25,d4,single,Move away from sound,Approach sound,ordinary,20,20,complete,17,0,9,18,9,,,2,1,2,1,13.01818,1.44,0.37942,1,1
+15108,34,867,45,25,d4,single,Move away from sound,Approach sound,matched,20,20,complete,17,1,9,,,,,2,1,2,1,13.2636,1.44,0.23096,1,1
+15108,34,867,45,25,d4,single,Move away from sound,Approach sound,alternate,20,20,complete,17,1,9,,,,,2,1,2,1,23.2636,19.28,0.36736,1,1
+15108,34,867,45,25,d4,single,Move away from sound,Approach sound,ordinary,40,40,complete,17,0,9,18,9,,,2,3,2,3,-13.49685,1.44,4.28212,1,1
+15108,34,867,45,25,d4,single,Move away from sound,Approach sound,matched,40,40,complete,17,2,9,35,,,,2,2,2,2,0.29827,1.44,3.40333,1,1
+15108,34,867,45,25,d4,single,Move away from sound,Approach sound,alternate,40,40,complete,17,2,9,35,,,,2,2,2,2,10.04699,21.2,3.18906,1,1
+15108,62,1123,70,45,ba,single,Approach mineral,Revisit a place,ordinary,20,20,complete,,0,,,,14,14,0,0,0,0,,,,0,0
+15108,62,1123,70,45,ba,single,Approach mineral,Revisit a place,matched,20,20,complete,,0,,,,14,14,0,0,0,0,,,,0,0
+15108,62,1123,70,45,ba,single,Approach mineral,Revisit a place,alternate,20,20,complete,,0,,,,14,14,0,0,0,0,,,,0,0
+15108,62,1123,70,45,ba,single,Approach mineral,Revisit a place,ordinary,40,40,complete,30,0,,,,14,14,0,0,0,0,,,,0,0
+15108,62,1123,70,45,ba,single,Approach mineral,Revisit a place,matched,40,40,complete,30,0,,,,14,14,0,0,0,0,,,,0,0
+15108,62,1123,70,45,ba,single,Approach mineral,Revisit a place,alternate,40,40,complete,30,0,,,,14,14,0,0,0,0,,,,0,0
+15108,61,1207,53,67,46,single,Seek cover,Rest,ordinary,20,20,complete,7,0,7,14,3,,,0,0,0,0,0,0,0.82526,1,1
+15108,61,1207,53,67,46,single,Seek cover,Rest,matched,20,20,complete,7,8,14,13,3,,,0,0,0,0,0,0,0.1627,1,1
+15108,61,1207,53,67,46,single,Seek cover,Rest,alternate,20,20,complete,7,9,14,13,3,,,0,0,0,0,0,0,0.16324,1,1
+15108,61,1207,53,67,46,single,Seek cover,Rest,ordinary,40,40,complete,7,0,7,14,3,21,21,0,0,0,0,,,,0,0
+15108,61,1207,53,67,46,single,Seek cover,Rest,matched,40,27,roster,7,11,14,13,3,21,21,0,0,0,0,,,,0,0
+15108,61,1207,53,67,46,single,Seek cover,Rest,alternate,40,27,roster,7,12,14,13,3,21,21,0,0,0,0,,,,0,0
+15108,45,1547,75,87,12,single,Approach heat,Rest,ordinary,20,20,complete,5,0,4,20,4,,,2,2,2,2,-0.47963,0,1.35284,1,1
+15108,45,1547,75,87,12,single,Approach heat,Rest,matched,20,20,complete,5,3,4,,,,,2,2,2,2,9.744,6.32,0.36923,1,1
+15108,45,1547,75,87,12,single,Approach heat,Rest,alternate,20,20,complete,5,3,4,,,,,2,2,2,2,-0.25729,0,0.40163,1,1
+15108,45,1547,75,87,12,single,Approach heat,Rest,ordinary,40,40,complete,5,0,4,20,4,,,3,3,3,3,-0.9231,0,5.68594,1,1
+15108,45,1547,75,87,12,single,Approach heat,Rest,matched,40,40,complete,5,4,4,,,,,3,3,3,4,9.8396,0.56,0.19124,1,1
+15108,45,1547,75,87,12,single,Approach heat,Rest,alternate,40,40,complete,5,3,4,,,,,3,3,3,3,-0.27076,0,0.07441,1,1
+16001,22,158,32,21,98,single,Approach another,Seek cover,ordinary,20,20,complete,9,0,9,14,9,,,2,2,2,2,-1.11944,0,0.30016,1,1
+16001,22,158,32,21,98,single,Approach another,Seek cover,matched,20,20,complete,9,1,9,,,,,2,2,2,2,0.01243,0,0.47486,1,1
+16001,22,158,32,21,98,single,Approach another,Seek cover,alternate,20,20,complete,9,1,9,,,,,2,2,2,2,0.01243,0,0.47486,1,1
+16001,22,158,32,21,98,single,Approach another,Seek cover,ordinary,40,40,complete,9,0,9,14,9,,,4,4,4,5,1.09509,-19.36,5.73545,1,1
+16001,22,158,32,21,98,single,Approach another,Seek cover,matched,40,40,complete,9,3,9,,,,,4,4,4,4,0.5599,-11.44,0.21099,1,1
+16001,22,158,32,21,98,single,Approach another,Seek cover,alternate,40,40,complete,9,3,9,,,,,4,4,4,4,4.81885,2.56,0.20175,1,1
+16001,28,222,36,15,3f,single,Approach mineral,Rest,ordinary,20,20,complete,12,0,12,14,13,,,2,2,2,2,0.21481,0,2.08358,1,1
+16001,28,222,36,15,3f,single,Approach mineral,Rest,matched,20,20,complete,12,1,12,,,,,2,2,2,2,0.26703,0,1.56715,1,1
+16001,28,222,36,15,3f,single,Approach mineral,Rest,alternate,20,20,complete,12,1,12,,,,,2,2,2,2,0.26703,0,1.56715,1,1
+16001,28,222,36,15,3f,single,Approach mineral,Rest,ordinary,40,40,complete,12,0,12,14,13,,,2,2,2,3,-1.77891,0,1.40603,1,1
+16001,28,222,36,15,3f,single,Approach mineral,Rest,matched,40,40,complete,12,1,12,,23,,,2,2,2,2,0.13243,0,0.88826,1,1
+16001,28,222,36,15,3f,single,Approach mineral,Rest,alternate,40,40,complete,12,1,12,,23,,,2,2,2,2,0.13243,0,0.88826,1,1
+16001,46,563,63,45,0c,single,Approach heat,Rest,ordinary,20,20,complete,7,0,6,11,6,,,1,1,2,1,-9.95536,-12.08,2.29484,1,1
+16001,46,563,63,45,0c,single,Approach heat,Rest,matched,20,20,complete,7,3,6,16,11,,,1,2,2,2,-13.48807,-1.44,0.93139,1,1
+16001,46,563,63,45,0c,single,Approach heat,Rest,alternate,20,20,complete,7,3,6,16,11,,,1,2,2,2,-23.34798,-12.08,0.9026,1,1
+16001,46,563,63,45,0c,single,Approach heat,Rest,ordinary,40,40,complete,7,0,6,11,6,,,3,2,3,2,-7.1907,-16.48,2.52863,1,1
+16001,46,563,63,45,0c,single,Approach heat,Rest,matched,40,40,complete,7,35,6,16,11,,,3,4,3,4,-23.26911,-15.44,0.46289,1,1
+16001,46,563,63,45,0c,single,Approach heat,Rest,alternate,40,40,complete,7,42,6,16,11,,,3,3,3,3,-20.08718,-16.48,0.62714,1,1
+16001,29,636,39,33,07,single,Strike stone,Seek cover,ordinary,20,20,complete,9,0,1,10,7,,,2,1,2,1,4.85533,0,3.57828,1,1
+16001,29,636,39,33,07,single,Strike stone,Seek cover,matched,20,20,complete,9,4,1,19,11,,,2,1,2,1,4.54348,0,0.45861,1,1
+16001,29,636,39,33,07,single,Strike stone,Seek cover,alternate,20,20,complete,9,6,1,20,11,,,2,1,2,1,11.69281,7.76,1.57235,1,1
+16001,29,636,39,33,07,single,Strike stone,Seek cover,ordinary,40,40,complete,9,0,1,10,7,,,3,1,3,1,8.31919,-8.72,3.73846,1,1
+16001,29,636,39,33,07,single,Strike stone,Seek cover,matched,40,40,complete,9,19,1,19,11,,,3,1,3,2,7.66231,-8.72,1.25897,1,1
+16001,29,636,39,33,07,single,Strike stone,Seek cover,alternate,40,28,roster,9,337,1,20,11,,,2,1,3,1,59.87829,3.92,2.87815,1,1
+16001,29,659,8,39,43,both,Rest,Approach another,ordinary,20,20,complete,4,0,6,5,4,,,1,2,1,3,-14.42098,-7.28,4.79411,1,1
+16001,29,659,8,39,43,both,Rest,Approach another,matched,20,20,complete,4,3,,,9,,,1,1,1,1,0.24,0,0.47993,1,1
+16001,29,659,8,39,43,both,Rest,Approach another,alternate,20,20,complete,4,3,20,,9,,,1,1,1,1,0.24,0,0.36343,1,1
+16001,29,659,8,39,43,both,Rest,Approach another,ordinary,40,40,complete,4,0,6,5,4,,,3,4,3,4,-14.52098,0,0.97996,1,1
+16001,29,659,8,39,43,both,Rest,Approach another,matched,40,40,complete,4,31,34,26,9,,,3,1,3,1,26.8,0,9.29987,1,1
+16001,29,659,8,39,43,both,Rest,Approach another,alternate,40,40,complete,4,37,20,26,9,,,3,3,3,3,0,0,1.9761,1,1
+16001,67,682,14,59,0d,mixed,Approach mineral,Rest,ordinary,20,20,complete,5,0,6,6,5,,,2,3,2,3,-23.14,-10.64,5.72948,1,1
+16001,67,682,14,59,0d,mixed,Approach mineral,Rest,matched,20,20,complete,5,3,12,,5,,,2,2,2,2,-10.1,-10.64,0.25408,1,1
+16001,67,682,14,59,0d,mixed,Approach mineral,Rest,alternate,20,20,complete,5,11,8,,5,,,2,2,2,2,-9.62,-10.64,4.87176,1,1
+16001,67,682,14,59,0d,mixed,Approach mineral,Rest,ordinary,40,40,complete,5,0,6,6,5,,,3,5,3,5,-35.94577,-1.04,2.61269,1,1
+16001,67,682,14,59,0d,mixed,Approach mineral,Rest,matched,40,40,complete,5,34,12,25,5,,,3,2,3,2,3.17455,-1.04,3.41074,1,1
+16001,67,682,14,59,0d,mixed,Approach mineral,Rest,alternate,40,40,complete,5,53,8,27,5,,,3,4,3,5,-22.70577,-1.04,3.38786,1,1
+16001,49,743,65,45,cc,both,Rest,Approach another,ordinary,20,20,complete,,0,7,17,18,,,0,0,0,0,0.80544,0,1.8267,1,1
+16001,49,743,65,45,cc,both,Rest,Approach another,matched,20,20,complete,,0,7,17,18,,,0,0,0,0,0.80544,0,1.8267,1,1
+16001,49,743,65,45,cc,both,Rest,Approach another,alternate,20,20,complete,,0,7,17,18,,,0,0,0,0,0.80544,0,1.8267,1,1
+16001,49,743,65,45,cc,both,Rest,Approach another,ordinary,40,40,complete,23,0,7,17,18,,,0,1,0,1,-12.4868,0,4.47853,1,1
+16001,49,743,65,45,cc,both,Rest,Approach another,matched,40,32,roster,23,292,7,17,18,,,0,0,0,0,0.916,6.08,2.82794,1,1
+16001,49,743,65,45,cc,both,Rest,Approach another,alternate,40,32,roster,23,338,7,17,18,,,0,0,0,0,0.916,6.08,2.82794,1,1
+16001,29,769,77,55,61,single,Seek cover,Approach heat,ordinary,20,20,complete,,0,,,,,,0,0,0,0,0.00126,0,0.00985,1,1
+16001,29,769,77,55,61,single,Seek cover,Approach heat,matched,20,20,complete,,0,,,,,,0,0,0,0,0.00126,0,0.00985,1,1
+16001,29,769,77,55,61,single,Seek cover,Approach heat,alternate,20,20,complete,,0,,,,,,0,0,0,0,0.00126,0,0.00985,1,1
+16001,29,769,77,55,61,single,Seek cover,Approach heat,ordinary,40,40,complete,29,0,29,29,29,,,1,1,1,1,0.00787,8,1.21772,1,1
+16001,29,769,77,55,61,single,Seek cover,Approach heat,matched,40,29,roster,29,0,,,29,,,1,1,1,1,0.00098,0,0.00614,1,1
+16001,29,769,77,55,61,single,Seek cover,Approach heat,alternate,40,29,roster,29,0,,,29,,,1,1,1,1,0.00098,0,0.00614,1,1
+16001,60,855,82,80,c9,single,Last seen,Move away from sound,ordinary,20,20,complete,8,0,10,6,8,,,0,0,0,0,-0.02117,0,1.68961,1,1
+16001,60,855,82,80,c9,single,Last seen,Move away from sound,matched,20,20,complete,8,9,12,6,8,,,0,0,0,0,-0.02743,0,0.79224,1,1
+16001,60,855,82,80,c9,single,Last seen,Move away from sound,alternate,20,20,complete,8,8,12,6,8,,,0,0,0,0,-0.02743,0,0.98049,1,1
+16001,60,855,82,80,c9,single,Last seen,Move away from sound,ordinary,40,40,complete,8,0,10,6,8,,,1,1,1,1,-0.09569,0,6.79226,1,1
+16001,60,855,82,80,c9,single,Last seen,Move away from sound,matched,40,40,complete,8,35,12,6,8,,,1,0,1,0,13.25552,0,0.85664,1,1
+16001,60,855,82,80,c9,single,Last seen,Move away from sound,alternate,40,40,complete,8,33,12,6,8,,,1,0,1,0,13.01296,0,0.39097,1,1
+16001,49,857,59,76,88,single,Approach sound,Revisit a place,ordinary,20,20,complete,7,0,1,,7,,,1,1,1,1,-1.39341,-4,0.68129,1,1
+16001,49,857,59,76,88,single,Approach sound,Revisit a place,matched,20,20,complete,7,22,1,,,,,1,1,1,1,-0.0014,-4,0.46022,1,1
+16001,49,857,59,76,88,single,Approach sound,Revisit a place,alternate,20,20,complete,7,13,1,,,,,1,1,1,1,-0.0014,-4,0.46022,1,1
+16001,49,857,59,76,88,single,Approach sound,Revisit a place,ordinary,40,40,complete,7,0,1,28,7,,,2,1,2,1,8.27783,-32,4.29361,1,1
+16001,49,857,59,76,88,single,Approach sound,Revisit a place,matched,40,33,roster,7,74,1,25,26,,33,1,1,1,2,,,,1,0
+16001,49,857,59,76,88,single,Approach sound,Revisit a place,alternate,40,33,roster,7,29,1,25,26,,33,1,1,1,2,,,,1,0
+16001,49,902,33,14,11,mixed,Approach food,Approach another,ordinary,20,20,complete,,0,,,,3,3,0,0,0,0,,,,0,0
+16001,49,902,33,14,11,mixed,Approach food,Approach another,matched,20,20,complete,,0,,,,3,3,0,0,0,0,,,,0,0
+16001,49,902,33,14,11,mixed,Approach food,Approach another,alternate,20,20,complete,,0,,,,3,3,0,0,0,0,,,,0,0
+16001,49,902,33,14,11,mixed,Approach food,Approach another,ordinary,40,40,complete,,0,,,,3,3,0,0,0,0,,,,0,0
+16001,49,902,33,14,11,mixed,Approach food,Approach another,matched,40,40,complete,,0,,,,3,3,0,0,0,0,,,,0,0
+16001,49,902,33,14,11,mixed,Approach food,Approach another,alternate,40,40,complete,,0,,,,3,3,0,0,0,0,,,,0,0
+16001,63,1128,29,100,d1,single,Seek cover,Rest,ordinary,20,20,complete,,0,20,,,,,2,2,2,2,-0.25005,0,0.52285,1,1
+16001,63,1128,29,100,d1,single,Seek cover,Rest,matched,20,20,complete,,0,20,,,,,2,2,2,2,-0.25005,0,0.52285,1,1
+16001,63,1128,29,100,d1,single,Seek cover,Rest,alternate,20,20,complete,,0,20,,,,,2,2,2,2,-0.25005,0,0.52285,1,1
+16001,63,1128,29,100,d1,single,Seek cover,Rest,ordinary,40,40,complete,39,0,20,,35,,,2,3,3,3,-13.62265,0,0.24525,1,1
+16001,63,1128,29,100,d1,single,Seek cover,Rest,matched,40,40,complete,39,1,20,,35,,,2,3,3,3,-13.62265,0,0.24525,1,1
+16001,63,1128,29,100,d1,single,Seek cover,Rest,alternate,40,40,complete,39,1,20,,35,,,2,3,3,3,-13.62265,0,0.24525,1,1
+16001,90,1175,83,29,99,mixed,Seek cover,Approach food,ordinary,20,20,complete,,0,,3,,6,6,0,0,0,0,,,,0,0
+16001,90,1175,83,29,99,mixed,Seek cover,Approach food,matched,20,20,complete,,0,,3,,6,6,0,0,0,0,,,,0,0
+16001,90,1175,83,29,99,mixed,Seek cover,Approach food,alternate,20,20,complete,,0,,3,,6,6,0,0,0,0,,,,0,0
+16001,90,1175,83,29,99,mixed,Seek cover,Approach food,ordinary,40,40,complete,34,0,,3,,6,6,0,0,0,0,,,,0,0
+16001,90,1175,83,29,99,mixed,Seek cover,Approach food,matched,40,40,complete,34,0,,3,,6,6,0,0,0,0,,,,0,0
+16001,90,1175,83,29,99,mixed,Seek cover,Approach food,alternate,40,40,complete,34,0,,3,,6,6,0,0,0,0,,,,0,0
+16001,39,1195,72,103,99,mixed,Approach sound,Revisit a place,ordinary,20,20,complete,15,0,13,18,15,,,2,2,2,2,-0.00438,0,1.14964,1,1
+16001,39,1195,72,103,99,mixed,Approach sound,Revisit a place,matched,20,20,complete,15,1,13,,15,,,2,2,2,2,-0.00463,0,0.63868,1,1
+16001,39,1195,72,103,99,mixed,Approach sound,Revisit a place,alternate,20,20,complete,15,1,13,,15,,,2,2,2,2,-0.00463,0,0.63868,1,1
+16001,39,1195,72,103,99,mixed,Approach sound,Revisit a place,ordinary,40,40,complete,15,0,13,18,15,,,2,4,2,4,-26.30708,-2.16,11.74953,1,1
+16001,39,1195,72,103,99,mixed,Approach sound,Revisit a place,matched,40,40,complete,15,5,13,25,15,,,2,2,2,2,0.24178,-2.16,0.96258,1,1
+16001,39,1195,72,103,99,mixed,Approach sound,Revisit a place,alternate,40,40,complete,15,5,13,25,15,,,2,2,2,2,0.24266,-2.16,1.0238,1,1
+16001,72,1231,104,98,00,both,Approach another,Approach food,ordinary,20,20,complete,4,0,3,4,5,,,1,0,1,0,12.12586,13.6,0.11541,1,1
+16001,72,1231,104,98,00,both,Approach another,Approach food,matched,20,20,complete,4,9,3,4,15,,,1,0,1,0,11.80733,33.6,1.95452,1,1
+16001,72,1231,104,98,00,both,Approach another,Approach food,alternate,20,20,complete,4,8,3,4,15,,,1,0,1,0,11.84715,33.6,1.57837,1,1
+16001,72,1231,104,98,00,both,Approach another,Approach food,ordinary,40,40,complete,4,0,3,4,5,,,1,1,1,1,-2.49946,4,2.90754,1,1
+16001,72,1231,104,98,00,both,Approach another,Approach food,matched,40,32,roster,4,17,3,4,15,,,1,1,1,1,-1.85402,33.6,2.26567,1,1
+16001,72,1231,104,98,00,both,Approach another,Approach food,alternate,40,32,roster,4,16,3,4,15,,,1,1,1,1,-1.83243,33.6,2.243,1,1
+16001,72,1233,103,104,65,both,Approach another,Approach mineral,ordinary,20,20,complete,,0,,,,,,1,1,1,1,0.01565,0,0.02808,1,1
+16001,72,1233,103,104,65,both,Approach another,Approach mineral,matched,20,20,complete,,0,,,,,,1,1,1,1,0.01565,0,0.02808,1,1
+16001,72,1233,103,104,65,both,Approach another,Approach mineral,alternate,20,20,complete,,0,,,,,,1,1,1,1,0.01565,0,0.02808,1,1
+16001,72,1233,103,104,65,both,Approach another,Approach mineral,ordinary,40,40,complete,,0,29,,34,,,1,1,1,1,-0.11801,2.4,0.51117,1,1
+16001,72,1233,103,104,65,both,Approach another,Approach mineral,matched,40,40,complete,,0,29,,34,,,1,1,1,1,-0.11801,2.4,0.51117,1,1
+16001,72,1233,103,104,65,both,Approach another,Approach mineral,alternate,40,40,complete,,0,29,,34,,,1,1,1,1,-0.11801,2.4,0.51117,1,1
+16001,29,1335,104,31,bb,mixed,Rest,Strike stone,ordinary,20,20,complete,2,0,3,2,2,,,1,1,0,1,-1.15462,16.8,1.1603,1,1
+16001,29,1335,104,31,bb,mixed,Rest,Strike stone,matched,20,4,roster,2,333,3,,,,,0,0,0,0,48.04972,8,0.36772,1,1
+16001,29,1335,104,31,bb,mixed,Rest,Strike stone,alternate,20,4,roster,2,333,3,,,,,0,0,0,0,48.04972,8,0.36772,1,1
+16001,29,1335,104,31,bb,mixed,Rest,Strike stone,ordinary,40,40,complete,2,0,3,2,2,,,3,1,2,1,19.20868,28.6,6.17176,1,1
+16001,29,1335,104,31,bb,mixed,Rest,Strike stone,matched,40,4,roster,2,333,3,,,,,0,0,0,0,48.04972,8,0.36772,1,1
+16001,29,1335,104,31,bb,mixed,Rest,Strike stone,alternate,40,4,roster,2,333,3,,,,,0,0,0,0,48.04972,8,0.36772,1,1
+16001,63,1474,99,102,19,single,Approach another,Approach food,ordinary,20,20,complete,1,0,8,1,1,,,0,1,0,1,-13.7156,-4.8,1.05345,1,1
+16001,63,1474,99,102,19,single,Approach another,Approach food,matched,20,18,roster,1,6,8,1,10,,,0,1,0,1,-13.94153,-7.84,0.2941,1,1
+16001,63,1474,99,102,19,single,Approach another,Approach food,alternate,20,18,roster,1,11,8,1,3,,,0,1,0,1,-13.94153,-7.84,0.2941,1,1
+16001,63,1474,99,102,19,single,Approach another,Approach food,ordinary,40,40,complete,1,0,8,1,1,,,2,2,2,2,0.21279,-23.52,7.53012,1,1
+16001,63,1474,99,102,19,single,Approach another,Approach food,matched,40,18,roster,1,6,8,1,10,,,0,1,0,1,-13.94153,-7.84,0.2941,1,1
+16001,63,1474,99,102,19,single,Approach another,Approach food,alternate,40,18,roster,1,11,8,1,3,,,0,1,0,1,-13.94153,-7.84,0.2941,1,1
+16001,108,1548,29,116,55,single,Wander,Approach food,ordinary,20,20,complete,5,0,,,0,4,13,0,0,0,0,,,,0,0
+16001,108,1548,29,116,55,single,Wander,Approach food,matched,20,4,roster,,0,,,,4,,0,0,0,0,,,,0,1
+16001,108,1548,29,116,55,single,Wander,Approach food,alternate,20,4,roster,,0,,,,4,,0,0,0,0,,,,0,1
+16001,108,1548,29,116,55,single,Wander,Approach food,ordinary,40,40,complete,5,0,,,0,4,13,0,0,0,0,,,,0,0
+16001,108,1548,29,116,55,single,Wander,Approach food,matched,40,4,roster,,0,,,,4,,0,0,0,0,,,,0,1
+16001,108,1548,29,116,55,single,Wander,Approach food,alternate,40,4,roster,,0,,,,4,,0,0,0,0,,,,0,1
+16002,5,94,20,30,32,single,Approach mineral,Revisit a place,ordinary,20,20,complete,,0,17,,,,,0,0,0,0,-0.26719,0,1.50564,1,1
+16002,5,94,20,30,32,single,Approach mineral,Revisit a place,matched,20,20,complete,,0,17,,,,,0,0,0,0,-0.26719,0,1.50564,1,1
+16002,5,94,20,30,32,single,Approach mineral,Revisit a place,alternate,20,20,complete,,0,17,,,,,0,0,0,0,-0.26719,0,1.50564,1,1
+16002,5,94,20,30,32,single,Approach mineral,Revisit a place,ordinary,40,40,complete,27,0,17,31,27,,,0,1,0,1,-3.13752,24.8,8.43669,1,1
+16002,5,94,20,30,32,single,Approach mineral,Revisit a place,matched,40,40,complete,27,12,17,29,,,,0,1,0,2,-3.51771,24.8,8.42477,1,1
+16002,5,94,20,30,32,single,Approach mineral,Revisit a place,alternate,40,40,complete,27,12,17,29,,,,0,1,0,2,-19.51771,10.8,8.42477,1,1
+16002,3,147,6,33,f1,single,Approach heat,Approach mineral,ordinary,20,20,complete,11,0,10,5,6,,,0,1,0,1,-12.9094,-2.4,0.7261,1,1
+16002,3,147,6,33,f1,single,Approach heat,Approach mineral,matched,20,20,complete,11,5,10,5,6,,,0,1,0,1,-13.48474,-2.4,0.90839,1,1
+16002,3,147,6,33,f1,single,Approach heat,Approach mineral,alternate,20,20,complete,11,5,10,5,6,,,0,1,0,1,-13.48474,-2.4,0.90839,1,1
+16002,3,147,6,33,f1,single,Approach heat,Approach mineral,ordinary,40,40,complete,11,0,10,5,6,,,1,1,1,1,3.90996,-2.4,0.22953,1,1
+16002,3,147,6,33,f1,single,Approach heat,Approach mineral,matched,40,40,complete,11,22,10,5,6,,,1,2,1,2,-13.02944,-2.4,0.41393,1,1
+16002,3,147,6,33,f1,single,Approach heat,Approach mineral,alternate,40,40,complete,11,22,10,5,6,,,1,2,1,2,-13.02944,-2.4,0.38267,1,1
+16002,6,544,44,4,66,mixed,Rest,Set down ember,ordinary,20,20,complete,7,0,1,9,7,,,1,0,1,0,13.14,0,4.58238,1,1
+16002,6,544,44,4,66,mixed,Rest,Set down ember,matched,20,20,complete,7,3,1,,18,,,1,1,1,1,0.1,0,0.62279,1,1
+16002,6,544,44,4,66,mixed,Rest,Set down ember,alternate,20,20,complete,7,3,1,,18,,,1,1,1,1,0.1,0,0.62279,1,1
+16002,6,544,44,4,66,mixed,Rest,Set down ember,ordinary,40,40,complete,7,0,1,9,7,,,1,1,1,1,-0.38,2.8,5.11211,1,1
+16002,6,544,44,4,66,mixed,Rest,Set down ember,matched,40,40,complete,7,25,1,33,18,,,1,1,1,1,0.1,-2.72,6.70281,1,1
+16002,6,544,44,4,66,mixed,Rest,Set down ember,alternate,40,40,complete,7,21,1,33,18,,,1,1,1,1,0.1,-2.72,6.47092,1,1
+16002,63,724,38,69,65,single,Approach mineral,Revisit a place,ordinary,20,20,complete,9,0,7,17,8,,,2,2,2,2,-0.09039,0,3.57203,1,1
+16002,63,724,38,69,65,single,Approach mineral,Revisit a place,matched,20,20,complete,9,2,7,,,,,2,2,2,2,-0.00604,0,0.10483,1,1
+16002,63,724,38,69,65,single,Approach mineral,Revisit a place,alternate,20,20,complete,9,2,7,,,,,2,2,2,2,-0.01369,0,0.15345,1,1
+16002,63,724,38,69,65,single,Approach mineral,Revisit a place,ordinary,40,40,complete,9,0,7,17,8,,,2,2,3,2,0.06362,0,1.69089,1,1
+16002,63,724,38,69,65,single,Approach mineral,Revisit a place,matched,40,40,complete,9,2,7,,,,,2,2,3,3,-0.00809,0,0.07345,1,1
+16002,63,724,38,69,65,single,Approach mineral,Revisit a place,alternate,40,40,complete,9,2,7,34,34,,,2,2,3,2,-0.11897,0,0.72703,1,1
+16002,59,860,81,62,5b,single,Wander,Approach food,ordinary,20,20,complete,2,0,2,5,0,,,1,0,1,0,13.67508,0,3.43251,1,1
+16002,59,860,81,62,5b,single,Wander,Approach food,matched,20,20,complete,2,3,6,,6,,,1,1,1,1,0.23307,0,0.43841,1,1
+16002,59,860,81,62,5b,single,Wander,Approach food,alternate,20,20,complete,2,3,6,,6,,,1,1,1,1,0.23307,0,0.43841,1,1
+16002,59,860,81,62,5b,single,Wander,Approach food,ordinary,40,40,complete,2,0,2,5,0,,,1,1,1,1,-1.2574,0,9.86578,1,1
+16002,59,860,81,62,5b,single,Wander,Approach food,matched,40,40,complete,2,23,6,26,6,,,1,1,1,1,-0.60499,0,4.91815,1,1
+16002,59,860,81,62,5b,single,Wander,Approach food,alternate,40,40,complete,2,18,6,26,6,,,1,1,1,1,-0.62957,0,4.00828,1,1
+16002,3,866,57,79,ff,single,Wander,Approach food,ordinary,20,20,complete,0,0,2,4,0,,,0,1,0,0,-19.17351,0,0.70912,1,1
+16002,3,866,57,79,ff,single,Wander,Approach food,matched,20,20,complete,0,0,,,,,,0,0,0,0,0.00597,0,0.05528,1,1
+16002,3,866,57,79,ff,single,Wander,Approach food,alternate,20,20,complete,0,0,,,,,,0,0,0,0,0.00597,0,0.05528,1,1
+16002,3,866,57,79,ff,single,Wander,Approach food,ordinary,40,40,complete,0,0,2,4,0,32,32,2,1,2,0,,,,0,0
+16002,3,866,57,79,ff,single,Wander,Approach food,matched,40,28,roster,0,1,26,,,,28,1,1,2,1,,,,1,0
+16002,3,866,57,79,ff,single,Wander,Approach food,alternate,40,40,complete,0,2,26,,,32,32,2,2,2,2,,,,0,0
+16002,71,948,38,60,94,single,Rest,Approach food,ordinary,20,20,complete,1,0,1,2,1,,,2,1,2,1,13.29649,0,0.84408,1,1
+16002,71,948,38,60,94,single,Rest,Approach food,matched,20,20,complete,1,13,1,6,1,,,2,2,2,2,-0.2252,0,0.99231,1,1
+16002,71,948,38,60,94,single,Rest,Approach food,alternate,20,20,complete,1,13,1,6,1,,,2,2,2,2,-0.22516,0,1.0001,1,1
+16002,71,948,38,60,94,single,Rest,Approach food,ordinary,40,40,complete,1,0,1,2,1,,,2,1,2,1,10.58255,0,3.32953,1,1
+16002,71,948,38,60,94,single,Rest,Approach food,matched,40,29,roster,1,166,1,6,1,,,2,2,2,2,-0.11668,0,2.7613,1,1
+16002,71,948,38,60,94,single,Rest,Approach food,alternate,40,29,roster,1,159,1,6,1,,,2,2,2,2,-0.11612,0,2.91257,1,1
+16002,38,987,75,71,00,single,Revisit a place,Rest,ordinary,20,20,complete,12,0,13,11,11,,,0,0,0,0,-0.64553,0,0.74223,1,1
+16002,38,987,75,71,00,single,Revisit a place,Rest,matched,20,20,complete,12,2,,11,12,,,0,0,0,0,-0.24645,0,0.25049,1,1
+16002,38,987,75,71,00,single,Revisit a place,Rest,alternate,20,20,complete,12,2,,11,12,,,0,0,0,0,-0.24645,0,0.25049,1,1
+16002,38,987,75,71,00,single,Revisit a place,Rest,ordinary,40,40,complete,12,0,13,11,11,,,0,0,0,0,0,-6,5.00553,1,1
+16002,38,987,75,71,00,single,Revisit a place,Rest,matched,40,40,complete,12,16,35,11,12,,,0,0,0,0,0,-2,3.34111,1,1
+16002,38,987,75,71,00,single,Revisit a place,Rest,alternate,40,40,complete,12,16,35,11,12,,,0,0,0,0,0,-2,3.14955,1,1
+16002,61,1136,71,78,d7,single,Approach sound,Revisit a place,ordinary,20,20,complete,20,0,1,,16,,,0,0,0,1,-0.05937,0,5.56999,1,1
+16002,61,1136,71,78,d7,single,Approach sound,Revisit a place,matched,20,20,complete,20,1,1,,16,,,0,0,0,1,-0.05937,0,5.56999,1,1
+16002,61,1136,71,78,d7,single,Approach sound,Revisit a place,alternate,20,20,complete,20,1,1,,16,,,0,0,0,1,-0.05937,0,5.56999,1,1
+16002,61,1136,71,78,d7,single,Approach sound,Revisit a place,ordinary,40,40,complete,20,0,1,23,16,,,1,3,1,3,-6.67781,26.56,4.05301,1,1
+16002,61,1136,71,78,d7,single,Approach sound,Revisit a place,matched,40,40,complete,20,15,1,24,16,,,1,3,1,4,-26.58992,0,4.91307,1,1
+16002,61,1136,71,78,d7,single,Approach sound,Revisit a place,alternate,40,40,complete,20,13,1,24,16,,,1,4,1,4,-39.77915,0,6.6774,1,1
+16002,71,1501,95,100,1c,single,Seek cover,Approach food,ordinary,20,20,complete,3,0,4,1,1,,,2,2,2,2,-0.28166,0,0.16192,1,1
+16002,71,1501,95,100,1c,single,Seek cover,Approach food,matched,20,20,complete,3,3,4,1,18,,,2,2,2,2,-0.5905,0,0.29186,1,1
+16002,71,1501,95,100,1c,single,Seek cover,Approach food,alternate,20,20,complete,3,3,4,1,18,,,2,2,2,2,-0.5905,0,0.29186,1,1
+16002,71,1501,95,100,1c,single,Seek cover,Approach food,ordinary,40,40,complete,3,0,4,1,1,,,2,3,2,3,-11.04175,0,1.89659,1,1
+16002,71,1501,95,100,1c,single,Seek cover,Approach food,matched,40,40,complete,3,3,4,1,18,,,2,2,2,2,-0.45069,0,1.22804,1,1
+16002,71,1501,95,100,1c,single,Seek cover,Approach food,alternate,40,40,complete,3,3,4,1,18,,,2,2,2,2,-0.45069,0,1.22804,1,1
+16003,29,326,40,18,8c,single,Rest,Approach another,ordinary,20,20,complete,,0,,,,,,0,0,1,1,0.23167,0,0.06763,1,1
+16003,29,326,40,18,8c,single,Rest,Approach another,matched,20,20,complete,,0,,,,,,0,0,1,1,0.23167,0,0.06763,1,1
+16003,29,326,40,18,8c,single,Rest,Approach another,alternate,20,20,complete,,0,,,,,,0,0,1,1,0.23167,0,0.06763,1,1
+16003,29,326,40,18,8c,single,Rest,Approach another,ordinary,40,40,complete,,0,,,,,,1,1,2,2,0.22509,0,0.03004,1,1
+16003,29,326,40,18,8c,single,Rest,Approach another,matched,40,40,complete,,0,,,,,,1,1,2,2,0.22509,0,0.03004,1,1
+16003,29,326,40,18,8c,single,Rest,Approach another,alternate,40,40,complete,,0,,,,,,1,1,2,2,0.22509,0,0.03004,1,1
+16003,46,616,54,43,77,mixed,Wander,Approach food,ordinary,20,20,complete,1,0,2,5,0,,,2,2,2,2,-39.28017,8,0.71891,1,1
+16003,46,616,54,43,77,mixed,Wander,Approach food,matched,20,9,roster,1,2,9,7,,,,0,0,0,0,-48.1,16,1.88761,1,1
+16003,46,616,54,43,77,mixed,Wander,Approach food,alternate,20,9,roster,1,2,9,7,,,,0,0,0,0,-48.1,16,1.88761,1,1
+16003,46,616,54,43,77,mixed,Wander,Approach food,ordinary,40,40,complete,1,0,2,5,0,,,2,4,2,4,-7.48991,8,5.90493,1,1
+16003,46,616,54,43,77,mixed,Wander,Approach food,matched,40,9,roster,1,2,9,7,,,,0,0,0,0,-48.1,16,1.88761,1,1
+16003,46,616,54,43,77,mixed,Wander,Approach food,alternate,40,9,roster,1,2,9,7,,,,0,0,0,0,-48.1,16,1.88761,1,1
+16003,43,889,54,59,5d,mixed,Rest,Approach mineral,ordinary,20,20,complete,12,0,10,12,12,,,1,1,1,1,-0.08,0,0.44265,1,1
+16003,43,889,54,59,5d,mixed,Rest,Approach mineral,matched,20,20,complete,12,5,10,15,,,,1,1,1,1,0.44,-20,0.87569,1,1
+16003,43,889,54,59,5d,mixed,Rest,Approach mineral,alternate,20,20,complete,12,4,10,15,,,,1,1,1,1,0.44,-20,0.87569,1,1
+16003,43,889,54,59,5d,mixed,Rest,Approach mineral,ordinary,40,40,complete,12,0,10,12,12,,32,2,1,2,1,,,,1,0
+16003,43,889,54,59,5d,mixed,Rest,Approach mineral,matched,40,40,complete,12,10,10,15,27,,,2,1,2,1,13.72,-24,0.10897,1,1
+16003,43,889,54,59,5d,mixed,Rest,Approach mineral,alternate,40,40,complete,12,9,10,15,27,,,2,1,2,1,13.72,-24,0.10897,1,1
+16003,79,966,67,28,38,single,Approach mineral,Rest,ordinary,20,20,complete,16,0,6,3,4,,,0,0,0,0,0.60582,0,0.71632,1,1
+16003,79,966,67,28,38,single,Approach mineral,Rest,matched,20,20,complete,16,0,6,3,4,,,0,0,0,0,0.2767,0,0.28319,1,1
+16003,79,966,67,28,38,single,Approach mineral,Rest,alternate,20,20,complete,16,0,6,3,4,,,0,0,0,0,0.2767,0,0.28319,1,1
+16003,79,966,67,28,38,single,Approach mineral,Rest,ordinary,40,40,complete,16,0,6,3,4,,,0,1,0,1,-13.49053,0,6.5203,1,1
+16003,79,966,67,28,38,single,Approach mineral,Rest,matched,40,40,complete,16,8,6,3,4,,,0,0,0,0,-0.84633,10.56,1.26707,1,1
+16003,79,966,67,28,38,single,Approach mineral,Rest,alternate,40,40,complete,16,8,6,3,4,,,0,0,0,0,-0.84625,10.56,1.36572,1,1
+16003,58,1093,75,2,f1,single,Approach another,Wander,ordinary,20,20,complete,0,0,1,2,0,,,0,0,0,0,-0.02255,0,0.17146,1,1
+16003,58,1093,75,2,f1,single,Approach another,Wander,matched,20,20,complete,0,1,,,,,,0,0,0,0,-0.00126,0,0.00086,1,1
+16003,58,1093,75,2,f1,single,Approach another,Wander,alternate,20,20,complete,0,5,7,10,6,,,0,0,0,0,-0.90883,0,2.41466,1,1
+16003,58,1093,75,2,f1,single,Approach another,Wander,ordinary,40,40,complete,0,0,1,2,0,,,0,0,0,0,0.2209,0,3.66194,1,1
+16003,58,1093,75,2,f1,single,Approach another,Wander,matched,40,40,complete,0,1,,,,,,0,0,0,0,-0.00167,0,0.00067,1,1
+16003,58,1093,75,2,f1,single,Approach another,Wander,alternate,40,35,roster,0,12,7,10,6,,,0,0,0,0,-2.00905,-1.92,3.6954,1,1
+16003,67,1167,51,83,9b,single,Wait by heat,Approach mineral,ordinary,20,20,complete,17,0,2,3,10,,,0,0,0,0,0.50439,0,0.52886,1,1
+16003,67,1167,51,83,9b,single,Wait by heat,Approach mineral,matched,20,20,complete,17,0,2,3,10,,,0,0,0,0,0.26505,0,1.37822,1,1
+16003,67,1167,51,83,9b,single,Wait by heat,Approach mineral,alternate,20,20,complete,17,0,2,3,10,,,0,0,0,0,0.26505,0,1.37822,1,1
+16003,67,1167,51,83,9b,single,Wait by heat,Approach mineral,ordinary,40,40,complete,17,0,2,3,10,,,2,0,2,0,25.86874,0,6.38883,1,1
+16003,67,1167,51,83,9b,single,Wait by heat,Approach mineral,matched,40,40,complete,17,9,2,3,10,,,2,2,2,2,-0.39042,0,0.44978,1,1
+16003,67,1167,51,83,9b,single,Wait by heat,Approach mineral,alternate,40,40,complete,17,9,2,3,10,,,2,2,2,2,-0.39042,0,0.44978,1,1
+16004,26,68,17,25,76,mixed,Eat,Rest,ordinary,20,20,complete,7,0,1,8,7,,,3,2,2,1,2.4349,0,0.2817,1,1
+16004,26,68,17,25,76,mixed,Eat,Rest,matched,20,20,complete,7,3,1,,12,,,3,2,2,1,0.00452,0,0.12151,1,1
+16004,26,68,17,25,76,mixed,Eat,Rest,alternate,20,20,complete,7,2,1,,12,,,3,2,2,1,0.00453,0,0.13918,1,1
+16004,26,68,17,25,76,mixed,Eat,Rest,ordinary,40,40,complete,7,0,1,8,7,,,3,3,2,3,-8.81787,0,0.2167,1,1
+16004,26,68,17,25,76,mixed,Eat,Rest,matched,40,40,complete,7,11,1,,12,,,3,3,2,2,-16.32424,0,0.12639,1,1
+16004,26,68,17,25,76,mixed,Eat,Rest,alternate,40,40,complete,7,9,1,,12,,,3,2,2,2,0.09935,0,0.10582,1,1
+16004,14,524,34,4,3a,single,Approach heat,Rest,ordinary,20,20,complete,18,0,11,14,11,,,1,1,1,1,9.5169,9.68,0.13209,1,1
+16004,14,524,34,4,3a,single,Approach heat,Rest,matched,20,20,complete,18,2,11,14,12,,,1,1,1,1,-0.4831,0,0.17542,1,1
+16004,14,524,34,4,3a,single,Approach heat,Rest,alternate,20,20,complete,18,2,11,14,12,,,1,1,1,1,-0.4831,0,0.17542,1,1
+16004,14,524,34,4,3a,single,Approach heat,Rest,ordinary,40,40,complete,18,0,11,14,11,,,5,5,5,5,-1.25143,0.08,1.66732,1,1
+16004,14,524,34,4,3a,single,Approach heat,Rest,matched,40,40,complete,18,14,11,14,12,,,5,5,5,5,0.83505,0,0.14401,1,1
+16004,14,524,34,4,3a,single,Approach heat,Rest,alternate,40,40,complete,18,14,11,14,12,,,5,5,5,5,0.83505,11.12,0.03173,1,1
+16004,48,575,50,63,1c,single,Approach sound,Revisit a place,ordinary,20,20,complete,8,0,8,9,8,,,1,1,1,1,-0.22514,0,4.76828,1,1
+16004,48,575,50,63,1c,single,Approach sound,Revisit a place,matched,20,9,roster,8,375,8,,8,,,0,1,0,1,-13.26868,0,0.2613,1,1
+16004,48,575,50,63,1c,single,Approach sound,Revisit a place,alternate,20,9,roster,8,375,8,,8,,,0,1,0,1,-13.26868,0,0.2613,1,1
+16004,48,575,50,63,1c,single,Approach sound,Revisit a place,ordinary,40,40,complete,8,0,8,9,8,,,3,2,3,2,11.99343,0,7.28662,1,1
+16004,48,575,50,63,1c,single,Approach sound,Revisit a place,matched,40,9,roster,8,375,8,,8,,,0,1,0,1,-13.26868,0,0.2613,1,1
+16004,48,575,50,63,1c,single,Approach sound,Revisit a place,alternate,40,9,roster,8,375,8,,8,,,0,1,0,1,-13.26868,0,0.2613,1,1
+16004,1,873,79,31,bb,single,Seek cover,Approach another,ordinary,20,20,complete,,0,,,,9,9,0,0,0,0,,,,0,0
+16004,1,873,79,31,bb,single,Seek cover,Approach another,matched,20,20,complete,,0,,,,9,9,0,0,0,0,,,,0,0
+16004,1,873,79,31,bb,single,Seek cover,Approach another,alternate,20,20,complete,,0,,,,9,9,0,0,0,0,,,,0,0
+16004,1,873,79,31,bb,single,Seek cover,Approach another,ordinary,40,40,complete,25,0,,,,9,9,0,0,0,0,,,,0,0
+16004,1,873,79,31,bb,single,Seek cover,Approach another,matched,40,40,complete,25,0,,,,9,9,0,0,0,0,,,,0,0
+16004,1,873,79,31,bb,single,Seek cover,Approach another,alternate,40,40,complete,25,0,,,,9,9,0,0,0,0,,,,0,0
+16004,68,900,78,31,af,single,Approach sound,Revisit a place,ordinary,20,20,complete,8,0,15,8,3,,,1,1,1,1,0.22052,0,1.04048,1,1
+16004,68,900,78,31,af,single,Approach sound,Revisit a place,matched,20,20,complete,8,11,,8,3,,,1,1,1,1,-0.02048,0,0.15055,1,1
+16004,68,900,78,31,af,single,Approach sound,Revisit a place,alternate,20,20,complete,8,11,,8,3,,,1,1,1,1,-0.02048,0,0.15055,1,1
+16004,68,900,78,31,af,single,Approach sound,Revisit a place,ordinary,40,40,complete,8,0,15,8,3,,,1,3,1,3,-26.37246,0,2.75798,1,1
+16004,68,900,78,31,af,single,Approach sound,Revisit a place,matched,40,40,complete,8,46,29,8,3,,,1,1,1,1,-0.10445,0,0.93983,1,1
+16004,68,900,78,31,af,single,Approach sound,Revisit a place,alternate,40,40,complete,8,47,29,8,3,,,1,1,1,1,-0.10228,0,0.97195,1,1
+16004,52,957,86,79,f8,single,Wander,Approach food,ordinary,20,20,complete,0,0,6,4,1,,,1,0,1,0,8.51637,20,4.6254,1,1
+16004,52,957,86,79,f8,single,Wander,Approach food,matched,20,20,complete,0,2,13,,10,,,1,1,1,1,-0.51242,0,4.76966,1,1
+16004,52,957,86,79,f8,single,Wander,Approach food,alternate,20,20,complete,0,2,13,,10,,,1,1,1,1,-0.52047,0,4.7358,1,1
+16004,52,957,86,79,f8,single,Wander,Approach food,ordinary,40,40,complete,0,0,6,4,1,,,1,0,1,0,0,53.2,7.37585,1,1
+16004,52,957,86,79,f8,single,Wander,Approach food,matched,40,40,complete,0,13,13,36,10,,,1,1,1,1,-0.36966,-24.8,10.23828,1,1
+16004,52,957,86,79,f8,single,Wander,Approach food,alternate,40,40,complete,0,22,13,,10,,,1,1,1,1,-0.54773,-23.6,2.49364,1,1
+16004,52,1010,85,66,73,single,Approach another,Approach food,ordinary,20,20,complete,,0,,,,,,2,2,2,2,0.00115,0,0.0496,1,1
+16004,52,1010,85,66,73,single,Approach another,Approach food,matched,20,20,complete,,0,,,,,,2,2,2,2,0.00115,0,0.0496,1,1
+16004,52,1010,85,66,73,single,Approach another,Approach food,alternate,20,20,complete,,0,,,,,,2,2,2,2,0.00115,0,0.0496,1,1
+16004,52,1010,85,66,73,single,Approach another,Approach food,ordinary,40,40,complete,,0,,,,,,2,2,2,2,0.00235,0,0.02648,1,1
+16004,52,1010,85,66,73,single,Approach another,Approach food,matched,40,40,complete,,0,,,,,,2,2,2,2,0.00235,0,0.02648,1,1
+16004,52,1010,85,66,73,single,Approach another,Approach food,alternate,40,40,complete,,0,,,,,,2,2,2,2,0.00235,0,0.02648,1,1
+16004,91,1052,86,54,19,mixed,Approach mineral,Rest,ordinary,20,20,complete,14,0,2,12,3,,,0,0,0,0,0,-4,0.04076,1,1
+16004,91,1052,86,54,19,mixed,Approach mineral,Rest,matched,20,20,complete,14,0,2,12,3,,,0,0,0,0,0,-4,0.50848,1,1
+16004,91,1052,86,54,19,mixed,Approach mineral,Rest,alternate,20,20,complete,14,0,2,12,3,,,0,0,0,0,0,-4,0.50848,1,1
+16004,91,1052,86,54,19,mixed,Approach mineral,Rest,ordinary,40,40,complete,14,0,2,12,3,34,36,0,0,0,0,,,,0,0
+16004,91,1052,86,54,19,mixed,Approach mineral,Rest,matched,40,32,roster,14,3,2,12,3,,32,0,0,0,0,,,,1,0
+16004,91,1052,86,54,19,mixed,Approach mineral,Rest,alternate,40,32,roster,14,3,2,12,3,,32,0,0,0,0,,,,1,0
+16004,34,1138,97,85,1c,single,Approach sound,Revisit a place,ordinary,20,20,complete,15,0,17,16,5,,,0,0,0,0,0.00898,0,1.31947,1,1
+16004,34,1138,97,85,1c,single,Approach sound,Revisit a place,matched,20,20,complete,15,1,,,5,,,0,0,0,0,0.00564,0,0.03569,1,1
+16004,34,1138,97,85,1c,single,Approach sound,Revisit a place,alternate,20,20,complete,15,1,,,5,,,0,0,0,0,0.00564,0,0.03569,1,1
+16004,34,1138,97,85,1c,single,Approach sound,Revisit a place,ordinary,40,40,complete,15,0,17,16,5,,,0,1,0,1,-13.98569,0,3.55396,1,1
+16004,34,1138,97,85,1c,single,Approach sound,Revisit a place,matched,40,40,complete,15,24,25,29,5,,,0,0,0,0,-0.25666,0,2.81992,1,1
+16004,34,1138,97,85,1c,single,Approach sound,Revisit a place,alternate,40,40,complete,15,28,25,29,5,,,0,0,0,0,-0.25203,0,3.3275,1,1
+16004,84,1140,72,99,49,both,Approach heat,Rest,ordinary,20,20,complete,8,0,7,12,7,,,0,0,0,0,0,0,1.31697,1,1
+16004,84,1140,72,99,49,both,Approach heat,Rest,matched,20,20,complete,8,0,7,,,,,0,0,0,0,0,0,0.00698,1,1
+16004,84,1140,72,99,49,both,Approach heat,Rest,alternate,20,20,complete,8,0,7,,,,,0,0,0,0,0,0,0.00698,1,1
+16004,84,1140,72,99,49,both,Approach heat,Rest,ordinary,40,40,complete,8,0,7,12,7,,,0,0,0,0,0,2.55,5.96738,1,1
+16004,84,1140,72,99,49,both,Approach heat,Rest,matched,40,40,complete,8,0,7,,,,,0,0,0,0,0,0,0.01909,1,1
+16004,84,1140,72,99,49,both,Approach heat,Rest,alternate,40,40,complete,8,0,7,,,,,0,0,0,0,0,0,0.01909,1,1
+16004,78,1159,86,85,d5,single,Rest,Revisit a place,ordinary,20,20,complete,2,0,1,1,1,,,1,1,1,1,0.28336,0,2.47284,1,1
+16004,78,1159,86,85,d5,single,Rest,Revisit a place,matched,20,20,complete,2,30,1,1,5,,,1,1,1,1,-0.25874,0,5.25126,1,1
+16004,78,1159,86,85,d5,single,Rest,Revisit a place,alternate,20,20,complete,2,27,1,1,5,,,1,1,1,1,0.1948,0,0.57241,1,1
+16004,78,1159,86,85,d5,single,Rest,Revisit a place,ordinary,40,40,complete,2,0,1,1,1,,,1,2,1,2,-11.56031,-10.56,4.57904,1,1
+16004,78,1159,86,85,d5,single,Rest,Revisit a place,matched,40,27,roster,2,30,1,1,5,,,1,1,1,1,-0.58006,0,7.92519,1,1
+16004,78,1159,86,85,d5,single,Rest,Revisit a place,alternate,40,27,roster,2,28,1,1,5,,,1,2,1,2,-12.9881,0,0.29924,1,1
+16004,59,1418,34,105,8c,single,Seek cover,Approach another,ordinary,20,20,complete,,0,20,,20,,,2,2,2,2,0,0,0.37925,1,1
+16004,59,1418,34,105,8c,single,Seek cover,Approach another,matched,20,20,complete,,0,20,,20,,,2,2,2,2,0,0,0.37925,1,1
+16004,59,1418,34,105,8c,single,Seek cover,Approach another,alternate,20,20,complete,,0,20,,20,,,2,2,2,2,0,0,0.37925,1,1
+16004,59,1418,34,105,8c,single,Seek cover,Approach another,ordinary,40,40,complete,22,0,20,39,20,,,4,4,4,4,-0.03043,0,3.60289,1,1
+16004,59,1418,34,105,8c,single,Seek cover,Approach another,matched,40,40,complete,22,1,20,,20,,,4,4,4,4,-0.00006,0,0.09284,1,1
+16004,59,1418,34,105,8c,single,Seek cover,Approach another,alternate,40,40,complete,22,1,20,,20,,,4,4,4,4,-0.00006,0,0.09284,1,1
+16005,8,843,43,61,64,single,Revisit a place,Approach sound,ordinary,20,20,complete,4,0,5,4,5,15,15,0,0,0,0,,,,0,0
+16005,8,843,43,61,64,single,Revisit a place,Approach sound,matched,20,20,complete,4,2,,4,,15,15,0,0,0,0,,,,0,0
+16005,8,843,43,61,64,single,Revisit a place,Approach sound,alternate,20,20,complete,4,2,,4,,15,15,0,0,0,0,,,,0,0
+16005,8,843,43,61,64,single,Revisit a place,Approach sound,ordinary,40,40,complete,4,0,5,4,5,15,15,0,0,0,0,,,,0,0
+16005,8,843,43,61,64,single,Revisit a place,Approach sound,matched,40,40,complete,4,2,,4,,15,15,0,0,0,0,,,,0,0
+16005,8,843,43,61,64,single,Revisit a place,Approach sound,alternate,40,40,complete,4,2,,4,,15,15,0,0,0,0,,,,0,0
+16005,55,849,68,45,dc,single,Approach mineral,Revisit a place,ordinary,20,20,complete,10,0,,,,11,9,0,0,0,0,,,,0,0
+16005,55,849,68,45,dc,single,Approach mineral,Revisit a place,matched,20,9,roster,,0,,,,,9,0,0,0,0,,,,1,0
+16005,55,849,68,45,dc,single,Approach mineral,Revisit a place,alternate,20,9,roster,,0,,,,,9,0,0,0,0,,,,1,0
+16005,55,849,68,45,dc,single,Approach mineral,Revisit a place,ordinary,40,40,complete,10,0,,,,11,9,0,0,0,0,,,,0,0
+16005,55,849,68,45,dc,single,Approach mineral,Revisit a place,matched,40,9,roster,,0,,,,,9,0,0,0,0,,,,1,0
+16005,55,849,68,45,dc,single,Approach mineral,Revisit a place,alternate,40,9,roster,,0,,,,,9,0,0,0,0,,,,1,0
+16005,53,894,67,57,01,mixed,Approach food,Seek cover,ordinary,20,20,complete,15,0,7,18,15,,,1,1,1,1,-0.17924,0,1.47803,1,1
+16005,53,894,67,57,01,mixed,Approach food,Seek cover,matched,20,20,complete,15,1,7,,15,,,1,1,1,1,-0.17924,0,1.47803,1,1
+16005,53,894,67,57,01,mixed,Approach food,Seek cover,alternate,20,20,complete,15,1,7,,15,,,1,1,1,1,-0.17924,0,1.47803,1,1
+16005,53,894,67,57,01,mixed,Approach food,Seek cover,ordinary,40,40,complete,15,0,7,18,15,,,2,3,2,3,-11.55653,0,6.10689,1,1
+16005,53,894,67,57,01,mixed,Approach food,Seek cover,matched,40,40,complete,15,9,7,36,15,,,2,2,2,2,-0.55811,0,6.92026,1,1
+16005,53,894,67,57,01,mixed,Approach food,Seek cover,alternate,40,40,complete,15,9,7,36,15,,,2,2,2,2,-0.55811,0,6.92026,1,1
+16005,71,927,73,41,8c,single,Approach mineral,Approach heat,ordinary,20,20,complete,,0,7,7,18,,,1,1,1,1,-0.06287,0,0.09768,1,1
+16005,71,927,73,41,8c,single,Approach mineral,Approach heat,matched,20,20,complete,,0,7,7,18,,,1,1,1,1,-0.06287,0,0.09768,1,1
+16005,71,927,73,41,8c,single,Approach mineral,Approach heat,alternate,20,20,complete,,0,7,7,18,,,1,1,1,1,-0.06287,0,0.09768,1,1
+16005,71,927,73,41,8c,single,Approach mineral,Approach heat,ordinary,40,40,complete,29,0,7,7,18,,,2,2,2,2,-0.07429,0,1.16906,1,1
+16005,71,927,73,41,8c,single,Approach mineral,Approach heat,matched,40,40,complete,29,1,7,7,18,,,2,2,2,2,-0.07774,0,0.13046,1,1
+16005,71,927,73,41,8c,single,Approach mineral,Approach heat,alternate,40,40,complete,29,6,7,7,18,,,2,2,2,2,-0.07868,0,0.5309,1,1
+16005,64,958,41,61,dd,mixed,Approach sound,Move away from sound,ordinary,20,20,complete,2,0,2,5,2,,,1,1,1,1,0.72326,0,0.51734,1,1
+16005,64,958,41,61,dd,mixed,Approach sound,Move away from sound,matched,20,20,complete,2,10,2,15,2,,,1,1,1,1,-0.24473,0,0.44902,1,1
+16005,64,958,41,61,dd,mixed,Approach sound,Move away from sound,alternate,20,20,complete,2,10,2,15,2,,,1,1,1,1,-0.24741,0,0.67574,1,1
+16005,64,958,41,61,dd,mixed,Approach sound,Move away from sound,ordinary,40,40,complete,2,0,2,5,2,,,1,1,1,1,0.74087,0,4.42173,1,1
+16005,64,958,41,61,dd,mixed,Approach sound,Move away from sound,matched,40,40,complete,2,33,2,15,2,,,1,1,1,1,-0.53835,0,1.47082,1,1
+16005,64,958,41,61,dd,mixed,Approach sound,Move away from sound,alternate,40,40,complete,2,37,2,15,2,,,1,1,1,1,-0.67184,0,0.83086,1,1
+16005,49,991,70,57,41,single,Rest,Approach heat,ordinary,20,20,complete,12,0,9,4,11,,,1,1,1,1,-0.06843,-0.48,0.638,1,1
+16005,49,991,70,57,41,single,Rest,Approach heat,matched,20,20,complete,12,16,9,4,13,,,1,1,1,1,-0.06843,3.52,0.50676,1,1
+16005,49,991,70,57,41,single,Rest,Approach heat,alternate,20,20,complete,12,15,9,4,13,,,1,1,1,1,-0.06843,3.52,0.50676,1,1
+16005,49,991,70,57,41,single,Rest,Approach heat,ordinary,40,40,complete,12,0,9,4,11,,,1,1,1,1,0.06848,-0.48,0.23232,1,1
+16005,49,991,70,57,41,single,Rest,Approach heat,matched,40,35,roster,12,272,9,4,13,,,1,1,1,1,-0.78082,3.52,0.80052,1,1
+16005,49,991,70,57,41,single,Rest,Approach heat,alternate,40,40,complete,12,35,9,4,13,,,1,1,1,1,-0.40068,3.52,2.2631,1,1
+16005,54,1044,74,45,57,both,Rest,Approach food,ordinary,20,20,complete,18,0,18,19,19,,,1,1,1,1,0.26595,-1.2,0.1984,1,1
+16005,54,1044,74,45,57,both,Rest,Approach food,matched,20,20,complete,18,2,18,,,,,1,1,1,1,0.26595,-1.2,0.3175,1,1
+16005,54,1044,74,45,57,both,Rest,Approach food,alternate,20,20,complete,18,2,18,,,,,1,1,1,1,0.26595,-1.2,0.3175,1,1
+16005,54,1044,74,45,57,both,Rest,Approach food,ordinary,40,40,complete,18,0,18,19,19,,,2,3,2,3,-12.28685,-1.2,2.33125,1,1
+16005,54,1044,74,45,57,both,Rest,Approach food,matched,40,40,complete,18,8,18,25,26,,,2,2,2,2,-0.46862,-1.2,0.41475,1,1
+16005,54,1044,74,45,57,both,Rest,Approach food,alternate,40,40,complete,18,8,18,25,26,,,2,2,2,2,-0.06971,-1.2,0.03531,1,1
+16005,53,1046,74,45,76,single,Seek cover,Rest,ordinary,20,20,complete,12,0,3,16,2,,,1,1,1,1,-9.8009,-14,1.0477,1,1
+16005,53,1046,74,45,76,single,Seek cover,Rest,matched,20,20,complete,12,2,3,,2,,,1,1,1,1,-9.84087,-14,0.55635,1,1
+16005,53,1046,74,45,76,single,Seek cover,Rest,alternate,20,20,complete,12,2,3,,2,,,1,1,1,1,-9.84087,-14,0.55635,1,1
+16005,53,1046,74,45,76,single,Seek cover,Rest,ordinary,40,40,complete,12,0,3,16,2,,,2,1,2,1,4.33464,-13.52,2.99833,1,1
+16005,53,1046,74,45,76,single,Seek cover,Rest,matched,40,24,roster,12,6,3,,2,,,1,1,1,1,-10.13043,-14,1.49257,1,1
+16005,53,1046,74,45,76,single,Seek cover,Rest,alternate,40,24,roster,12,7,3,,2,,,1,1,1,1,-10.13043,-14,1.49257,1,1
+16005,71,1102,75,73,44,both,Move away from sound,Approach sound,ordinary,20,20,complete,6,0,1,6,6,,,1,1,1,1,10.19132,13.52,2.1014,1,1
+16005,71,1102,75,73,44,both,Move away from sound,Approach sound,matched,20,20,complete,6,7,1,6,7,,,1,1,1,1,0.43658,0,0.48418,1,1
+16005,71,1102,75,73,44,both,Move away from sound,Approach sound,alternate,20,20,complete,6,7,1,6,7,,,1,1,1,1,0.43658,0,0.48418,1,1
+16005,71,1102,75,73,44,both,Move away from sound,Approach sound,ordinary,40,40,complete,6,0,1,6,6,,,2,2,2,2,9.29614,3.92,6.51284,1,1
+16005,71,1102,75,73,44,both,Move away from sound,Approach sound,matched,40,40,complete,6,25,1,6,7,,,2,1,2,1,13.31606,0,1.0288,1,1
+16005,71,1102,75,73,44,both,Move away from sound,Approach sound,alternate,40,40,complete,6,24,1,6,7,,,2,1,2,1,13.31613,0,0.88913,1,1
+16005,75,1153,12,71,d1,single,Rest,Approach food,ordinary,20,20,complete,,0,,,,8,8,0,0,1,1,,,,0,0
+16005,75,1153,12,71,d1,single,Rest,Approach food,matched,20,20,complete,,0,,,,8,8,0,0,1,1,,,,0,0
+16005,75,1153,12,71,d1,single,Rest,Approach food,alternate,20,20,complete,,0,,,,8,8,0,0,1,1,,,,0,0
+16005,75,1153,12,71,d1,single,Rest,Approach food,ordinary,40,40,complete,,0,,,,8,8,0,0,1,1,,,,0,0
+16005,75,1153,12,71,d1,single,Rest,Approach food,matched,40,40,complete,,0,,,,8,8,0,0,1,1,,,,0,0
+16005,75,1153,12,71,d1,single,Rest,Approach food,alternate,40,40,complete,,0,,,,8,8,0,0,1,1,,,,0,0
+16005,12,1161,67,64,55,mixed,Approach heat,Rest,ordinary,20,20,complete,,0,1,,,,,0,0,0,0,0,0,0.0019,1,1
+16005,12,1161,67,64,55,mixed,Approach heat,Rest,matched,20,20,complete,,0,1,,,,,0,0,0,0,0,0,0.0019,1,1
+16005,12,1161,67,64,55,mixed,Approach heat,Rest,alternate,20,20,complete,,0,1,,,,,0,0,0,0,0,0,0.0019,1,1
+16005,12,1161,67,64,55,mixed,Approach heat,Rest,ordinary,40,40,complete,,0,1,,,30,30,0,0,0,0,,,,0,0
+16005,12,1161,67,64,55,mixed,Approach heat,Rest,matched,40,40,complete,,0,1,,,30,30,0,0,0,0,,,,0,0
+16005,12,1161,67,64,55,mixed,Approach heat,Rest,alternate,40,40,complete,,0,1,,,30,30,0,0,0,0,,,,0,0
+16005,69,1185,71,53,44,single,Wander,Approach food,ordinary,20,20,complete,0,0,5,20,0,,,3,3,3,3,10.23677,14,0.73403,1,1
+16005,69,1185,71,53,44,single,Wander,Approach food,matched,20,20,complete,0,0,,,,,,3,3,3,3,-0.0032,0,0.03082,1,1
+16005,69,1185,71,53,44,single,Wander,Approach food,alternate,20,20,complete,0,0,,,,,,3,3,3,3,-0.0032,0,0.03082,1,1
+16005,69,1185,71,53,44,single,Wander,Approach food,ordinary,40,40,complete,0,0,5,20,0,,,6,6,6,6,10.20443,14,5.80428,1,1
+16005,69,1185,71,53,44,single,Wander,Approach food,matched,40,40,complete,0,0,,,,,,6,6,6,6,-0.00382,0,0.01509,1,1
+16005,69,1185,71,53,44,single,Wander,Approach food,alternate,40,40,complete,0,0,,,,,,6,6,6,6,-0.00382,0,0.01509,1,1
+16006,26,241,20,1,40,single,Approach food,Rest,ordinary,20,20,complete,2,0,3,2,2,,,3,2,3,2,12.65663,0,1.67922,1,1
+16006,26,241,20,1,40,single,Approach food,Rest,matched,20,20,complete,2,7,3,2,2,,,3,3,3,3,-0.03353,0,0.59431,1,1
+16006,26,241,20,1,40,single,Approach food,Rest,alternate,20,20,complete,2,7,3,2,2,,,3,3,3,3,-0.03353,0,0.59431,1,1
+16006,26,241,20,1,40,single,Approach food,Rest,ordinary,40,40,complete,2,0,3,2,2,,,5,3,5,4,-22.44262,0,2.73324,1,1
+16006,26,241,20,1,40,single,Approach food,Rest,matched,40,27,roster,2,12,3,2,2,,,4,5,4,5,-61.1674,0,0.83113,1,1
+16006,26,241,20,1,40,single,Approach food,Rest,alternate,40,27,roster,2,11,3,2,2,,,4,5,4,5,-61.1674,0,0.83113,1,1
+16006,28,390,49,23,d8,single,Gather,Seek cover,ordinary,20,20,complete,1,0,1,2,0,,,3,1,3,2,27.09018,0,3.91797,1,1
+16006,28,390,49,23,d8,single,Gather,Seek cover,matched,20,20,complete,1,4,1,,15,,,3,3,3,3,0.00349,0,0.20754,1,1
+16006,28,390,49,23,d8,single,Gather,Seek cover,alternate,20,20,complete,1,4,1,,15,,,3,3,3,3,0.00349,0,0.20754,1,1
+16006,28,390,49,23,d8,single,Gather,Seek cover,ordinary,40,40,complete,1,0,1,2,0,,,4,3,4,3,18.02094,0,3.71382,1,1
+16006,28,390,49,23,d8,single,Gather,Seek cover,matched,40,40,complete,1,4,1,24,15,,,4,4,4,4,0.29839,0,0.35391,1,1
+16006,28,390,49,23,d8,single,Gather,Seek cover,alternate,40,40,complete,1,4,1,24,15,,,4,4,4,4,0.29839,0,0.35391,1,1
+16006,60,510,28,43,b0,single,Approach sound,Rest,ordinary,20,20,complete,,0,,7,,,,2,2,2,2,-0.25641,0,0.0904,1,1
+16006,60,510,28,43,b0,single,Approach sound,Rest,matched,20,20,complete,,0,,7,,,,2,2,2,2,-0.25641,0,0.0904,1,1
+16006,60,510,28,43,b0,single,Approach sound,Rest,alternate,20,20,complete,,0,,7,,,,2,2,2,2,-0.25641,0,0.0904,1,1
+16006,60,510,28,43,b0,single,Approach sound,Rest,ordinary,40,40,complete,,0,,7,,,,4,4,4,4,-0.24969,0,0.05193,1,1
+16006,60,510,28,43,b0,single,Approach sound,Rest,matched,40,40,complete,,0,,7,,,,4,4,4,4,-0.24969,0,0.05193,1,1
+16006,60,510,28,43,b0,single,Approach sound,Rest,alternate,40,40,complete,,0,,7,,,,4,4,4,4,-0.24969,0,0.05193,1,1
+16006,13,568,41,55,0c,single,Approach heat,Rest,ordinary,20,20,complete,10,0,9,10,9,,,1,1,1,1,-0.22456,0,2.26044,1,1
+16006,13,568,41,55,0c,single,Approach heat,Rest,matched,20,20,complete,10,1,9,,20,,,1,1,1,1,-0.22456,0,0.71696,1,1
+16006,13,568,41,55,0c,single,Approach heat,Rest,alternate,20,20,complete,10,1,9,,20,,,1,1,1,1,-0.22456,0,0.71696,1,1
+16006,13,568,41,55,0c,single,Approach heat,Rest,ordinary,40,40,complete,10,0,9,10,9,,,1,3,1,3,-26.70384,0,2.09385,1,1
+16006,13,568,41,55,0c,single,Approach heat,Rest,matched,40,39,roster,10,335,9,25,20,,,1,1,1,1,47.38793,0,0.46779,1,1
+16006,13,568,41,55,0c,single,Approach heat,Rest,alternate,40,39,roster,10,290,9,25,20,,,1,1,1,1,47.38793,0,0.46779,1,1
+16006,20,599,9,52,46,both,Rest,Approach food,ordinary,20,20,complete,,0,,,,,,0,0,0,0,0.24586,0,0.23799,1,1
+16006,20,599,9,52,46,both,Rest,Approach food,matched,20,20,complete,,0,,,,,,0,0,0,0,0.24586,0,0.23799,1,1
+16006,20,599,9,52,46,both,Rest,Approach food,alternate,20,20,complete,,0,,,,,,0,0,0,0,0.24586,0,0.23799,1,1
+16006,20,599,9,52,46,both,Rest,Approach food,ordinary,40,40,complete,22,0,22,35,22,,,1,2,1,3,-13.41517,0,1.33784,1,1
+16006,20,599,9,52,46,both,Rest,Approach food,matched,40,40,complete,22,11,22,37,23,,,1,1,1,1,-0.02596,0,0.35508,1,1
+16006,20,599,9,52,46,both,Rest,Approach food,alternate,40,40,complete,22,9,22,37,23,,,1,1,1,1,-0.02596,0,0.35508,1,1
+16006,55,706,69,13,b9,both,Approach food,Wander,ordinary,20,20,complete,0,0,1,1,0,,,1,0,1,0,13.42,0,3.60385,1,1
+16006,55,706,69,13,b9,both,Approach food,Wander,matched,20,14,roster,0,9,4,3,5,,,1,0,1,0,-34.58,-1.12,0.81878,1,1
+16006,55,706,69,13,b9,both,Approach food,Wander,alternate,20,14,roster,0,9,4,3,5,,,1,0,1,0,-34.58,-1.12,1.38247,1,1
+16006,55,706,69,13,b9,both,Approach food,Wander,ordinary,40,40,complete,0,0,1,1,0,,,1,1,1,1,1.34,0,3.20613,1,1
+16006,55,706,69,13,b9,both,Approach food,Wander,matched,40,14,roster,0,9,4,3,5,,,1,0,1,0,-34.58,-1.12,0.81878,1,1
+16006,55,706,69,13,b9,both,Approach food,Wander,alternate,40,14,roster,0,9,4,3,5,,,1,0,1,0,-34.58,-1.12,1.38247,1,1
+16006,20,712,9,63,ec,single,Approach sound,Revisit a place,ordinary,20,20,complete,2,0,3,2,2,,,1,2,1,2,-13.24,0,1.7675,1,1
+16006,20,712,9,63,ec,single,Approach sound,Revisit a place,matched,20,20,complete,2,1,9,2,3,,,1,1,1,1,0.28,0,0.59025,1,1
+16006,20,712,9,63,ec,single,Approach sound,Revisit a place,alternate,20,20,complete,2,1,9,2,3,,,1,1,1,1,0.28,0,0.59025,1,1
+16006,20,712,9,63,ec,single,Approach sound,Revisit a place,ordinary,40,40,complete,2,0,3,2,2,,,1,3,1,3,21.48,0,3.04451,1,1
+16006,20,712,9,63,ec,single,Approach sound,Revisit a place,matched,40,40,complete,2,18,9,2,3,,,1,1,1,1,0.42,0,1.21919,1,1
+16006,20,712,9,63,ec,single,Approach sound,Revisit a place,alternate,40,40,complete,2,18,9,2,3,,,1,1,1,1,0.42,0,1.11821,1,1
+16006,75,744,7,77,bb,single,Wander,Approach food,ordinary,20,20,complete,2,0,2,4,0,,,1,1,1,1,-0.04233,-3.6,5.6996,1,1
+16006,75,744,7,77,bb,single,Wander,Approach food,matched,20,20,complete,2,12,2,20,2,,,1,1,1,1,-0.22233,4.4,3.14909,1,1
+16006,75,744,7,77,bb,single,Wander,Approach food,alternate,20,20,complete,2,11,2,20,2,,,1,1,1,1,-0.18233,8.4,3.73952,1,1
+16006,75,744,7,77,bb,single,Wander,Approach food,ordinary,40,40,complete,2,0,2,4,0,,,1,2,1,2,-14.62739,-20.08,7.10188,1,1
+16006,75,744,7,77,bb,single,Wander,Approach food,matched,40,40,complete,2,163,2,20,2,,,1,1,1,1,-1.38182,7.6,1.05011,1,1
+16006,75,744,7,77,bb,single,Wander,Approach food,alternate,40,40,complete,2,131,2,20,2,,,1,1,1,1,-2.00739,-15.6,8.13127,1,1
+16006,23,810,46,77,9e,single,Approach food,Wander,ordinary,20,20,complete,0,0,1,1,0,,,0,0,0,0,-0.48,4,2.11481,1,1
+16006,23,810,46,77,9e,single,Approach food,Wander,matched,20,20,complete,0,6,13,11,8,,,0,0,0,0,0,-16,4.22671,1,1
+16006,23,810,46,77,9e,single,Approach food,Wander,alternate,20,20,complete,0,1,,,,,,0,0,0,0,0,0,0.01629,1,1
+16006,23,810,46,77,9e,single,Approach food,Wander,ordinary,40,40,complete,0,0,1,1,0,,,0,1,0,1,-14.29094,4,2.27276,1,1
+16006,23,810,46,77,9e,single,Approach food,Wander,matched,40,26,roster,0,13,13,11,8,,,0,0,0,0,0.0158,-16,6.40008,1,1
+16006,23,810,46,77,9e,single,Approach food,Wander,alternate,40,40,complete,0,9,,,24,,,0,0,0,0,0.00041,0,0.03972,1,1
+16006,46,872,67,28,22,single,Wander,Approach another,ordinary,20,20,complete,1,0,1,3,0,,,2,1,2,1,13.0175,0,2.73688,1,1
+16006,46,872,67,28,22,single,Wander,Approach another,matched,20,20,complete,1,0,,,,,,2,2,2,2,0.00089,0,0.02418,1,1
+16006,46,872,67,28,22,single,Wander,Approach another,alternate,20,20,complete,1,0,,,,,,2,2,2,2,0.00089,0,0.02418,1,1
+16006,46,872,67,28,22,single,Wander,Approach another,ordinary,40,40,complete,1,0,1,3,0,,,3,1,3,1,26.98749,0,3.90157,1,1
+16006,46,872,67,28,22,single,Wander,Approach another,matched,40,40,complete,1,0,,,,,,3,3,3,3,-0.00239,0,0.09648,1,1
+16006,46,872,67,28,22,single,Wander,Approach another,alternate,40,40,complete,1,0,,,,,,3,3,3,3,-0.00239,0,0.09648,1,1
+16006,7,955,28,77,31,single,Approach heat,Approach mineral,ordinary,20,20,complete,,0,,,,,,1,1,1,1,0.02193,0,0.1027,1,1
+16006,7,955,28,77,31,single,Approach heat,Approach mineral,matched,20,20,complete,,0,,,,,,1,1,1,1,0.02193,0,0.1027,1,1
+16006,7,955,28,77,31,single,Approach heat,Approach mineral,alternate,20,20,complete,,0,,,,,,1,1,1,1,0.02193,0,0.1027,1,1
+16006,7,955,28,77,31,single,Approach heat,Approach mineral,ordinary,40,40,complete,,0,,,,,,1,1,2,2,0,0,0.0871,1,1
+16006,7,955,28,77,31,single,Approach heat,Approach mineral,matched,40,40,complete,,0,,,,,,1,1,2,2,0,0,0.0871,1,1
+16006,7,955,28,77,31,single,Approach heat,Approach mineral,alternate,40,40,complete,,0,,,,,,1,1,2,2,0,0,0.0871,1,1
+16006,7,1030,61,81,bb,single,Revisit a place,Strike stone,ordinary,20,20,complete,8,0,3,8,4,,,1,0,1,0,10.81307,8,0.87752,1,1
+16006,7,1030,61,81,bb,single,Revisit a place,Strike stone,matched,20,20,complete,8,10,3,7,,,,1,1,1,1,-1.16754,4,0.69094,1,1
+16006,7,1030,61,81,bb,single,Revisit a place,Strike stone,alternate,20,20,complete,8,7,3,7,9,,,1,1,1,1,-1.16881,4,0.58259,1,1
+16006,7,1030,61,81,bb,single,Revisit a place,Strike stone,ordinary,40,40,complete,8,0,3,8,4,,35,2,0,2,0,,,,1,0
+16006,7,1030,61,81,bb,single,Revisit a place,Strike stone,matched,40,40,complete,8,17,3,7,31,,,2,2,2,2,-0.60785,4,1.7877,1,1
+16006,7,1030,61,81,bb,single,Revisit a place,Strike stone,alternate,40,40,complete,8,32,3,7,9,,,2,2,2,2,-0.62194,4,1.37181,1,1
+16006,28,1037,94,58,1f,both,Approach food,Approach another,ordinary,20,20,complete,3,0,2,3,2,,,3,0,3,0,27.75806,41.28,2.19615,1,1
+16006,28,1037,94,58,1f,both,Approach food,Approach another,matched,20,20,complete,3,5,2,3,3,,,3,0,3,0,27.75806,41.28,0.7557,1,1
+16006,28,1037,94,58,1f,both,Approach food,Approach another,alternate,20,20,complete,3,5,2,3,3,,,3,0,3,0,27.75806,41.28,0.7557,1,1
+16006,28,1037,94,58,1f,both,Approach food,Approach another,ordinary,40,40,complete,3,0,2,3,2,,21,3,0,3,0,,,,1,0
+16006,28,1037,94,58,1f,both,Approach food,Approach another,matched,40,21,roster,3,6,2,3,3,,21,3,0,3,0,,,,1,0
+16006,28,1037,94,58,1f,both,Approach food,Approach another,alternate,40,21,roster,3,6,2,3,3,,21,3,0,3,0,,,,1,0
+16006,87,1058,80,22,a2,single,Approach another,Approach food,ordinary,20,20,complete,,0,,,,10,10,0,0,0,0,,,,0,0
+16006,87,1058,80,22,a2,single,Approach another,Approach food,matched,20,20,complete,,0,,,,10,10,0,0,0,0,,,,0,0
+16006,87,1058,80,22,a2,single,Approach another,Approach food,alternate,20,20,complete,,0,,,,10,10,0,0,0,0,,,,0,0
+16006,87,1058,80,22,a2,single,Approach another,Approach food,ordinary,40,40,complete,,0,,,,10,10,0,0,0,0,,,,0,0
+16006,87,1058,80,22,a2,single,Approach another,Approach food,matched,40,40,complete,,0,,,,10,10,0,0,0,0,,,,0,0
+16006,87,1058,80,22,a2,single,Approach another,Approach food,alternate,40,40,complete,,0,,,,10,10,0,0,0,0,,,,0,0
+16007,11,471,52,21,3f,single,Approach another,Approach food,ordinary,20,20,complete,,0,,,,,,3,3,3,3,0,0,0.0675,1,1
+16007,11,471,52,21,3f,single,Approach another,Approach food,matched,20,20,complete,,0,,,,,,3,3,3,3,0,0,0.0675,1,1
+16007,11,471,52,21,3f,single,Approach another,Approach food,alternate,20,20,complete,,0,,,,,,3,3,3,3,0,0,0.0675,1,1
+16007,11,471,52,21,3f,single,Approach another,Approach food,ordinary,40,40,complete,,0,,,,,,4,4,4,4,0,0,0.0081,1,1
+16007,11,471,52,21,3f,single,Approach another,Approach food,matched,40,40,complete,,0,,,,,,4,4,4,4,0,0,0.0081,1,1
+16007,11,471,52,21,3f,single,Approach another,Approach food,alternate,40,40,complete,,0,,,,,,4,4,4,4,0,0,0.0081,1,1
+16007,37,510,51,55,7f,single,Last seen,Move away from sound,ordinary,20,20,complete,4,0,4,7,4,,,1,1,1,1,0.52068,0,3.19572,1,1
+16007,37,510,51,55,7f,single,Last seen,Move away from sound,matched,20,20,complete,4,9,4,8,11,,,1,1,1,1,-0.00377,0,1.51087,1,1
+16007,37,510,51,55,7f,single,Last seen,Move away from sound,alternate,20,20,complete,4,9,4,8,11,,,1,1,1,1,-0.00377,0,1.51087,1,1
+16007,37,510,51,55,7f,single,Last seen,Move away from sound,ordinary,40,40,complete,4,0,4,7,4,,,3,1,3,1,27.20502,0,9.91723,1,1
+16007,37,510,51,55,7f,single,Last seen,Move away from sound,matched,40,40,complete,4,38,4,8,11,,,3,2,3,2,13.07801,0,1.76743,1,1
+16007,37,510,51,55,7f,single,Last seen,Move away from sound,alternate,40,40,complete,4,39,4,8,11,,,3,3,3,3,-0.47348,0,2.0118,1,1
+16007,48,534,11,57,0e,single,Approach mineral,Approach sound,ordinary,20,20,complete,,0,6,16,17,,,1,1,0,0,0.13525,0,1.02725,1,1
+16007,48,534,11,57,0e,single,Approach mineral,Approach sound,matched,20,20,complete,,0,6,16,17,,,1,1,0,0,0.13525,0,1.02725,1,1
+16007,48,534,11,57,0e,single,Approach mineral,Approach sound,alternate,20,20,complete,,0,6,16,17,,,1,1,0,0,0.13525,0,1.02725,1,1
+16007,48,534,11,57,0e,single,Approach mineral,Approach sound,ordinary,40,40,complete,24,0,6,16,17,,,3,3,3,2,0.26829,-6.8,3.05145,1,1
+16007,48,534,11,57,0e,single,Approach mineral,Approach sound,matched,40,34,roster,24,154,6,16,17,,,3,3,2,2,49.6034,-9.68,0.51785,1,1
+16007,48,534,11,57,0e,single,Approach mineral,Approach sound,alternate,40,34,roster,24,154,6,16,17,,,3,3,2,2,49.60226,-0.48,0.51084,1,1
+16007,53,728,62,21,b8,single,Revisit a place,Approach heat,ordinary,20,20,complete,7,0,4,10,4,,,2,0,2,1,26.31217,0,0.58471,1,1
+16007,53,728,62,21,b8,single,Revisit a place,Approach heat,matched,20,20,complete,7,3,4,,5,,,2,1,2,1,13.16783,0,0.95216,1,1
+16007,53,728,62,21,b8,single,Revisit a place,Approach heat,alternate,20,20,complete,7,4,4,,5,,,2,1,2,1,13.16783,0,0.95216,1,1
+16007,53,728,62,21,b8,single,Revisit a place,Approach heat,ordinary,40,40,complete,7,0,4,10,4,,,3,3,5,3,0.32704,0,0.7263,1,1
+16007,53,728,62,21,b8,single,Revisit a place,Approach heat,matched,40,40,complete,7,10,4,28,5,,,3,4,5,4,-3.11377,9.68,3.99574,1,1
+16007,53,728,62,21,b8,single,Revisit a place,Approach heat,alternate,40,40,complete,7,13,4,28,5,,,3,4,5,4,-3.1206,9.68,0.2249,1,1
+16007,62,867,80,58,50,mixed,Rest,Approach food,ordinary,20,20,complete,8,0,8,9,8,,,0,0,0,0,-0.78569,0,1.22596,1,1
+16007,62,867,80,58,50,mixed,Rest,Approach food,matched,20,20,complete,8,7,8,,15,,,0,0,0,0,0.3041,0,2.05828,1,1
+16007,62,867,80,58,50,mixed,Rest,Approach food,alternate,20,20,complete,8,7,8,,15,,,0,0,0,0,0.30588,0,1.97929,1,1
+16007,62,867,80,58,50,mixed,Rest,Approach food,ordinary,40,40,complete,8,0,8,9,8,,,0,1,0,1,-15.60657,0,3.58014,1,1
+16007,62,867,80,58,50,mixed,Rest,Approach food,matched,40,40,complete,8,24,8,22,15,,,0,0,0,0,0.01252,0,0.33875,1,1
+16007,62,867,80,58,50,mixed,Rest,Approach food,alternate,40,40,complete,8,36,8,22,15,,,0,0,0,0,0.13052,0,0.23621,1,1
+16007,21,900,62,58,11,single,Revisit a place,Approach sound,ordinary,20,20,complete,5,0,5,6,5,,,1,1,1,1,0.84841,0,0.80758,1,1
+16007,21,900,62,58,11,single,Revisit a place,Approach sound,matched,20,20,complete,5,1,5,,,,,1,1,1,1,-0.18579,0,0.17884,1,1
+16007,21,900,62,58,11,single,Revisit a place,Approach sound,alternate,20,20,complete,5,1,5,,,,,1,1,1,1,-0.18579,0,0.17884,1,1
+16007,21,900,62,58,11,single,Revisit a place,Approach sound,ordinary,40,40,complete,5,0,5,6,5,,,3,2,3,2,14.88994,0,3.81744,1,1
+16007,21,900,62,58,11,single,Revisit a place,Approach sound,matched,40,40,complete,5,1,5,,33,,,3,3,3,3,-0.16914,0,0.26333,1,1
+16007,21,900,62,58,11,single,Revisit a place,Approach sound,alternate,40,40,complete,5,1,5,,33,,,3,3,3,3,-0.16914,0,0.26333,1,1
+16007,37,1003,90,92,16,single,Approach another,Wander,ordinary,20,20,complete,1,0,3,2,0,,,1,0,1,0,13.76124,2.64,4.69619,1,1
+16007,37,1003,90,92,16,single,Approach another,Wander,matched,20,20,complete,1,4,2,19,2,,,1,0,1,0,13.98171,0,2.75597,1,1
+16007,37,1003,90,92,16,single,Approach another,Wander,alternate,20,20,complete,1,6,2,19,2,,,1,0,1,0,13.53887,0,2.2418,1,1
+16007,37,1003,90,92,16,single,Approach another,Wander,ordinary,40,40,complete,1,0,3,2,0,,,1,0,1,0,13.56555,0,1.45314,1,1
+16007,37,1003,90,92,16,single,Approach another,Wander,matched,40,40,complete,1,14,2,19,2,,,1,0,1,0,13.32922,0,0.33048,1,1
+16007,37,1003,90,92,16,single,Approach another,Wander,alternate,40,40,complete,1,13,2,19,2,,,1,0,1,0,12.41298,0,1.46193,1,1
+16007,63,1008,57,11,d6,single,Approach mineral,Approach heat,ordinary,20,20,complete,9,0,,,,2,2,0,0,0,0,,,,0,0
+16007,63,1008,57,11,d6,single,Approach mineral,Approach heat,matched,20,20,complete,9,0,,,,2,2,0,0,0,0,,,,0,0
+16007,63,1008,57,11,d6,single,Approach mineral,Approach heat,alternate,20,20,complete,9,0,,,,2,2,0,0,0,0,,,,0,0
+16007,63,1008,57,11,d6,single,Approach mineral,Approach heat,ordinary,40,40,complete,9,0,,,,2,2,0,0,0,0,,,,0,0
+16007,63,1008,57,11,d6,single,Approach mineral,Approach heat,matched,40,40,complete,9,0,,,,2,2,0,0,0,0,,,,0,0
+16007,63,1008,57,11,d6,single,Approach mineral,Approach heat,alternate,40,40,complete,9,0,,,,2,2,0,0,0,0,,,,0,0
+16007,48,1269,57,100,5e,single,Revisit a place,Approach sound,ordinary,20,20,complete,6,0,4,6,6,,,0,0,0,0,-0.34578,0,3.67815,1,1
+16007,48,1269,57,100,5e,single,Revisit a place,Approach sound,matched,20,20,complete,6,0,4,,6,,,0,0,0,0,-0.32319,0,0.85384,1,1
+16007,48,1269,57,100,5e,single,Revisit a place,Approach sound,alternate,20,20,complete,6,0,4,,6,,,0,0,0,0,-0.32319,0,0.85384,1,1
+16007,48,1269,57,100,5e,single,Revisit a place,Approach sound,ordinary,40,40,complete,6,0,4,6,6,,,1,0,1,0,12.86994,0.78,3.58278,1,1
+16007,48,1269,57,100,5e,single,Revisit a place,Approach sound,matched,40,40,complete,6,9,4,,6,,,1,0,1,0,12.66681,-2.22,3.03478,1,1
+16007,48,1269,57,100,5e,single,Revisit a place,Approach sound,alternate,40,40,complete,6,10,4,,6,,,1,0,1,0,12.80961,-2.22,1.96346,1,1
+16007,99,1337,87,62,88,mixed,Rest,Seek cover,ordinary,20,20,complete,9,0,9,18,9,,,0,0,0,0,0,2,2.89151,1,1
+16007,99,1337,87,62,88,mixed,Rest,Seek cover,matched,20,20,complete,9,5,9,,9,,,0,0,0,0,0,2,2.07124,1,1
+16007,99,1337,87,62,88,mixed,Rest,Seek cover,alternate,20,20,complete,9,5,9,,9,,,0,0,0,0,0,2,2.07124,1,1
+16007,99,1337,87,62,88,mixed,Rest,Seek cover,ordinary,40,40,complete,9,0,9,18,9,,,0,0,0,0,0,-9.9,5.09346,1,1
+16007,99,1337,87,62,88,mixed,Rest,Seek cover,matched,40,40,complete,9,12,9,37,9,,,0,0,0,0,0,-10.75,5.77011,1,1
+16007,99,1337,87,62,88,mixed,Rest,Seek cover,alternate,40,40,complete,9,17,9,,9,,,0,0,0,0,0,1.15,4.47446,1,1
+16007,57,1360,108,48,f1,single,Seek cover,Approach food,ordinary,20,20,complete,15,0,12,16,9,,,1,0,1,0,12.42146,-2.25,5.0734,1,1
+16007,57,1360,108,48,f1,single,Seek cover,Approach food,matched,20,20,complete,15,1,12,16,9,,,1,0,1,0,12.42146,-2.25,4.60407,1,1
+16007,57,1360,108,48,f1,single,Seek cover,Approach food,alternate,20,20,complete,15,1,12,16,9,,,1,0,1,0,12.42146,-2.25,4.60407,1,1
+16007,57,1360,108,48,f1,single,Seek cover,Approach food,ordinary,40,40,complete,15,0,12,16,9,,,1,3,1,3,-18.50053,8.95,3.82895,1,1
+16007,57,1360,108,48,f1,single,Seek cover,Approach food,matched,40,40,complete,15,18,12,16,9,,,1,2,1,2,-16.13954,-1.61,4.04373,1,1
+16007,57,1360,108,48,f1,single,Seek cover,Approach food,alternate,40,40,complete,15,15,12,16,9,,,1,2,1,2,-16.13954,-1.61,4.04373,1,1
+16008,20,527,44,12,05,single,Approach food,Rest,ordinary,20,20,complete,9,0,7,,7,,,2,2,2,2,-1.16358,0,0.71265,1,1
+16008,20,527,44,12,05,single,Approach food,Rest,matched,20,20,complete,9,1,7,,,,,2,2,2,2,-1.1672,14,0.30278,1,1
+16008,20,527,44,12,05,single,Approach food,Rest,alternate,20,20,complete,9,1,7,,,,,2,2,2,2,-1.1672,14,0.30278,1,1
+16008,20,527,44,12,05,single,Approach food,Rest,ordinary,40,40,complete,9,0,7,23,7,,,2,4,3,4,-8.42562,14,0.98433,1,1
+16008,20,527,44,12,05,single,Approach food,Rest,matched,40,40,complete,9,3,7,32,,,,2,2,3,2,-1.26579,14,1.508,1,1
+16008,20,527,44,12,05,single,Approach food,Rest,alternate,40,40,complete,9,3,7,32,,,,2,2,3,2,-1.26579,14,1.508,1,1
+16008,57,730,31,66,66,single,Approach food,Approach another,ordinary,20,20,complete,11,0,3,11,11,,,0,0,0,0,0.24,0,2.68811,1,1
+16008,57,730,31,66,66,single,Approach food,Approach another,matched,20,20,complete,11,6,3,11,12,,,0,1,0,1,-13.04,0,3.2152,1,1
+16008,57,730,31,66,66,single,Approach food,Approach another,alternate,20,20,complete,11,2,3,11,12,,,0,0,0,0,0.24,0,3.36095,1,1
+16008,57,730,31,66,66,single,Approach food,Approach another,ordinary,40,40,complete,11,0,3,11,11,,,1,2,1,2,-12.804,0,4.57111,1,1
+16008,57,730,31,66,66,single,Approach food,Approach another,matched,40,40,complete,11,33,3,11,12,,,1,2,1,2,-12.94,3.52,0.20989,1,1
+16008,57,730,31,66,66,single,Approach food,Approach another,alternate,40,39,roster,11,377,3,11,12,,,1,1,1,2,0.2,0,0.09276,1,1
+16008,47,883,72,75,ab,single,Approach another,Approach food,ordinary,20,20,complete,3,0,3,4,3,,,2,2,2,2,47.52134,0,1.69309,1,1
+16008,47,883,72,75,ab,single,Approach another,Approach food,matched,20,19,roster,3,246,3,18,11,,,2,3,2,3,44.44728,6.32,0.51144,1,1
+16008,47,883,72,75,ab,single,Approach another,Approach food,alternate,20,19,roster,3,244,3,,11,,,2,3,2,3,34.44021,0,0.66431,1,1
+16008,47,883,72,75,ab,single,Approach another,Approach food,ordinary,40,40,complete,3,0,3,4,3,,,3,2,3,2,61.35521,0,2.52002,1,1
+16008,47,883,72,75,ab,single,Approach another,Approach food,matched,40,19,roster,3,246,3,18,11,,,2,3,2,3,44.44728,6.32,0.51144,1,1
+16008,47,883,72,75,ab,single,Approach another,Approach food,alternate,40,19,roster,3,244,3,,11,,,2,3,2,3,34.44021,0,0.66431,1,1
+16008,69,906,53,59,f3,single,Approach heat,Rest,ordinary,20,20,complete,8,0,7,15,7,,,1,3,1,3,-16.72785,11.12,0.5093,1,1
+16008,69,906,53,59,f3,single,Approach heat,Rest,matched,20,17,roster,8,5,7,,7,,,1,2,1,2,-13.5568,0,0.90484,1,1
+16008,69,906,53,59,f3,single,Approach heat,Rest,alternate,20,17,roster,8,5,7,,7,,,1,2,1,2,-3.5568,13.04,0.92254,1,1
+16008,69,906,53,59,f3,single,Approach heat,Rest,ordinary,40,40,complete,8,0,7,15,7,,,4,4,4,4,9.44067,1.52,0.48315,1,1
+16008,69,906,53,59,f3,single,Approach heat,Rest,matched,40,17,roster,8,5,7,,7,,,1,2,1,2,-13.5568,0,0.90484,1,1
+16008,69,906,53,59,f3,single,Approach heat,Rest,alternate,40,17,roster,8,5,7,,7,,,1,2,1,2,-3.5568,13.04,0.92254,1,1
+16008,52,923,27,73,cf,single,Approach food,Approach another,ordinary,20,20,complete,,0,,,,,,0,0,0,0,-0.00103,0,0.00446,1,1
+16008,52,923,27,73,cf,single,Approach food,Approach another,matched,20,20,complete,,0,,,,,,0,0,0,0,-0.00103,0,0.00446,1,1
+16008,52,923,27,73,cf,single,Approach food,Approach another,alternate,20,20,complete,,0,,,,,,0,0,0,0,-0.00103,0,0.00446,1,1
+16008,52,923,27,73,cf,single,Approach food,Approach another,ordinary,40,40,complete,,0,,,,,,3,3,3,3,-0.00192,0,0.00406,1,1
+16008,52,923,27,73,cf,single,Approach food,Approach another,matched,40,40,complete,,0,,,,,,3,3,3,3,-0.00192,0,0.00406,1,1
+16008,52,923,27,73,cf,single,Approach food,Approach another,alternate,40,40,complete,,0,,,,,,3,3,3,3,-0.00192,0,0.00406,1,1
+16008,71,925,80,79,73,mixed,Rest,Approach another,ordinary,20,20,complete,,0,18,,,,,0,0,0,0,0.45394,0,0.4453,1,1
+16008,71,925,80,79,73,mixed,Rest,Approach another,matched,20,20,complete,,0,18,,,,,0,0,0,0,0.45394,0,0.4453,1,1
+16008,71,925,80,79,73,mixed,Rest,Approach another,alternate,20,20,complete,,0,18,,,,,0,0,0,0,0.45394,0,0.4453,1,1
+16008,71,925,80,79,73,mixed,Rest,Approach another,ordinary,40,40,complete,25,0,18,24,24,,,0,1,0,1,-3.43822,11.12,1.3816,1,1
+16008,71,925,80,79,73,mixed,Rest,Approach another,matched,40,40,complete,25,19,18,24,24,,,0,0,0,0,0.43547,0,0.1315,1,1
+16008,71,925,80,79,73,mixed,Rest,Approach another,alternate,40,40,complete,25,12,18,24,24,,,0,0,0,0,0.19562,0,0.21025,1,1
+16008,16,931,74,75,11,both,Move away from sound,Last seen,ordinary,20,20,complete,,0,,,,,,0,0,0,0,0.01476,0,0.11579,1,1
+16008,16,931,74,75,11,both,Move away from sound,Last seen,matched,20,20,complete,,0,,,,,,0,0,0,0,0.01476,0,0.11579,1,1
+16008,16,931,74,75,11,both,Move away from sound,Last seen,alternate,20,20,complete,,0,,,,,,0,0,0,0,0.01476,0,0.11579,1,1
+16008,16,931,74,75,11,both,Move away from sound,Last seen,ordinary,40,40,complete,38,0,38,,21,,,1,1,2,1,-0.06759,0,1.08466,1,1
+16008,16,931,74,75,11,both,Move away from sound,Last seen,matched,40,40,complete,38,6,,,21,,,1,1,2,2,0.02987,0,0.05291,1,1
+16008,16,931,74,75,11,both,Move away from sound,Last seen,alternate,40,40,complete,38,6,,,21,,,1,1,2,2,0.02987,0,0.05291,1,1
+16008,55,973,78,45,55,both,Bear young,Seek cover,ordinary,20,20,complete,0,0,3,1,0,,,0,0,0,0,0.88098,0,1.16961,1,1
+16008,55,973,78,45,55,both,Bear young,Seek cover,matched,20,0,roster,0,0,,,,,,0,0,0,0,-47.86,0,0.2801,1,1
+16008,55,973,78,45,55,both,Bear young,Seek cover,alternate,20,0,roster,0,0,,,,,,0,0,0,0,-47.86,0,0.2801,1,1
+16008,55,973,78,45,55,both,Bear young,Seek cover,ordinary,40,40,complete,0,0,3,1,0,,,0,1,0,1,-11.89157,15.52,5.04837,1,1
+16008,55,973,78,45,55,both,Bear young,Seek cover,matched,40,0,roster,0,0,,,,,,0,0,0,0,-47.86,0,0.2801,1,1
+16008,55,973,78,45,55,both,Bear young,Seek cover,alternate,40,0,roster,0,0,,,,,,0,0,0,0,-47.86,0,0.2801,1,1
+16008,55,1001,89,83,77,mixed,Approach sound,Revisit a place,ordinary,20,20,complete,3,0,1,8,3,,,0,0,0,0,0.96866,0,5.25886,1,1
+16008,55,1001,89,83,77,mixed,Approach sound,Revisit a place,matched,20,20,complete,3,14,1,10,3,,,0,0,0,0,1.90227,0,3.4917,1,1
+16008,55,1001,89,83,77,mixed,Approach sound,Revisit a place,alternate,20,20,complete,3,14,1,10,3,,,0,0,0,0,1.90227,0,3.4917,1,1
+16008,55,1001,89,83,77,mixed,Approach sound,Revisit a place,ordinary,40,40,complete,3,0,1,8,3,,,1,0,1,0,13.74694,9.12,4.58041,1,1
+16008,55,1001,89,83,77,mixed,Approach sound,Revisit a place,matched,40,40,complete,3,40,1,10,3,,,1,2,1,2,-10.73936,0,1.99312,1,1
+16008,55,1001,89,83,77,mixed,Approach sound,Revisit a place,alternate,40,40,complete,3,39,1,10,3,,,1,2,1,2,-10.49952,0,2.42965,1,1
+16008,88,1033,92,81,00,mixed,Wander,Approach food,ordinary,20,20,complete,4,0,14,1,0,,,6,6,6,7,2.25781,14,0.08578,1,1
+16008,88,1033,92,81,00,mixed,Wander,Approach food,matched,20,20,complete,4,2,16,1,11,,,6,6,6,6,1.56272,0,0.06369,1,1
+16008,88,1033,92,81,00,mixed,Wander,Approach food,alternate,20,20,complete,4,2,16,1,11,,,6,6,6,6,1.56272,0,0.06369,1,1
+16008,88,1033,92,81,00,mixed,Wander,Approach food,ordinary,40,40,complete,4,0,14,1,0,,31,9,9,9,9,,,,1,0
+16008,88,1033,92,81,00,mixed,Wander,Approach food,matched,40,31,roster,4,8,16,1,11,,31,8,9,8,9,,,,1,0
+16008,88,1033,92,81,00,mixed,Wander,Approach food,alternate,40,33,roster,4,13,16,1,11,,,8,9,8,9,-2.48917,0,0.35218,1,1
+16008,42,1363,102,101,ef,both,Approach mineral,Approach heat,ordinary,20,20,complete,10,0,10,,2,,,1,1,1,1,0.55355,0,4.68731,1,1
+16008,42,1363,102,101,ef,both,Approach mineral,Approach heat,matched,20,20,complete,10,4,,,2,,,1,1,1,1,0.44824,0,0.20427,1,1
+16008,42,1363,102,101,ef,both,Approach mineral,Approach heat,alternate,20,20,complete,10,7,18,,2,,,1,1,1,1,0.26151,0,1.09248,1,1
+16008,42,1363,102,101,ef,both,Approach mineral,Approach heat,ordinary,40,40,complete,10,0,10,29,2,,,3,3,3,3,-0.93103,0,6.53633,1,1
+16008,42,1363,102,101,ef,both,Approach mineral,Approach heat,matched,40,40,complete,10,21,24,29,2,,,3,3,3,3,0.39787,0,0.46213,1,1
+16008,42,1363,102,101,ef,both,Approach mineral,Approach heat,alternate,40,40,complete,10,27,18,,2,,,3,3,3,3,-0.36711,0,0.57887,1,1
+16008,72,1453,95,100,55,single,Approach sound,Move away from sound,ordinary,20,20,complete,8,0,13,8,8,,,1,1,1,1,-0.22014,0,1.56119,1,1
+16008,72,1453,95,100,55,single,Approach sound,Move away from sound,matched,20,20,complete,8,11,14,16,15,,,1,1,1,1,0.0229,-0.48,0.52963,1,1
+16008,72,1453,95,100,55,single,Approach sound,Move away from sound,alternate,20,20,complete,8,11,14,16,15,,,1,1,1,1,0.0229,-0.48,0.52963,1,1
+16008,72,1453,95,100,55,single,Approach sound,Move away from sound,ordinary,40,40,complete,8,0,13,8,8,,,3,3,3,3,-0.38086,0,1.42561,1,1
+16008,72,1453,95,100,55,single,Approach sound,Move away from sound,matched,40,40,complete,8,21,14,16,15,,,3,3,3,3,-0.16265,-1.44,0.26644,1,1
+16008,72,1453,95,100,55,single,Approach sound,Move away from sound,alternate,40,40,complete,8,21,14,16,15,,,3,3,3,3,-0.16265,-1.44,0.26644,1,1
+16008,85,1539,72,99,55,both,Seek cover,Approach food,ordinary,20,20,complete,17,0,12,,15,,,2,2,2,2,0.24,0,0.08146,1,1
+16008,85,1539,72,99,55,both,Seek cover,Approach food,matched,20,20,complete,17,1,12,,,,,2,2,2,2,0,0,0.22133,1,1
+16008,85,1539,72,99,55,both,Seek cover,Approach food,alternate,20,20,complete,17,1,12,,,,,2,2,2,2,0,0,0.22133,1,1
+16008,85,1539,72,99,55,both,Seek cover,Approach food,ordinary,40,40,complete,17,0,12,30,15,,,4,4,4,4,-0.03982,-2.55,0.31567,1,1
+16008,85,1539,72,99,55,both,Seek cover,Approach food,matched,40,40,complete,17,10,12,23,24,,,4,3,4,4,12.2639,-0.85,0.29765,1,1
+16008,85,1539,72,99,55,both,Seek cover,Approach food,alternate,40,40,complete,17,10,12,23,24,,,4,3,4,4,12.2639,-0.85,0.29765,1,1
+16101,8,109,12,22,05,single,Wait by heat,Approach mineral,ordinary,20,20,complete,20,0,20,,,,,1,1,1,1,0.14,-8.32,0.15354,1,1
+16101,8,109,12,22,05,single,Wait by heat,Approach mineral,matched,20,20,complete,20,1,20,,,,,1,1,1,1,0.14,-8.32,0.08156,1,1
+16101,8,109,12,22,05,single,Wait by heat,Approach mineral,alternate,20,20,complete,20,1,20,,,,,1,1,1,1,0.14,-8.32,0.4439,1,1
+16101,8,109,12,22,05,single,Wait by heat,Approach mineral,ordinary,40,40,complete,20,0,20,27,21,,,2,3,2,3,-13.24635,0,2.61084,1,1
+16101,8,109,12,22,05,single,Wait by heat,Approach mineral,matched,40,40,complete,20,20,20,,29,,,2,2,2,3,-0.32014,7.84,0.59091,1,1
+16101,8,109,12,22,05,single,Wait by heat,Approach mineral,alternate,40,40,complete,20,21,20,,29,,,2,2,2,2,0.11894,0,0.28281,1,1
+16101,53,1218,54,64,ee,mixed,Approach another,Approach food,ordinary,20,20,complete,9,0,9,16,11,,,1,1,1,2,10.1105,9.68,3.07822,1,1
+16101,53,1218,54,64,ee,mixed,Approach another,Approach food,matched,20,20,complete,9,1,9,,,,,1,1,1,1,10.23823,9.68,1.70624,1,1
+16101,53,1218,54,64,ee,mixed,Approach another,Approach food,alternate,20,20,complete,9,1,9,,,,,1,1,1,1,0.23649,0,1.68425,1,1
+16101,53,1218,54,64,ee,mixed,Approach another,Approach food,ordinary,40,40,complete,9,0,9,16,11,,,4,3,4,3,23.00186,-1.03,1.34763,1,1
+16101,53,1218,54,64,ee,mixed,Approach another,Approach food,matched,40,40,complete,9,18,9,21,26,,,4,3,4,3,23.31419,1.52,1.50188,1,1
+16101,53,1218,54,64,ee,mixed,Approach another,Approach food,alternate,40,40,complete,9,18,9,21,26,,,4,3,4,3,13.39005,0,3.23443,1,1
+16101,53,1319,64,54,ce,single,Rest,Seek cover,ordinary,20,20,complete,4,0,3,,3,,,2,2,2,2,-0.05953,0,1.00051,1,1
+16101,53,1319,64,54,ce,single,Rest,Seek cover,matched,20,20,complete,4,3,3,,,,,2,2,2,2,0.23503,0,1.11148,1,1
+16101,53,1319,64,54,ce,single,Rest,Seek cover,alternate,20,20,complete,4,3,3,,,,,2,2,2,2,0.23184,0,1.13443,1,1
+16101,53,1319,64,54,ce,single,Rest,Seek cover,ordinary,40,40,complete,4,0,3,22,3,,,4,3,4,3,13.10958,0,0.66632,1,1
+16101,53,1319,64,54,ce,single,Rest,Seek cover,matched,40,38,roster,4,6,3,32,25,,,4,4,4,4,-0.10148,0,1.53106,1,1
+16101,53,1319,64,54,ce,single,Rest,Seek cover,alternate,40,38,roster,4,6,3,32,25,,,4,4,4,4,-0.11028,0,1.54102,1,1
+16102,12,160,20,27,1c,single,Rest,Seek cover,ordinary,20,20,complete,5,0,5,7,5,,,1,1,1,1,0.4787,0,3.06926,1,1
+16102,12,160,20,27,1c,single,Rest,Seek cover,matched,20,20,complete,5,3,5,,14,,,1,2,1,2,-12.6801,0,3.57251,1,1
+16102,12,160,20,27,1c,single,Rest,Seek cover,alternate,20,20,complete,5,3,5,,14,,,1,2,1,2,-12.6801,0,3.57251,1,1
+16102,12,160,20,27,1c,single,Rest,Seek cover,ordinary,40,40,complete,5,0,5,7,5,,,3,2,3,2,18.58635,0,10.22338,1,1
+16102,12,160,20,27,1c,single,Rest,Seek cover,matched,40,40,complete,5,11,5,37,14,,,3,3,3,3,5.2959,0.72,11.11276,1,1
+16102,12,160,20,27,1c,single,Rest,Seek cover,alternate,40,40,complete,5,11,5,37,14,,,3,3,3,3,5.29707,0.72,10.6977,1,1
+16102,21,321,26,43,8c,single,Rest,Approach food,ordinary,20,20,complete,,0,,,,,,2,2,2,2,0.22094,0,0.09207,1,1
+16102,21,321,26,43,8c,single,Rest,Approach food,matched,20,20,complete,,0,,,,,,2,2,2,2,0.22094,0,0.09207,1,1
+16102,21,321,26,43,8c,single,Rest,Approach food,alternate,20,20,complete,,0,,,,,,2,2,2,2,0.22094,0,0.09207,1,1
+16102,21,321,26,43,8c,single,Rest,Approach food,ordinary,40,40,complete,,0,,,,,,4,4,4,4,-0.00012,0,0.03337,1,1
+16102,21,321,26,43,8c,single,Rest,Approach food,matched,40,40,complete,,0,,,,,,4,4,4,4,-0.00012,0,0.03337,1,1
+16102,21,321,26,43,8c,single,Rest,Approach food,alternate,40,40,complete,,0,,,,,,4,4,4,4,-0.00012,0,0.03337,1,1
+16102,24,530,42,47,dd,single,Eat,Rest,ordinary,20,20,complete,10,0,1,10,10,,,1,2,0,1,-12.71386,0,2.47829,1,1
+16102,24,530,42,47,dd,single,Eat,Rest,matched,20,20,complete,10,1,1,10,10,,,1,1,0,0,0.24116,0,0.82404,1,1
+16102,24,530,42,47,dd,single,Eat,Rest,alternate,20,20,complete,10,1,1,10,10,,,1,1,0,0,0.24116,0,0.82404,1,1
+16102,24,530,42,47,dd,single,Eat,Rest,ordinary,40,40,complete,10,0,1,10,10,,,4,3,3,2,3.90222,-12.56,5.6974,1,1
+16102,24,530,42,47,dd,single,Eat,Rest,matched,40,40,complete,10,12,1,10,10,,,4,1,3,0,30.60948,-12.56,5.0183,1,1
+16102,24,530,42,47,dd,single,Eat,Rest,alternate,40,40,complete,10,10,1,10,10,,,4,1,3,0,30.66705,-12.56,1.28301,1,1
+16102,20,535,41,21,2b,single,Strike stone,Rest,ordinary,20,20,complete,,0,,,,,,1,1,1,1,-0.1,0,0,1,1
+16102,20,535,41,21,2b,single,Strike stone,Rest,matched,20,20,complete,,0,,,,,,1,1,1,1,-0.1,0,0,1,1
+16102,20,535,41,21,2b,single,Strike stone,Rest,alternate,20,20,complete,,0,,,,,,1,1,1,1,-0.1,0,0,1,1
+16102,20,535,41,21,2b,single,Strike stone,Rest,ordinary,40,40,complete,,0,,,,,,3,3,3,3,-0.1,0,0,1,1
+16102,20,535,41,21,2b,single,Strike stone,Rest,matched,40,40,complete,,0,,,,,,3,3,3,3,-0.1,0,0,1,1
+16102,20,535,41,21,2b,single,Strike stone,Rest,alternate,40,40,complete,,0,,,,,,3,3,3,3,-0.1,0,0,1,1
+16102,42,669,65,57,ae,single,Seek cover,Approach food,ordinary,20,20,complete,7,0,4,12,7,,,2,3,2,3,-1.34403,0,0.92126,1,1
+16102,42,669,65,57,ae,single,Seek cover,Approach food,matched,20,20,complete,7,5,4,,,,,2,3,2,3,-1.74004,12.56,1.29457,1,1
+16102,42,669,65,57,ae,single,Seek cover,Approach food,alternate,20,20,complete,7,5,4,,,,,2,3,2,3,-1.74004,0,1.32945,1,1
+16102,42,669,65,57,ae,single,Seek cover,Approach food,ordinary,40,40,complete,7,0,4,12,7,,,3,5,3,5,0,0,4.53054,1,1
+16102,42,669,65,57,ae,single,Seek cover,Approach food,matched,40,40,complete,7,16,4,21,23,,,3,5,3,5,-3.16764,2.96,5.26172,1,1
+16102,42,669,65,57,ae,single,Seek cover,Approach food,alternate,40,40,complete,7,16,4,21,23,,,3,5,3,5,-3.16754,0,5.35079,1,1
+16102,71,758,68,39,f9,single,Approach another,Approach food,ordinary,20,20,complete,10,0,9,12,9,,,1,2,2,2,-0.5346,0,0.19351,1,1
+16102,71,758,68,39,f9,single,Approach another,Approach food,matched,20,20,complete,10,3,9,,17,,,1,2,2,2,-3.87021,0,0.11829,1,1
+16102,71,758,68,39,f9,single,Approach another,Approach food,alternate,20,20,complete,10,3,9,,17,,,1,2,2,2,-3.87017,0,0.13314,1,1
+16102,71,758,68,39,f9,single,Approach another,Approach food,ordinary,40,40,complete,10,0,9,12,9,28,28,3,4,3,4,,,,0,0
+16102,71,758,68,39,f9,single,Approach another,Approach food,matched,40,40,complete,10,6,9,,17,28,28,3,3,3,3,,,,0,0
+16102,71,758,68,39,f9,single,Approach another,Approach food,alternate,40,22,roster,10,5,9,,17,,,2,2,3,3,0.21911,0,0.13314,1,1
+16102,43,779,84,64,ee,single,Approach mineral,Carry ember,ordinary,20,20,complete,11,0,3,7,7,,,0,0,0,0,-0.48,-28,2.21846,1,1
+16102,43,779,84,64,ee,single,Approach mineral,Carry ember,matched,20,12,roster,11,3,3,7,7,,,0,0,0,0,0,-4,0.17003,1,1
+16102,43,779,84,64,ee,single,Approach mineral,Carry ember,alternate,20,12,roster,11,3,3,7,7,,,0,0,0,0,0,-4,0.17003,1,1
+16102,43,779,84,64,ee,single,Approach mineral,Carry ember,ordinary,40,40,complete,11,0,3,7,7,25,,0,0,0,0,,,,0,1
+16102,43,779,84,64,ee,single,Approach mineral,Carry ember,matched,40,12,roster,11,3,3,7,7,,,0,0,0,0,0,-4,0.17003,1,1
+16102,43,779,84,64,ee,single,Approach mineral,Carry ember,alternate,40,12,roster,11,3,3,7,7,,,0,0,0,0,0,-4,0.17003,1,1
+16102,29,794,78,72,60,single,Rest,Seek cover,ordinary,20,20,complete,7,0,7,12,7,,,1,1,1,1,-0.74891,0,2.76195,1,1
+16102,29,794,78,72,60,single,Rest,Seek cover,matched,20,20,complete,7,18,7,12,7,,,1,1,1,1,-1.0381,0,2.37814,1,1
+16102,29,794,78,72,60,single,Rest,Seek cover,alternate,20,20,complete,7,25,7,12,7,,,1,1,1,1,-1.0381,0,2.37814,1,1
+16102,29,794,78,72,60,single,Rest,Seek cover,ordinary,40,40,complete,7,0,7,12,7,,,2,3,2,3,-3.55596,0,3.37646,1,1
+16102,29,794,78,72,60,single,Rest,Seek cover,matched,40,40,complete,7,47,7,12,7,,,2,2,2,2,0.54952,0,1.11898,1,1
+16102,29,794,78,72,60,single,Rest,Seek cover,alternate,40,34,roster,7,49,7,12,7,,,2,2,2,2,0.14777,0,0.55324,1,1
+16102,78,827,29,54,a0,mixed,Seek cover,Approach another,ordinary,20,20,complete,14,0,4,19,14,,,1,1,1,1,0.27407,0,0.50708,1,1
+16102,78,827,29,54,a0,mixed,Seek cover,Approach another,matched,20,20,complete,14,7,4,,15,,,1,1,1,1,0.27643,0,0.07262,1,1
+16102,78,827,29,54,a0,mixed,Seek cover,Approach another,alternate,20,20,complete,14,7,4,,15,,,1,1,1,1,0.27643,0,0.07262,1,1
+16102,78,827,29,54,a0,mixed,Seek cover,Approach another,ordinary,40,40,complete,14,0,4,19,14,,,2,2,2,2,1.49018,0,4.32033,1,1
+16102,78,827,29,54,a0,mixed,Seek cover,Approach another,matched,40,40,complete,14,19,4,30,15,,,2,2,2,2,1.17981,0,0.35821,1,1
+16102,78,827,29,54,a0,mixed,Seek cover,Approach another,alternate,40,40,complete,14,19,4,30,15,,,2,2,2,2,1.17981,0,0.35821,1,1
+16102,72,874,90,83,bb,mixed,Revisit a place,Approach sound,ordinary,20,20,complete,9,0,2,8,9,,,1,0,1,0,13.50732,0,0.79707,1,1
+16102,72,874,90,83,bb,mixed,Revisit a place,Approach sound,matched,20,20,complete,9,11,2,8,11,,,1,1,1,2,-0.14746,0,1.50693,1,1
+16102,72,874,90,83,bb,mixed,Revisit a place,Approach sound,alternate,20,20,complete,9,13,2,8,11,,,1,1,1,2,-0.14595,0,0.73071,1,1
+16102,72,874,90,83,bb,mixed,Revisit a place,Approach sound,ordinary,40,40,complete,9,0,2,8,9,,,3,0,3,0,39.9975,0,4.43215,1,1
+16102,72,874,90,83,bb,mixed,Revisit a place,Approach sound,matched,40,21,roster,9,13,2,8,11,,,1,1,1,2,-0.15211,0,1.5911,1,1
+16102,72,874,90,83,bb,mixed,Revisit a place,Approach sound,alternate,40,21,roster,9,15,2,8,11,,,1,1,1,2,-0.14919,0,0.80161,1,1
+16102,66,892,83,77,55,mixed,Approach another,Approach food,ordinary,20,20,complete,6,0,1,7,5,,,0,1,0,1,-9.91602,-24,0.83458,1,1
+16102,66,892,83,77,55,mixed,Approach another,Approach food,matched,20,20,complete,6,31,1,7,5,,,0,1,0,1,-9.43092,-24,1.38166,1,1
+16102,66,892,83,77,55,mixed,Approach another,Approach food,alternate,20,20,complete,6,25,1,7,5,,,0,1,0,1,-9.43092,-24,1.38166,1,1
+16102,66,892,83,77,55,mixed,Approach another,Approach food,ordinary,40,40,complete,6,0,1,7,5,,,0,2,0,2,-23.9221,32,4.41339,1,1
+16102,66,892,83,77,55,mixed,Approach another,Approach food,matched,40,40,complete,6,88,1,7,5,,,0,2,0,2,-22.15836,-24,0.88541,1,1
+16102,66,892,83,77,55,mixed,Approach another,Approach food,alternate,40,25,roster,6,37,1,7,5,,,0,2,0,2,-22.65404,-24,1.11711,1,1
+16102,52,893,77,83,58,single,Approach food,Approach another,ordinary,20,20,complete,14,0,9,13,14,,,0,0,0,0,-0.3092,48,4.19809,1,1
+16102,52,893,77,83,58,single,Approach food,Approach another,matched,20,20,complete,14,1,9,13,14,,,0,0,0,0,-0.1692,48,3.13,1,1
+16102,52,893,77,83,58,single,Approach food,Approach another,alternate,20,20,complete,14,1,9,13,14,,,0,0,0,0,-0.1692,48,3.13,1,1
+16102,52,893,77,83,58,single,Approach food,Approach another,ordinary,40,40,complete,14,0,9,13,14,,36,1,0,1,0,,,,1,0
+16102,52,893,77,83,58,single,Approach food,Approach another,matched,40,22,roster,14,1,9,13,14,,,0,0,0,0,-48.2037,48,2.51723,1,1
+16102,52,893,77,83,58,single,Approach food,Approach another,alternate,40,22,roster,14,1,9,13,14,,,0,0,0,0,-48.2037,48,2.51723,1,1
+16102,29,965,65,49,60,both,Seek cover,Approach food,ordinary,20,20,complete,2,0,5,1,1,,,3,2,3,2,2.98996,-13.04,0.78099,1,1
+16102,29,965,65,49,60,both,Seek cover,Approach food,matched,20,20,complete,2,11,7,1,3,,,3,3,3,3,-10.29357,-13.04,0.73691,1,1
+16102,29,965,65,49,60,both,Seek cover,Approach food,alternate,20,20,complete,2,11,7,1,3,,,3,3,3,3,-10.29357,-13.04,0.73691,1,1
+16102,29,965,65,49,60,both,Seek cover,Approach food,ordinary,40,40,complete,2,0,5,1,1,,,4,4,4,5,-10.57065,-3.44,2.53417,1,1
+16102,29,965,65,49,60,both,Seek cover,Approach food,matched,40,40,complete,2,49,7,1,3,,,4,4,4,4,-10.35076,-3.44,0.62405,1,1
+16102,29,965,65,49,60,both,Seek cover,Approach food,alternate,40,40,complete,2,43,7,1,3,,,4,4,4,4,-0.33371,4.8,1.41316,1,1
+16102,37,975,106,47,d7,single,Approach sound,Revisit a place,ordinary,20,20,complete,8,0,1,9,7,,,0,0,0,0,0,15.2,3.99925,1,1
+16102,37,975,106,47,d7,single,Approach sound,Revisit a place,matched,20,20,complete,8,4,1,9,10,,,0,0,0,0,0,15.2,1.89297,1,1
+16102,37,975,106,47,d7,single,Approach sound,Revisit a place,alternate,20,20,complete,8,4,1,9,10,,,0,0,0,0,0,15.2,1.89297,1,1
+16102,37,975,106,47,d7,single,Approach sound,Revisit a place,ordinary,40,40,complete,8,0,1,9,7,,,0,0,0,0,0,16.4,4.95977,1,1
+16102,37,975,106,47,d7,single,Approach sound,Revisit a place,matched,40,40,complete,8,19,1,9,10,,,0,0,0,0,0,16.4,2.57886,1,1
+16102,37,975,106,47,d7,single,Approach sound,Revisit a place,alternate,40,40,complete,8,22,1,9,10,,,0,0,0,0,0,16.4,2.60276,1,1
+16102,96,1004,46,100,0c,mixed,Wander,Approach food,ordinary,20,20,complete,2,0,3,3,0,,,0,0,0,0,-0.25289,0,0.37031,1,1
+16102,96,1004,46,100,0c,mixed,Wander,Approach food,matched,20,20,complete,2,0,,,,,,0,0,0,0,0.00023,0,0.02847,1,1
+16102,96,1004,46,100,0c,mixed,Wander,Approach food,alternate,20,20,complete,2,0,,,,,,0,0,0,0,0.00023,0,0.02847,1,1
+16102,96,1004,46,100,0c,mixed,Wander,Approach food,ordinary,40,40,complete,2,0,3,3,0,,,0,1,0,1,-13.04289,-14.08,4.85993,1,1
+16102,96,1004,46,100,0c,mixed,Wander,Approach food,matched,40,40,complete,2,0,,,,,,0,0,0,0,0.0025,0,0.01711,1,1
+16102,96,1004,46,100,0c,mixed,Wander,Approach food,alternate,40,40,complete,2,0,,,,,,0,0,0,0,0.0025,0,0.01711,1,1
+16102,46,1026,80,73,c1,single,Approach heat,Approach mineral,ordinary,20,20,complete,,0,,,,,,0,0,0,0,0,0,0.09607,1,1
+16102,46,1026,80,73,c1,single,Approach heat,Approach mineral,matched,20,20,complete,,0,,,,,,0,0,0,0,0,0,0.09607,1,1
+16102,46,1026,80,73,c1,single,Approach heat,Approach mineral,alternate,20,20,complete,,0,,,,,,0,0,0,0,0,0,0.09607,1,1
+16102,46,1026,80,73,c1,single,Approach heat,Approach mineral,ordinary,40,40,complete,,0,,,,,,0,0,0,0,0,0,0.04285,1,1
+16102,46,1026,80,73,c1,single,Approach heat,Approach mineral,matched,40,40,complete,,0,,,,,,0,0,0,0,0,0,0.04285,1,1
+16102,46,1026,80,73,c1,single,Approach heat,Approach mineral,alternate,40,40,complete,,0,,,,,,0,0,0,0,0,0,0.04285,1,1
+16102,85,1064,60,110,1c,single,Wander,Approach food,ordinary,20,20,complete,1,0,6,6,0,,,1,1,1,1,-0.11905,0.72,0.65652,1,1
+16102,85,1064,60,110,1c,single,Wander,Approach food,matched,20,20,complete,1,0,,,,,,1,1,1,1,0.1579,0.72,0.15442,1,1
+16102,85,1064,60,110,1c,single,Wander,Approach food,alternate,20,20,complete,1,0,,,,,,1,1,1,1,0.1579,0.72,0.15442,1,1
+16102,85,1064,60,110,1c,single,Wander,Approach food,ordinary,40,40,complete,1,0,6,6,0,,,4,4,4,4,-48.29581,0.72,0.50681,1,1
+16102,85,1064,60,110,1c,single,Wander,Approach food,matched,40,30,roster,1,2,26,,,,,3,3,3,3,-47.67811,0.72,0.04847,1,1
+16102,85,1064,60,110,1c,single,Wander,Approach food,alternate,40,30,roster,1,2,26,,,,,3,3,3,3,-47.67811,0.72,0.04847,1,1
+16102,60,1188,42,72,26,single,Move away from sound,Approach sound,ordinary,20,20,complete,15,0,2,11,3,,,0,1,0,1,-13.46964,-2.4,1.29584,1,1
+16102,60,1188,42,72,26,single,Move away from sound,Approach sound,matched,20,20,complete,15,3,2,11,3,,,0,1,0,1,-13.27661,-2.4,0.48178,1,1
+16102,60,1188,42,72,26,single,Move away from sound,Approach sound,alternate,20,20,complete,15,2,2,11,3,,,0,1,0,1,-3.27653,14,0.43317,1,1
+16102,60,1188,42,72,26,single,Move away from sound,Approach sound,ordinary,40,40,complete,15,0,2,11,3,,,0,2,0,2,-27.44193,-7.84,7.74234,1,1
+16102,60,1188,42,72,26,single,Move away from sound,Approach sound,matched,40,40,complete,15,12,2,11,3,,,0,1,0,1,-13.27967,-7.84,0.98855,1,1
+16102,60,1188,42,72,26,single,Move away from sound,Approach sound,alternate,40,40,complete,15,9,2,11,3,,,0,1,0,1,-3.4753,14,0.6303,1,1
+16103,46,358,31,51,8f,single,Approach food,Rest,ordinary,20,20,complete,,0,20,,,,,0,0,0,0,-0.24288,0,0.04079,1,1
+16103,46,358,31,51,8f,single,Approach food,Rest,matched,20,20,complete,,0,20,,,,,0,0,0,0,-0.24288,0,0.04079,1,1
+16103,46,358,31,51,8f,single,Approach food,Rest,alternate,20,20,complete,,0,20,,,,,0,0,0,0,-0.24288,0,0.04079,1,1
+16103,46,358,31,51,8f,single,Approach food,Rest,ordinary,40,40,complete,,0,20,,,,,0,0,0,0,-0.24302,0,0.10819,1,1
+16103,46,358,31,51,8f,single,Approach food,Rest,matched,40,40,complete,,0,20,,,,,0,0,0,0,-0.24302,0,0.10819,1,1
+16103,46,358,31,51,8f,single,Approach food,Rest,alternate,40,40,complete,,0,20,,,,,0,0,0,0,-0.24302,0,0.10819,1,1
+16103,31,551,38,10,5f,mixed,Approach another,Rest,ordinary,20,20,complete,10,0,3,17,3,,,0,1,0,2,-3.2778,14,5.87386,1,1
+16103,31,551,38,10,5f,mixed,Approach another,Rest,matched,20,20,complete,10,8,3,,3,,,0,1,0,1,-10.48375,0,3.4585,1,1
+16103,31,551,38,10,5f,mixed,Approach another,Rest,alternate,20,20,complete,10,7,3,,3,,,0,1,0,1,-3.13927,14,3.58352,1,1
+16103,31,551,38,10,5f,mixed,Approach another,Rest,ordinary,40,40,complete,10,0,3,17,3,,,0,2,0,3,-11.75817,6,10.40172,1,1
+16103,31,551,38,10,5f,mixed,Approach another,Rest,matched,40,40,complete,10,20,3,35,3,,,0,1,0,1,-8.72512,-1.36,5.13927,1,1
+16103,31,551,38,10,5f,mixed,Approach another,Rest,alternate,40,40,complete,10,27,3,33,3,,,0,1,0,1,-1.42207,6,5.43777,1,1
+16103,15,555,64,31,a8,both,Approach food,Wander,ordinary,20,20,complete,0,0,2,2,0,,,2,1,2,1,12.88527,0,2.0165,1,1
+16103,15,555,64,31,a8,both,Approach food,Wander,matched,20,20,complete,0,1,,,,,,2,2,2,2,0.00414,0,0.05794,1,1
+16103,15,555,64,31,a8,both,Approach food,Wander,alternate,20,20,complete,0,1,,,,,,2,2,2,2,-0.00585,0,0.07952,1,1
+16103,15,555,64,31,a8,both,Approach food,Wander,ordinary,40,40,complete,0,0,2,2,0,,,4,3,4,3,-37.58785,0,3.00043,1,1
+16103,15,555,64,31,a8,both,Approach food,Wander,matched,40,40,complete,0,3,29,40,32,,,4,4,4,4,0.01348,0,1.26759,1,1
+16103,15,555,64,31,a8,both,Approach food,Wander,alternate,40,40,complete,0,3,29,40,32,,,4,4,4,4,-0.00533,0,1.28155,1,1
+16103,30,564,66,41,3c,mixed,Approach heat,Rest,ordinary,20,20,complete,,0,,,,,,0,0,0,0,0.02632,0,0.07984,1,1
+16103,30,564,66,41,3c,mixed,Approach heat,Rest,matched,20,20,complete,,0,,,,,,0,0,0,0,0.02632,0,0.07984,1,1
+16103,30,564,66,41,3c,mixed,Approach heat,Rest,alternate,20,20,complete,,0,,,,,,0,0,0,0,0.02632,0,0.07984,1,1
+16103,30,564,66,41,3c,mixed,Approach heat,Rest,ordinary,40,40,complete,36,0,29,29,29,,,0,0,0,0,-0.03256,0,2.76517,1,1
+16103,30,564,66,41,3c,mixed,Approach heat,Rest,matched,40,40,complete,36,7,29,29,30,,,0,0,0,0,-0.01742,0,0.84648,1,1
+16103,30,564,66,41,3c,mixed,Approach heat,Rest,alternate,40,40,complete,36,7,29,29,30,,,0,0,0,0,-0.01742,0,0.84648,1,1
+16103,60,749,74,81,98,single,Approach sound,Revisit a place,ordinary,20,20,complete,7,0,7,15,7,,,0,1,0,1,-13.04,0,0.28051,1,1
+16103,60,749,74,81,98,single,Approach sound,Revisit a place,matched,20,20,complete,7,3,7,,7,,,0,0,0,0,0.24,0,0.88578,1,1
+16103,60,749,74,81,98,single,Approach sound,Revisit a place,alternate,20,20,complete,7,4,7,,7,,,0,0,0,0,0.24,0,2.7188,1,1
+16103,60,749,74,81,98,single,Approach sound,Revisit a place,ordinary,40,40,complete,7,0,7,15,7,,,1,2,1,2,-13.085,0,0.71409,1,1
+16103,60,749,74,81,98,single,Approach sound,Revisit a place,matched,40,40,complete,7,22,7,,7,,,1,0,1,1,13.59734,0,1.74538,1,1
+16103,60,749,74,81,98,single,Approach sound,Revisit a place,alternate,40,40,complete,7,16,7,28,7,,,1,1,1,1,0.54237,0,3.64814,1,1
+16103,6,892,95,84,fa,single,Rest,Revisit a place,ordinary,20,20,complete,,0,1,,20,,,0,0,0,1,0.33683,0,0.04508,1,1
+16103,6,892,95,84,fa,single,Rest,Revisit a place,matched,20,20,complete,,1,1,,,,,0,0,0,1,0.33683,0,0.04508,1,1
+16103,6,892,95,84,fa,single,Rest,Revisit a place,alternate,20,20,complete,,1,1,,,,,0,0,0,1,0.33683,0,0.04508,1,1
+16103,6,892,95,84,fa,single,Rest,Revisit a place,ordinary,40,40,complete,22,0,1,,20,23,21,1,1,1,1,,,,0,0
+16103,6,892,95,84,fa,single,Rest,Revisit a place,matched,40,40,complete,22,1,1,,,23,23,1,2,1,2,,,,0,0
+16103,6,892,95,84,fa,single,Rest,Revisit a place,alternate,40,40,complete,22,1,1,,,23,23,1,2,1,2,,,,0,0
+16103,31,912,70,16,88,mixed,Rest,Wander,ordinary,20,20,complete,2,0,1,2,0,,,2,1,2,1,13.18129,0,3.5401,1,1
+16103,31,912,70,16,88,mixed,Rest,Wander,matched,20,20,complete,2,2,4,17,16,,,2,2,2,2,-0.02802,0,0.74494,1,1
+16103,31,912,70,16,88,mixed,Rest,Wander,alternate,20,20,complete,2,3,4,6,19,,,2,2,2,2,0.2397,0,0.31513,1,1
+16103,31,912,70,16,88,mixed,Rest,Wander,ordinary,40,40,complete,2,0,1,2,0,,,2,3,2,3,-13.98596,0,4.09592,1,1
+16103,31,912,70,16,88,mixed,Rest,Wander,matched,40,40,complete,2,14,4,17,16,,,2,3,2,3,-13.47163,0,2.8886,1,1
+16103,31,912,70,16,88,mixed,Rest,Wander,alternate,40,23,roster,2,602,4,6,19,,,2,2,2,2,0.23625,0,0.21525,1,1
+16103,31,933,101,54,c2,both,Approach food,Rest,ordinary,20,20,complete,13,0,9,13,9,,,0,0,0,0,-0.0959,0,1.58543,1,1
+16103,31,933,101,54,c2,both,Approach food,Rest,matched,20,20,complete,13,7,9,15,9,,,0,0,0,0,-0.08798,0,2.38879,1,1
+16103,31,933,101,54,c2,both,Approach food,Rest,alternate,20,20,complete,13,7,9,15,9,,,0,0,0,0,-0.08702,0,2.49396,1,1
+16103,31,933,101,54,c2,both,Approach food,Rest,ordinary,40,40,complete,13,0,9,13,9,,,0,0,0,0,-0.56148,0,5.22736,1,1
+16103,31,933,101,54,c2,both,Approach food,Rest,matched,40,40,complete,13,43,9,15,9,,,0,0,0,0,-0.12372,0,5.12811,1,1
+16103,31,933,101,54,c2,both,Approach food,Rest,alternate,40,40,complete,13,34,9,15,9,,,0,0,0,0,-0.18885,0,4.09086,1,1
+16103,31,1016,100,54,11,single,Move away from sound,Approach sound,ordinary,20,20,complete,2,0,6,1,1,,,1,3,1,3,-26.50136,-4.8,3.34446,1,1
+16103,31,1016,100,54,11,single,Move away from sound,Approach sound,matched,20,20,complete,2,6,8,1,5,,,1,1,1,1,-0.51406,2,0.34009,1,1
+16103,31,1016,100,54,11,single,Move away from sound,Approach sound,alternate,20,20,complete,2,6,8,1,5,,,1,1,1,1,-0.51406,2,0.34009,1,1
+16103,31,1016,100,54,11,single,Move away from sound,Approach sound,ordinary,40,40,complete,2,0,6,1,1,,,3,3,4,3,-9.15691,-26.96,1.78723,1,1
+16103,31,1016,100,54,11,single,Move away from sound,Approach sound,matched,40,40,complete,2,16,8,1,5,,,3,4,4,4,-23.42274,-18.24,0.10523,1,1
+16103,31,1016,100,54,11,single,Move away from sound,Approach sound,alternate,40,40,complete,2,16,8,1,5,,,3,4,4,4,-23.42274,-18.24,0.10523,1,1
+16103,30,1088,41,57,93,both,Revisit a place,Approach sound,ordinary,20,20,complete,,0,,,,,,2,2,2,2,-0.00593,-0.37,0.01056,1,1
+16103,30,1088,41,57,93,both,Revisit a place,Approach sound,matched,20,20,complete,,0,,,,,,2,2,2,2,-0.00593,-0.37,0.01056,1,1
+16103,30,1088,41,57,93,both,Revisit a place,Approach sound,alternate,20,20,complete,,0,,,,,,2,2,2,2,-0.00593,-0.37,0.01056,1,1
+16103,30,1088,41,57,93,both,Revisit a place,Approach sound,ordinary,40,40,complete,,0,,,,,,2,2,2,2,-0.0082,0,0.00608,1,1
+16103,30,1088,41,57,93,both,Revisit a place,Approach sound,matched,40,40,complete,,0,,,,,,2,2,2,2,-0.0082,0,0.00608,1,1
+16103,30,1088,41,57,93,both,Revisit a place,Approach sound,alternate,40,40,complete,,0,,,,,,2,2,2,2,-0.0082,0,0.00608,1,1
+16103,31,1151,111,100,4d,single,Revisit a place,Approach sound,ordinary,20,20,complete,,0,2,,,,,0,0,0,0,0.01627,0,0.85921,1,1
+16103,31,1151,111,100,4d,single,Revisit a place,Approach sound,matched,20,20,complete,,0,2,,,,,0,0,0,0,0.01627,0,0.85921,1,1
+16103,31,1151,111,100,4d,single,Revisit a place,Approach sound,alternate,20,20,complete,,0,2,,,,,0,0,0,0,0.01627,0,0.85921,1,1
+16103,31,1151,111,100,4d,single,Revisit a place,Approach sound,ordinary,40,40,complete,29,0,2,34,29,,,2,1,2,1,3.45148,-16.88,0.8647,1,1
+16103,31,1151,111,100,4d,single,Revisit a place,Approach sound,matched,40,40,complete,29,1,2,34,,,,2,1,2,1,3.44769,-16.88,0.85721,1,1
+16103,31,1151,111,100,4d,single,Revisit a place,Approach sound,alternate,40,40,complete,29,1,2,34,,,,2,1,2,1,3.44769,-16.88,0.85721,1,1
+16103,83,1177,41,110,21,both,Rest,Seek cover,ordinary,20,20,complete,8,0,8,11,8,,,3,3,3,3,-10.00345,-15.92,0.46348,1,1
+16103,83,1177,41,110,21,both,Rest,Seek cover,matched,20,20,complete,8,1,8,,,,,3,3,3,3,-9.75149,-16.4,3.23864,1,1
+16103,83,1177,41,110,21,both,Rest,Seek cover,alternate,20,20,complete,8,1,8,,,,,3,3,3,3,-9.75149,-16.4,3.23864,1,1
+16103,83,1177,41,110,21,both,Rest,Seek cover,ordinary,40,40,complete,8,0,8,11,8,,,4,5,4,5,-25.05667,-19.8,3.73048,1,1
+16103,83,1177,41,110,21,both,Rest,Seek cover,matched,40,40,complete,8,11,8,,35,,,4,5,4,5,-23.16653,-18.58,5.40407,1,1
+16103,83,1177,41,110,21,both,Rest,Seek cover,alternate,40,40,complete,8,9,8,,35,,,4,5,4,5,-23.16653,-18.58,5.40407,1,1
+16103,30,1218,112,110,21,both,Approach sound,Move away from sound,ordinary,20,20,complete,9,0,2,,9,,,1,2,1,2,-12.86,0,1.19711,1,1
+16103,30,1218,112,110,21,both,Approach sound,Move away from sound,matched,20,20,complete,9,1,2,,,,,1,1,1,1,-0.56,0,0.29645,1,1
+16103,30,1218,112,110,21,both,Approach sound,Move away from sound,alternate,20,20,complete,9,1,2,,,,,1,1,1,1,-0.56,0,0.29645,1,1
+16103,30,1218,112,110,21,both,Approach sound,Move away from sound,ordinary,40,40,complete,9,0,2,26,9,,,4,3,4,3,13.46551,0,4.43835,1,1
+16103,30,1218,112,110,21,both,Approach sound,Move away from sound,matched,40,40,complete,9,6,2,,39,,,4,4,4,5,-0.7,0,0.08207,1,1
+16103,30,1218,112,110,21,both,Approach sound,Move away from sound,alternate,40,40,complete,9,6,2,,39,,,4,4,4,5,-0.7,0,0.08207,1,1
+16103,110,1272,114,75,33,single,Seek cover,Approach food,ordinary,20,20,complete,,0,,,,,,0,0,0,0,0,0,0.03351,1,1
+16103,110,1272,114,75,33,single,Seek cover,Approach food,matched,20,20,complete,,0,,,,,,0,0,0,0,0,0,0.03351,1,1
+16103,110,1272,114,75,33,single,Seek cover,Approach food,alternate,20,20,complete,,0,,,,,,0,0,0,0,0,0,0.03351,1,1
+16103,110,1272,114,75,33,single,Seek cover,Approach food,ordinary,40,40,complete,,0,38,,,,,1,1,1,1,0.25035,0.85,0.34786,1,1
+16103,110,1272,114,75,33,single,Seek cover,Approach food,matched,40,40,complete,,0,38,,,,,1,1,1,1,0.25035,0.85,0.34786,1,1
+16103,110,1272,114,75,33,single,Seek cover,Approach food,alternate,40,40,complete,,0,38,,,,,1,1,1,1,0.25035,0.85,0.34786,1,1
+16104,27,106,35,6,dd,single,Wander,Approach food,ordinary,20,20,complete,0,0,3,4,0,,,0,0,0,0,1.41573,0,0.69278,1,1
+16104,27,106,35,6,dd,single,Wander,Approach food,matched,20,20,complete,0,0,,,,,,0,0,0,0,0.00054,0,0.01455,1,1
+16104,27,106,35,6,dd,single,Wander,Approach food,alternate,20,20,complete,0,0,,,,,,0,0,0,0,0.00054,0,0.01455,1,1
+16104,27,106,35,6,dd,single,Wander,Approach food,ordinary,40,40,complete,0,0,3,4,0,,,0,0,0,0,3.04747,0,2.95763,1,1
+16104,27,106,35,6,dd,single,Wander,Approach food,matched,40,40,complete,0,0,,,,,,0,0,0,0,0.00193,0,0.01318,1,1
+16104,27,106,35,6,dd,single,Wander,Approach food,alternate,40,40,complete,0,0,,,,,,0,0,0,0,0.00193,0,0.01318,1,1
+16104,42,458,25,16,aa,single,Approach mineral,Rest,ordinary,20,20,complete,,0,,,,,,1,1,1,1,0.00025,0,0.04123,1,1
+16104,42,458,25,16,aa,single,Approach mineral,Rest,matched,20,20,complete,,0,,,,,,1,1,1,1,0.00025,0,0.04123,1,1
+16104,42,458,25,16,aa,single,Approach mineral,Rest,alternate,20,20,complete,,0,,,,,,1,1,1,1,0.00025,0,0.04123,1,1
+16104,42,458,25,16,aa,single,Approach mineral,Rest,ordinary,40,40,complete,,0,,,,,,2,2,3,3,0.00002,0,0.01429,1,1
+16104,42,458,25,16,aa,single,Approach mineral,Rest,matched,40,40,complete,,0,,,,,,2,2,3,3,0.00002,0,0.01429,1,1
+16104,42,458,25,16,aa,single,Approach mineral,Rest,alternate,40,40,complete,,0,,,,,,2,2,3,3,0.00002,0,0.01429,1,1
+16104,25,662,53,59,4c,both,Revisit a place,Approach sound,ordinary,20,20,complete,,0,,,,,,0,0,0,0,0.00093,0,0.05589,1,1
+16104,25,662,53,59,4c,both,Revisit a place,Approach sound,matched,20,20,complete,,0,,,,,,0,0,0,0,0.00093,0,0.05589,1,1
+16104,25,662,53,59,4c,both,Revisit a place,Approach sound,alternate,20,20,complete,,0,,,,,,0,0,0,0,0.00093,0,0.05589,1,1
+16104,25,662,53,59,4c,both,Revisit a place,Approach sound,ordinary,40,40,complete,32,0,34,,32,,,1,1,1,1,-0.00001,0,1.4917,1,1
+16104,25,662,53,59,4c,both,Revisit a place,Approach sound,matched,40,40,complete,32,2,,,32,,,1,1,1,1,-0.00013,0,0.13713,1,1
+16104,25,662,53,59,4c,both,Revisit a place,Approach sound,alternate,40,40,complete,32,2,,,32,,,1,1,1,1,-0.00013,0,0.13713,1,1
+16104,60,820,76,49,e9,single,Rest,Approach mineral,ordinary,20,20,complete,7,0,7,11,7,,,1,1,1,1,0.11103,0,1.73976,1,1
+16104,60,820,76,49,e9,single,Rest,Approach mineral,matched,20,20,complete,7,4,7,11,7,,,1,1,1,1,0.35266,0,0.50612,1,1
+16104,60,820,76,49,e9,single,Rest,Approach mineral,alternate,20,20,complete,7,4,7,11,7,,,1,1,1,1,0.35075,0,0.40666,1,1
+16104,60,820,76,49,e9,single,Rest,Approach mineral,ordinary,40,40,complete,7,0,7,11,7,,,1,2,1,2,-3.02416,4.64,3.36405,1,1
+16104,60,820,76,49,e9,single,Rest,Approach mineral,matched,40,40,complete,7,11,7,11,7,,,1,1,1,1,0.59497,-3.12,0.601,1,1
+16104,60,820,76,49,e9,single,Rest,Approach mineral,alternate,40,40,complete,7,11,7,11,7,,,1,1,1,1,0.57255,-3.12,1.04203,1,1
+16104,25,881,50,75,55,single,Approach sound,Move away from sound,ordinary,20,20,complete,,0,,,,,,0,0,0,0,-0.0228,0,0.45934,1,1
+16104,25,881,50,75,55,single,Approach sound,Move away from sound,matched,20,20,complete,,0,,,,,,0,0,0,0,-0.0228,0,0.45934,1,1
+16104,25,881,50,75,55,single,Approach sound,Move away from sound,alternate,20,20,complete,,0,,,,,,0,0,0,0,-0.0228,0,0.45934,1,1
+16104,25,881,50,75,55,single,Approach sound,Move away from sound,ordinary,40,40,complete,,0,30,,,,,0,0,0,0,-0.30715,7.2,0.72618,1,1
+16104,25,881,50,75,55,single,Approach sound,Move away from sound,matched,40,40,complete,,0,30,,,,,0,0,0,0,-0.30715,7.2,0.72618,1,1
+16104,25,881,50,75,55,single,Approach sound,Move away from sound,alternate,40,40,complete,,0,30,,,,,0,0,0,0,-0.30715,7.2,0.72618,1,1
+16104,71,934,80,61,c8,both,Revisit a place,Rest,ordinary,20,20,complete,16,0,15,16,10,,,0,0,0,0,0.04488,0,0.92389,1,1
+16104,71,934,80,61,c8,both,Revisit a place,Rest,matched,20,20,complete,16,4,15,16,10,,,0,0,0,0,0.04487,0,0.69243,1,1
+16104,71,934,80,61,c8,both,Revisit a place,Rest,alternate,20,20,complete,16,4,15,16,10,,,0,0,0,0,0.04487,0,0.69243,1,1
+16104,71,934,80,61,c8,both,Revisit a place,Rest,ordinary,40,40,complete,16,0,15,16,10,,,1,0,1,0,13.08834,0,6.38406,1,1
+16104,71,934,80,61,c8,both,Revisit a place,Rest,matched,40,40,complete,16,7,15,16,10,,,1,1,1,1,-0.13632,0,0.33757,1,1
+16104,71,934,80,61,c8,both,Revisit a place,Rest,alternate,40,40,complete,16,7,15,16,10,,,1,1,1,1,-0.13632,0,0.33757,1,1
+16104,4,1088,63,31,04,single,Seek cover,Approach another,ordinary,20,20,complete,4,0,3,7,4,,,0,0,0,0,-0.79167,0,1.22441,1,1
+16104,4,1088,63,31,04,single,Seek cover,Approach another,matched,20,20,complete,4,10,3,,4,,,0,1,0,1,-13.79922,-1.44,2.70125,1,1
+16104,4,1088,63,31,04,single,Seek cover,Approach another,alternate,20,20,complete,4,10,3,,4,,,0,1,0,1,-13.79907,-1.44,2.73077,1,1
+16104,4,1088,63,31,04,single,Seek cover,Approach another,ordinary,40,40,complete,4,0,3,7,4,,,0,0,0,0,0,-8,1.01145,1,1
+16104,4,1088,63,31,04,single,Seek cover,Approach another,matched,40,40,complete,4,21,3,22,4,,,0,1,0,1,-4.82234,-41.44,8.99349,1,1
+16104,4,1088,63,31,04,single,Seek cover,Approach another,alternate,40,40,complete,4,22,3,22,4,,,0,2,0,2,-18.13286,-42.4,8.28506,1,1
+16104,25,1161,16,92,12,single,Approach mineral,Revisit a place,ordinary,20,20,complete,17,0,17,,17,,,1,1,1,1,0.00141,0,0.21497,1,1
+16104,25,1161,16,92,12,single,Approach mineral,Revisit a place,matched,20,20,complete,17,1,17,,,,,1,1,1,1,0.00142,0,0.23905,1,1
+16104,25,1161,16,92,12,single,Approach mineral,Revisit a place,alternate,20,20,complete,17,1,17,,,,,1,1,1,1,0.00142,0,0.23905,1,1
+16104,25,1161,16,92,12,single,Approach mineral,Revisit a place,ordinary,40,40,complete,17,0,17,21,17,,,2,2,2,2,0.94662,0.32,2.7782,1,1
+16104,25,1161,16,92,12,single,Approach mineral,Revisit a place,matched,40,40,complete,17,12,17,21,24,,,2,2,2,2,0.31812,0,0.55478,1,1
+16104,25,1161,16,92,12,single,Approach mineral,Revisit a place,alternate,40,40,complete,17,10,17,21,24,,,2,2,2,2,0.31812,0,0.55478,1,1
+16105,41,586,23,44,4e,single,Rest,Approach another,ordinary,20,20,complete,9,0,12,9,9,,,0,1,0,1,-7.79254,-2.24,1.39749,1,1
+16105,41,586,23,44,4e,single,Rest,Approach another,matched,20,20,complete,9,4,14,18,19,,,0,0,0,0,0.23246,-0.08,0.60254,1,1
+16105,41,586,23,44,4e,single,Rest,Approach another,alternate,20,20,complete,9,4,14,18,14,,,0,0,0,0,0.23267,-0.08,0.60644,1,1
+16105,41,586,23,44,4e,single,Rest,Approach another,ordinary,40,40,complete,9,0,12,9,9,,,1,3,1,3,-4.66691,0,3.35432,1,1
+16105,41,586,23,44,4e,single,Rest,Approach another,matched,40,40,complete,9,18,14,18,19,,,1,1,1,1,0.05953,0,1.85032,1,1
+16105,41,586,23,44,4e,single,Rest,Approach another,alternate,40,40,complete,9,22,14,18,14,,,1,1,1,1,0.07085,0,1.00281,1,1
+16105,44,608,31,41,00,mixed,Approach another,Seek cover,ordinary,20,20,complete,5,0,16,5,3,,,0,0,1,0,0.12809,-8.72,7.53817,1,1
+16105,44,608,31,41,00,mixed,Approach another,Seek cover,matched,20,20,complete,5,10,12,5,3,,,0,2,1,2,-26.56599,-8.72,0.22895,1,1
+16105,44,608,31,41,00,mixed,Approach another,Seek cover,alternate,20,20,complete,5,10,12,5,3,,,0,2,1,2,-26.56599,-8.72,0.22895,1,1
+16105,44,608,31,41,00,mixed,Approach another,Seek cover,ordinary,40,40,complete,5,0,16,5,3,,,4,3,4,3,13.35334,0,13.11392,1,1
+16105,44,608,31,41,00,mixed,Approach another,Seek cover,matched,40,40,complete,5,50,12,5,3,,,4,5,4,5,-13.77275,0,0.10176,1,1
+16105,44,608,31,41,00,mixed,Approach another,Seek cover,alternate,40,40,complete,5,50,12,5,3,,,4,5,4,5,-14.01275,0,0.22334,1,1
+16105,44,904,42,49,dd,single,Approach another,Seek cover,ordinary,20,20,complete,8,0,13,1,7,,,1,0,1,0,13.3355,0,2.63693,1,1
+16105,44,904,42,49,dd,single,Approach another,Seek cover,matched,20,20,complete,8,4,15,1,8,,,1,1,1,1,0.03371,0,0.27792,1,1
+16105,44,904,42,49,dd,single,Approach another,Seek cover,alternate,20,20,complete,8,4,15,1,8,,,1,1,1,1,0.03371,0,0.27792,1,1
+16105,44,904,42,49,dd,single,Approach another,Seek cover,ordinary,40,40,complete,8,0,13,1,7,,,3,1,3,1,26.05153,0,3.38903,1,1
+16105,44,904,42,49,dd,single,Approach another,Seek cover,matched,40,40,complete,8,9,15,1,8,,,3,3,3,3,0.02845,0,0.43523,1,1
+16105,44,904,42,49,dd,single,Approach another,Seek cover,alternate,40,40,complete,8,9,15,1,8,,,3,3,3,3,0.02845,0,0.43523,1,1
+16105,23,932,51,31,aa,mixed,Approach heat,Rest,ordinary,20,20,complete,,0,1,,,,,0,0,0,0,-0.00701,0,0,1,1
+16105,23,932,51,31,aa,mixed,Approach heat,Rest,matched,20,20,complete,,0,1,,,,,0,0,0,0,-0.00701,0,0,1,1
+16105,23,932,51,31,aa,mixed,Approach heat,Rest,alternate,20,20,complete,,0,1,,,,,0,0,0,0,-0.00701,0,0,1,1
+16105,23,932,51,31,aa,mixed,Approach heat,Rest,ordinary,40,40,complete,37,0,1,39,34,,,2,2,2,2,-0.00621,0,2.05745,1,1
+16105,23,932,51,31,aa,mixed,Approach heat,Rest,matched,40,40,complete,37,2,1,,34,,,2,2,2,2,-0.00744,0,0,1,1
+16105,23,932,51,31,aa,mixed,Approach heat,Rest,alternate,40,40,complete,37,2,1,,34,,,2,2,2,2,-0.00744,0,0,1,1
+16105,71,1517,58,38,f0,single,Approach food,Wander,ordinary,20,20,complete,0,0,3,1,1,,,2,3,2,3,-3.05042,14,0.25317,1,1
+16105,71,1517,58,38,f0,single,Approach food,Wander,matched,20,20,complete,0,16,4,1,5,,,2,2,2,2,-8.85337,-14,0.208,1,1
+16105,71,1517,58,38,f0,single,Approach food,Wander,alternate,20,20,complete,0,7,4,1,5,,,2,2,2,2,-8.84161,-14,0.36931,1,1
+16105,71,1517,58,38,f0,single,Approach food,Wander,ordinary,40,40,complete,0,0,3,1,1,,,3,4,3,4,11.36357,28,1.33925,1,1
+16105,71,1517,58,38,f0,single,Approach food,Wander,matched,40,40,complete,0,26,4,1,5,,,3,4,3,4,0.4912,-14,0.742,1,1
+16105,71,1517,58,38,f0,single,Approach food,Wander,alternate,40,40,complete,0,21,4,1,5,,,3,4,3,4,1.40915,-14,0.45424,1,1
+16106,54,662,49,6,18,single,Rest,Approach another,ordinary,20,20,complete,5,0,8,7,3,,,1,1,1,1,-48.30054,-2.16,0.80559,1,1
+16106,54,662,49,6,18,single,Rest,Approach another,matched,20,5,roster,5,0,,,3,,,0,0,0,0,0.24,0,0.40775,1,1
+16106,54,662,49,6,18,single,Rest,Approach another,alternate,20,5,roster,5,0,,,3,,,0,0,0,0,0.24,0,0.40775,1,1
+16106,54,662,49,6,18,single,Rest,Approach another,ordinary,40,40,complete,5,0,8,7,3,,,4,1,4,1,38.43817,13.2,3.32287,1,1
+16106,54,662,49,6,18,single,Rest,Approach another,matched,40,5,roster,5,0,,,3,,,0,0,0,0,0.24,0,0.40775,1,1
+16106,54,662,49,6,18,single,Rest,Approach another,alternate,40,5,roster,5,0,,,3,,,0,0,0,0,0.24,0,0.40775,1,1
+16106,30,774,33,59,57,both,Strike stone,Rest,ordinary,20,20,complete,,0,,,,,,0,0,0,0,-0.1,0,0,1,1
+16106,30,774,33,59,57,both,Strike stone,Rest,matched,20,20,complete,,0,,,,,,0,0,0,0,-0.1,0,0,1,1
+16106,30,774,33,59,57,both,Strike stone,Rest,alternate,20,20,complete,,0,,,,,,0,0,0,0,-0.1,0,0,1,1
+16106,30,774,33,59,57,both,Strike stone,Rest,ordinary,40,40,complete,,0,,,,,,0,0,0,0,-0.1,0,0,1,1
+16106,30,774,33,59,57,both,Strike stone,Rest,matched,40,40,complete,,0,,,,,,0,0,0,0,-0.1,0,0,1,1
+16106,30,774,33,59,57,both,Strike stone,Rest,alternate,40,40,complete,,0,,,,,,0,0,0,0,-0.1,0,0,1,1
+16106,54,869,88,45,7b,single,Revisit a place,Wait by heat,ordinary,20,20,complete,15,0,12,15,15,,,0,0,0,0,-0.43656,0,0.7933,1,1
+16106,54,869,88,45,7b,single,Revisit a place,Wait by heat,matched,20,20,complete,15,1,12,18,15,,,0,0,0,0,-0.49608,0,0.99178,1,1
+16106,54,869,88,45,7b,single,Revisit a place,Wait by heat,alternate,20,20,complete,15,1,12,18,15,,,0,0,0,0,-0.49608,0,0.99178,1,1
+16106,54,869,88,45,7b,single,Revisit a place,Wait by heat,ordinary,40,40,complete,15,0,12,15,15,,,0,0,0,0,0.32285,0,2.63436,1,1
+16106,54,869,88,45,7b,single,Revisit a place,Wait by heat,matched,40,40,complete,15,21,12,18,15,,,0,0,0,0,-0.36438,0,5.09216,1,1
+16106,54,869,88,45,7b,single,Revisit a place,Wait by heat,alternate,40,40,complete,15,17,12,18,15,,,0,1,0,1,-13.40554,0,5.03112,1,1
+16106,80,966,92,54,00,single,Wait by heat,Revisit a place,ordinary,20,20,complete,3,0,2,1,2,,,0,0,0,0,0,0,3.32956,1,1
+16106,80,966,92,54,00,single,Wait by heat,Revisit a place,matched,20,20,complete,3,6,2,1,2,,,0,0,0,0,0,0,0.39849,1,1
+16106,80,966,92,54,00,single,Wait by heat,Revisit a place,alternate,20,20,complete,3,6,2,1,2,,,0,0,0,0,0,0,0.38659,1,1
+16106,80,966,92,54,00,single,Wait by heat,Revisit a place,ordinary,40,40,complete,3,0,2,1,2,,,1,1,1,1,-3.74784,12,7.33354,1,1
+16106,80,966,92,54,00,single,Wait by heat,Revisit a place,matched,40,40,complete,3,32,2,1,2,,,1,1,1,1,0.11217,0,0.11657,1,1
+16106,80,966,92,54,00,single,Wait by heat,Revisit a place,alternate,40,40,complete,3,32,2,1,2,,,1,1,1,1,0.11283,0,0.20789,1,1
+16107,21,183,23,20,26,single,Wander,Approach food,ordinary,20,20,complete,3,0,2,5,0,,,2,2,2,2,2.98313,3.6,3.94041,1,1
+16107,21,183,23,20,26,single,Wander,Approach food,matched,20,20,complete,3,3,2,15,,,,2,2,2,2,1.41134,0,4.11895,1,1
+16107,21,183,23,20,26,single,Wander,Approach food,alternate,20,20,complete,3,3,2,15,,,,2,2,2,2,1.41108,0,4.22122,1,1
+16107,21,183,23,20,26,single,Wander,Approach food,ordinary,40,40,complete,3,0,2,5,0,,,4,2,4,2,12.73552,8.4,5.57106,1,1
+16107,21,183,23,20,26,single,Wander,Approach food,matched,40,40,complete,3,24,2,15,29,,,4,3,4,4,5.77292,9.68,8.6838,1,1
+16107,21,183,23,20,26,single,Wander,Approach food,alternate,40,40,complete,3,25,2,15,29,,,4,3,4,3,2.26551,0,9.05922,1,1
+16107,23,658,59,40,72,both,Seek cover,Rest,ordinary,20,20,complete,,0,3,,3,,,0,0,0,0,-0.24215,0,0.43071,1,1
+16107,23,658,59,40,72,both,Seek cover,Rest,matched,20,20,complete,,1,18,,3,,,0,0,0,0,-0.01045,-0.72,0.43179,1,1
+16107,23,658,59,40,72,both,Seek cover,Rest,alternate,20,20,complete,,1,18,,3,,,0,0,0,0,-0.01045,-0.72,0.4292,1,1
+16107,23,658,59,40,72,both,Seek cover,Rest,ordinary,40,40,complete,28,0,3,33,3,,,0,1,0,1,-13.48841,-12,4.17908,1,1
+16107,23,658,59,40,72,both,Seek cover,Rest,matched,40,40,complete,28,18,18,,3,,,0,0,0,0,-0.15057,-1.44,0.26588,1,1
+16107,23,658,59,40,72,both,Seek cover,Rest,alternate,40,40,complete,28,17,18,,3,,,0,0,0,0,-0.15158,-1.44,0.26972,1,1
+16107,68,744,72,43,03,mixed,Approach another,Approach food,ordinary,20,20,complete,2,0,2,4,2,,,1,1,1,1,-0.24,0,0.97095,1,1
+16107,68,744,72,43,03,mixed,Approach another,Approach food,matched,20,20,complete,2,5,2,,3,,,1,2,1,2,-13.28,0,0.85143,1,1
+16107,68,744,72,43,03,mixed,Approach another,Approach food,alternate,20,20,complete,2,5,2,,3,,,1,2,1,2,-13.28,0,0.85143,1,1
+16107,68,744,72,43,03,mixed,Approach another,Approach food,ordinary,40,40,complete,2,0,2,4,2,,,2,3,2,3,-13.04,0,2.44146,1,1
+16107,68,744,72,43,03,mixed,Approach another,Approach food,matched,40,40,complete,2,24,2,21,3,,,2,2,2,2,0,0,0.73088,1,1
+16107,68,744,72,43,03,mixed,Approach another,Approach food,alternate,40,40,complete,2,22,2,21,3,,,2,3,2,3,-13.28,0,1.26305,1,1
+16107,53,810,21,73,f0,single,Approach food,Seek cover,ordinary,20,20,complete,2,0,2,10,2,,,1,0,1,0,13.27642,0,3.93045,1,1
+16107,53,810,21,73,f0,single,Approach food,Seek cover,matched,20,20,complete,2,8,2,,2,,,1,0,1,0,13.0288,0,2.49261,1,1
+16107,53,810,21,73,f0,single,Approach food,Seek cover,alternate,20,20,complete,2,8,2,,2,,,1,0,1,0,13.0288,0,2.49261,1,1
+16107,53,810,21,73,f0,single,Approach food,Seek cover,ordinary,40,40,complete,2,0,2,10,2,,,2,0,2,0,26.93269,0,6.77059,1,1
+16107,53,810,21,73,f0,single,Approach food,Seek cover,matched,40,38,roster,2,31,2,29,2,,,2,0,2,0,26.36662,0,1.00493,1,1
+16107,53,810,21,73,f0,single,Approach food,Seek cover,alternate,40,38,roster,2,29,2,29,2,,,2,0,2,0,26.36304,0,1.14781,1,1
+16107,1,876,66,64,fc,single,Rest,Seek cover,ordinary,20,20,complete,,0,,,17,,,0,0,0,0,0.24675,0,1.48083,1,1
+16107,1,876,66,64,fc,single,Rest,Seek cover,matched,20,20,complete,,0,,,18,,,0,0,0,0,0.24671,0,1.48793,1,1
+16107,1,876,66,64,fc,single,Rest,Seek cover,alternate,20,20,complete,,0,,,18,,,0,0,0,0,0.24671,0,1.48793,1,1
+16107,1,876,66,64,fc,single,Rest,Seek cover,ordinary,40,40,complete,21,0,22,22,17,,,0,0,0,0,0.29579,0,2.0245,1,1
+16107,1,876,66,64,fc,single,Rest,Seek cover,matched,40,40,complete,21,17,23,,18,,,0,0,0,0,0.28404,0,1.84357,1,1
+16107,1,876,66,64,fc,single,Rest,Seek cover,alternate,40,40,complete,21,18,23,,18,,,0,0,0,0,0.29377,0,2.24438,1,1
+16107,60,878,3,78,72,mixed,Rest,Approach heat,ordinary,20,20,complete,4,0,5,6,3,,,0,1,0,1,-12.71578,-10.56,5.85974,1,1
+16107,60,878,3,78,72,mixed,Rest,Approach heat,matched,20,20,complete,4,6,5,7,3,,,0,0,0,0,0.19207,-10.56,2.25536,1,1
+16107,60,878,3,78,72,mixed,Rest,Approach heat,alternate,20,20,complete,4,6,5,7,3,,,0,0,0,0,0.09885,-10.56,2.33167,1,1
+16107,60,878,3,78,72,mixed,Rest,Approach heat,ordinary,40,40,complete,4,0,5,6,3,,,1,2,1,3,-12.84372,-28.96,1.53412,1,1
+16107,60,878,3,78,72,mixed,Rest,Approach heat,matched,40,40,complete,4,27,5,7,3,,,1,1,1,1,0.53956,-28.96,2.78909,1,1
+16107,60,878,3,78,72,mixed,Rest,Approach heat,alternate,40,40,complete,4,21,5,7,3,,,1,1,1,1,0.27227,-28.96,0.33505,1,1
+16107,53,891,21,70,ef,single,Approach another,Approach food,ordinary,20,20,complete,3,0,3,6,4,,,0,1,0,1,34.57864,0,1.03667,1,1
+16107,53,891,21,70,ef,single,Approach another,Approach food,matched,20,20,complete,3,164,3,,4,,,0,1,0,1,34.80061,0,1.09247,1,1
+16107,53,891,21,70,ef,single,Approach another,Approach food,alternate,20,20,complete,3,165,3,,4,,,0,1,0,1,34.80314,0,0.86909,1,1
+16107,53,891,21,70,ef,single,Approach another,Approach food,ordinary,40,40,complete,3,0,3,6,4,,,0,2,0,2,19.89319,0,7.36938,1,1
+16107,53,891,21,70,ef,single,Approach another,Approach food,matched,40,20,roster,3,164,3,,4,,,0,1,0,1,34.80061,0,1.09247,1,1
+16107,53,891,21,70,ef,single,Approach another,Approach food,alternate,40,20,roster,3,165,3,,4,,,0,1,0,1,34.80314,0,0.86909,1,1
+16107,53,1023,66,72,7a,single,Seek cover,Approach another,ordinary,20,20,complete,,0,,,,,,0,0,0,0,0.00149,0,0.01512,1,1
+16107,53,1023,66,72,7a,single,Seek cover,Approach another,matched,20,20,complete,,0,,,,,,0,0,0,0,0.00149,0,0.01512,1,1
+16107,53,1023,66,72,7a,single,Seek cover,Approach another,alternate,20,20,complete,,0,,,,,,0,0,0,0,0.00149,0,0.01512,1,1
+16107,53,1023,66,72,7a,single,Seek cover,Approach another,ordinary,40,40,complete,,0,,,,,,2,2,2,2,0.0039,0,0.00563,1,1
+16107,53,1023,66,72,7a,single,Seek cover,Approach another,matched,40,40,complete,,0,,,,,,2,2,2,2,0.0039,0,0.00563,1,1
+16107,53,1023,66,72,7a,single,Seek cover,Approach another,alternate,40,40,complete,,0,,,,,,2,2,2,2,0.0039,0,0.00563,1,1
+16107,43,1050,54,60,cf,single,Approach heat,Approach mineral,ordinary,20,20,complete,1,0,2,1,1,,,0,1,0,1,-2.91915,7.76,3.32135,1,1
+16107,43,1050,54,60,cf,single,Approach heat,Approach mineral,matched,20,20,complete,1,0,,1,,,,0,0,0,0,-0.00836,0,0.3362,1,1
+16107,43,1050,54,60,cf,single,Approach heat,Approach mineral,alternate,20,20,complete,1,0,,1,,,,0,0,0,0,-0.00836,0,0.3362,1,1
+16107,43,1050,54,60,cf,single,Approach heat,Approach mineral,ordinary,40,40,complete,1,0,2,1,1,,,0,3,0,3,-29.09888,0,3.88997,1,1
+16107,43,1050,54,60,cf,single,Approach heat,Approach mineral,matched,40,40,complete,1,0,,1,28,,,0,0,0,0,0.03934,0,0.12925,1,1
+16107,43,1050,54,60,cf,single,Approach heat,Approach mineral,alternate,40,40,complete,1,0,,1,28,,,0,0,0,0,0.03934,0,0.12925,1,1
+16107,70,1116,55,37,56,mixed,Rest,Revisit a place,ordinary,20,20,complete,9,0,,,6,10,10,0,0,0,0,,,,0,0
+16107,70,1116,55,37,56,mixed,Rest,Revisit a place,matched,20,20,complete,9,3,,,6,10,10,0,0,0,0,,,,0,0
+16107,70,1116,55,37,56,mixed,Rest,Revisit a place,alternate,20,20,complete,9,3,,,6,10,10,0,0,0,0,,,,0,0
+16107,70,1116,55,37,56,mixed,Rest,Revisit a place,ordinary,40,40,complete,9,0,,,6,10,10,0,0,0,0,,,,0,0
+16107,70,1116,55,37,56,mixed,Rest,Revisit a place,matched,40,40,complete,9,3,,,6,10,10,0,0,0,0,,,,0,0
+16107,70,1116,55,37,56,mixed,Rest,Revisit a place,alternate,40,40,complete,9,3,,,6,10,10,0,0,0,0,,,,0,0
+16107,53,1222,66,37,89,mixed,Wander,Approach food,ordinary,20,20,complete,0,0,1,2,0,,,0,0,0,0,0.26689,0,5.07163,1,1
+16107,53,1222,66,37,89,mixed,Wander,Approach food,matched,20,20,complete,0,0,7,,,,,0,0,0,0,-0.23556,0,0.09776,1,1
+16107,53,1222,66,37,89,mixed,Wander,Approach food,alternate,20,20,complete,0,0,7,,,,,0,0,0,0,-0.23556,0,0.09776,1,1
+16107,53,1222,66,37,89,mixed,Wander,Approach food,ordinary,40,40,complete,0,0,1,2,0,,,0,2,0,2,21.98372,-0.37,6.91881,1,1
+16107,53,1222,66,37,89,mixed,Wander,Approach food,matched,40,40,complete,0,0,7,,,,,0,0,0,0,-0.23879,0,0.07806,1,1
+16107,53,1222,66,37,89,mixed,Wander,Approach food,alternate,40,40,complete,0,0,7,,,,,0,0,0,0,-0.23879,0,0.07806,1,1
+16108,5,269,31,29,dd,both,Approach another,Approach food,ordinary,20,20,complete,1,0,1,2,1,,,3,5,3,5,-2.66085,0,1.34065,1,1
+16108,5,269,31,29,dd,both,Approach another,Approach food,matched,20,20,complete,1,5,1,5,5,,,3,4,3,4,-2.23055,0,1.683,1,1
+16108,5,269,31,29,dd,both,Approach another,Approach food,alternate,20,20,complete,1,5,1,5,5,,,3,4,3,4,-2.23055,0,1.683,1,1
+16108,5,269,31,29,dd,both,Approach another,Approach food,ordinary,40,40,complete,1,0,1,2,1,,,6,8,6,8,1.37485,10.24,0.48476,1,1
+16108,5,269,31,29,dd,both,Approach another,Approach food,matched,40,40,complete,1,41,1,5,5,,,6,8,6,9,1.07154,-3.76,1.1217,1,1
+16108,5,269,31,29,dd,both,Approach another,Approach food,alternate,40,40,complete,1,38,1,5,5,,,6,9,6,9,-0.00221,-11.12,1.49323,1,1
+16108,27,337,26,38,5c,single,Approach another,Rest,ordinary,20,20,complete,,0,,13,,,,3,3,3,3,0.00026,0,0.0639,1,1
+16108,27,337,26,38,5c,single,Approach another,Rest,matched,20,20,complete,,0,,13,,,,3,3,3,3,0.00026,0,0.0639,1,1
+16108,27,337,26,38,5c,single,Approach another,Rest,alternate,20,20,complete,,0,,13,,,,3,3,3,3,0.00026,0,0.0639,1,1
+16108,27,337,26,38,5c,single,Approach another,Rest,ordinary,40,40,complete,33,0,36,13,23,,,8,9,8,10,-1.94773,0,0.13137,1,1
+16108,27,337,26,38,5c,single,Approach another,Rest,matched,40,40,complete,33,2,37,13,23,,,8,8,8,9,0.35169,0,0.2072,1,1
+16108,27,337,26,38,5c,single,Approach another,Rest,alternate,40,40,complete,33,2,37,13,23,,,8,8,8,9,0.35169,0,0.2072,1,1
+16108,5,360,31,29,e3,single,Rest,Seek cover,ordinary,20,20,complete,1,0,1,2,1,,,1,3,1,3,-15.49587,20,3.9074,1,1
+16108,5,360,31,29,e3,single,Rest,Seek cover,matched,20,20,complete,1,3,1,18,1,,,1,2,1,2,-3.28,5.84,0.1739,1,1
+16108,5,360,31,29,e3,single,Rest,Seek cover,alternate,20,20,complete,1,15,1,10,1,,,1,2,1,2,-22.55435,-13.04,0.90474,1,1
+16108,5,360,31,29,e3,single,Rest,Seek cover,ordinary,40,40,complete,1,0,1,2,1,,,3,4,3,4,8.64143,58,8.2442,1,1
+16108,5,360,31,29,e3,single,Rest,Seek cover,matched,40,40,complete,1,7,1,18,1,,,3,4,3,4,-3.28,5.84,0.68267,1,1
+16108,5,360,31,29,e3,single,Rest,Seek cover,alternate,40,21,roster,1,15,1,10,1,,,1,2,1,2,-22.31365,-12.56,1.05325,1,1
+16108,11,477,50,24,49,single,Approach mineral,Wait by heat,ordinary,20,20,complete,11,0,8,,11,,,1,0,1,0,12.23826,10.88,2.89387,1,1
+16108,11,477,50,24,49,single,Approach mineral,Wait by heat,matched,20,20,complete,11,1,8,,,,,1,0,1,1,12.43683,10.88,0.50904,1,1
+16108,11,477,50,24,49,single,Approach mineral,Wait by heat,alternate,20,20,complete,11,1,8,,,,,1,0,1,1,12.43683,10.88,0.50904,1,1
+16108,11,477,50,24,49,single,Approach mineral,Wait by heat,ordinary,40,40,complete,11,0,8,21,11,,,2,0,2,0,24.9982,1.28,4.26053,1,1
+16108,11,477,50,24,49,single,Approach mineral,Wait by heat,matched,40,40,complete,11,2,8,21,,,,2,2,2,2,-0.60158,1.28,0.38831,1,1
+16108,11,477,50,24,49,single,Approach mineral,Wait by heat,alternate,40,40,complete,11,2,8,21,,,,2,2,2,2,-0.60158,1.28,0.38831,1,1
+16108,11,812,58,49,fd,single,Approach mineral,Bear young,ordinary,20,20,complete,0,0,2,1,0,,,3,1,2,1,26.4207,0,3.18401,1,1
+16108,11,812,58,49,fd,single,Approach mineral,Bear young,matched,20,0,roster,0,194,,,,,,0,0,0,0,47.86,0,0.27961,1,1
+16108,11,812,58,49,fd,single,Approach mineral,Bear young,alternate,20,0,roster,0,194,,,,,,0,0,0,0,47.86,0,0.27961,1,1
+16108,11,812,58,49,fd,single,Approach mineral,Bear young,ordinary,40,40,complete,0,0,2,1,0,,,4,3,3,3,23.46196,10.4,13.09182,1,1
+16108,11,812,58,49,fd,single,Approach mineral,Bear young,matched,40,0,roster,0,194,,,,,,0,0,0,0,47.86,0,0.27961,1,1
+16108,11,812,58,49,fd,single,Approach mineral,Bear young,alternate,40,0,roster,0,194,,,,,,0,0,0,0,47.86,0,0.27961,1,1
+16108,45,864,70,64,59,mixed,Bear young,Approach mineral,ordinary,20,20,complete,0,0,2,2,0,,,1,0,1,0,-34.59535,0,2.88187,1,1
+16108,45,864,70,64,59,mixed,Bear young,Approach mineral,matched,20,0,roster,0,0,,,,,,0,0,0,0,-47.86,0,0.22026,1,1
+16108,45,864,70,64,59,mixed,Bear young,Approach mineral,alternate,20,0,roster,0,0,,,,,,0,0,0,0,-47.86,0,0.22026,1,1
+16108,45,864,70,64,59,mixed,Bear young,Approach mineral,ordinary,40,40,complete,0,0,2,2,0,,,1,0,1,0,-34.92105,0,5.31992,1,1
+16108,45,864,70,64,59,mixed,Bear young,Approach mineral,matched,40,0,roster,0,0,,,,,,0,0,0,0,-47.86,0,0.22026,1,1
+16108,45,864,70,64,59,mixed,Bear young,Approach mineral,alternate,40,0,roster,0,0,,,,,,0,0,0,0,-47.86,0,0.22026,1,1
+16108,69,993,11,76,ce,mixed,Wait by heat,Approach mineral,ordinary,20,20,complete,,0,,5,,,,1,1,1,1,-0.03887,0,0.23312,1,1
+16108,69,993,11,76,ce,mixed,Wait by heat,Approach mineral,matched,20,20,complete,,0,,5,,,,1,1,1,1,-0.03887,0,0.23312,1,1
+16108,69,993,11,76,ce,mixed,Wait by heat,Approach mineral,alternate,20,20,complete,,0,,5,,,,1,1,1,1,-0.03887,0,0.23312,1,1
+16108,69,993,11,76,ce,mixed,Wait by heat,Approach mineral,ordinary,40,40,complete,24,0,27,5,23,,,1,1,1,1,-0.2743,0,2.33345,1,1
+16108,69,993,11,76,ce,mixed,Wait by heat,Approach mineral,matched,40,40,complete,24,0,27,5,30,,,1,1,1,1,-0.2743,0,0.15004,1,1
+16108,69,993,11,76,ce,mixed,Wait by heat,Approach mineral,alternate,40,40,complete,24,0,27,5,30,,,1,1,1,1,-0.2743,0,0.15004,1,1
+16108,11,1033,76,67,99,both,Bear young,Rest,ordinary,20,20,complete,0,0,3,1,0,,,1,1,1,1,-0.41724,0,0.70558,1,1
+16108,11,1033,76,67,99,both,Bear young,Rest,matched,20,0,roster,0,0,,,,,,0,0,0,0,-48.1,0,0,1,1
+16108,11,1033,76,67,99,both,Bear young,Rest,alternate,20,0,roster,0,0,,,,,,0,0,0,0,-48.1,0,0,1,1
+16108,11,1033,76,67,99,both,Bear young,Rest,ordinary,40,40,complete,0,0,3,1,0,,,1,2,1,2,-12.83195,10.08,1.81248,1,1
+16108,11,1033,76,67,99,both,Bear young,Rest,matched,40,0,roster,0,0,,,,,,0,0,0,0,-48.1,0,0,1,1
+16108,11,1033,76,67,99,both,Bear young,Rest,alternate,40,0,roster,0,0,,,,,,0,0,0,0,-48.1,0,0,1,1
+16108,51,1093,71,77,5b,single,Rest,Approach heat,ordinary,20,20,complete,,0,11,,,20,20,0,0,0,0,,,,0,0
+16108,51,1093,71,77,5b,single,Rest,Approach heat,matched,20,20,complete,,2,11,,,20,20,0,0,0,0,,,,0,0
+16108,51,1093,71,77,5b,single,Rest,Approach heat,alternate,20,20,complete,,2,11,,,20,20,0,0,0,0,,,,0,0
+16108,51,1093,71,77,5b,single,Rest,Approach heat,ordinary,40,40,complete,,0,11,,,20,20,0,0,0,0,,,,0,0
+16108,51,1093,71,77,5b,single,Rest,Approach heat,matched,40,40,complete,,2,11,,,20,20,0,0,0,0,,,,0,0
+16108,51,1093,71,77,5b,single,Rest,Approach heat,alternate,40,40,complete,,2,11,,,20,20,0,0,0,0,,,,0,0
+16108,70,1232,92,89,72,single,Approach mineral,Rest,ordinary,20,20,complete,12,0,,,3,12,12,0,0,0,0,,,,0,0
+16108,70,1232,92,89,72,single,Approach mineral,Rest,matched,20,20,complete,12,2,,,3,12,12,0,0,0,0,,,,0,0
+16108,70,1232,92,89,72,single,Approach mineral,Rest,alternate,20,20,complete,12,2,,,3,12,12,0,0,0,0,,,,0,0
+16108,70,1232,92,89,72,single,Approach mineral,Rest,ordinary,40,40,complete,12,0,,,3,12,12,0,0,0,0,,,,0,0
+16108,70,1232,92,89,72,single,Approach mineral,Rest,matched,40,28,roster,12,2,,,3,12,12,0,0,0,0,,,,0,0
+16108,70,1232,92,89,72,single,Approach mineral,Rest,alternate,40,28,roster,12,2,,,3,12,12,0,0,0,0,,,,0,0
+16108,75,1250,93,11,88,mixed,Move away from sound,Approach sound,ordinary,20,20,complete,12,0,12,12,12,20,20,0,0,0,0,,,,0,0
+16108,75,1250,93,11,88,mixed,Move away from sound,Approach sound,matched,20,20,complete,12,3,12,12,12,20,20,0,0,0,0,,,,0,0
+16108,75,1250,93,11,88,mixed,Move away from sound,Approach sound,alternate,20,20,complete,12,3,12,12,12,20,20,0,0,0,0,,,,0,0
+16108,75,1250,93,11,88,mixed,Move away from sound,Approach sound,ordinary,40,40,complete,12,0,12,12,12,20,20,0,0,0,0,,,,0,0
+16108,75,1250,93,11,88,mixed,Move away from sound,Approach sound,matched,40,38,roster,12,3,12,12,12,20,20,0,0,0,0,,,,0,0
+16108,75,1250,93,11,88,mixed,Move away from sound,Approach sound,alternate,40,38,roster,12,3,12,12,12,20,20,0,0,0,0,,,,0,0
+16108,49,1287,96,83,d1,single,Approach mineral,Approach heat,ordinary,20,20,complete,3,0,3,4,3,,,2,2,3,2,0.10333,0,0.62382,1,1
+16108,49,1287,96,83,d1,single,Approach mineral,Approach heat,matched,20,20,complete,3,3,3,,9,,,2,2,3,3,-0.03332,0,0.18867,1,1
+16108,49,1287,96,83,d1,single,Approach mineral,Approach heat,alternate,20,20,complete,3,3,3,,9,,,2,2,3,3,9.96699,11.6,0.26146,1,1
+16108,49,1287,96,83,d1,single,Approach mineral,Approach heat,ordinary,40,40,complete,3,0,3,4,3,,,4,5,4,5,-41.24926,20.8,4.89487,1,1
+16108,49,1287,96,83,d1,single,Approach mineral,Approach heat,matched,40,40,complete,3,5,3,23,9,,,4,4,4,4,-0.00077,0,0.59416,1,1
+16108,49,1287,96,83,d1,single,Approach mineral,Approach heat,alternate,40,40,complete,3,7,3,23,9,,,4,4,4,4,9.88306,2,1.64473,1,1
+16108,49,1391,74,99,1a,single,Seek cover,Approach food,ordinary,20,20,complete,6,0,7,7,6,,,0,0,0,0,-0.16301,2.4,6.61051,1,1
+16108,49,1391,74,99,1a,single,Seek cover,Approach food,matched,20,20,complete,6,1,12,,6,,,0,0,0,0,-0.34943,0,0.21819,1,1
+16108,49,1391,74,99,1a,single,Seek cover,Approach food,alternate,20,20,complete,6,1,12,,6,,,0,0,0,0,-0.34943,0,0.21819,1,1
+16108,49,1391,74,99,1a,single,Seek cover,Approach food,ordinary,40,40,complete,6,0,7,7,6,,,0,1,0,2,-1.90847,-24.8,11.05033,1,1
+16108,49,1391,74,99,1a,single,Seek cover,Approach food,matched,40,33,roster,6,1,12,,6,,,0,0,0,0,0,0.55,0.87006,1,1
+16108,49,1391,74,99,1a,single,Seek cover,Approach food,alternate,40,33,roster,6,1,12,,6,,,0,0,0,0,0,0.55,0.87006,1,1

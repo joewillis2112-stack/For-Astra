@@ -1,6 +1,7 @@
 // One request over stdin. No shell commands, caller-provided paths or saved worlds.
 import {readFileSync} from 'node:fs'
 import {runs,tables,find} from '../logbook/catalog.mjs'
+import {follow} from '../consequences/follow.mjs'
 import {inspect} from '../logbook/observe.mjs'
 import {names} from '../logbook/topics.mjs'
 import assert from 'node:assert/strict'
@@ -10,6 +11,10 @@ function execute({tool,filters={}}){
   if(seed!==undefined)assert.ok(bounded(seed,0,4294967295),'Invalid seed')
   if(being!==undefined)assert.ok(bounded(being,1,1e9)&&seed!==undefined,'Give a seed with each being')
   if(tick!==undefined)assert.ok(bounded(tick,0,1e9),'Invalid tick')
+  if(tool==='follow'){
+    assert.ok(seed!==undefined&&being!==undefined&&Object.keys(fields).every(k=>['omit','horizon'].includes(k)),'Invalid comparison')
+    return follow(seed,being,tick,version,fields.omit,fields.horizon)
+  }
   if(tool==='life'){
     assert.ok([11,12,13,14,15,16].includes(version)&&seed!==undefined&&being!==undefined&&tick<=8000,'Supply a seed, being, v11, v12, v13, v14, v15 or v16, and tick from 0 to 8000')
     return {version,...inspect(seed,being,tick,version)}

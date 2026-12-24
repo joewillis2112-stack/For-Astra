@@ -384,6 +384,12 @@ dialog:has(#decision){width:min(480px,95vw);max-height:92vh;max-height:92dvh}
  #heardClip .phrase span+span,#playBoundary .phrase span+span{margin-left:3px}
 }
 @media(max-width:360px){#directions button{font-size:12px}}
+#followCall:not([hidden]),#drawMode button[aria-pressed=true],#outcomeView summary{color:var(--mint)}
+#drawMode button[aria-pressed=true]{box-shadow:inset 0 -2px var(--mint)}
+#drawMode button{white-space:normal}
+#outcomeView details{margin:12px 0}
+#outcomeView summary{cursor:pointer}
+#outcomeView #consequence small{display:block;line-height:1.45}
 </style>
 <canvas id="map" aria-label="Living world. Drag to pan, pinch or scroll to zoom, select a being to inspect."></canvas>
 <header>
@@ -560,6 +566,7 @@ class World {
  }
  save(){let {land,...state}=this;return state}
  nextRandom(){return (Math.imul(this.rng,1664525)+1013904223)>>>0}
+ // Event labels are ignored here. Only the paired replay uses them.
  rand(){this.rng=this.nextRandom();return this.rng/4294967296}
  note(msg){this.logs.unshift([this.t,msg]);this.logs.length=Math.min(60,this.logs.length)}
  neuron(b){
@@ -667,9 +674,9 @@ class World {
    let kept=clamp(c.fire-(this.precip&&exposed?3:1),0,64)
    n.lost+=c.fire-kept;h.lost+=c.fire-kept;c.fire=kept
    if(!kept){n.end=this.t;n.reason='Cooled';c.hot=0}
-   else if(burn&&kept>=18&&this.rand()<.045){
+   else if(burn&&kept>=18&&this.rand('spread',i)<.045){
     let links=this.land[i].links
-    if(links.length)front.push([i,links[Math.floor(this.rand()*links.length)]])
+    if(links.length)front.push([i,links[Math.floor(this.rand('neighbor',i)*links.length)]])
    }
   }
   // A newly reached site cannot seed another wave until the next tick.
@@ -744,20 +751,20 @@ class World {
   for(let i=this.t%8;i<N;i+=8){
    let c=this.cells[i],l=this.land[i]
    if(l.water){
-    if(c.fish<4&&this.rand()<.012*this.growth){
-     let j=l.links[Math.floor(this.rand()*l.links.length)]
+    if(c.fish<4&&this.rand('fish',i)<.012*this.growth){
+     let j=l.links[Math.floor(this.rand('spawnSite',i)*l.links.length)]
      if(c.fish||this.cells[j]?.fish)c.fish++
     }
     continue
    }
    c.wet=clamp(c.wet+(this.precip?.38:-.09))
    if(c.fire)continue
-   if(!c.food&&this.rand()<.014*l.fert*this.growth)c.food=1
-   else if(c.food&&this.rand()<.005)c.food=0
-   if(c.fuel<120*l.fert&&this.rand()<.15)c.fuel++
+   if(!c.food&&this.rand('grow',i)<.014*l.fert*this.growth)c.food=1
+   else if(c.food&&this.rand('spoil',i)<.005)c.food=0
+   if(c.fuel<120*l.fert&&this.rand('fuel',i)<.15)c.fuel++
   }
-  if(this.weather==='Storm'&&this.rand()<.12){
-   let i=Math.floor(this.rand()*N)
+  if(this.weather==='Storm'&&this.rand('bolt',0)<.12){
+   let i=Math.floor(this.rand('strike',0)*N)
    if(this.thermal)this.flash(i)
    else if(this.cells[i].fuel>10){this.cells[i].fire=45;this.note('Lightning ignited a fire')}
   }
@@ -1077,10 +1084,11 @@ class World {
  }
  // Project just this step with the return motor unavailable. For wandering,
  // peek at the next draw without advancing the world's random stream.
+ wanderPreview(b){return this.nextRandom()/4294967296}
  alternateStep(b,a,near,speed,ear,point,place){
   let {x,y,vx,vy,id}=b,copy={x,y,vx,vy,id}
   let k=targets[a]
-  if(a===0)this.move(copy,b.dir+(this.nextRandom()/4294967296-.5)*1.84,speed)
+  if(a===0)this.move(copy,b.dir+(this.wanderPreview(b)-.5)*1.84,speed)
   else if(a===16||a===17)this.move(copy,ear.direction+(a===17?Math.PI:0),speed)
   else if(a===18)this.move(copy,point.bearing,speed)
   else if(a===15)this.move(copy,Math.atan2(place.p.y-y,place.p.x-x),speed)
@@ -1694,7 +1702,7 @@ class World {
   if(a===0||a>=15||target!==undefined){
    let speed=strideSpeed
    if(a===15||a===18)choice.projected=this.alternateStep(b,choice.withoutPlace,near,speed,ear,point,place)
-   if(a===0)b.dir+=(this.rand()-.5)*1.84
+   if(a===0)b.dir+=(this.rand('wander',b.id)-.5)*1.84
    else if(a===16||a===17)b.dir=ear.direction+(a===17?Math.PI:0)
    else if(a===18)b.dir=point.bearing
    else if(a===15)b.dir=Math.atan2(place.p.y-b.y,place.p.x-b.x)
@@ -1705,7 +1713,7 @@ class World {
   }else if(a===4){
    let n=near[0][2],f=this.cells[n],fish=!!f.fish
    if(fish)f.fish--;else f.food--
-   b.food={fish,age:0,cook:0,toxic:this.rand()<(fish?.24:.075)}
+   b.food={fish,age:0,cook:0,toxic:this.rand('toxicity',b.id)<(fish?.24:.075)}
   }else if(a===5){
    let bad=food.age>85||(food.toxic&&food.cook<3)
    b.hp-=bad?14:0;b.e=Math.min(110,b.e+(bad?3:food.fish?19:13)+(food.cook>=3?4:0))
@@ -1729,7 +1737,11 @@ class World {
   b.cold=clamp(b.cold*.87+.13*exposure)
   b.alone=clamp(b.alone+(present?-.12:.016*g[5]))
   b.e=Math.max(0,b.e-(a===6?.14:.24)-b.cold*.34-.004*b.net.length)
-  b.hp=Math.min(100,b.hp+(b.e>15?.48:0)-(b.e<=0?2:0)-(b.cold>.94?.85:0)-(d[3]<.22&&(this.thermal?c.burning:c.fuel)?4:0)-(l.water?1.2:0))
+  const healing=b.e>15?.48:0,hungerLoss=b.e<=0?2:0,chill=b.cold>.94?.85:0
+  const burn=d[3]<.22&&(this.thermal?c.burning:c.fuel)?4:0,immersion=l.water?1.2:0
+  const mealLoss=oldHP-b.hp
+  b.hp=Math.min(100,b.hp+healing-hungerLoss-chill-burn-immersion)
+  this.readHealth?.(b,oldHP,healing,hungerLoss,chill,burn,immersion,mealLoss)
   b.age++
   if(this.thermal)this.coolHand(b)
   // Objects change hands, food disappears, a spark lights, or an ember moves.
@@ -1766,7 +1778,7 @@ class World {
     n.out[j]=clamp(n.out[j]*.9998+(.006+.032*g[0])*advantage*n.elig[j],-1.5,1.5)
    }
   }
-  if(b.age%240===0&&this.rand()<g[6])this.neuron(b)
+  if(b.age%240===0&&this.rand('growth',b.id)<g[6])this.neuron(b)
  }
  emission(b,previous,region){
   if(previous<0||this.t%YEAR===1)return
@@ -1811,7 +1823,7 @@ class World {
   this.byId=new Map(this.beings.map(b=>[b.id,b]))
   // Randomize resource priority each tick, independently of identity.
   for(let i=this.beings.length-1;i>0;i--){
-   let j=Math.floor(this.rand()*(i+1)),b=this.beings[i];this.beings[i]=this.beings[j];this.beings[j]=b
+   let j=Math.floor(this.rand('order',i)*(i+1)),b=this.beings[i];this.beings[i]=this.beings[j];this.beings[j]=b
   }
   if(this.voices)this.outgoing=[]
   let count=this.beings.length
@@ -2046,13 +2058,139 @@ function soundHistory(){
  }
  return {beforeLearning,prior}
 }
+// Rebuild a short window from the instant before one hearing. All of this
+// state is private to the observer. No live actor or random stream is edited.
+function callFutures(before,id,omit='pair',sensitivity=false){
+ if(!before.searches||!['pair','fragment','none'].includes(omit))throw Error('Unsupported call comparison')
+ const tick=before.t+1,seed=before.seed,draws=new Map()
+ const start=before.beings.find(b=>b.id===id)
+ if(!start)throw Error('Listener absent before this tick')
+ // Each actor takes motor, voice and optional pitch draws in that order.
+ // Birth and neuron creation have independent lists. Ecology and resource
+ // priority use a site or shuffle index. Replay starts with the same roster.
+ function instrument(role,salt){
+  let actor=0,phase='climate',index=0,changed=false,extra=0,health=null
+  const name=(kind,slot)=>kind?kind+':'+slot:phase+':'+actor+':'+index++
+  const value=(key,t)=>{
+   if(draws.has(key))return draws.get(key)
+   extra++
+   let channel=salt
+   for(let j=0;j<key.length;j++)channel=Math.imul(channel^key.charCodeAt(j),16777619)
+   return hash(channel,t,seed^0x68ab7321)
+  }
+  class Model extends World{
+   tick(){
+    index=0;actor=0;phase='climate'
+    super.tick()
+   }
+   stepBeing(b){
+    actor=b.id;phase='act';index=0
+    super.stepBeing(b)
+   }
+   spawn(x,y,p){
+    const saved=[phase,index]
+    phase='birth';index=0
+    super.spawn(x,y,p)
+    ;[phase,index]=saved
+   }
+   neuron(b){
+    const saved=[phase,index]
+    phase='neuron:'+b.id+':'+b.net.length;index=0
+    super.neuron(b)
+    ;[phase,index]=saved
+   }
+   rand(kind,slot){
+    const raw=super.rand()
+    if(role==='ordinary')return raw
+    const key=name(kind,slot)
+    if(role==='recorded'){
+     if(draws.has(key))throw Error('Duplicate draw '+key)
+     draws.set(key,raw)
+     return raw
+    }
+    return value(key,this.t)
+   }
+   readHealth(b,before,healing,hunger,cold,fire,water,food){
+    if(b.id!==id)return
+    // Net healing incorporates the cap at 100. Use the exact penalties
+    // from the model, including simultaneous losses on the same step.
+    const cost={hunger,cold,fire,water,food:Math.round(food)}
+    const recovered=b.hp-before+hunger+cold+fire+water+food
+    health={cost,recovered:clamp(recovered,0,healing)}
+   }
+   wanderPreview(b){
+    // Preserve the recorded projection even when neither being wanders.
+    // This read-only estimate must never spend a draw or count as an event.
+    const key=name('preview',b.id)
+    if(role==='recorded')draws.set(key,super.wanderPreview(b))
+    if(role!=='matched')return super.wanderPreview(b)
+    if(draws.has(key))return draws.get(key)
+    const count=extra,r=value(name('wander',b.id),this.t)
+    extra=count
+    return r
+   }
+   applySound(b,seq,scores){
+    if(role==='recorded'||omit==='none'||this.t!==tick||b.id!==id)return super.applySound(b,seq,scores)
+    if(changed||!(omit==='pair'?seq.prior:seq.fragment))throw Error('Missing learned sound')
+    changed=true
+    super.applySound(b,seq,scores)
+    const alt=omit==='pair'?seq.bare:seq.noFragment
+    for(let i=0;i<this.motors;i++)scores[i]=alt[i]
+   }
+  }
+  const world=new Model(seed,cloneState(before.save()))
+  const listener=world.beings.find(b=>b.id===id)
+  return {world,listener,role,path:[],stop:null,get health(){return health},get changed(){return changed},get extra(){return extra}}
+ }
+ const actual=instrument('recorded',0),ordinary=instrument('ordinary',0),paired=instrument('matched',15485863)
+ const runs=[actual,ordinary,paired]
+ if(sensitivity)runs.push(instrument('matched',32452843))
+ let split=null
+ const event={kind:'call',seed,id,tick,x:start.x,y:start.y,omit}
+ function step(){
+  if(actual.path.length>2*DAY)throw Error('Call window complete')
+  draws.clear()
+  for(const r of runs){
+   if(r.stop)continue
+   const w=r.world,b=r.listener,ref=actual.world,prev=r.path[r.path.length-1]
+   if(w.beings.length)w.tick()
+   if(!prev&&omit!=='none'&&r!==actual&&!r.changed)throw Error('Unmatched call')
+   if(r===ordinary&&split===null&&w.rng!==ref.rng)split=ref.t
+   const roster=w.beings.length===ref.beings.length&&w.beings.every((a,i)=>
+    a.id===ref.beings[i].id&&a.parent===ref.beings[i].parent)
+   if(r.role==='matched'&&!roster)r.stop=ref.t
+   // A dead listener never acts again, even when others keep moving.
+   if(prev?.death){r.path.push(prev);continue}
+   const death=w.beings.includes(b)?null:causeOfDeath(b)
+   const others=r===actual?0:w.beings.filter(a=>{
+    if(a.id===id)return false
+    const q=ref.beings.find(z=>z.id===a.id&&z.parent===a.parent&&z.age===a.age)
+    return q&&q.action!==a.action
+   }).length
+   const {cost,recovered}=r.health
+   const losses={}
+   for(const k in cost)losses[k]=(prev?.losses[k]||0)+cost[k]
+   r.path.push({tick:w.t,x:b.x,y:b.y,energy:b.e,hp:Math.max(0,b.hp),death,action:b.action,
+    cost,losses,recovered:(prev?.recovered||0)+recovered,
+    attention:b.attention,voice:b.tone,heard:b.stream?.slice(-1)||'',others,extra:r.extra,
+    meals:(prev?.meals||0)+Number(b.action===5),gathered:(prev?.gathered||0)+Number(b.action===4)})
+  }
+ }
+ return {event,runs,step,get split(){return split}}
+}
 // Observations belong to this replay alone. Capture before sampling mutates
 // scores, before a transfer changes hands and before the neuron updates.
-function decisionReplay(id,tick){
+function decisionReplay(id,tick,through=null){
+ const windowData=through===null?null:{end:Math.min(tick+2*DAY,through),before:null,after:null}
  const original=new WeakMap(),sounds=soundHistory(),history=new Map()
  let scene=null,frame=null
  const match=(w,b)=>w.t===tick&&b.id===id
  class Model extends World{
+  tick(observer){
+   if(windowData&&this.t===tick-1)windowData.before=cloneState(this.save())
+   super.tick(observer)
+   if(windowData&&this.t===windowData.end)windowData.after=JSON.stringify(this.save())
+  }
   neuron(b){
    super.neuron(b)
    if(b.id===id){const n=b.net[b.net.length-1];original.set(n,n.out.slice())}
@@ -2140,7 +2278,7 @@ function decisionReplay(id,tick){
    frame.transfer=b.action===7?!b.food:null
   }
  }
- return {Model,observe(){},get frame(){return frame}}
+ return {Model,observe(){},windowData,get frame(){return frame}}
 }
 // Follow physical items in a fresh replay only. All identities and records
 // belong to the observer. Neither the food nor the being gains a label.
@@ -4323,7 +4461,7 @@ $('#options').onclick=()=>{
   try{
    let s=JSON.parse(await e.target.files[0].text()),w=s.state
    if(![5,6,7,8,9,10,11,12,13,14,15,16].includes(s.version)||(hasOwn(w,'acoustics')&&!validHearing(w))||(hasOwn(w,'openExchange')&&(w.openExchange!==true||!w.attribution))||(w.attribution&&!w.attending)||(w.attending&&!w.experience)||(w.experience&&!w.searches)||(w.searches&&!w.encounters)||(w.encounters&&!w.voices)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
-   if(/[<>&]/.test(JSON.stringify(s))||['__proto__','tick','save','rand','land','boundary','recordBoundary','canOffer','sharingBias','transferCredit','readScene','readMotor','readVoice'].some(k=>hasOwn(w,k)))throw Error()
+   if(/[<>&]/.test(JSON.stringify(s))||['__proto__','tick','save','rand','land','boundary','recordBoundary','canOffer','sharingBias','transferCredit','wanderPreview','readHealth','readScene','readMotor','readVoice'].some(k=>hasOwn(w,k)))throw Error()
    if(w.attending&&!validAttention(w)||w.attribution&&!validFoodMemory(w))throw Error()
    let test=new World(w.seed,cloneState(w))
    if(s.version===5){delete s.book;delete s.journey;delete s.report}
@@ -4410,7 +4548,7 @@ function boot(){
 function freeze(){
  account();paused=true;controls();save()
 }
-function showDecision(f,version,example=false){
+function showDecision(f,version,example=false,windowData=null,selectedCode=null){
  const labels={family:'Remove family sharing preference',needs:'Remove direct needs',traits:'Remove direct inherited preferences',bias:'Remove all built-in action scores',
   neural:'Remove neural output',updates:'Restore initial output weights',examples:'Remove observed examples',
   silent:'Silence this call',pair:'Remove the last learned pair',fragment:'Drop the familiar fragment',
@@ -4418,7 +4556,7 @@ function showDecision(f,version,example=false){
   recognition:'Remove recognition inputs',place:'Use the alternative place',cutoff:'Restore the low-energy cutoff'}
  const actual=f.cases[0],alts=f.cases.slice(1),ev=f.evidence,pct=p=>p>0&&p<.0001?'&lt;0.01%':(100*p).toFixed(2)+'%'
  const q=f.boundary
- const initial=(q?.joined&&!q.same&&alts.find(c=>c.code==='pair'))||alts.find(c=>c.code==='fragment')||alts.find(c=>c.action!==actual.action)||alts[0]
+ const initial=alts.find(c=>c.code===selectedCode)||(q?.joined&&!q.same&&alts.find(c=>c.code==='pair'))||alts.find(c=>c.code==='fragment')||alts.find(c=>c.action!==actual.action)||alts[0]
  const sorted=f.options.slice().sort((a,b)=>actual.p[b]-actual.p[a])
  const selected=acts.indexOf(actual.action)
  const describe=v=>(v.called?'Call':'Quiet')+' · '+pct(v.p)+' call'
@@ -4440,6 +4578,7 @@ function showDecision(f,version,example=false){
    '<small>Dots show bearing, bars show loudness. Only the observer gets the speaker numbers.</small></div>':'')+
   '<label for="contrast">Replay the same draw</label><select id="contrast">'+alts.map(c=>
    '<option value="'+c.code+'"'+(c===initial?' selected':'')+'>'+labels[c.code]+'</option>').join('')+'</select>'+
+  (windowData?'<button class="wide" id="followCall" hidden>Follow both paths ›</button>':'')+
   '<div id="odds" aria-live="polite"></div>'+
   '<details><summary>Body, memory and voice</summary><p>Energy '+f.energy.toFixed(1)+' / 110 · Health '+f.health.toFixed(1)+
   '<br>Cold '+pct(f.cold)+' · Isolation '+pct(f.alone)+'</p>'+
@@ -4448,7 +4587,7 @@ function showDecision(f,version,example=false){
   Object.entries(f.voice).map(([key,v])=>v?pair(({actual:'Recorded',drive:'No inherited drive',audience:'No solitude penalty',continuation:'No continuation bonus'})[key],describe(v)):'').join('')+
   '<p>Voice uses its own draw. These comparisons only change the chance of calling.</p></details>'+
   '<p>One choice at a time. Earlier experience stays fixed. Several influences can change the same decision. The odds describe the model’s actions and cannot establish intent.</p>'+
-  (example?'<button class="wide" id="nextDecision">'+(f.id===19?'Hear #49 encounter a new sound':f.id===49?'Hear #24 combine two voices':'Hear #19 recognize a fragment')+' ›</button>':'')+
+  (example?'<button class="wide" id="nextDecision">'+callExample(f.id)[5]+' ›</button>':'')+
   '<button class="wide" id="backDecision">'+(example?'Close example':'‹ Life of #'+f.id+' at tick '+f.tick)+'</button></section>')
  modal.scrollTop=0
  const menu=$('#contrast')
@@ -4470,6 +4609,12 @@ function showDecision(f,version,example=false){
    recognition:'Hold attention fixed. Remove familiarity and prior outcome inputs for the watched neighbor.',
    place:'Replace the selected place in the neural input with the alternative from the place comparison.',
    cutoff:'The watched neighbor had at least 35 energy when this tick began. The older rule would block sharing.'}
+  if(windowData){
+   const inspect=$('#followCall')
+   inspect.hidden=!['pair','fragment'].includes(alt.code)
+   inspect.textContent=!example&&windowData.end===f.tick?'Compare the first step ›':'Follow both paths ›'
+   inspect.onclick=()=>followCall(f,version,example,windowData,alt.code)
+  }
   const diff=alt.action!==actual.action
   function range(row){
    const i=acts.indexOf(row.action),lo=row.p.slice(0,i).reduce((s,p)=>s+p,0)
@@ -4485,7 +4630,7 @@ function showDecision(f,version,example=false){
  }
  menu.onchange=compare
  compare()
- if(example)$('#nextDecision').onclick=()=>decisionExample(f.id===49?'blend':f.id===19)
+ if(example)$('#nextDecision').onclick=()=>decisionExample(callExample(f.id)[4])
  if(f.caller)$('#playDecision').onclick=()=>sing(f.ending,$('#heardClip .phrase'))
  $('#backDecision').onclick=()=>{
   stopAudio()
@@ -4494,10 +4639,134 @@ function showDecision(f,version,example=false){
   else verify(f.id,f.tick)
  }
 }
+function callExample(id){
+ // Seed, listener, tick, rules and the next example in the notebook.
+ return ({
+  19:[14001,19,99,15,49,'Hear #49 encounter a new sound'],
+  49:[14205,49,452,15,24,'Hear #24 combine two voices'],
+  24:[15107,24,113,16,43,'Follow #43 after resting'],
+  43:[16003,43,889,16,31,'Follow #31 after approaching another'],
+  31:[16103,31,551,16,19,'Hear #19 recognize a fragment']
+ })[id]
+}
+// Show only ticks already observed in a live island. The isolated examples
+// advance their own independent control alongside the three copies.
+function followCall(frame,version,example,windowData,code){
+ stopAudio()
+ const {id,tick,seed}=frame
+ const back=()=>showDecision(frame,version,example,windowData,code)
+ const base=new World(seed,windowData.before)
+ const trial=callFutures(base,id,code)
+ const end=example?tick+2*DAY:windowData.end
+ const control=example?new World(seed,cloneState(windowData.before)):null
+ const [recorded,ordinary,matched]=trial.runs
+ const expected=frame.cases.find(c=>c.code===code)
+ dialog('After the call','<p>Following #'+id+' from tick '+tick+'. The active island stays paused.</p>'+
+  '<progress id="forkBar" max="'+(end-tick+1)+'"></progress><p id="forkStatus" role="status"></p>'+
+  '<button class="wide" id="cancelFork">‹ Back to the decision</button>')
+ modal.scrollTop=0
+ const bar=$('#forkBar')
+ $('#cancelFork').onclick=back
+ function advance(){
+  if(!modal.open||!bar.isConnected)return
+  const stop=performance.now()+12
+  while(recorded.world.t<end&&recorded.world.beings.length&&performance.now()<stop){
+   trial.step()
+   if(control)control.tick()
+  }
+  bar.value=recorded.path.length
+  $('#forkStatus').textContent='Checked '+recorded.path.length+' ticks'
+  if(recorded.world.t<end&&recorded.world.beings.length){requestAnimationFrame(advance);return}
+  const state=control?JSON.stringify(control.save()):windowData.after
+  if(JSON.stringify(recorded.world.save())!==state||
+   acts[recorded.path[0].action]!==frame.cases[0].action||
+   [ordinary,matched].some(r=>acts[r.path[0].action]!==expected.action)){
+   $('#forkStatus').textContent='This replay disagreed with the original decision or world. Comparison withheld.'
+   return
+  }
+  const surface=document.createElement('canvas')
+  surface.width=paper.width;surface.height=paper.height
+  paintIsland(base,Math.floor(tick%YEAR/(YEAR/4)),surface)
+  callPaths(trial,surface,back,example)
+ }
+ advance()
+}
+function callPaths(trial,surface,back,example){
+ const {event:e,runs,split}=trial,[a,ordinary,matched]=runs
+ const title=e.omit==='pair'?'the final pair':'the familiar fragment'
+ const label=acts[a.path[0].action]+' → '+acts[ordinary.path[0].action]
+ let arm=matched
+ dialog('After the call','<section id="outcomeView"><div class="row between"><b>Listener #'+e.id+'</b><small>Seed '+e.seed+' · Verified</small></div>'+
+  '<p>At tick '+e.tick+' B heard the same call with the influence of '+title+' removed once.<br><b>'+label+'</b></p>'+
+  '<div class="switches" id="drawMode"><button id="matchCalls">Shared draws</button><button id="freeCalls">Ordinary draws</button></div>'+
+  '<canvas id="outcomeMap" width="860" height="448" aria-label="Recorded route in gold, alternate route in dashed green"></canvas>'+
+  '<div class="row between"><button id="beforeStep" aria-label="Previous tick">‹</button><output id="atStep" for="pathTime"></output><button id="afterStep" aria-label="Next tick">›</button></div>'+
+  '<input id="pathTime" type="range" value="0" min="0" aria-label="Ticks after the call">'+
+  '<div class="switches"><button id="beginStep">Call</button><button id="dayStep">Day 1</button><button id="endStep">Last step</button></div>'+
+  '<div id="outcomes"></div><div id="consequence" aria-live="polite"></div>'+
+  '<button class="wide" id="jumpMeal">Jump to first meal difference</button>'+
+  '<button class="wide" id="jumpHarm">Jump to first difference in harm</button>'+
+  '<details id="pathHealth"><summary>What changed health?</summary><div id="pathDamage"></div></details>'+
+  '<details><summary>How to read the two paths</summary><p>A matched the recorded world. B is a simulation. Both kept learning after this turn. Dots mark meals, a cross marks death. The background shows the season of the call.</p>'+
+  '<p>Ordinary draws come from one shared random sequence in each island. A turn like wandering consumes an extra draw and can shift the luck of everyone after it. Shared draws match the same events for each actor and site on each tick. Extra draws are generated for events unique to B. Matching ends when the populations first differ.</p>'+
+  '<p>This compares one decision in context. It cannot tell us what the caller meant.</p></details>'+
+  (example?'<button class="wide" id="nextPath">'+callExample(e.id)[5]+' ›</button>':'')+
+  '<button class="wide" id="backTurn">‹ Back to the decision</button></section>')
+ modal.scrollTop=0
+ const slider=$('#pathTime')
+ function show(j){
+  const last=arm.path.length-1,i=clamp(j,0,last),shared=arm===matched
+  slider.max=last;slider.value=i
+  $('#matchCalls').setAttribute('aria-pressed',String(shared))
+  $('#freeCalls').setAttribute('aria-pressed',String(!shared))
+  $('#beforeStep').disabled=i===0;$('#afterStep').disabled=i===last
+  $('#dayStep').disabled=last<DAY
+  $('#endStep').textContent=last===2*DAY?'Day 2':'Last step'
+  $('#atStep').textContent='Tick '+(e.tick+i)+' · +'+i+' / '+last
+  const p=a.path[i],q=arm.path[i]
+  $('#outcomes').innerHTML=[p,q].map((v,k)=>
+   '<article style="--tone:var('+(k?'--mint':'--gold')+')"><b>'+(k?'B · Alternative':'A · Recorded')+'</b>'+
+   '<div>'+(v.death?'Died at '+v.tick:acts[v.action])+'</div><small>'+
+   (v.death?v.death:'Energy '+v.energy.toFixed(2)+'<br>Health '+v.hp.toFixed(1)+'<br>'+(v.voice<0?'Silent':'Called '+v.voice.toString(16)))+
+   '</small><div>'+v.meals+(v.meals===1?' meal':' meals')+'</div></article>').join('')
+  const start=arm.path.findIndex((v,k)=>v.meals!==a.path[k].meals)
+  $('#jumpMeal').hidden=start<0
+  $('#jumpMeal').onclick=()=>show(start)
+  const reasons={fire:'Fire',cold:'Cold',water:'Water',hunger:'Starvation',food:'Unsafe food'}
+  const firstHarm=arm.path.findIndex((v,k)=>Object.keys(reasons).some(key=>v.losses[key]!==a.path[k].losses[key]))
+  $('#jumpHarm').hidden=firstHarm<0
+  $('#jumpHarm').onclick=()=>{show(firstHarm);$('#pathHealth').open=true}
+  function harms(v){
+   return Object.entries(reasons).filter(([k])=>v.losses[k]).map(([k,label])=>
+    label+' −'+Number(v.losses[k].toFixed(2))+(v.cost[k]&&v.tick===e.tick+i?' (−'+v.cost[k]+' now)':''))
+  }
+  $('#pathDamage').innerHTML='<p>Since the call, including this tick. Final health is displayed down to zero.</p>'+
+   [p,q].map((v,k)=>'<p><b>'+(k?'B · Alternative':'A · Recorded')+'</b><br>'+
+    [...harms(v),'Recovery +'+Number(v.recovered.toFixed(2))].join('<br>')+'</p>').join('')
+  const text=shared?'B used '+q.extra+' extra draw'+(q.extra===1?'':'s')+' through this step.'+
+   (arm.stop?' The populations first differed at tick '+arm.stop+'. Matching stops there.':''):
+   split===null||split>e.tick+i?'The random states still match at tick boundaries.':
+   'Random states first differed at the end of tick '+split+'. Later outcomes also depend on the shifted draws.'
+  const gap=Math.hypot(p.x-q.x,p.y-q.y)
+  $('#consequence').innerHTML=(p.death||q.death?'':'<p>'+gap.toFixed(2)+' units apart · '+q.others+' other '+(q.others===1?'task differs':'tasks differ')+'</p>')+'<small>'+text+'</small>'
+  drawOutcome(e,false,[a.path.slice(0,last+1),arm.path],i,surface)
+ }
+ $('#matchCalls').onclick=()=>{arm=matched;show(+slider.value)}
+ $('#freeCalls').onclick=()=>{arm=ordinary;show(+slider.value)}
+ $('#beginStep').onclick=()=>show(0)
+ $('#dayStep').onclick=()=>show(DAY)
+ $('#endStep').onclick=()=>show(arm.path.length-1)
+ $('#beforeStep').onclick=()=>show(+slider.value-1)
+ $('#afterStep').onclick=()=>show(+slider.value+1)
+ if(example)$('#nextPath').onclick=()=>decisionExample(callExample(e.id)[4])
+ $('#backTurn').onclick=back
+ slider.oninput=()=>show(+slider.value)
+ show(0)
+}
 function decisionExample(novel=false){
  freeze();stopAudio()
- const [seed,id,tick,version]=novel==='blend'?[15107,24,113,16]:novel?[14205,49,452,15]:[14001,19,99,15]
- const track=decisionReplay(id,tick),a=replay(seed,0,version,track),b=replay(seed,0,version)
+ const [seed,id,tick,version]=callExample(novel==='blend'?24:novel===true?49:novel||19)
+ const track=decisionReplay(id,tick,tick),a=replay(seed,0,version,track),b=replay(seed,0,version)
  dialog('One listener','<p>Replaying #'+id+' on seed '+seed+'. Your island stays paused.</p><progress id="decisionProgress" max="'+tick+'"></progress>')
  const bar=$('#decisionProgress')
  function step(){
@@ -4509,7 +4778,7 @@ function decisionExample(novel=false){
   if(!track.frame||!a.matches(JSON.stringify(b.copy.save()),JSON.stringify(b.book))){
    dialog('Replay mismatch','<p>Could not verify this example.</p>');return
   }
-  showDecision(track.frame,version,true)
+  showDecision(track.frame,version,true,track.windowData)
  }
  step()
 }
@@ -4517,7 +4786,7 @@ function verify(id=0,at=null,exchange=false,pairRequest=null,turn=null,returnToF
  let recovered=null,hearing=null,pairRecords=null
  freeze()
  const t=world.t,state=JSON.stringify(world.save()),records=JSON.stringify(book)
- const track=turn?.kind==='decision'?decisionReplay(id,at):turn?.kind==='food'?foodReplay():(turn?.options||turn?.kind==='meal')?focusReplay(turn):turn?turnReplay(turn):null
+ const track=turn?.kind==='decision'?decisionReplay(id,at,t):turn?.kind==='food'?foodReplay():(turn?.options||turn?.kind==='meal')?focusReplay(turn):turn?turnReplay(turn):null
  const trial=replay(world.seed,book.since,modelVersion(world),track)
  dialog('Replay from seed','<p>Rebuilding seed '+world.seed+' independently. Your world stays paused.</p><progress id="checkProgress"></progress><p id="checkInfo" role="status"></p>')
  modal.scrollTop=0
@@ -4546,7 +4815,7 @@ function verify(id=0,at=null,exchange=false,pairRequest=null,turn=null,returnToF
   let ok=trial.matches(state,records)
   if(ok&&track){
    if(turn.kind==='decision'){
-    if(track.frame)showDecision(track.frame,modelVersion(world))
+    if(track.frame)showDecision(track.frame,modelVersion(world),false,track.windowData)
     else info.textContent='No action recorded for this being at that tick.'
     return
    }

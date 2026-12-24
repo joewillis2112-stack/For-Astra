@@ -91,6 +91,10 @@ const sources=[
  ['provision/exposure','Attention and demonstrations across three models',['social','learning','population']],
  ['provision/pairs','Food memory compared with a disabled update',['food','learning','population']],
  ['provision/estimates','Birth and food memory comparisons',['population','learning']],
+ ['consequences/worlds','Decisions eligible for follow-up',['calls','population']],
+ ['consequences/events','Mixed pairs and their first exposures',['calls','learning','memory']],
+ ['consequences/outcomes','Ordinary and shared draws after one choice',['calls','food','social','population']],
+ ['consequences/summary','Follow-up by cohort and observation window',['calls','food','social','population']],
  ['hearing/worlds','Streams with and without exact caller identity',['calls','population']],
  ['hearing/errors','Voice grouping by visibility',['calls','learning']],
  ['hearing/episodes','Joined and separated voices',['calls','social']],
@@ -127,7 +131,7 @@ export function tables(){
 const link=(text,path)=>'['+text+']('+path+')'
 export function indexText(books,tables){
   const out=['# The Inlet · Research logbook','',
-    'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md), [remembered journeys](../returns/README.md), [place learning](../places/README.md), [place versus action history](../specificity/README.md), [journey decisions](../journeys/README.md), [task motivations](../motives/README.md), [recognition after isolation](../reunions/README.md), [attention choices](../attention/README.md), [food memory](../provision/README.md), [open exchange and partial calls](../exchange/README.md) and [voice grouping](../hearing/README.md).','',
+    'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md), [remembered journeys](../returns/README.md), [place learning](../places/README.md), [place versus action history](../specificity/README.md), [journey decisions](../journeys/README.md), [task motivations](../motives/README.md), [recognition after isolation](../reunions/README.md), [attention choices](../attention/README.md), [food memory](../provision/README.md), [open exchange and partial calls](../exchange/README.md), [voice grouping](../hearing/README.md) and [two days after a call](../consequences/README.md).','',
     '## Runs','',
     '| Question | Focus | Seeds | Tick limit | Evidence | Notes |','|---|---|---|---:|---|---|']
   for(const {id,plan:p,results:r,timeline} of books){
@@ -157,6 +161,7 @@ export function indexText(books,tables){
     out.push(`| ${t.study} | ${link(t.title,'../'+t.path)} | ${t.data.length} | ${seeds.size||'Aggregate'} |`)
   }
   out.push('','## Cases to revisit','',
+    '- [Seed 16003, being 43, tick 889](../consequences/README.md) · an extra meal and lower health two days after a mixed call.',
     '- [Seed 15107, being 24, tick 113](../hearing/README.md) · four speakers and two hearings of the same pair.',
     '- [Seed 14205, being 49, tick 452](../exchange/README.md#what-a-listener-kept) · a familiar pair and a genuinely new sound.',
     '- [Seed 14001, being 54, tick 678](../exchange/README.md#what-changed-the-handoff) · a new item sent to a past giver.',
@@ -182,7 +187,7 @@ export function find(q,books,sources){
   const hits=[]
   function match(path,line,study,keys,row,detail){
     const seed=row.seed,who=[row.being,row.watcher,row.id,row.source,study==='attention'?row.without:undefined,
-      ...(study==='hearing'?[row.previous,row.firstA,row.firstB]:[]),...(study==='exchange'?[row.lastSource]:[]),...(study==='provision'?[row.gatherer,row.inferred,row.actor]:[])].filter(x=>Number(x)>0)
+      ...(['hearing','consequences'].includes(study)?[row.previous,row.firstA,row.firstB]:[]),...(study==='exchange'?[row.lastSource]:[]),...(study==='provision'?[row.gatherer,row.inferred,row.actor]:[])].filter(x=>Number(x)>0)
     const arm=row.arm??row.controller??row.name
     if(q.study&&q.study!==study||q.topic&&!keys.includes(q.topic))return
     if(q.seed!==undefined&&String(seed)!==q.seed)return

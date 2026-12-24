@@ -65,5 +65,18 @@ def inspect_life(
     return query("life", seed=seed, being=being, tick=tick, version=version)
 
 
+@app.tool(annotations=readonly)
+def follow_call(
+    seed: Seed, being: Being, tick: Annotated[int, Field(ge=1, le=8000, strict=True)],
+    version: Literal[11, 12, 13, 14, 15, 16], omit: Literal["pair", "fragment"],
+    horizon: Annotated[int, Field(ge=0, le=40, strict=True)] = 40,
+) -> str:
+    """Compare a learned pair or fragment with its one-time omission in a seeded replay.
+    Returns ordinary and shared draws up to two days after the call, within 8,000 ticks.
+    The shared simulation stops when population membership differs.
+    """
+    return query("follow", **locals())
+
+
 if __name__ == "__main__":
     app.run(transport="stdio")
