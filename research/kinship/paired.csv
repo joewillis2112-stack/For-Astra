@@ -1,0 +1,13 @@
+batch,arm,without,higher,equal,lower,difference
+first,both,cue,4,2,0,23
+first,both,bonus,2,3,1,-2
+first,both,neither,5,0,1,22
+first,cue,neither,1,2,3,-1
+first,bonus,neither,5,0,1,24
+first,neither,neutral,2,3,1,2
+second,both,cue,6,0,0,26
+second,both,bonus,3,1,2,8
+second,both,neither,5,1,0,23
+second,cue,neither,0,4,2,-3
+second,bonus,neither,5,1,0,15
+second,neither,neutral,3,3,0,4

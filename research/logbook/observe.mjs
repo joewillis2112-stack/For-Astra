@@ -102,7 +102,7 @@ export function observe(seed,ticks,ledger=[],trace=null) {
 
 // Reconstruct only the requested life on the intact trajectory, including its final tick.
 export function inspect(seed,id,tick,version=11){
-  if(![11,12,13,14,15,16].includes(version))throw Error('Unsupported replay version')
+  if(![11,12,13,14,15,16,17].includes(version))throw Error('Unsupported replay version')
   const audit=decisionReplay(id,tick)
   const w=new audit.Model(seed,null,version),heard=new Map()
   let b,previous=0

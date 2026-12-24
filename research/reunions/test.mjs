@@ -72,7 +72,7 @@ test('a different sampling interval can move the choice against the probability 
 })
 test('optional replay version preserves the original v11 interface',()=>{
   assert.deepEqual(inspect(73421,20,13),inspect(73421,20,13,11))
-  assert.throws(()=>inspect(73421,20,13,17),/version/)
+  assert.throws(()=>inspect(73421,20,13,18),/version/)
   const cli=fileURLToPath(new URL('../log.mjs',import.meta.url))
   const result=spawnSync(process.execPath,[cli,'inspect','10111','4','187','12'],{encoding:'utf8'})
   assert.equal(result.status,0,result.stderr)

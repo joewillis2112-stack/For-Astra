@@ -61,6 +61,11 @@ class LogbookTools(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(result["ordinary"]["firstRandomStateDifference"], 113)
             self.assertEqual(result["matched"]["through"], 153)
             self.assertLess(result["matched"]["snapshots"][-1]["distance"], .1)
+            hidden = await ask("inspect_life", seed=17005, being=19, tick=67, version=17)
+            self.assertTrue(hidden["decision"]["hiddenLineage"] and hidden["decision"]["kin"])
+            self.assertFalse(any(row["code"] == "family" for row in hidden["decision"]["cases"]))
+            reverse = await ask("find_evidence", study="kinship", seed=17005, being=16, tick=67, arm="neither")
+            self.assertTrue(any("item=223" in r["detail"] for r in reverse["rows"]))
             missing = await ask("find_evidence", study="reunions", seed=73421)
             self.assertEqual(missing["matches"], 0)
             self.assertIn("selective", missing["coverage"])
@@ -71,7 +76,7 @@ class LogbookTools(unittest.IsolatedAsyncioTestCase):
                 ("find_evidence", dict(being=20)),
                 ("find_evidence", dict(study="../")),
                 ("find_evidence", dict(limit=21)),
-                ("inspect_life", dict(seed=1, being=1, tick=1, version=17)),
+                ("inspect_life", dict(seed=1, being=1, tick=1, version=18)),
                 ("inspect_life", dict(seed=73421, being=17, tick=130, version=11)),
             ]:
                 self.assertTrue((await client.call_tool(name, values)).isError)

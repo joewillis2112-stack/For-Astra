@@ -57,9 +57,9 @@ def find_evidence(
 @app.tool(annotations=readonly)
 def inspect_life(
     seed: Seed, being: Being, tick: Annotated[int, Field(ge=0, le=8000, strict=True)],
-    version: Literal[11, 12, 13, 14, 15, 16],
+    version: Literal[11, 12, 13, 14, 15, 16, 17],
 ) -> str:
-    """Replay a fresh v11, v12, v13, v14, v15 or v16 world to the end of a tick. The last living action
+    """Replay a fresh v11, v12, v13, v14, v15, v16 or v17 world to the end of a tick. The last living action
     remains available on the death tick. No browser or user save is accessed.
     """
     return query("life", seed=seed, being=being, tick=tick, version=version)
@@ -68,7 +68,7 @@ def inspect_life(
 @app.tool(annotations=readonly)
 def follow_call(
     seed: Seed, being: Being, tick: Annotated[int, Field(ge=1, le=8000, strict=True)],
-    version: Literal[11, 12, 13, 14, 15, 16], omit: Literal["pair", "fragment"],
+    version: Literal[11, 12, 13, 14, 15, 16, 17], omit: Literal["pair", "fragment"],
     horizon: Annotated[int, Field(ge=0, le=40, strict=True)] = 40,
 ) -> str:
     """Compare a learned pair or fragment with its one-time omission in a seeded replay.

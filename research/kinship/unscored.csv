@@ -1,0 +1,5 @@
+seed,arm,phase,being,tick,source,item,eaten,harm,draw,actual,actualChance,updates,updatesChance,neural,neuralChance,needs,needsChance,traits,traitsChance,examples,examplesChance,recognition,recognitionChance,silent,silentChance
+17002,neutral,first,10,105,19,322,105,0,0.9234579068142921,Share,0.01547232,Share,0.01584418,Rest,0.01090067,Approach heat,0.02035204,Revisit a place,0.0584781,Approach mineral,0.02513219,Share,0.01493642,Rest,0.01273463
+17002,neutral,second,19,131,10,394,131,0,0.9287450658157468,Share,0.03313023,Share,0.0338335,Share,0.03249001,Revisit a place,0.0837547,Share,0.04034032,,,Share,0.03516982,,
+17006,neutral,first,63,649,44,1597,651,0,0.8394617014564574,Share,0.03752016,Share,0.03820854,Rest,0.03178345,Share,0.04034497,Approach sound,0.07506099,Share,0.04850471,Share,0.03956757,Rest,0.03824028
+17006,neutral,second,44,690,63,1697,691,1,0.8100251886062324,Share,0.10229518,Share,0.11505831,Share,0.10328422,Share,0.10578221,Share,0.14863099,Share,0.06847184,Share,0.10718878,,

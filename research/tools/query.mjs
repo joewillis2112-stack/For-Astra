@@ -16,7 +16,7 @@ function execute({tool,filters={}}){
     return follow(seed,being,tick,version,fields.omit,fields.horizon)
   }
   if(tool==='life'){
-    assert.ok([11,12,13,14,15,16].includes(version)&&seed!==undefined&&being!==undefined&&tick<=8000,'Supply a seed, being, v11, v12, v13, v14, v15 or v16, and tick from 0 to 8000')
+    assert.ok([11,12,13,14,15,16,17].includes(version)&&seed!==undefined&&being!==undefined&&tick<=8000,'Supply a seed, being, v11, v12, v13, v14, v15, v16 or v17, and tick from 0 to 8000')
     return {version,...inspect(seed,being,tick,version)}
   }
   const books=runs(),sources=tables()

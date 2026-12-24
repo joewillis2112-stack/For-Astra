@@ -18,7 +18,7 @@ const help=`node research/log.mjs
   run <name> [--trace FILE]
   brief <name>
   find [--study ID] [--topic TOPIC] [--seed N] [--being N] [--tick N] [--arm NAME] [--text STRING] [--all]
-  inspect <seed> <being> <tick> [11|12|13|14|15|16]
+  inspect <seed> <being> <tick> [11|12|13|14|15|16|17]
   follow <seed> <being> <tick> <version> <pair|fragment> [ticks after call]
   index | check
 Topics and seeds are comma-separated. Topics include ${names.join(', ')}.
@@ -29,7 +29,7 @@ function integer(n,min=0,max=Number.MAX_SAFE_INTEGER){
   return Number(n)
 }
 function validate(id,p){
-  assert.ok(/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)&&!['controllers','returns','places','specificity','journeys','motives','reunions','attention','provision','exchange','hearing','consequences'].includes(id),'Invalid or reserved run name')
+  assert.ok(/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)&&!['controllers','returns','places','specificity','journeys','motives','reunions','attention','provision','exchange','hearing','consequences','kinship'].includes(id),'Invalid or reserved run name')
   assert.ok(p.question.trim()&&!/[\r\n]/.test(p.question),'One question required')
   assert.equal(p.version,11)
   for(const items of [p.seeds,p.topics])assert.ok(Array.isArray(items)&&items.length&&new Set(items).size===items.length,'Empty or duplicate seed or topic')
@@ -133,10 +133,10 @@ try{
     assert.ok(args.length===5||args.length===6,help)
     const [seed,being,tick,version,omit,horizon=40]=args
     console.log(json(follow(integer(seed,0,4294967295),integer(being,1),integer(tick,1),
-      integer(version,11,16),omit,integer(horizon,0,40))))
+      integer(version,11,17),omit,integer(horizon,0,40))))
   }else if(cmd==='inspect'){
     assert.ok(args.length===3||args.length===4,help)
-    const version=integer(args[3]??11,11,16)
+    const version=integer(args[3]??11,11,17)
     const life=inspect(integer(args[0],0,4294967295),integer(args[1],1),integer(args[2]),version)
     console.log(json(args.length===4?{version,...life}:life))
   }else if(cmd==='find'){

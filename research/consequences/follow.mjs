@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {World,acts,DAY,decisionReplay,callFutures} from '../attention/engine.mjs'
 
 export function follow(seed,being,tick,version,omit,horizon=2*DAY){
- assert.ok([11,12,13,14,15,16].includes(version),'Expected a model from v11 to v16')
+ assert.ok([11,12,13,14,15,16,17].includes(version),'Expected a model from v11 to v17')
  assert.ok(['pair','fragment'].includes(omit),'Select pair or fragment')
  assert.ok(Number.isSafeInteger(horizon)&&horizon>=0&&horizon<=2*DAY,'Expected 0 to 40 subsequent ticks')
  assert.ok(Number.isSafeInteger(tick)&&tick>=1&&tick+horizon<=8000,'Comparison must fit in ticks 1 to 8000')

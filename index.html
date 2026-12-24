@@ -333,6 +333,18 @@ dialog:has(#attentionView){width:min(490px,94vw);max-height:92vh;max-height:92dv
 .focusOption[aria-pressed=true]{color:var(--gold);box-shadow:inset 2px 0 currentColor}
 .focusOption[aria-pressed=true] i{background:var(--gold)}
 @media(max-width:520px){#memoryTools button{font-size:12px;padding:7px;gap:3px}#attentionView .row{font-size:13px}dialog:has(#attentionView){padding:16px}}
+dialog:has(#exchangeView){width:min(484px,94vw)}
+#exchangeView .row{margin:10px 0}
+#exchangeView svg{display:block;width:100%;height:auto;max-height:138px;stroke:none}
+#exchangeView select{margin-bottom:10px}
+#exchangeView button[aria-pressed=true]{color:var(--mint);box-shadow:inset 0 -2px currentColor}
+#exchangeView details summary{cursor:pointer}
+#exchangeView article{padding:12px 14px;border-left:3px solid var(--gold);margin:10px 0}
+#exchangeView article+article{border-color:var(--mint)}
+#exchangeView article small{display:block;margin-top:4px}
+#exchangeView article p{margin:6px 0}
+#exchangeView .exLine{text-align:center;font-size:13px;color:var(--dim)}
+#exchangeView .switches button{padding:7px 3px;font-size:13px;line-height:1.3}
 dialog:has(#foodView){width:min(494px,94vw);max-height:92vh;max-height:92dvh}
 #foodView{font-variant-numeric:tabular-nums}
 #foodView .grid,#foodView .row,#foodView details{margin:12px 0}
@@ -350,10 +362,10 @@ dialog:has(#foodView){width:min(494px,94vw);max-height:92vh;max-height:92dvh}
 #foodView .foodLearn{border:1px solid var(--line);padding:12px;background:#0d1e24;border-radius:12px}
 #foodView .foodLearn h3{margin:0}
 #foodView .foodLearn p{margin:8px 0}
-@media(max-width:520px){dialog:has(#foodView){padding:14px}#foodView .row{font-size:13px}#foodKinds button{padding:4px;font-size:11px;white-space:normal}}
+@media(max-width:520px){dialog:has(#exchangeView){padding:14px}dialog:has(#foodView){padding:14px}#foodView .row{font-size:13px}#foodKinds button{padding:4px;font-size:11px;white-space:normal}}
 dialog:has(#decision){width:min(480px,95vw);max-height:92vh;max-height:92dvh}
 #decision{font-variant-numeric:tabular-nums;line-height:1.4}
-#decision select{display:block;font:inherit;width:100%;border:1px solid var(--line);padding:9px;border-radius:8px;background:#091e22;color:var(--mint)}
+#decision select,#exchangeView select{display:block;font:inherit;width:100%;border:1px solid var(--line);padding:9px;border-radius:8px;background:#091e22;color:var(--mint)}
 #decision h2{margin-top:14px;font-size:19px;color:var(--gold)}
 #decision h2 span{font-weight:400}
 #decision h3,#decision summary,button[data-why],button[data-call-example]{color:var(--mint)}
@@ -541,7 +553,8 @@ class World {
   Object.assign(this,{seed,rng:seed,t:0,serial:0,deaths:0,beings:[],logs:[],history:[],signals:{},rainfall:1,weather:'Clear',temp:17})
   if(!classic)this.places={started:0,social:0,after:0,arrived:0,socialArrivals:0,afterArrivals:0,
    distant:0,ended:0,steered:0,distinct:0,afterDistinct:0,multiple:0,examples:[],recent:[],afterLoss:[]}
-  if(version===16)this.acoustics={same:0,changed:0,merged:0,split:0,known:0,shifted:0,merges:[],splits:[],effects:[]}
+  if(version===17)this.hiddenLineage=true
+  if(version>=16)this.acoustics={same:0,changed:0,merged:0,split:0,known:0,shifted:0,merges:[],splits:[],effects:[]}
   if(version>=15)this.openExchange=true
   if(version>=14)this.attribution={gathered:0,unknown:0,crowded:0,unseen:0,single:0,up:0,down:0}
   if(version>=13)this.attending={scenes:0,multiple:0,ignored:0,changed:0,swaps:0,personal:0,
@@ -1551,7 +1564,7 @@ class World {
   let ear=this.voices?this.hear(b):null,caller=this.voices?ear?.source:o
   if(this.attribution&&b.food&&!b.held)b.held=this.acquisition(b,attention)
   const present=!!(o||attention)
-  let kin=o&&o.root===b.root, hungry=1-b.e/110, tone=caller?.tone??-1
+  let kin=!this.hiddenLineage&&o&&o.root===b.root, hungry=1-b.e/110, tone=caller?.tone??-1
   let seen,forecast,seq,delta,boundary
   if(this.voices){
    seen=perceptionMask(d)
@@ -1819,7 +1832,7 @@ class World {
  }
  tick(observer){
   this.t++;this.climate();this.ecology()
-  this.view=this.beings.map(({x,y,id,e,root,shown,path,action,tone,callKey})=>({x,y,id,frail:e<35,root,shown,path,action,tone,callKey}))
+  this.view=this.beings.map(({x,y,id,e,root,shown,path,action,tone,callKey})=>({x,y,id,frail:e<35,root:this.hiddenLineage?undefined:root,shown,path,action,tone,callKey}))
   this.byId=new Map(this.beings.map(b=>[b.id,b]))
   // Randomize resource priority each tick, independently of identity.
   for(let i=this.beings.length-1;i>0;i--){
@@ -2212,7 +2225,8 @@ function decisionReplay(id,tick,through=null){
   readScene(b,bias,ear,o,present){
    if(!match(this,b))return
    const source=ear?.source
-   scene={bias,present,target:o?.id||0,kin:!!o&&o.root===b.root,
+   scene={bias,present,target:o?.id||0,kin:!!o&&this.byId.get(o.id).root===b.root,
+    ...(this.hiddenLineage?{hiddenLineage:true}:{}),
     low:o?.frail??null,free:o?!this.byId.get(o.id).food:null,masked:!!ear?.masked,
     caller:source?.id||0,hidden:!!source&&(ear.blocked||(b.x-source.x)**2+(b.y-source.y)**2>(this.precip?16:36))}
   }
@@ -2228,7 +2242,7 @@ function decisionReplay(id,tick,through=null){
    // Direct scores only. The other channels can still carry these inputs.
    const needs=[0,2*h,2*b.alone,3*c,0,4*h,1.7*(1-b.hp/100),0,0,3*c,0,0,4*c*g[11],2*c*g[11],3*c]
    trial('actual',raw)
-   const traits=[g[2],2*g[7],1.3*g[5],0,2*g[7],1.8*g[8],0,scene.kin?2*g[4]:0,2*g[9],0,0,0,4*c*g[11],2*c*g[11]]
+   const traits=[g[2],2*g[7],1.3*g[5],0,2*g[7],1.8*g[8],0,!this.hiddenLineage&&scene.kin?2*g[4]:0,2*g[9],0,0,0,4*c*g[11],2*c*g[11]]
    remove('needs',i=>needs[i]||0)
    remove('traits',i=>traits[i]||0)
    remove('bias',i=>scene.bias[i]??0)
@@ -2248,7 +2262,8 @@ function decisionReplay(id,tick,through=null){
    if(delta)remove('forecast',i=>delta[i])
    if(social)remove('recognition',i=>social[i])
    if(placeDelta)remove('place',i=>placeDelta[i])
-   if(scene.kin&&Number.isFinite(raw[7]))remove('family',i=>i===7?2*g[4]:0)
+   if(this.hiddenLineage&&Number.isFinite(raw[7]))remove('offer',i=>i===7?scene.bias[7]:0)
+   if(!this.hiddenLineage&&scene.kin&&Number.isFinite(raw[7]))remove('family',i=>i===7?2*g[4]:0)
    if(this.openExchange&&!scene.low&&Number.isFinite(raw[7])){
     const closed=raw.slice();closed[7]=-Infinity;trial('cutoff',closed)
    }
@@ -2282,6 +2297,57 @@ function decisionReplay(id,tick,through=null){
 }
 // Follow physical items in a fresh replay only. All identities and records
 // belong to the observer. Neither the food nor the being gains a label.
+// Rebuild both directions from actual item histories in an observer.
+// The past map is never part of the world or of a being's memory.
+function exchangeTrail(){
+ const past=new Map(),choices=new Map(),meals=[],returns=[]
+ const groups=[true,false].map(same=>({same,available:0,given:0,meals:0,returns:0}))
+ const key=(a,b)=>a+'/'+b
+ const audit=foodReplay(item=>{
+  if(!item.last||item.owner===item.start.id)return
+  const from=item.last.id,to=item.owner
+  const hand=choices.get(key(item.last.tick,from))
+  if(!hand||hand.to!==to)throw Error('Meal did not match the recorded transfer')
+  const group=groups[hand.same?0:1]
+  const e={...hand,number:item.number,gatherer:item.start.id,gathered:item.start.tick,
+   eaten:item.end.tick,bad:item.end.bad,guess:item.end.clue?.who||0}
+  group.meals++;meals.push(e)
+  if(e.prior){
+   if(e.prior.number===e.number||e.prior.eaten>=e.tick)throw Error('Invalid sequence of meals')
+   group.returns++;returns.push(e)
+  }
+  // Keep only one previous item per direction. This prevents a long
+  // back-and-forth chain from duplicating all earlier meal reports.
+  past.set(key(to,from),{...e,prior:null})
+ })
+ class Model extends audit.Model{
+  readMotor(b,scores,base,boost,draw,temp,muted,seq,delta,social){
+   if(!Number.isFinite(scores[7]))return
+   const o=this.byId.get(b.attention)
+   if(o.food)return
+   const same=o.root===b.root,group=groups[same?0:1]
+   group.available++
+   const p=scores.slice(0,this.motors)
+   const choose=values=>this.pick(values,0,this.motors,temp,draw)
+   if(choose(p)!==7)return
+   group.given++
+   const prev=past.get(key(b.id,o.id))
+   const without=social?choose(scores.slice(0,this.motors).map((v,j)=>v-social[j])):7
+   const probe=scores.slice(0,this.motors)
+   probe[7]-=1
+   const withoutBase=choose(probe)
+   choices.set(key(this.t,b.id),{from:b.id,to:o.id,tick:this.t,same,odds:p[7],
+    withoutBase,baseChance:probe[7],
+    demo:boost[7]?{id:b.memory[7].source,at:b.memory[7].at}:null,
+    sightings:b.contacts?.[o.id]?.n||0,without,solo:choose(base.slice()),
+    prior:prev&&prev.eaten<this.t?prev:null})
+  }
+ }
+ return {...audit,Model,groups,meals,returns,observe(w){
+  if(choices.size!==audit.totals.moved||meals.length!==audit.totals.delivered-audit.totals.original)
+   throw Error('Exchange totals disagree')
+ }}
+}
 function foodReplay(onMeal=null){
  const items=new WeakMap(),acted=new WeakMap(),offers=[],own=[]
  const totals={gathered:0,attempts:0,failed:0,moved:0,distinct:0,returned:0,eaten:0,
@@ -2984,6 +3050,7 @@ function pairGallery(mode=null,index=0,recovered=null){
  let X=x=>360+z*(x-cx),Y=y=>242+z*(y-cy)
  let text=e.again?e.gap+' ticks without watching #'+e.other+'. ':''
  text+='Sighting '+e.n+' · First seen at tick '+e.first+'.'
+ if(world.hiddenLineage)text+=(a.root===b.root?' Same founding line.':' Different founding lines.')+' Ancestry hidden from both.'
  if(e.switched||e.voice)text+='<br>With this memory removed, #'+e.id+' would choose <b>'+acts[e.without]+'</b> and '+(e.quiet?'stay silent.':'call.')
  $('#film').innerHTML='<div class="capsule">'+headline+' · Tick '+e.at+'</div>'+
   '<canvas id="pairMap" width="720" height="430" aria-label="Recorded movement of both beings"></canvas>'+
@@ -3259,6 +3326,102 @@ function mealExample(){
   requestAnimationFrame(frame)
  }
  frame()
+}
+// All eight completed two-way meals in the first v17 study. Include
+// every case, with precise ticks so later events cannot overwrite a pair.
+const exchangeCases=[
+ [17001,53,38,522,522],[17002,40,29,575,576],[17005,19,16,67,68],
+ [17005,26,17,94,94],[17102,35,3,274,274],[17103,44,61,747,749],
+ [17103,65,47,1002,1002],[17105,16,35,322,323]
+]
+function exchangeExample(index=0){
+ freeze();stopAudio()
+ const [seed,from,to,at,until]=exchangeCases[index],track=exchangeTrail()
+ const a=replay(seed,0,17,track),b=replay(seed,0,17)
+ dialog('Two-way meals','<p>Rebuilding #'+from+' and #'+to+' on a separate island. Your world stays paused.</p>'+
+  '<progress id="replayMeals" max="'+until+'"></progress><p id="checkMeals" role="status"></p>')
+ const bar=$('#replayMeals')
+ function advance(){
+  if(!modal.open||!bar.isConnected)return
+  const stop=performance.now()+12
+  while(a.copy.t<until&&performance.now()<stop){a.step();b.step()}
+  bar.value=a.copy.t
+  $('#checkMeals').textContent='Tick '+a.copy.t+' of '+until+' · Close to cancel'
+  if(a.copy.t<until){requestAnimationFrame(advance);return}
+  if(!a.matches(JSON.stringify(b.copy.save()),JSON.stringify(b.book))||
+    !track.returns.some(e=>e.from===from&&e.to===to&&e.tick===at&&e.eaten===until)){
+   $('#checkMeals').textContent='Example did not match. Comparison withheld.'
+   return
+  }
+  exchangeGallery(track,seed,17,until,true,index)
+ }
+ advance()
+}
+function exchangeGallery(track,seed,version,tick,example=false,which=0){
+ const meals=track.meals.slice().reverse()
+ const sets=[['Two-way',track.returns.slice().reverse()],['All',meals],['Other line',meals.filter(m=>!m.same)]]
+ let group=track.returns.length?0:1,index=0
+ if(example)index=sets[0][1].findIndex(e=>e.from===exchangeCases[which][1]&&e.tick===exchangeCases[which][3])
+ dialog('Two-way meals','<section id="exchangeView"><div class="row between"><small>'+
+  (example?'Example · ':'')+'Seed '+seed+' · v'+version+' · Tick '+tick+'</small><small class="verified">Verified</small></div>'+
+  '<p>'+(version===17?'Only you can see the family lines. Beings can recognize individuals.':
+    'Beings receive a family cue and a bonus for sharing with their line.')+'</p>'+
+  (example?'<select id="exCases" aria-label="Replay a two-way meal">'+exchangeCases.map(([s,from,to,t],j)=>
+   '<option value="'+j+'"'+(which===j?' selected':'')+'>'+(j+1)+' / 8 · #'+from+' → #'+to+' · Tick '+t+'</option>').join('')+'</select>':'')+
+  '<div class="switches">'+sets.map(([name,rows],j)=>'<button id="exSet'+j+'">'+name+' · '+rows.length+'</button>').join('')+'</div>'+
+  '<div id="exItem"></div><details><summary>How often could they give?</summary>'+
+  track.groups.map(g=>'<p><b>'+(g.same?'Same founding line':'Other founding line')+'</b><br>'+g.given+' transfers in '+g.available+
+   ' opportunities · '+g.meals+' meals · '+g.returns+' two-way</p>').join('')+
+  '<p>An opportunity requires food in hand and a watched neighbor in reach with empty hands. An item may pass through several hands. A meal here requires a final giver and an eater who did not gather that item.</p></details>'+
+  '<details><summary>What counts as two-way?</summary><p>The first eater later hands a different item to the earlier giver, who eats it. We show the most recent qualifying meal before the return transfer. Arrows connect the final giver to the eater.</p>'+
+  '<p>Each comparison reuses the original draw and changes one input to the decision. Recognition covers familiarity and remembered outcomes for the watched individual. Examples are earlier demonstrations. The starting point is a fixed +1 for sharing. Removing it leaves every other score in place. The two meals alone cannot establish intent.</p></details>'+
+  (example?'<button id="visit17" class="wide">Open my v17 island ›</button>':'<button id="exDemo" class="wide">Replay #38 and #53 · v17 ›</button>')+'</section>')
+ const body=$('#exItem')
+ const buttons=sets.map((_,j)=>$('#exSet'+j))
+ function flow(e){
+  const x=e.prior?.from||e.from,y=e.prior?.to||e.to
+  const node=(id,u,color)=>'<circle cx="'+u+'" cy="55" r="31" stroke="'+color+'" stroke-width="1.5" fill="#13292f"/>'+
+   '<text x="'+u+'" y="60" font-weight="600" font-size="'+(String(id).length>4?10:15)+'" fill="'+color+'">#'+id+'</text>'
+  return '<svg viewBox="0 0 340 108" role="img" aria-label="#'+x+' gave food to #'+y+(e.prior?' and later received another meal back':'')+'" text-anchor="middle">'+
+   node(x,43,'#ffce86')+node(y,297,'#8bdfbc')+
+   '<path d="M77 44 Q170 -5 263 44 l-13 1 m13 -1 l-8 -11" stroke="#ffce86" stroke-width="2" fill="none"/>'+
+   '<text x="170" y="40" font-size="13" fill="#ffce86">Item '+(e.prior||e).number+'</text>'+
+   (e.prior?'<path d="M263 66 Q170 115 77 66 l13 -1 m-13 1 l8 11" stroke="#8bdfbc" stroke-width="2" fill="none"/>'+
+    '<text x="170" y="78" font-size="13" fill="#8bdfbc">Item '+e.number+'</text>':'')+
+   '</svg>'
+ }
+ function card(m,k){
+  const chance=(m.odds*100).toFixed(2)
+  return '<article><b>Tick '+m.tick+' · #'+m.from+' gave to #'+m.to+'</b>'+
+   '<small>Gathered by #'+m.gatherer+' at '+m.gathered+' · Eaten at '+m.eaten+(m.bad?' · Caused harm':'')+'</small>'+
+   '<p>'+(m.guess?'The eater linked it to #'+m.guess+(m.guess===m.from?' correctly.':' in error.'):'The eater linked it to nobody.')+'</p>'+
+   '<details><summary>Why give? · '+chance+'% chance</summary><p>#'+m.from+' had watched #'+m.to+' on '+m.sightings+' earlier ticks.</p>'+
+   '<p>Without recognition · <b>'+acts[m.without]+'</b><br>Without examples · <b>'+acts[m.solo]+'</b></p>'+
+   '<p>Without the starting point for sharing · <b>'+acts[m.withoutBase]+'</b> ('+(m.baseChance*100).toFixed(2)+'% chance to share)</p>'+
+   (m.demo?'<p>A sharing example came from #'+m.demo.id+' at tick '+m.demo.at+'.</p>':'')+'</details>'+
+   (example?'':'<button class="wide" id="exWhy'+k+'">Inspect the decision ›</button>')+'</article>'
+ }
+ function display(){
+  modal.scrollTop=0
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(group===j)))
+  const rows=sets[group][1],e=rows[index]
+  if(!e){
+   body.innerHTML='<p>No qualifying meals here through tick '+tick+'.</p>';return
+  }
+  const parts=e.prior?[e.prior,e]:[e]
+  body.innerHTML='<div class="row between"><button id="exNewer">Newer</button><small>'+(index+1)+' / '+rows.length+'</small><button id="exOlder">Older</button></div>'+
+   flow(e)+'<div class="exLine">'+(e.same?'Same founding line':'Different founding lines')+
+   (e.prior?' · '+(e.tick-e.prior.eaten)+' ticks to return':'')+'</div>'+parts.map(card).join('')
+  $('#exNewer').disabled=index===0;$('#exOlder').disabled=index===rows.length-1
+  $('#exNewer').onclick=()=>{index--;display()}
+  $('#exOlder').onclick=()=>{index++;display()}
+  if(!example)parts.forEach((m,k)=>$('#exWhy'+k).onclick=()=>verify(m.from,m.tick,false,null,{kind:'decision'}))
+ }
+ buttons.forEach((b,j)=>b.onclick=()=>{index=0;group=j;display()})
+ if(example)$('#exCases').onchange=()=>exchangeExample(+$('#exCases').value)
+ if(example)$('#visit17').onclick=()=>{modal.close();if(!world.hiddenLineage)switchWorld('strangers')}
+ else $('#exDemo').onclick=()=>exchangeExample()
+ display()
 }
 function openFood(number=null){
  if(!world.attending)return
@@ -3783,6 +3946,8 @@ function summary(){
  '<button class="wide" data-lives>'+icon('being')+'Life archive <span>Gen '+book.high+' ›</span></button>'+
  '<button class="wide" data-call-example>'+icon('wave')+'Replay a call · #19 ›</button>'+
  '<button class="wide" data-example>'+icon('eye')+'Replay a meal · #29 ›</button>'+
+ (w.hiddenLineage?'<p>Family lines are hidden from the beings.</p>':'')+
+ (w.openExchange?'<button class="wide" data-exchanges>'+icon('book')+'Two-way meals ›</button>':'<button class="wide" data-exchange-example>'+icon('book')+'Two-way meals · #53 ›</button>')+
  (w.attending?'<button class="wide" data-food>'+icon('book')+'Food trails · '+w.encounters.shares+' transfers ›</button>':'')+
  (w.attending?'<button class="wide" data-attend>'+icon('eye')+'Attention · '+w.attending.swaps+' switches ›</button>':'')+
  (w.experience?'<button class="wide" data-experience>'+icon('fit')+'Place learning · '+w.experience.redirects+' turns ›</button>':'')+
@@ -3824,7 +3989,7 @@ function life(){
  (world.encounters?relationshipList(b):'')+
  memoryCard(b)+
  '<hr>'+pair('<h2>Mind & genes</h2>','<small>'+b.net.length+' neurons</small>')+
- '<p>Inherited tendencies at birth</p>'+traits.map((k,i)=>meter(k,b.g[i])).join('')
+ '<p>Inherited tendencies at birth</p>'+traits.map((k,i)=>meter(i===4&&world.hiddenLineage?'Kin care · inactive':k,b.g[i])).join('')
 }
 // Audio is an optional rendering of the two pitch coordinates. It never
 // feeds back into the world or consumes simulation randomness.
@@ -4221,6 +4386,8 @@ $('#info').onclick=e=>{
  if(b.hasAttribute('data-call-example'))decisionExample()
  if(b.hasAttribute('data-why'))verify(selected,world.t,false,null,{kind:'decision'})
  if(b.hasAttribute('data-example'))mealExample()
+ if(b.hasAttribute('data-exchange-example'))exchangeExample()
+ if(b.hasAttribute('data-exchanges'))verify(0,null,false,null,{kind:'exchanges'})
  if(b.hasAttribute('data-food'))openFood()
  if(b.hasAttribute('data-attend'))attentionGallery(b.dataset.attend?find(selected)?.gaze?.last:null)
  if(b.hasAttribute('data-places'))placeGallery()
@@ -4323,6 +4490,7 @@ $('#guide').onclick=()=>dialog('Field guide',`
 <h3>Time</h3><p>One day takes five seconds at 1×. Each season lasts 20 days. Speed controls run the same ticks. Pause before closing to leave time still. Otherwise this browser replays time away at 1× when you return. Long absences can take a while.</p>
 <h3>Embers</h3><p>Version 8 adds finite heat. Tap a site on the Heat layer to trace a flame or a glowing coal. World → Fire journal opens recorded transfers and pauses the clock. Older slots keep their rules.</p>
 <h3>Why this action?</h3><p>In v11 and later, choose a being or an action in the life archive. Replay a single decision with the same random draw. Gold shows the original odds, mint the comparison. Try World → Replay a call to hear what #19 heard.</p>
+<h3>Unknown ancestry · v17</h3><p>A family tree is visible to you. The beings receive no family label or extra score for sharing with relatives. They still remember individuals. Choose World → Two-way meals to trace what traveled in each direction. The colors on clothing are for observers.</p>
 <h3>Listening by ear · v16</h3><p>Consecutive sounds can now blend across speakers or split within a single voice. In Signals → Who called? compare the listener’s two bearings and levels with the true speakers. In Listening room the label identifies the last caller. The life archive still records actual emitters.</p>
 <h3>Open exchange · v15</h3><p>In this separate world a being holding food can offer it to any watched neighbor in reach. Occupied hands block a transfer. A handoff earns no automatic reward. Family preferences and the ability to learn from a meal remain.</p>
 <h3>Food memory · v14</h3><p>World &amp; saves offers a separate experiment. A being can use changes in its own hands and two nearby views to associate a meal with a possible giver. Crowds leave the source uncertain. In v13 and v14, choose World → Food trails to verify where each offered item went and replay an eater’s attention with and without one update.</p>
@@ -4339,11 +4507,11 @@ function snapshot(){
  account()
  return {version:modelVersion(world),book,journey,report,runId,manual,state:world.save(),at:last,paused,speed,owed}
 }
-const versions={hearing:16,exchange:15,meals:14,attention:13,associations:12,trails:11,ties:10,voices:9,hearth:8,places:7,world:6}
-const worlds={hearing:'Listening by ear · v16',exchange:'Open exchange · v15',meals:'Food memory · v14',attention:'Attention · v13',associations:'Place learning · v12',trails:'Last seen · v11',ties:'Encounters · v10',voices:'Voices · v9',hearth:'Embers · v8',places:'Place memory · v7',world:'Classic · v6'}
-const slot=w=>w.acoustics?'hearing':w.openExchange?'exchange':w.attribution?'meals':w.attending?'attention':w.experience?'associations':w.searches?'trails':w.encounters?'ties':w.voices?'voices':w.thermal?'hearth':w.places?'places':'world'
+const versions={strangers:17,hearing:16,exchange:15,meals:14,attention:13,associations:12,trails:11,ties:10,voices:9,hearth:8,places:7,world:6}
+const worlds={strangers:'Unknown ancestry · v17',hearing:'Listening by ear · v16',exchange:'Open exchange · v15',meals:'Food memory · v14',attention:'Attention · v13',associations:'Place learning · v12',trails:'Last seen · v11',ties:'Encounters · v10',voices:'Voices · v9',hearth:'Embers · v8',places:'Place memory · v7',world:'Classic · v6'}
+const slot=w=>w.hiddenLineage?'strangers':w.acoustics?'hearing':w.openExchange?'exchange':w.attribution?'meals':w.attending?'attention':w.experience?'associations':w.searches?'trails':w.encounters?'ties':w.voices?'voices':w.thermal?'hearth':w.places?'places':'world'
 const modelVersion=w=>versions[slot(w)]
-const clockKey=w=>w.acoustics?'inlet-clock-16':w.openExchange?'inlet-clock-15':w.attribution?'inlet-clock-14':w.attending?'inlet-clock-13':w.experience?'inlet-clock-12':w.searches?'inlet-clock-11':w.encounters?'inlet-clock-10':w.voices?'inlet-clock-9':w.thermal?'inlet-clock-8':w.places?'inlet-clock-7':'inlet-clock'
+const clockKey=w=>w.hiddenLineage?'inlet-clock-17':w.acoustics?'inlet-clock-16':w.openExchange?'inlet-clock-15':w.attribution?'inlet-clock-14':w.attending?'inlet-clock-13':w.experience?'inlet-clock-12':w.searches?'inlet-clock-11':w.encounters?'inlet-clock-10':w.voices?'inlet-clock-9':w.thermal?'inlet-clock-8':w.places?'inlet-clock-7':'inlet-clock'
 let switching=false
 let saving=false,manual=0,pending=false,runId=crypto.getRandomValues(new Uint32Array(2)).join('-')
 // A tab may close before an IndexedDB transaction finishes. Journal the small
@@ -4460,7 +4628,7 @@ $('#options').onclick=()=>{
  $('#file').onchange=async e=>{
   try{
    let s=JSON.parse(await e.target.files[0].text()),w=s.state
-   if(![5,6,7,8,9,10,11,12,13,14,15,16].includes(s.version)||(hasOwn(w,'acoustics')&&!validHearing(w))||(hasOwn(w,'openExchange')&&(w.openExchange!==true||!w.attribution))||(w.attribution&&!w.attending)||(w.attending&&!w.experience)||(w.experience&&!w.searches)||(w.searches&&!w.encounters)||(w.encounters&&!w.voices)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
+   if(![5,6,7,8,9,10,11,12,13,14,15,16,17].includes(s.version)||(hasOwn(w,'hiddenLineage')&&(w.hiddenLineage!==true||!w.acoustics))||(hasOwn(w,'acoustics')&&!validHearing(w))||(hasOwn(w,'openExchange')&&(w.openExchange!==true||!w.attribution))||(w.attribution&&!w.attending)||(w.attending&&!w.experience)||(w.experience&&!w.searches)||(w.searches&&!w.encounters)||(w.encounters&&!w.voices)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
    if(/[<>&]/.test(JSON.stringify(s))||['__proto__','tick','save','rand','land','boundary','recordBoundary','canOffer','sharingBias','transferCredit','wanderPreview','readHealth','readScene','readMotor','readVoice'].some(k=>hasOwn(w,k)))throw Error()
    if(w.attending&&!validAttention(w)||w.attribution&&!validFoodMemory(w))throw Error()
    let test=new World(w.seed,cloneState(w))
@@ -4549,7 +4717,7 @@ function freeze(){
  account();paused=true;controls();save()
 }
 function showDecision(f,version,example=false,windowData=null,selectedCode=null){
- const labels={family:'Remove family sharing preference',needs:'Remove direct needs',traits:'Remove direct inherited preferences',bias:'Remove all built-in action scores',
+ const labels={offer:'Remove the starting score for sharing',family:'Remove family sharing preference',needs:'Remove direct needs',traits:'Remove direct inherited preferences',bias:'Remove all built-in action scores',
   neural:'Remove neural output',updates:'Restore initial output weights',examples:'Remove observed examples',
   silent:'Silence this call',pair:'Remove the last learned pair',fragment:'Drop the familiar fragment',
   earlier:'Use the fragment before this exchange',forecast:'Remove hearing predictions',
@@ -4566,6 +4734,7 @@ function showDecision(f,version,example=false,windowData=null,selectedCode=null)
  dialog('Why this action?','<section id="decision"><small>'+(example?'Example · ':'')+'Seed '+f.seed+' · v'+version+' · #'+f.id+' · Tick '+f.tick+'</small>'+
   '<h2>'+actual.action+' <span>'+pct(actual.p[selected])+'</span></h2>'+
   '<p>'+scene+'</p>'+
+  (f.hiddenLineage&&f.target?'<small>Only the observer sees family lines. This choice used no ancestry input or family bonus.</small>':'')+
   (f.caller?'<div id="heardClip"><button id="playDecision">Play '+f.ending+'</button>'+notes(f.ending)+'</div><small id="soundStatus"></small>'+
    '<p>'+(version>=16?'Last call from #':'Heard #')+f.caller+(f.hidden?' from outside the visible area':'')+'. '+
    (ev?'Recognized <b>'+f.fragment+'</b> before <b>'+f.ending.slice(-1)+'</b>. '+origin+
@@ -4594,6 +4763,7 @@ function showDecision(f,version,example=false,windowData=null,selectedCode=null)
  function compare(){
   const alt=alts.find(c=>c.code===menu.value)||initial
   const detail={
+   offer:'Remove only the starting point for sharing. Sharing stays available and every other task keeps its score.',
    family:'Remove only the extra sharing score for a common founder. The neural input about kin stays.',
    needs:'Only direct effects of hunger, health, isolation and cold are removed. The neural inputs remain.',
    traits:'Only direct inherited task preferences are removed. Heat seeking depends on both cold and inheritance.',
@@ -4786,7 +4956,7 @@ function verify(id=0,at=null,exchange=false,pairRequest=null,turn=null,returnToF
  let recovered=null,hearing=null,pairRecords=null
  freeze()
  const t=world.t,state=JSON.stringify(world.save()),records=JSON.stringify(book)
- const track=turn?.kind==='decision'?decisionReplay(id,at,t):turn?.kind==='food'?foodReplay():(turn?.options||turn?.kind==='meal')?focusReplay(turn):turn?turnReplay(turn):null
+ const track=turn?.kind==='decision'?decisionReplay(id,at,t):turn?.kind==='exchanges'?exchangeTrail():turn?.kind==='food'?foodReplay():(turn?.options||turn?.kind==='meal')?focusReplay(turn):turn?turnReplay(turn):null
  const trial=replay(world.seed,book.since,modelVersion(world),track)
  dialog('Replay from seed','<p>Rebuilding seed '+world.seed+' independently. Your world stays paused.</p><progress id="checkProgress"></progress><p id="checkInfo" role="status"></p>')
  modal.scrollTop=0
@@ -4819,6 +4989,7 @@ function verify(id=0,at=null,exchange=false,pairRequest=null,turn=null,returnToF
     else info.textContent='No action recorded for this being at that tick.'
     return
    }
+   if(turn.kind==='exchanges'){exchangeGallery(track,world.seed,modelVersion(world),world.t);return}
    if(turn.kind==='food'){foodGallery(track,turn.number);return}
    track.back=returnToFood
    if(track.paths[0].length)compareTurnPaths(turn,track)
