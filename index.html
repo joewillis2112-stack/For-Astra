@@ -6,8 +6,8 @@
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--gold:#ffce86;--mint:#8bdfbc;--dim:#abbbb9;--line:#d6efea22;--bg:#101f25ed;--bar:70px;--gap:22px;--side:306px}
-body{margin:0;background:#163e51;color:#faf6e9;font:14px/1.42 system-ui,sans-serif;overflow:hidden;user-select:none}
-#map{position:fixed;inset:0;touch-action:none;cursor:grab}
+body{margin:0;background:#163e51;color:#faf6e9;font:14px/1.42 system-ui,Arial,sans-serif;overflow:hidden;user-select:none}
+#map{position:fixed;top:0;left:0;inset:0;touch-action:none;cursor:grab}
 #map:active{cursor:grabbing}
 button,input{font:inherit;color:inherit;border:none;background:transparent;border-radius:9px}
 button{padding:9px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-height:36px}
@@ -15,7 +15,7 @@ button:hover,button.on{background:#ffffff12;color:var(--gold)}
 button:disabled{opacity:.35;cursor:default}
 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
 header,.row,nav,.bar,#zoom,#layers,.logo,.stat{display:flex;align-items:center}
-header{height:var(--bar);position:fixed;inset:0 0 auto;justify-content:space-between;padding:0 26px;background:#101e24;border-bottom:1px solid var(--line);gap:15px}
+header{height:var(--bar);position:fixed;top:0;left:0;right:0;inset:0 0 auto;justify-content:space-between;padding:0 26px;background:#101e24;border-bottom:1px solid var(--line);gap:15px}
 .logo{font:30px Georgia,serif;letter-spacing:1px;gap:11px}
 .logo svg{width:35px;height:38px;stroke:none;fill:var(--gold)}
 .row,.stat{gap:10px}
@@ -25,7 +25,7 @@ header{height:var(--bar);position:fixed;inset:0 0 auto;justify-content:space-bet
 #saved,small,.muted,time{color:var(--dim);font-size:12px}
 #saved svg{width:15px;color:var(--mint);margin-right:6px}
 .panel,dialog{background:var(--bg);border:1px solid #cedfdb30;border-radius:17px;box-shadow:0 6px 26px #08151c32;backdrop-filter:blur(16px)}
-aside{position:fixed;right:var(--gap);top:calc(var(--bar) + var(--gap));width:var(--side);max-height:calc(100dvh - var(--bar) - 2 * var(--gap));display:flex;flex-direction:column;overflow:hidden}
+aside{position:fixed;right:var(--gap);top:calc(var(--bar) + var(--gap));width:var(--side);max-height:calc(100vh - var(--bar) - 2 * var(--gap));max-height:calc(100dvh - var(--bar) - 2 * var(--gap));display:flex;flex-direction:column;overflow:hidden}
 nav{border-bottom:1px solid var(--line);padding:4px 13px 0;justify-content:space-between}
 nav button{padding:12px 5px;font-size:13px;color:var(--dim);border-radius:0;border-bottom:2px solid transparent}
 nav button.on{color:var(--gold);border-color:var(--gold);background:none}
@@ -61,7 +61,7 @@ button.gold,.bar button.on{background:var(--gold);color:#192429}
 #layers button{padding:8px 12px}
 #status{top:calc(var(--bar) + var(--gap));left:45%;transform:translateX(-50%);padding:10px 14px;font-size:13px}
 #tip{pointer-events:none;font-size:12px;padding:7px 12px}
-dialog{color:inherit;width:min(414px,92vw);padding:22px;background:#13262b}
+dialog{position:fixed;left:0;right:0;top:0;bottom:0;margin:auto;height:fit-content;max-height:92vh;overflow:auto;color:inherit;width:min(414px,92vw);padding:22px;background:#13262b}
 dialog::backdrop{background:#08151d91}
 dialog p,#info p{margin:12px 0;color:#c4d2ce;font-size:13px;line-height:1.65}
 dialog button:not(#close){background:#ffffff0f}
@@ -79,7 +79,7 @@ button.wide{width:100%;margin-top:12px;background:#ffffff0c;font-size:13px}
 header,.row{gap:6px}header{padding:0 9px}header button{padding:6px}
 .stat{font-size:11px;gap:4px}.stat svg{width:16px}
 .smallhide,#saved,.sep{display:none}
-aside{inset:auto 8px 8px;width:auto;max-height:70dvh;z-index:4}
+aside{top:auto;left:8px;bottom:8px;right:8px;inset:auto 8px 8px;width:auto;max-height:70vh;max-height:70dvh;z-index:4}
 aside:not(.show){display:none}#fold,#open{display:flex}
 #open{top:calc(var(--bar) + var(--gap));right:var(--gap);gap:8px;font-size:13px;padding:12px 15px}
 .bar{left:50%;bottom:max(12px,env(safe-area-inset-bottom));gap:1px}
@@ -117,7 +117,7 @@ summary{color:var(--mint);cursor:pointer;font-size:13px}
 @media(max-width:420px){dialog{padding:14px}#player .row button{font-size:11px;padding:6px}}
 #atlasView{margin:14px 0}
 .quadrants{position:relative;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;aspect-ratio:1.4;margin-top:10px;gap:1px}
-.quadrants canvas{position:absolute;width:100%;height:100%;inset:0}
+.quadrants canvas{position:absolute;width:100%;height:100%;top:0;left:0;inset:0}
 dialog .quadrants button:not(#close){position:relative;flex-direction:column;background:#071923a8;border-radius:0;gap:2px;font-size:12px;text-shadow:0 1px 3px #031014}
 .quadrants b{font-size:19px;font-weight:550}
 dialog .quadrants button.active:not(#close){background:#142b2e60;box-shadow:inset 0 0 0 2px var(--gold);color:#fff6d8}
@@ -129,11 +129,11 @@ dialog button.clip:not(#close){background:none;width:100%;display:grid;grid-temp
 #atlasView .grid b{font-size:16px}
 progress,input[type=range]{width:100%;accent-color:var(--mint);padding:0}
 #amount{font:24px Georgia;color:var(--gold);min-width:38px;text-align:center}
-#records,#cohorts{max-height:36dvh;overflow:auto;scrollbar-width:thin}
+#records,#cohorts{max-height:36vh;max-height:36dvh;overflow:auto;scrollbar-width:thin}
 #cohorts,#instant{font-size:13px;line-height:1.8;padding:10px 0}
 #instant span,button[data-lives],.warning{color:var(--gold)}
 #records button{margin-top:5px;padding:11px}
-#route{display:block;width:100%;border-radius:12px;max-height:35dvh;object-fit:contain;background:#102127}
+#route{display:block;width:100%;border-radius:12px;max-height:35vh;max-height:35dvh;object-fit:contain;background:#102127}
 #scrub{margin-top:10px}
 #instant{border-bottom:1px solid var(--line)}
 #interaction{min-height:40px}
@@ -261,7 +261,7 @@ button.wide{white-space:normal}
 #watchRedirect{width:18px;height:18px;flex:none;margin:0;accent-color:var(--mint)}
 @media(max-width:960px){#memoryTools button{font-size:13px;padding:8px;gap:5px}}
 @media(min-width:761px) and (max-width:1050px){#status{top:calc(var(--bar) + 118px)}}
-dialog:has(#outcomeView){width:min(484px,94vw);max-height:92dvh}
+dialog:has(#outcomeView){width:min(484px,94vw);max-height:92vh;max-height:92dvh}
 #outcomeView{font-variant-numeric:tabular-nums}
 #outcomeView .grid{margin:13px 0}
 #outcomeView p{line-height:1.5}
@@ -314,7 +314,7 @@ dialog:has(#outcomeView){width:min(484px,94vw);max-height:92dvh}
 #memoryTools{max-width:calc(100vw - 2 * var(--gap));flex-wrap:wrap}
 #memoryTools #attentionButton,button[data-attend],#seekFocus,#verifyFocus{color:var(--gold)}
 #watchFood,#watchFocus{width:18px;height:18px;flex:none;accent-color:var(--gold)}
-dialog:has(#attentionView){width:min(490px,94vw);max-height:92dvh}
+dialog:has(#attentionView){width:min(490px,94vw);max-height:92vh;max-height:92dvh}
 #attentionMap{display:block;width:100%;height:auto;border-radius:11px}
 #attentionView{font-variant-numeric:tabular-nums}
 #attentionView .row,#attentionView details,#attentionView h3{margin:12px 0}
@@ -333,7 +333,7 @@ dialog:has(#attentionView){width:min(490px,94vw);max-height:92dvh}
 .focusOption[aria-pressed=true]{color:var(--gold);box-shadow:inset 2px 0 currentColor}
 .focusOption[aria-pressed=true] i{background:var(--gold)}
 @media(max-width:520px){#memoryTools button{font-size:12px;padding:7px;gap:3px}#attentionView .row{font-size:13px}dialog:has(#attentionView){padding:16px}}
-dialog:has(#foodView){width:min(494px,94vw);max-height:92dvh}
+dialog:has(#foodView){width:min(494px,94vw);max-height:92vh;max-height:92dvh}
 #foodView{font-variant-numeric:tabular-nums}
 #foodView .grid,#foodView .row,#foodView details{margin:12px 0}
 #foodView ol{margin:14px 0 0;padding:0;list-style:none}
@@ -351,7 +351,7 @@ dialog:has(#foodView){width:min(494px,94vw);max-height:92dvh}
 #foodView .foodLearn h3{margin:0}
 #foodView .foodLearn p{margin:8px 0}
 @media(max-width:520px){dialog:has(#foodView){padding:14px}#foodView .row{font-size:13px}#foodKinds button{padding:4px;font-size:11px;white-space:normal}}
-dialog:has(#decision){width:min(480px,95vw);max-height:92dvh}
+dialog:has(#decision){width:min(480px,95vw);max-height:92vh;max-height:92dvh}
 #decision{font-variant-numeric:tabular-nums;line-height:1.4}
 #decision select{display:block;font:inherit;width:100%;border:1px solid var(--line);padding:9px;border-radius:8px;background:#091e22;color:var(--mint)}
 #decision h2{margin-top:14px;font-size:19px;color:var(--gold)}
@@ -361,7 +361,8 @@ dialog:has(#decision){width:min(480px,95vw);max-height:92dvh}
 #decision summary{cursor:pointer}
 #decision p{margin:7px 0 12px;line-height:1.4}
 #decision #heardClip{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-#decision #heardClip .phrase{max-width:100%}
+#decision #heardClip .phrase,#directions #playBoundary .phrase{flex:1 1 90px;min-width:80px;max-width:154px;height:56px;margin:6px 0}
+#decision #heardClip .phrase i,#directions #playBoundary .phrase i{height:5px}
 #decision .oddsRow{display:grid;grid-template-columns:1fr 6.4em 6.4em;border-bottom:1px solid var(--line);align-items:center;padding:6px 0;font-size:13px}
 #decision .oddsRow b,#decision .oddsRow span{text-align:right;color:var(--gold);font-weight:500}
 #decision .oddsRow span,#decision i+i{color:var(--mint)}
@@ -375,9 +376,13 @@ dialog:has(#decision){width:min(480px,95vw);max-height:92dvh}
 #directions button[aria-pressed=true],#directions summary,#directions #inspectBoundary{color:var(--mint);cursor:pointer}
 #directions h3,#directions #bearings+p{text-align:center}
 #bearings{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:center}
-#bearings svg{display:block;max-width:138px;width:100%;margin:auto}
+#bearings svg{display:block;max-width:138px;width:100%;height:auto;stroke:none;margin:auto}
 #bearings .meter{max-width:120px;margin:0 auto 4px}
-#directions #playBoundary .phrase{margin:0}
+@supports not (inset:0){
+ header .stat svg,button>svg{margin-right:4px}
+ header .stat+.sep+.stat,#decision #heardClip .phrase,#directions #playBoundary .phrase{margin-left:7px}
+ #heardClip .phrase span+span,#playBoundary .phrase span+span{margin-left:3px}
+}
 @media(max-width:360px){#directions button{font-size:12px}}
 </style>
 <canvas id="map" aria-label="Living world. Drag to pan, pinch or scroll to zoom, select a being to inspect."></canvas>
@@ -404,6 +409,9 @@ dialog:has(#decision){width:min(480px,95vw);max-height:92dvh}
 <script>
 'use strict'
 // Astra • deterministic model. No clocks, DOM, rendering or external randomness.
+const hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)
+// All callers clone data that can also be saved as JSON.
+const cloneState=value=>typeof structuredClone==='function'?structuredClone(value):JSON.parse(JSON.stringify(value))
 const W=52,H=38,N=2380,DAY=20,YEAR=80*DAY
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
 
@@ -521,7 +529,7 @@ class World {
    counts:Array(saved?.study?.counts?.length??(classic?oldMotors:version>=11?acts.length:version>=9?18:16)).fill(0),longest:null,oldest:null,recent:[],examples:{}}
   if(saved){
    Object.assign(this,saved)
-   for(let b of this.beings)b.memory??={}
+   for(let b of this.beings)if(b.memory==null)b.memory={}
    return
   }
   Object.assign(this,{seed,rng:seed,t:0,serial:0,deaths:0,beings:[],logs:[],history:[],signals:{},rainfall:1,weather:'Clear',temp:17})
@@ -772,7 +780,7 @@ class World {
   if(!l.water)for(let i=lower(this.land,x-.66);i<N&&this.land[i].x<x+.66;i++){
    let t=this.land[i]
    if((t.x-x)**2+(t.y-y)**2<.42){
-    l.cave||=t.cave;l.ore||=t.ore
+    l.cave=l.cave||t.cave;l.ore=l.ore||t.ore
    }
   }
   if(l.cave)l.biome='Cave'
@@ -886,7 +894,7 @@ class World {
   if(swap)keep(s.swapsLog)
   if(approach&&swap){
    s.turns++
-   s.firstTurn??=e
+   if(s.firstTurn==null)s.firstTurn=e
    keep(s.turnsLog)
   }
  }
@@ -968,7 +976,7 @@ class World {
   if(!this.places||!Number.isFinite(actor.x)||!Number.isFinite(actor.y))return
   let strength=observed?b.g[3]:1
   if(!strength)return
-  let sites=b.sites??=[]
+  let sites=b.sites??(b.sites=[])
   let event={x:actor.x,y:actor.y,act:actor.action,at:this.t,source:actor.id,strength}
   // Repeated examples of the same act nearby refresh a single association.
   let i=sites.findIndex(p=>p.act===event.act&&(p.x-event.x)**2+(p.y-event.y)**2<1)
@@ -1111,7 +1119,7 @@ class World {
      }
     }
    }
-   if(record)(record.routes??=[]).push(e)
+   if(record)(record.routes??(record.routes=[])).push(e)
    s.recent.unshift(e)
    if(s.recent.length>64)s.recent.pop()
    if(e.gone){
@@ -1164,7 +1172,7 @@ class World {
  // Predict only from this listener's completed windows. A prior observation
  // of the speaker's environment is never an input to this calculation.
  forecast(b,seen){
-  let bank=b.expectations??={},keys=[b.stream.slice(-1)]
+  let bank=b.expectations??(b.expectations={}),keys=[b.stream.slice(-1)]
   if(b.stream.length>=2)keys.push(b.stream.slice(-2))
   let guesses=[],inputs=[]
   for(let k=0;k<4;k++){
@@ -1195,8 +1203,8 @@ class World {
   for(let g of e.guesses){
    let found=Number(!!(e.found&(1<<g.k)))
    for(let key of ['*',...e.keys]){
-    let entries=b.expectations[key]??={}
-    let counts=entries[g.k]??=[0,0]
+    let entries=b.expectations[key]??(b.expectations[key]={})
+    let counts=entries[g.k]??(entries[g.k]=[0,0])
     counts[0]++;counts[1]+=found
    }
    if(!g.prior)continue
@@ -1227,7 +1235,7 @@ class World {
   log.heard++
   if(hidden)log.unseen++
   if(choice.a===16||choice.a===17)log.turns++
-  ;(b.pendingCalls??=[]).push(e)
+  ;(b.pendingCalls??(b.pendingCalls=[])).push(e)
  }
  // An observer can score the guess against the real source later. The
  // grouping rule has only the two acoustic measurements, including their error.
@@ -1238,7 +1246,7 @@ class World {
   if(!prior)return null
   const joined=sameBearing(prior,b.cue)
   return {joined,same:b.speaker===ear.source.id,previous:b.speaker,source:ear.source.id,
-   first:b.stream.at(-1),next:ear.source.tone.toString(16),before:prior,now:b.cue}
+   first:b.stream.slice(-1),next:ear.source.tone.toString(16),before:prior,now:b.cue}
  }
  recordBoundary(b,e,seq,choice){
   if(!e)return
@@ -1268,7 +1276,7 @@ class World {
   let stream=b.stream
   if(stream.length<2)return null
   let key=stream.slice(-2),reverse=key[1]+key[0]
-  let bank=b.sounds??={}
+  let bank=b.sounds??(b.sounds={})
   let prior=bank[key],opposite=bank[reverse]
   let seq={key,reverse,region:o.callKey>>4,speaker:o.id,prior:prior?.n||0,opposite:opposite?.n||0,
    active:[],longest:0,forward:prior?.w,backward:opposite?.w}
@@ -1312,7 +1320,7 @@ class World {
  }
  learnSound(b,seq,advantage){
   if(!seq&&!b.traces?.length)return
-  let traces=b.traces??=[]
+  let traces=b.traces??(b.traces=[])
   if(seq)for(let key of seq.active){
    b.sounds[key].n++
    traces.push({key,a:b.action,credit:1})
@@ -1327,7 +1335,7 @@ class World {
  }
  recordSound(b,seq,choice){
   let log=this.listening,{key,region,speaker,prior,opposite,longest}=seq
-  let row=log.pairs[key]??={n:0,local:[0,0,0,0],repeat:0,trials:0,known:0,changes:0,strict:0}
+  let row=log.pairs[key]??(log.pairs[key]={n:0,local:[0,0,0,0],repeat:0,trials:0,known:0,changes:0,strict:0})
   row.n++;row.local[region]++
   if(prior)row.repeat++
   if(longest>2)log.longer++
@@ -1500,8 +1508,8 @@ class World {
   if(b.search&&(b.hp<=0||b.age>=b.life))this.closeSearch(b,'died')
  }
  encounter(b,o,known,advantage,choice,quiet,shared){
-  let records=b.contacts??={}
-  let m=records[o.id]??={first:this.t,last:0,n:0,mean:0,returns:0,given:0,heard:0,changed:0,voice:0}
+  let records=b.contacts??(b.contacts={})
+  let m=records[o.id]??(records[o.id]={first:this.t,last:0,n:0,mean:0,returns:0,given:0,heard:0,changed:0,voice:0})
   let gap=m.n?this.t-m.last-1:0,again=gap>=DAY
   let switched=choice.a!==choice.withoutCompany,voice=(b.tone<0)!==quiet
   let log=this.encounters
@@ -1673,7 +1681,7 @@ class World {
    if(heard){
     heard.heard++;if(b.tone===tone)heard.echo++
     heard.probes=(heard.probes||0)+1
-    heard.flips??=Array(M).fill(0)
+    if(heard.flips==null)heard.flips=Array(M).fill(0)
     if(a!==alternative)heard.flips[a]++
    }
   }
@@ -1764,7 +1772,7 @@ class World {
   if(previous<0||this.t%YEAR===1)return
   let yr=this.archive.current
   let key=previous.toString(16)+b.tone.toString(16)
-  let data=yr.pairs[key]??=Array.from({length:4},()=>[0,0])
+  let data=yr.pairs[key]??(yr.pairs[key]=Array.from({length:4},()=>[0,0]))
   yr.totals[region]++;data[region][0]++
   if(b.callYear!==yr.year){b.callYear=yr.year;b.emitted={}}
   let flag=1<<region
@@ -1793,8 +1801,8 @@ class World {
  signal(b,d,company=d[1]){
   let region=(b.x<W/2?0:1)+(b.y<H/2?0:2),key=region*16+b.tone
   b.callKey=key
-  let s=this.signals[key]??={n:0,ctx:[0,0,0,0,0],first:b.id,shared:false,last:0,heard:0,echo:0}
-  s.n++;s.last=this.t;s.shared||=s.first!==b.id
+  let s=this.signals[key]??(this.signals[key]={n:0,ctx:[0,0,0,0,0],first:b.id,shared:false,last:0,heard:0,echo:0})
+  s.n++;s.last=this.t;s.shared=s.shared||s.first!==b.id
   ;[d[0]<5,company<5,b.e<35,b.cold>.5,d[3]<5].forEach((v,i)=>{if(v)s.ctx[i]++})
  }
  tick(observer){
@@ -1862,11 +1870,11 @@ function observeLives(w,book,initial=false){
    r=book.lives[b.id]={id:b.id,parent:b.parent,root:b.root,gen:b.gen,start:w.t,age:b.age,
     data:'',voices:[0],children:[],fragments:[],end:null}
    book.high=Math.max(book.high,b.gen)
-   let cohort=book.generations[b.gen]??={first:w.t,count:0,deaths:0}
+   let cohort=book.generations[b.gen]??(book.generations[b.gen]={first:w.t,count:0,deaths:0})
    cohort.count++
    if(!initial&&book.lives[b.parent])book.lives[b.parent].children.push(b.id)
   }
-  let acted=!initial&&b.age>0,heard=acted&&b.stream?b.stream.at(-1):'.'
+  let acted=!initial&&b.age>0,heard=acted&&b.stream?b.stream.slice(-1):'.'
   let voice=heard==='.'?0:r.voices.indexOf(b.speaker)
   if(voice<0)voice=r.voices.push(b.speaker)-1
   r.data+=enc(Math.round(b.x*1000),3)+enc(Math.round(b.y*1000),3)+
@@ -1956,7 +1964,7 @@ function turnReplay(e){
   }else if(branch.beings.length)branch.tick()
   if(split===null&&branch.rng!==w.rng)split=w.t
   for(const [i,s] of [w,branch].entries()){
-   const b=actors[i],line=paths[i],last=line.at(-1)
+   const b=actors[i],line=paths[i],last=line[line.length-1]
    if(last?.death){line.push(last);continue}
    line.push({tick:w.t,x:b.x,y:b.y,action:b.action,hp:Math.max(0,b.hp),energy:b.e,
     meals:(last?.meals||0)+Number(b.action===5),death:s.beings.includes(b)?null:causeOfDeath(b)})
@@ -2003,7 +2011,7 @@ function focusReplay(e){
      actors[1].attention!==(meal?e.watched:e.neutral)||meal&&actors.some(b=>b.action!==5))){branch=null;return}
   if(split===null&&branch.rng!==w.rng)split=w.t
   for(const [i,s] of [w,branch].entries()){
-   const b=actors[i],line=paths[i],last=line.at(-1)
+   const b=actors[i],line=paths[i],last=line[line.length-1]
    if(last?.death){line.push(last);continue}
    line.push({tick:w.t,x:b.x,y:b.y,action:b.action,attention:b.attention,energy:b.e,hp:Math.max(0,b.hp),
     meals:(last?.meals||0)+Number(b.action===5),death:s.beings.includes(b)?null:causeOfDeath(b)})
@@ -2047,7 +2055,7 @@ function decisionReplay(id,tick){
  class Model extends World{
   neuron(b){
    super.neuron(b)
-   if(b.id===id){const n=b.net.at(-1);original.set(n,n.out.slice())}
+   if(b.id===id){const n=b.net[b.net.length-1];original.set(n,n.out.slice())}
   }
   learnSound(b,seq,advantage){
    if(b.id===id&&this.t<tick)sounds.beforeLearning(b,seq,this.t)
@@ -2221,6 +2229,10 @@ function foodReplay(onMeal=null){
  }
  return {Model,observe(){},totals,offers,own}
 }
+function rounded(g,x,y,w,h,r){
+ if(g.roundRect)g.roundRect(x,y,w,h,r)
+ else g.rect(x,y,w,h)
+}
 const $=s=>document.querySelector(s), all=s=>document.querySelectorAll(s)
 const canvas=$('#map'),ctx=canvas.getContext('2d'),paper=document.createElement('canvas')
 const P=24
@@ -2393,7 +2405,7 @@ function draw(now){
  if(layer===4&&world.voices){
   ctx.save();ctx.lineWidth=1.8
   for(let b of world.beings){
-   let e=b.pendingCalls?.at(-1)
+   let e=b.pendingCalls?.[b.pendingCalls.length-1]
    if(!e||e.at!==world.t)continue
    ctx.setLineDash(e.hidden?[5,4]:[])
    ctx.strokeStyle=e.hidden?'#ffe695':'#9fffea'
@@ -2562,7 +2574,7 @@ function nameTags(b){
   ctx.save();ctx.font='600 13px system-ui';ctx.textAlign='center'
   let w=ctx.measureText(title).width+21,h=25
   ctx.translate(u+(offsets.get(person.id)||0),v-20*s-16+offset)
-  ctx.fillStyle='#0b2027ef';ctx.beginPath();ctx.roundRect(-w/2,-h/2,w,h,9);ctx.fill()
+  ctx.fillStyle='#0b2027ef';ctx.beginPath();rounded(ctx,-w/2,-h/2,w,h,9);ctx.fill()
   ctx.fillStyle=tint;ctx.fillText(title,0,4.5);ctx.restore()
  }
  if(o){
@@ -2677,7 +2689,7 @@ function traceGallery(mode=0,index=0,selectedEvent=null,recovered=null){
   (proof?'<p>'+proof+'</p>':'')+
   '<div id="gapSounds" hidden><h3>Calls since the sighting</h3><canvas id="callRuler" width="724" height="66"></canvas>'+
   rowsOfCalls.map(({listener,source,events},j)=>{
-   let p=events.at(-1)
+   let p=events[events.length-1]
    return p?'<button class="clip" data-hearing-row="'+j+'">'+icon('play')+notes(p.heard)+'<span>#'+listener+' heard #'+source+' · '+events.length+(events.length===1?' call':' calls')+'<small>Play last · Tick '+p.tick+' · '+p.heard+'</small></span></button>':
     '<p>#'+listener+' heard no calls from #'+source+'.</p>'
   }).join('')+'<small id="soundStatus">Each mark is one incoming call after the last sighting. Gold is the watcher. Mint is the other listener.</small></div>'+
@@ -2718,7 +2730,7 @@ function traceGallery(mode=0,index=0,selectedEvent=null,recovered=null){
   for(let turn of e.turns)if(turn<=t)mark(gold[turn-first],7,ink,warm)
   if(show&&q)mark(q,11,ink,cool)
   if(show&&b.end!==null&&b.end<=t){
-   let end=mint.at(-1)
+   let end=mint[mint.length-1]
    mark(end,14,ink,'#d7e2de')
    g.strokeStyle=ink;g.lineWidth=4;g.beginPath()
    g.moveTo(X(end.x)-6,Y(end.y)-6);g.lineTo(X(end.x)+6,Y(end.y)+6)
@@ -2751,7 +2763,7 @@ function traceGallery(mode=0,index=0,selectedEvent=null,recovered=null){
  $('#beforeSight').onclick=()=>go(first);$('#jumpMove').onclick=()=>go(e.start);$('#afterSight').onclick=()=>go(last)
  $('#revealPath').onclick=()=>{stopAudio();show=!show;fit();draw()}
  all('[data-hearing-row]').forEach(btn=>btn.onclick=()=>{
-  let p=rowsOfCalls[+btn.dataset.hearingRow].events.at(-1)
+  let p=rowsOfCalls[+btn.dataset.hearingRow].events.slice(-1)[0]
   go(p.tick);sing(p.heard,btn.querySelector('.phrase'))
   $('#pathMap').scrollIntoView({block:'nearest'})
  })
@@ -2869,7 +2881,7 @@ function pairGallery(mode=null,index=0,recovered=null){
    hands.push([pos,y-15])
    if(near){g.beginPath();g.moveTo(x,y);g.lineTo(pos,y);g.strokeStyle=colors[j];g.lineWidth=4;g.stroke()}
    drawBeing(g,avatar,pos,y,3,0,null)
-   g.fillStyle='#0c2028';g.beginPath();g.roundRect(pos-34,y-88,68,29,11);g.fill()
+   g.fillStyle='#0c2028';g.beginPath();rounded(g,pos-34,y-88,68,29,11);g.fill()
    g.fillStyle=colors[j];g.font='bold 22px system-ui';g.textAlign='center';g.fillText('#'+[a,b][j].id,pos,y-66,63)
   }
   // Only successful transfers have a token. Its arc illustrates the handoff.
@@ -3481,7 +3493,7 @@ function placeGallery(person=null,chosen=null){
 }
 const heatNames={carried:'Carried ember',lightning:'Lightning',pyrite:'Pyrite',spread:'Spread'}
 function fireMap(line,index){
- const canvas=$('#fireMap'),g=canvas.getContext('2d'),tip=line.at(-1)
+ const canvas=$('#fireMap'),g=canvas.getContext('2d'),tip=line[line.length-1]
  let positions=[]
  for(let n of line){
   for(let [,x,y] of n.track||[])positions.push({x,y})
@@ -3694,7 +3706,7 @@ async function sing(code,strip){
  stopAudio()
  let token=playToken
  try{
-  audioBus??=new (window.AudioContext||window.webkitAudioContext)()
+  if(!audioBus)audioBus=new (window.AudioContext||window.webkitAudioContext)()
   await audioBus.resume()
   if(token!==playToken)return
   let start=audioBus.currentTime+.045
@@ -3780,7 +3792,7 @@ function voiceGallery(){
 }
 function room(){
  stopAudio()
- let log=structuredClone(world.listening),pairs=Object.entries(log.pairs)
+ let log=cloneState(world.listening),pairs=Object.entries(log.pairs)
  let total=k=>pairs.reduce((n,[,r])=>n+r[k],0)
  let examples=pairs.map(([,r])=>r.example).filter(Boolean).sort((a,b)=>b.at-a.at)
  let strict=e=>e.prior&&e.opposite&&e.a!==e.bare
@@ -3842,7 +3854,7 @@ function room(){
 }
 function regionalAtlas(){
  stopAudio()
- const ar=structuredClone(world.archive),t=ar.totals
+ const ar=cloneState(world.archive),t=ar.totals
  let area=region>=0?region:ar.current.totals.indexOf(Math.max(...ar.current.totals)),year=0,view=0
  let years=[ar.current,...ar.years]
  dialog('Regional atlas',
@@ -4162,7 +4174,7 @@ window.onresize=()=>{resize();dirty=true}
 window.onkeydown=e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();$('#pause').click()}}
 const modal=$('dialog')
 function dialog(title,html){
- $('#title').textContent=title;$('#body').innerHTML=html;modal.showModal()
+ $('#title').textContent=title;$('#body').innerHTML=html;if(!modal.open)modal.showModal()
 }
 $('#close').onclick=()=>modal.close()
 modal.addEventListener('close',stopAudio)
@@ -4254,9 +4266,9 @@ function emptySlot(target){
 }
 function switchWorld(target,replacement=null){
  if(switching)return
- if(!Object.hasOwn(versions,target)||target===slot(world))return
+ if(!hasOwn(versions,target)||target===slot(world))return
  if(!db){
-  temporarySlots.set(slot(world),structuredClone(snapshot()))
+  temporarySlots.set(slot(world),cloneState(snapshot()))
   load(replacement||temporarySlots.get(target)||emptySlot(target))
   temporarySlots.delete(target)
   resetUI();if(journey)travelDialog()
@@ -4310,10 +4322,10 @@ $('#options').onclick=()=>{
  $('#file').onchange=async e=>{
   try{
    let s=JSON.parse(await e.target.files[0].text()),w=s.state
-   if(![5,6,7,8,9,10,11,12,13,14,15,16].includes(s.version)||(Object.hasOwn(w,'acoustics')&&!validHearing(w))||(Object.hasOwn(w,'openExchange')&&(w.openExchange!==true||!w.attribution))||(w.attribution&&!w.attending)||(w.attending&&!w.experience)||(w.experience&&!w.searches)||(w.searches&&!w.encounters)||(w.encounters&&!w.voices)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
-   if(/[<>&]/.test(JSON.stringify(s))||['__proto__','tick','save','rand','land','boundary','recordBoundary','canOffer','sharingBias','transferCredit','readScene','readMotor','readVoice'].some(k=>Object.hasOwn(w,k)))throw Error()
+   if(![5,6,7,8,9,10,11,12,13,14,15,16].includes(s.version)||(hasOwn(w,'acoustics')&&!validHearing(w))||(hasOwn(w,'openExchange')&&(w.openExchange!==true||!w.attribution))||(w.attribution&&!w.attending)||(w.attending&&!w.experience)||(w.experience&&!w.searches)||(w.searches&&!w.encounters)||(w.encounters&&!w.voices)||(w.voices&&!w.thermal)||Math.max(6,s.version)!==modelVersion(w)||(w.thermal&&!w.places)||!Number.isInteger(w.seed)||w.cells.length!==N||!Number.isFinite(s.owed)||!Number.isFinite(s.at)||![1,4,16,64].includes(s.speed)||typeof s.paused!=='boolean'||!Number.isInteger(s.manual)||s.manual<0||s.owed<0)throw Error()
+   if(/[<>&]/.test(JSON.stringify(s))||['__proto__','tick','save','rand','land','boundary','recordBoundary','canOffer','sharingBias','transferCredit','readScene','readMotor','readVoice'].some(k=>hasOwn(w,k)))throw Error()
    if(w.attending&&!validAttention(w)||w.attribution&&!validFoodMemory(w))throw Error()
-   let test=new World(w.seed,structuredClone(w))
+   let test=new World(w.seed,cloneState(w))
    if(s.version===5){delete s.book;delete s.journey;delete s.report}
    if(s.version>=6){
     let book=s.book
@@ -4326,7 +4338,7 @@ $('#options').onclick=()=>{
     for(let b of w.beings)if(book.lives[b.id].end!==null)throw Error()
    }
    if(w.thermal&&test.heatBalance().difference!==0)throw Error()
-   test.tick(structuredClone(s.book))
+   test.tick(cloneState(s.book))
    if(s.journey&&(!s.paused||s.journey.until-w.t!==s.manual||!s.manual))throw Error()
    if(!confirm('Replace the '+worlds[slot(w)]+' slot with this save?'))return
    delete s.runId
@@ -4386,7 +4398,7 @@ function boot(){
    db=r.result
    let store=db.transaction('atlas').objectStore('atlas'),active=store.get('active')
    active.onsuccess=()=>{
-    let get=store.get(Object.hasOwn(versions,active.result)?active.result:'world')
+    let get=store.get(hasOwn(versions,active.result)?active.result:'world')
     get.onsuccess=()=>start(get.result)
     get.onerror=()=>{failed();start()}
    }
@@ -4418,7 +4430,7 @@ function showDecision(f,version,example=false){
   '<p>'+scene+'</p>'+
   (f.caller?'<div id="heardClip"><button id="playDecision">Play '+f.ending+'</button>'+notes(f.ending)+'</div><small id="soundStatus"></small>'+
    '<p>'+(version>=16?'Last call from #':'Heard #')+f.caller+(f.hidden?' from outside the visible area':'')+'. '+
-   (ev?'Recognized <b>'+f.fragment+'</b> before <b>'+f.ending.at(-1)+'</b>. '+origin+
+   (ev?'Recognized <b>'+f.fragment+'</b> before <b>'+f.ending.slice(-1)+'</b>. '+origin+
      (f.novel?' The final sound was entirely new.':' The final sound was familiar in a new pair.'):
     f.known?'Recognized <b>'+f.known+'</b>.':'')+'</p>':f.masked?'<p>Overlapping calls masked one another.</p>':'')+
   (q?'<div class="origin"><b>'+(q.joined?'Joined':'Separated')+' '+q.first+' and '+q.next+'</b> · '+(q.same?'one speaker':'two speakers')+
@@ -4767,7 +4779,7 @@ function lives(id=0,at=null,reconstructed=null){
   range.value=+b.dataset.frag-r.start;render();modal.scrollTop=0
  })
  all('#voice [data-pair]').forEach(b=>b.onclick=()=>{
-  let key=b.dataset.pair;range.value=pairs.get(key).at(-1);render();sing(key,b.querySelector('.phrase'));modal.scrollTop=0
+  let key=b.dataset.pair;range.value=pairs.get(key).slice(-1)[0];render();sing(key,b.querySelector('.phrase'));modal.scrollTop=0
  })
  $('#saveTrace').onclick=()=>{
   let a=document.createElement('a'),{data:packed,voices,...meta}=r
