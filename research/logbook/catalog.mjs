@@ -91,6 +91,10 @@ const sources=[
  ['provision/exposure','Attention and demonstrations across three models',['social','learning','population']],
  ['provision/pairs','Food memory compared with a disabled update',['food','learning','population']],
  ['provision/estimates','Birth and food memory comparisons',['population','learning']],
+ ['energy/worlds','Sharing at all energy levels',['food','social','population']],
+ ...[170,171,180,181].map(group=>['energy/choices-'+group,'Food choices on seeds '+group+'01–'+group+'06',['food','social']]),
+ ['energy/within','Same individuals on both sides of 100 energy',['food','social']],
+ ['energy/summary','Hunger scores at 30 and 100 energy',['food','social']],
  ['kinship/worlds','Food exchanges with and without ancestry cues',['social','food','population']],
  ['kinship/opportunities','Reachable recipients with empty hands by line',['social','food']],
  ['kinship/decisions','Chances to give to a previous giver',['social','learning','food']],
@@ -138,7 +142,7 @@ export function tables(){
 const link=(text,path)=>'['+text+']('+path+')'
 export function indexText(books,tables){
   const out=['# The Inlet · Research logbook','',
-    'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md), [remembered journeys](../returns/README.md), [place learning](../places/README.md), [place versus action history](../specificity/README.md), [journey decisions](../journeys/README.md), [task motivations](../motives/README.md), [recognition after isolation](../reunions/README.md), [attention choices](../attention/README.md), [food memory](../provision/README.md), [open exchange and partial calls](../exchange/README.md), [voice grouping](../hearing/README.md), [two days after a call](../consequences/README.md) and [unknown ancestry](../kinship/README.md).','',
+    'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md), [remembered journeys](../returns/README.md), [place learning](../places/README.md), [place versus action history](../specificity/README.md), [journey decisions](../journeys/README.md), [task motivations](../motives/README.md), [recognition after isolation](../reunions/README.md), [attention choices](../attention/README.md), [food memory](../provision/README.md), [open exchange and partial calls](../exchange/README.md), [voice grouping](../hearing/README.md), [two days after a call](../consequences/README.md), [unknown ancestry](../kinship/README.md) and [energy and sharing](../energy/README.md).','',
     '## Runs','',
     '| Question | Focus | Seeds | Tick limit | Evidence | Notes |','|---|---|---|---:|---|---|']
   for(const {id,plan:p,results:r,timeline} of books){
@@ -168,6 +172,7 @@ export function indexText(books,tables){
     out.push(`| ${t.study} | ${link(t.title,'../'+t.path)} | ${t.data.length} | ${seeds.size||'Aggregate'} |`)
   }
   out.push('','## Cases to revisit','',
+    '- [Seed 18001, being 5, tick 436](../energy/README.md) · sharing became more probable while the draw moved outside its interval.',
     '- [Seed 17005, being 19, tick 67](../kinship/README.md) · a second meal after the first caused harm, with family lines hidden.',
     '- [Seed 16003, being 43, tick 889](../consequences/README.md) · an extra meal and lower health two days after a mixed call.',
     '- [Seed 15107, being 24, tick 113](../hearing/README.md) · four speakers and two hearings of the same pair.',

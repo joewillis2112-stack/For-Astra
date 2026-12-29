@@ -66,6 +66,13 @@ class LogbookTools(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(any(row["code"] == "family" for row in hidden["decision"]["cases"]))
             reverse = await ask("find_evidence", study="kinship", seed=17005, being=16, tick=67, arm="neither")
             self.assertTrue(any("item=223" in r["detail"] for r in reverse["rows"]))
+            case = await ask("inspect_life", seed=18001, being=5, tick=436, version=17)
+            low, high, full = case["decision"]["hunger"]
+            self.assertEqual((low["action"], high["action"]), ("Share", "Last seen"))
+            self.assertLess(low["share"], high["share"])
+            self.assertLess(high["share"], full["share"])
+            entry = await ask("find_evidence", study="energy", seed=18001, being=48, tick=436)
+            self.assertTrue(any("being=5 " in r["detail"] for r in entry["rows"]))
             missing = await ask("find_evidence", study="reunions", seed=73421)
             self.assertEqual(missing["matches"], 0)
             self.assertIn("selective", missing["coverage"])

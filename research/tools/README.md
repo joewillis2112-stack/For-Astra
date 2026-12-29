@@ -21,6 +21,8 @@ For the [two-day follow-up](../consequences/README.md), `follow_call` accepts `o
 
 For [two-way meals](../kinship/README.md) try `find_evidence` with `{"study":"kinship","seed":17005,"being":19,"tick":67,"arm":"neither"}` and `inspect_life` with `{"seed":17005,"being":19,"tick":67,"version":17}`. In this world the observer reports the shared founding line. Neither the controller nor its sharing rule receives that label.
 
+For [energy and sharing](../energy/README.md), use `find_evidence` with `{"study":"energy","seed":18001,"being":5,"tick":436}`. Use `inspect_life` with `{"seed":18001,"being":5,"tick":436,"version":17}` and compare `decision.draw` to each interval beginning at `decision.hunger[].shareStart` with width `share`. This extra field is available on v17 turns with an eligible recipient who has empty hands.
+
 ## Local use
 
 Tested with Python 3.12, the Python MCP SDK 1.29.0 and Node 24. In a trusted checkout, use a Python environment with the package in [requirements.txt](requirements.txt). To run the end-to-end test from the project root, use `python -B research/tools/test_server.py`. It starts a child process over standard input and output and closes it after the checks. The test neither registers the server nor changes client settings.

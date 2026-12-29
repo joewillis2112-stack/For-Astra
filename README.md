@@ -4,6 +4,12 @@ Eighteen founders on a wooded island. A stream bends around a ridge, opens into 
 
 [Research logbook](research/logbook/README.md) · [Review checklist](research/logbook/checklist.md) · [Read-only MCP tools](research/tools/README.md)
 
+## Eat or share?
+
+In the starter island, choose **World → Two-way meals · #53 → Eat or share?**. Slide the hunger contribution to eating and watch the same random draw land on different actions. The body and its memories stay fixed. Choose **See the interval move · #5** for a case where sharing became more likely and still lost the draw.
+
+[See all 9,334 opportunities on 24 islands](research/energy/README.md). On the twelve fresh islands, beings shared in 9.13% of opportunities when nearly full and 2.38% below that threshold.
+
 ## Version 17 · Unknown ancestry
 
 **World → Two-way meals · #53** opens a verified replay of two distinct items eaten in opposite directions. Browse all eight examples. Under **Why give?**, compare recognition, observed examples and the starting score for sharing. The first example has one family line. The last crosses two.

@@ -333,7 +333,27 @@ dialog:has(#attentionView){width:min(490px,94vw);max-height:92vh;max-height:92dv
 .focusOption[aria-pressed=true]{color:var(--gold);box-shadow:inset 2px 0 currentColor}
 .focusOption[aria-pressed=true] i{background:var(--gold)}
 @media(max-width:520px){#memoryTools button{font-size:12px;padding:7px;gap:3px}#attentionView .row{font-size:13px}dialog:has(#attentionView){padding:16px}}
-dialog:has(#exchangeView){width:min(484px,94vw)}
+dialog:has(#exchangeView),dialog:has(#pressureView){width:min(484px,94vw)}
+#pressureView{font-variant-numeric:tabular-nums}
+#pressureView .row{margin:9px 0}
+#pressureView button[aria-pressed=true],#exCompare,.giveText{color:var(--mint)}
+#pressureView button[aria-pressed=true]{box-shadow:inset 0 -2px currentColor}
+#pressureView .switches button{white-space:normal;font-size:13px;padding:5px 3px}
+#pressureView article{padding:14px;background:#0c1f26;border:1px solid var(--line);border-radius:12px}
+#pressAt,.eatText{color:var(--gold)}
+#pressLevel{width:100%;accent-color:var(--gold);height:32px;margin:3px 0}
+.pressureRow{margin:12px 0}
+#pressTrial .pressureRow{margin-bottom:0}
+#pressOriginal{padding:0 15px}
+#pressureView .pressureRow small{display:block;line-height:1.45}
+@media(max-width:370px){#pressureView .switches button{font-size:12px}#pressureView article{padding:9px}#pressOriginal{padding:0 10px}}
+.pressureRow b{display:block;font-size:17px}
+.pressureRail{display:flex;height:18px;margin:11px 0;position:relative}
+.pressureRail span{background:#52737b;box-shadow:inset -1px 0 #132931}
+.pressureRail .giving{background:var(--mint)}
+.pressureRail .eating{background:var(--gold)}
+.pressureRail i{position:absolute;top:-5px;bottom:-5px;width:2px;background:white;box-shadow:0 0 0 1px #0d2730}
+.pressureRail i:before{content:'';position:absolute;left:-3px;top:-2px;width:8px;height:8px;background:white;transform:rotate(45deg)}
 #exchangeView .row{margin:10px 0}
 #exchangeView svg{display:block;width:100%;height:auto;max-height:138px;stroke:none}
 #exchangeView select{margin-bottom:10px}
@@ -2273,6 +2293,13 @@ function decisionReplay(id,tick,through=null){
     cold:c,alone:b.alone,food:!!b.food,ending:b.stream?.slice(-12)||'',known:b.recognized||'',
     fragment:seq?.fragment||'',novel:seq?.newTone??null,
     examples:boost.flatMap((v,i)=>v?[{action:acts[i],from:b.memory[i].source,tick:b.memory[i].at}]:[])}
+   if(this.hiddenLineage&&scene.free&&Number.isFinite(raw[7])){
+    const event={raw,temp,draw,energy:b.e}
+    frame.hunger=[30,100,110].map(level=>{
+     const {action,p}=hungerChoice(event,level)
+     return {level,action:acts[action],eat:p[5],share:p[7],shareStart:p.slice(0,7).reduce((s,n)=>s+n,0)}
+    })
+   }
   }
   readVoice(b,scores,draw){
    if(!match(this,b))return
@@ -2297,10 +2324,19 @@ function decisionReplay(id,tick,through=null){
 }
 // Follow physical items in a fresh replay only. All identities and records
 // belong to the observer. Neither the food nor the being gains a label.
+// Only the hunger contribution to eating varies. Keep the probabilities
+// in motor order and the pre-sampled draw, just as in the live decision.
+function hungerChoice(event,energy){
+ const {raw,temp,draw}=event
+ const p=raw.slice()
+ if(energy!==event.energy)p[5]+=4*(1-energy/110)-4*(1-event.energy/110)
+ const action=World.prototype.pick(p,0,p.length,temp,draw)
+ return {action,p}
+}
 // Rebuild both directions from actual item histories in an observer.
 // The past map is never part of the world or of a being's memory.
 function exchangeTrail(){
- const past=new Map(),choices=new Map(),meals=[],returns=[]
+ const past=new Map(),choices=new Map(),meals=[],returns=[],opportunities=[]
  const groups=[true,false].map(same=>({same,available:0,given:0,meals:0,returns:0}))
  const key=(a,b)=>a+'/'+b
  const audit=foodReplay(item=>{
@@ -2329,9 +2365,15 @@ function exchangeTrail(){
    group.available++
    const p=scores.slice(0,this.motors)
    const choose=values=>this.pick(values,0,this.motors,temp,draw)
-   if(choose(p)!==7)return
+   const action=choose(p),prev=past.get(key(b.id,o.id))
+   if(this.hiddenLineage){
+    const e={tick:this.t,being:b.id,source:o.id,raw:scores.slice(0,this.motors),temp,draw,
+     energy:b.e,action,prior:prev&&prev.eaten<this.t?prev.eaten:null}
+    e.shift=(hungerChoice(e,30).action===7)!==(hungerChoice(e,100).action===7)
+    opportunities.push(e)
+   }
+   if(action!==7)return
    group.given++
-   const prev=past.get(key(b.id,o.id))
    const without=social?choose(scores.slice(0,this.motors).map((v,j)=>v-social[j])):7
    const probe=scores.slice(0,this.motors)
    probe[7]-=1
@@ -2343,7 +2385,7 @@ function exchangeTrail(){
     prior:prev&&prev.eaten<this.t?prev:null})
   }
  }
- return {...audit,Model,groups,meals,returns,observe(w){
+ return {...audit,Model,groups,meals,returns,opportunities,observe(w){
   if(choices.size!==audit.totals.moved||meals.length!==audit.totals.delivered-audit.totals.original)
    throw Error('Exchange totals disagree')
  }}
@@ -3357,11 +3399,106 @@ function exchangeExample(index=0){
  }
  advance()
 }
-function exchangeGallery(track,seed,version,tick,example=false,which=0){
+// An isolated example of a wider probability interval moving past a draw.
+function movingInterval(back){
+ const seed=18001,being=5,tick=436
+ const track=exchangeTrail(),a=replay(seed,0,17,track),b=replay(seed,0,17)
+ dialog('One draw, two outcomes','<p>Rebuilding #5 on a separate island.</p><progress id="rangeBar" max="'+tick+'"></progress>'+
+  '<p id="rangeState" role="status"></p><button id="rangeBack" class="wide">‹ Back to two-way meals</button>')
+ const bar=$('#rangeBar')
+ $('#rangeBack').onclick=back
+ function advance(){
+  if(!bar.isConnected||!modal.open)return
+  const limit=performance.now()+12
+  while(a.copy.t<tick&&performance.now()<limit){a.step();b.step()}
+  bar.value=a.copy.t
+  if(a.copy.t<tick){requestAnimationFrame(advance);return}
+  const e=track.opportunities.find(x=>x.being===being&&x.tick===tick)
+  if(!e||!a.matches(JSON.stringify(b.copy.save()),JSON.stringify(b.book))||
+    hungerChoice(e,30).action!==7||hungerChoice(e,100).action!==18){
+   $('#rangeState').textContent='Could not verify this comparison.'
+   return
+  }
+  mealPressure(track.opportunities,{from:being,tick},seed,tick,true,back)
+ }
+ advance()
+}
+function mealPressure(opportunities,hand,seed,tick,example,back){
+ const sample=example&&seed===18001&&tick===436
+ const rows=opportunities.slice().reverse()
+ const subsets=[rows,rows.filter(r=>r.action===7),rows.filter(r=>r.shift)]
+ let pick=0,which=Math.max(0,rows.findIndex(r=>r.being===hand?.from&&r.tick===hand?.tick))
+ dialog('Eat or share?','<section id="pressureView"><div class="row between"><small>Seed '+seed+' · v17</small>'+
+  '<small class="verified">Verified replay</small></div>'+
+  (sample?'<p>Compare 30 and 100 for #5 at tick 436. The share interval widens and moves past the draw.</p>':
+   '<p>Each being had food and was watching a neighbor in reach with empty hands.</p>')+
+  '<div class="switches">'+['All','Gave','Switched'].map((s,i)=>'<button id="pressSet'+i+'">'+s+' · '+subsets[i].length+'</button>').join('')+'</div>'+
+  '<div class="row between"><button id="pressNew">Newer</button><small id="pressCount"></small><button id="pressOld">Older</button></div>'+
+  '<div id="pressWho"></div><div id="pressOriginal"></div>'+
+  '<article><label for="pressLevel">Use the eating score at <b id="pressAt"></b> energy</label>'+
+  '<input type="range" min="0" max="110" step="any" id="pressLevel">'+
+  '<div class="switches"><button id="pressLow">30</button><button id="pressHigh">100</button><button id="pressOff">Full</button><button id="pressReset">Actual</button></div>'+
+  '<div id="pressTrial" aria-live="polite"></div></article>'+
+  '<p>Only hunger’s contribution to eating changes. The body, memory, other task scores and draw stay fixed.</p>'+
+  '<details><summary>What moves under the line?</summary>'+
+  '<p>The line marks the same draw in both rows. Each action owns an interval as wide as its probability. Changing one score resizes all the intervals. A larger share interval can still slide away from the draw.</p>'+
+  '<p>Switched shows decisions where sharing won at exactly one of 30 and 100 energy. Full sets the hunger contribution to zero at 110. Actual restores the original decision.</p></details>'+
+  (sample?'':'<button class="wide" id="pressDemo">See the interval move · #5 ›</button>')+
+  (example?'':'<button class="wide" id="pressWhy">Inspect this action ›</button>')+
+  '<button class="wide" id="pressBack">‹ Back to two-way meals</button></section>')
+ modal.scrollTop=0
+ const level=$('#pressLevel')
+ function display(){
+  const list=subsets[pick],r=list[which]
+  subsets.forEach((s,i)=>{
+   const b=$('#pressSet'+i)
+   b.disabled=!s.length
+   b.setAttribute('aria-pressed',String(pick===i))
+   b.onclick=()=>{pick=i;which=0;display()}
+  })
+  $('#pressNew').disabled=!which
+  $('#pressOld').disabled=which===list.length-1
+  $('#pressCount').textContent=(which+1)+' / '+list.length
+  const personal=rows.filter(v=>v.being===r.being)
+  const given=personal.filter(v=>v.action===7).length
+  $('#pressWho').innerHTML='<b>#'+r.being+' watched #'+r.source+' · Tick '+r.tick+'</b><br><small>'+
+   'Shared on '+given+' of '+personal.length+' occasions through tick '+tick+'.'+
+   (r.prior?' Ate an item from #'+r.source+' at '+r.prior+'.':'')+'</small>'
+  function band(name,e){
+   const {p,action}=hungerChoice(r,e),lo=p.slice(0,7).reduce((s,x)=>s+x,0)
+   const pct=n=>(100*n).toFixed(2)+'%'
+   return '<div class="pressureRow"><small>'+name+' · Draw '+r.draw.toFixed(5)+'</small><b>'+acts[action]+'</b>'+
+    '<div class="pressureRail" aria-hidden="true">'+p.map((v,i)=>v?'<span class="'+(i===5?'eating':i===7?'giving':'')+'" style="width:'+100*v+'%"></span>':'').join('')+
+    '<i style="left:'+100*r.draw+'%"></i></div>'+
+    '<small><span class="eatText">Eat '+pct(p[5])+'</span> · <span class="giveText">Share '+pct(p[7])+'</span> · Other '+pct(1-p[5]-p[7])+'</small>'+
+    (sample?'<small>Share spans '+lo.toFixed(5)+' to '+(lo+p[7]).toFixed(5)+'</small>':'')+'</div>'
+  }
+  $('#pressOriginal').innerHTML=band('Recorded at '+r.energy.toFixed(2),r.energy)
+  function set(e){
+   level.value=e
+   $('#pressAt').textContent=String(+e.toFixed(2))
+   $('#pressTrial').innerHTML=band('Comparison',e)
+  }
+  level.oninput=()=>set(+level.value)
+  $('#pressLow').onclick=()=>set(30)
+  $('#pressHigh').onclick=()=>set(100)
+  $('#pressOff').onclick=()=>set(110)
+  $('#pressReset').onclick=()=>set(r.energy)
+  if(!example)$('#pressWhy').onclick=()=>verify(r.being,r.tick,false,null,{kind:'decision'})
+  set(sample&&r.being===5&&r.tick===436?30:r.energy>=65?30:100)
+ }
+ $('#pressNew').onclick=()=>{which--;display()}
+ $('#pressOld').onclick=()=>{which++;display()}
+ if(!sample)$('#pressDemo').onclick=()=>movingInterval(back)
+ $('#pressBack').onclick=back
+ display()
+}
+function exchangeGallery(track,seed,version,tick,example=false,which=0,restore=null){
  const meals=track.meals.slice().reverse()
  const sets=[['Two-way',track.returns.slice().reverse()],['All',meals],['Other line',meals.filter(m=>!m.same)]]
  let group=track.returns.length?0:1,index=0
  if(example)index=sets[0][1].findIndex(e=>e.from===exchangeCases[which][1]&&e.tick===exchangeCases[which][3])
+ if(restore){group=restore.group;index=restore.index}
  dialog('Two-way meals','<section id="exchangeView"><div class="row between"><small>'+
   (example?'Example · ':'')+'Seed '+seed+' · v'+version+' · Tick '+tick+'</small><small class="verified">Verified</small></div>'+
   '<p>'+(version===17?'Only you can see the family lines. Beings can recognize individuals.':
@@ -3369,6 +3506,7 @@ function exchangeGallery(track,seed,version,tick,example=false,which=0){
   (example?'<select id="exCases" aria-label="Replay a two-way meal">'+exchangeCases.map(([s,from,to,t],j)=>
    '<option value="'+j+'"'+(which===j?' selected':'')+'>'+(j+1)+' / 8 · #'+from+' → #'+to+' · Tick '+t+'</option>').join('')+'</select>':'')+
   '<div class="switches">'+sets.map(([name,rows],j)=>'<button id="exSet'+j+'">'+name+' · '+rows.length+'</button>').join('')+'</div>'+
+  (track.opportunities.length?'<button class="wide" id="exCompare">Eat or share? · '+track.opportunities.length+' choices ›</button>':'')+
   '<div id="exItem"></div><details><summary>How often could they give?</summary>'+
   track.groups.map(g=>'<p><b>'+(g.same?'Same founding line':'Other founding line')+'</b><br>'+g.given+' transfers in '+g.available+
    ' opportunities · '+g.meals+' meals · '+g.returns+' two-way</p>').join('')+
@@ -3377,6 +3515,8 @@ function exchangeGallery(track,seed,version,tick,example=false,which=0){
   '<p>Each comparison reuses the original draw and changes one input to the decision. Recognition covers familiarity and remembered outcomes for the watched individual. Examples are earlier demonstrations. The starting point is a fixed +1 for sharing. Removing it leaves every other score in place. The two meals alone cannot establish intent.</p></details>'+
   (example?'<button id="visit17" class="wide">Open my v17 island ›</button>':'<button id="exDemo" class="wide">Replay #38 and #53 · v17 ›</button>')+'</section>')
  const body=$('#exItem')
+ if(track.opportunities.length)$('#exCompare').onclick=()=>mealPressure(track.opportunities,sets[group][1][index],
+  seed,tick,example,()=>exchangeGallery(track,seed,version,tick,example,which,{group,index}))
  const buttons=sets.map((_,j)=>$('#exSet'+j))
  function flow(e){
   const x=e.prior?.from||e.from,y=e.prior?.to||e.to
