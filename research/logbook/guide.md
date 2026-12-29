@@ -40,6 +40,8 @@ To [follow a learned call](../consequences/README.md) run `node research/log.mjs
 
 For [voice grouping](../hearing/README.md), run `node research/log.mjs inspect 15107 24 113 16`. Read `decision.boundary` for the two measured cues, real speakers and earlier examples. The `actionOrder` array labels all case probabilities. Search with `node research/log.mjs find --study hearing --seed 15107 --being 27 --tick 113` to find a contributor to the first pair by ID.
 
+For [out of sight](../absence/README.md), use `node research/log.mjs find --study absence --seed 19102 --being 31 --tick 170`. The tick is the **start** of the interval. Matches include parents, children and witnesses. Rebuild a complete path with `node research/log.mjs absence 19102 31 170 17 417 > journey.json` and verify with `node research/absence/verify.mjs journey.json`. The final number is the last tick observed. Use 416 for an unresolved gap, 417 for the first sighting. The seed, version and horizon are part of the evidence.
+
 ## Collect and review
 
 ```sh

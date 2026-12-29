@@ -7,6 +7,7 @@ import assert from 'node:assert/strict'
 import {topics,names,checklist,notes} from './logbook/topics.mjs'
 import {root,read,runs,tables,find,file,indexText} from './logbook/catalog.mjs'
 import {review,validateTimeline} from './logbook/review.mjs'
+import {reconstruct} from './absence/verify.mjs'
 import {follow} from './consequences/follow.mjs'
 import {observe,inspect} from './logbook/observe.mjs'
 
@@ -19,6 +20,7 @@ const help=`node research/log.mjs
   brief <name>
   find [--study ID] [--topic TOPIC] [--seed N] [--being N] [--tick N] [--arm NAME] [--text STRING] [--all]
   inspect <seed> <being> <tick> [11|12|13|14|15|16|17]
+  absence <seed> <being> <first unseen tick> <version> <through tick>
   follow <seed> <being> <tick> <version> <pair|fragment> [ticks after call]
   index | check
 Topics and seeds are comma-separated. Topics include ${names.join(', ')}.
@@ -29,7 +31,7 @@ function integer(n,min=0,max=Number.MAX_SAFE_INTEGER){
   return Number(n)
 }
 function validate(id,p){
-  assert.ok(/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)&&!['controllers','returns','places','specificity','journeys','motives','reunions','attention','provision','exchange','hearing','consequences','kinship','energy'].includes(id),'Invalid or reserved run name')
+  assert.ok(/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)&&!['controllers','returns','places','specificity','journeys','motives','reunions','attention','provision','exchange','hearing','consequences','kinship','energy','absence'].includes(id),'Invalid or reserved run name')
   assert.ok(p.question.trim()&&!/[\r\n]/.test(p.question),'One question required')
   assert.equal(p.version,11)
   for(const items of [p.seeds,p.topics])assert.ok(Array.isArray(items)&&items.length&&new Set(items).size===items.length,'Empty or duplicate seed or topic')
@@ -129,6 +131,11 @@ try{
     const book=runs().find(b=>b.id===args[0])
     assert.ok(book,'Unknown run')
     process.stdout.write(review(book))
+  }else if(cmd==='absence'){
+    assert.equal(args.length,5,help)
+    const [seed,id,start,version,until]=args
+    process.stdout.write(json(reconstruct(integer(seed,0,4294967295),integer(id,1),integer(start,1),
+      integer(version,13,17),integer(until,1))))
   }else if(cmd==='follow'){
     assert.ok(args.length===5||args.length===6,help)
     const [seed,being,tick,version,omit,horizon=40]=args

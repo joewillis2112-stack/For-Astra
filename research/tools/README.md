@@ -8,6 +8,7 @@ An optional local client can look up an observation, check its source and replay
 | `find_evidence` | Look up the recorded moment with its path and row | `{"study":"reunions","seed":10111,"being":4,"tick":187}` |
 | `inspect_life` | Rebuild a single life at the end of that tick | `{"seed":10111,"being":4,"tick":187,"version":12}` |
 | `follow_call` | Follow one pair or fragment omission for up to two days | `{"seed":16003,"being":43,"tick":889,"version":16,"omit":"pair"}` |
+| `unseen_journey` | Verify a gap in sight and page through the actions | `{"seed":19001,"being":23,"tick":40,"version":17,"until":150,"offset":55,"limit":2}` |
 
 The #4 example returns a record showing that #4 attended to #33 with another known individual in view. The replay independently returns the action **Approach another** and the body's state after moving. The complete experiment, code and diagram are [here](../reunions/README.md).
 
@@ -22,6 +23,8 @@ For the [two-day follow-up](../consequences/README.md), `follow_call` accepts `o
 For [two-way meals](../kinship/README.md) try `find_evidence` with `{"study":"kinship","seed":17005,"being":19,"tick":67,"arm":"neither"}` and `inspect_life` with `{"seed":17005,"being":19,"tick":67,"version":17}`. In this world the observer reports the shared founding line. Neither the controller nor its sharing rule receives that label.
 
 For [energy and sharing](../energy/README.md), use `find_evidence` with `{"study":"energy","seed":18001,"being":5,"tick":436}`. Use `inspect_life` with `{"seed":18001,"being":5,"tick":436,"version":17}` and compare `decision.draw` to each interval beginning at `decision.hunger[].shareStart` with width `share`. This extra field is available on v17 turns with an eligible recipient who has empty hands.
+
+For [out of sight](../absence/README.md), `tick` is the **first unseen action** and `until` is the observation horizon. A stretch of 20 or more ticks may still be open at that horizon. The tool rebuilds v13 through v17 even if the being has left the recent death archive. In the example above the last two actions include the meal and immersion losses. For the birth try `{"seed":19102,"being":31,"tick":170,"version":17,"until":417,"offset":246}`. The lists under `after.probe` report who could still see the subject under each single change.
 
 ## Local use
 

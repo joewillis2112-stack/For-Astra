@@ -78,5 +78,18 @@ def follow_call(
     return query("follow", **locals())
 
 
+@app.tool(annotations=readonly)
+def unseen_journey(
+    seed: Seed, being: Being, tick: Annotated[int, Field(ge=1, le=8000, strict=True)],
+    version: Literal[13, 14, 15, 16, 17], until: Annotated[int, Field(ge=1, le=8000, strict=True)],
+    offset: Annotated[int, Field(ge=0, le=8000)] = 0, limit: Annotated[int, Field(ge=1, le=20)] = 5,
+) -> str:
+    """Rebuild a journey of a day or longer outside every other being's view.
+    Tick is the first unseen step. Until is the observation horizon. Returns the
+    witnesses on either side, episode summary and a page of actual steps.
+    """
+    return query("absence", **locals())
+
+
 if __name__ == "__main__":
     app.run(transport="stdio")

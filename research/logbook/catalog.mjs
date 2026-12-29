@@ -91,6 +91,11 @@ const sources=[
  ['provision/exposure','Attention and demonstrations across three models',['social','learning','population']],
  ['provision/pairs','Food memory compared with a disabled update',['food','learning','population']],
  ['provision/estimates','Birth and food memory comparisons',['population','learning']],
+ ['absence/worlds','Whole life and visibility accounting',['population','social']],
+ ['absence/episodes','Unseen intervals of a day or more',['population','social','calls','food']],
+ ['absence/extended','Unseen intervals on five-year islands',['population','social','calls','food']],
+ ['absence/boundary','Whose movement, weather or birth mattered at the first sighting',['population','social']],
+ ['absence/summary','Returns to sight and deaths out of sight',['population','social','calls','food']],
  ['energy/worlds','Sharing at all energy levels',['food','social','population']],
  ...[170,171,180,181].map(group=>['energy/choices-'+group,'Food choices on seeds '+group+'01–'+group+'06',['food','social']]),
  ['energy/within','Same individuals on both sides of 100 energy',['food','social']],
@@ -142,7 +147,7 @@ export function tables(){
 const link=(text,path)=>'['+text+']('+path+')'
 export function indexText(books,tables){
   const out=['# The Inlet · Research logbook','',
-    'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md), [remembered journeys](../returns/README.md), [place learning](../places/README.md), [place versus action history](../specificity/README.md), [journey decisions](../journeys/README.md), [task motivations](../motives/README.md), [recognition after isolation](../reunions/README.md), [attention choices](../attention/README.md), [food memory](../provision/README.md), [open exchange and partial calls](../exchange/README.md), [voice grouping](../hearing/README.md), [two days after a call](../consequences/README.md), [unknown ancestry](../kinship/README.md) and [energy and sharing](../energy/README.md).','',
+    'Start with the [checklist](checklist.md) or [run and search instructions](guide.md). Review [controller experiments](../README.md), [remembered journeys](../returns/README.md), [place learning](../places/README.md), [place versus action history](../specificity/README.md), [journey decisions](../journeys/README.md), [task motivations](../motives/README.md), [recognition after isolation](../reunions/README.md), [attention choices](../attention/README.md), [food memory](../provision/README.md), [open exchange and partial calls](../exchange/README.md), [voice grouping](../hearing/README.md), [two days after a call](../consequences/README.md), [unknown ancestry](../kinship/README.md), [energy and sharing](../energy/README.md) and [unseen journeys](../absence/README.md).','',
     '## Runs','',
     '| Question | Focus | Seeds | Tick limit | Evidence | Notes |','|---|---|---|---:|---|---|']
   for(const {id,plan:p,results:r,timeline} of books){
@@ -172,6 +177,7 @@ export function indexText(books,tables){
     out.push(`| ${t.study} | ${link(t.title,'../'+t.path)} | ${t.data.length} | ${seeds.size||'Aggregate'} |`)
   }
   out.push('','## Cases to revisit','',
+    '- [Seed 19102, being 31, tick 170](../absence/README.md) · 247 ticks unseen, then a newborn witness.',
     '- [Seed 18001, being 5, tick 436](../energy/README.md) · sharing became more probable while the draw moved outside its interval.',
     '- [Seed 17005, being 19, tick 67](../kinship/README.md) · a second meal after the first caused harm, with family lines hidden.',
     '- [Seed 16003, being 43, tick 889](../consequences/README.md) · an extra meal and lower health two days after a mixed call.',
@@ -200,7 +206,8 @@ export function find(q,books,sources){
   const hits=[]
   function match(path,line,study,keys,row,detail){
     const seed=row.seed,who=[row.being,row.watcher,row.id,row.source,study==='attention'?row.without:undefined,
-      ...(['hearing','consequences'].includes(study)?[row.previous,row.firstA,row.firstB]:[]),...(study==='kinship'?[row.suspected,row.demonstration]:[]),...(study==='exchange'?[row.lastSource]:[]),...(study==='provision'?[row.gatherer,row.inferred,row.actor]:[])].filter(x=>Number(x)>0)
+      ...(['hearing','consequences'].includes(study)?[row.previous,row.firstA,row.firstB]:[]),...(study==='absence'?[row.parent,...[row.previous,row.next,row.children,row.actual].flatMap(v=>v?v.split('|'):[])]:[]),
+      ...(study==='kinship'?[row.suspected,row.demonstration]:[]),...(study==='exchange'?[row.lastSource]:[]),...(study==='provision'?[row.gatherer,row.inferred,row.actor]:[])].filter(x=>Number(x)>0)
     const arm=row.arm??row.controller??row.name
     if(q.study&&q.study!==study||q.topic&&!keys.includes(q.topic))return
     if(q.seed!==undefined&&String(seed)!==q.seed)return

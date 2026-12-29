@@ -333,7 +333,18 @@ dialog:has(#attentionView){width:min(490px,94vw);max-height:92vh;max-height:92dv
 .focusOption[aria-pressed=true]{color:var(--gold);box-shadow:inset 2px 0 currentColor}
 .focusOption[aria-pressed=true] i{background:var(--gold)}
 @media(max-width:520px){#memoryTools button{font-size:12px;padding:7px;gap:3px}#attentionView .row{font-size:13px}dialog:has(#attentionView){padding:16px}}
-dialog:has(#exchangeView),dialog:has(#pressureView){width:min(484px,94vw)}
+#absenceView .row{margin:9px 0}
+#absenceView .switches button{font-size:13px;padding:7px 3px;white-space:normal}
+#absenceView button[aria-pressed=true]{color:var(--mint);box-shadow:inset 0 -2px var(--mint)}
+#sightMap{display:block;width:100%;border-radius:12px}
+#sightTimebar{width:100%;height:26px;accent-color:var(--gold);margin:0 0 6px}
+#sightStep{padding:10px 13px;border-left:3px solid var(--gold);margin:10px 0}
+#sightStep small{display:block;margin-top:3px}
+#absenceView{font-variant-numeric:tabular-nums}
+#absenceView summary{cursor:pointer;color:var(--mint)}
+#absenceView .row{gap:4px}
+#absenceView .row button{padding:6px 8px}
+dialog:has(#absenceView),dialog:has(#exchangeView),dialog:has(#pressureView){width:min(484px,94vw)}
 #pressureView{font-variant-numeric:tabular-nums}
 #pressureView .row{margin:9px 0}
 #pressureView button[aria-pressed=true],#exCompare,.giveText{color:var(--mint)}
@@ -2322,8 +2333,140 @@ function decisionReplay(id,tick,through=null){
  }
  return {Model,observe(){},windowData,get frame(){return frame}}
 }
-// Follow physical items in a fresh replay only. All identities and records
-// belong to the observer. Neither the food nor the being gains a label.
+// Test one change at a time in the first visible snapshot. This is
+// geometry only. Do not run a choice or ask the controller to stand still.
+function sightProbe(world,id,spots,priorRain){
+ const who=spots.find(b=>b.id===id)
+ function seenBy(subject,rain,hold=false,excludeNew=false){
+  const ids=[]
+  for(const b of spots){
+   if(b.id===id||excludeNew&&!b.age)continue
+   const eye=hold&&b.age?b.old:b
+   if((eye.x-subject.x)**2+(eye.y-subject.y)**2<=(rain?16:36)&&world.visible(eye.x,eye.y,subject.x,subject.y))
+    ids.push(b.id)
+  }
+  return ids.sort((a,b)=>a-b)
+ }
+ const rain=world.precip
+ return {actual:seenBy(who,rain),subjectStill:seenBy(who.old,rain),othersStill:seenBy(who,rain,true),
+  oldWeather:seenBy(who,priorRain),withoutNewborns:seenBy(who,rain,false,true)}
+}
+// Observer only, v13+. Sight is directed. A snapshot can be visible to
+// someone who is looking elsewhere, and an unseen caller can be heard.
+function absenceFile(seed,version,until,episode){
+ return {seed,version,until,day:DAY,visibility:'before action',actions:acts,episode}
+}
+function absenceReplay({minimum=DAY,check=false}={}){
+ const open=new Map(),last=new Map(),records=[],lives=new Map()
+ const totals={ticks:0,actions:0,visible:0,unseen:0,short:0,deaths:0}
+ let frames,spots,current
+ const brief=f=>({tick:f.tick,x:f.x0,y:f.y0,people:f.seenBy,watching:f.watchedBy,rain:f.rain})
+ function finish(id,reason,after){
+  const g=open.get(id)
+  if(!g)return
+  open.delete(id)
+  if(g.path.length<minimum){totals.short+=g.path.length;return}
+  if(after){
+   const probe=sightProbe(current,id,spots,g.path[g.path.length-1].rain)
+   if(probe.actual.join()!==after.people.slice().sort((a,b)=>a-b).join())throw Error('Witness mismatch')
+   after={...after,probe}
+  }
+  records.push({...g,reason,after})
+ }
+ class Model extends World{
+  tick(observer){
+   if(!this.attending)throw Error('Visibility history needs v13 or newer')
+   current=this
+   spots=this.beings.map(b=>({id:b.id,x:b.x,y:b.y,age:b.age,old:{x:b.px,y:b.py}}))
+   frames=new Map()
+   for(const b of this.beings){
+    const x=lives.get(b.id)
+    if(!x){
+     if(b.age!==0&&this.t!==0)throw Error('Missing early history')
+     lives.set(b.id,{body:b,born:this.t-b.age,parent:b.parent})
+    }else if(x.body!==b||x.parent!==b.parent||b.age!==this.t-x.born)throw Error('Broken life history')
+    frames.set(b.id,{tick:this.t+1,id:b.id,age:b.age,parent:b.parent,x0:b.x,y0:b.y,e0:b.e,hp0:b.hp,
+     held0:!!b.food,seenBy:[],watchedBy:[],heardBy:[],solo:this.beings.length===1})
+   }
+   super.tick(observer)
+   totals.ticks++
+   for(const f of frames.values()){
+    const life=lives.get(f.id),b=life.body
+    if(!f.acted||b.age!==f.age+1||!(b.x>0&&b.x<W&&b.y>0&&b.y<H&&b.e>=0&&b.e<=110&&Number.isFinite(b.hp))||
+     b.px!==f.x0||b.py!==f.y0)throw Error('Incomplete action trace')
+    const dead=b.hp<=0||b.age>=b.life
+    if(dead===this.beings.includes(b))throw Error('Inconsistent removal')
+    if(dead){f.death=causeOfDeath(b);totals.deaths++}
+    f.held=!!b.food
+    totals.actions++
+    if(f.seenBy.length){
+     totals.visible++
+     const seen=brief(f)
+     finish(f.id,last.has(f.id)?'return':'first',seen)
+     last.set(f.id,seen)
+    }else{
+     totals.unseen++
+     let g=open.get(f.id)
+     if(!g){
+      g={id:f.id,parent:f.parent,start:f.tick,before:last.get(f.id)||null,path:[]}
+      if(g.before&&g.before.tick!==f.tick-1)throw Error('Missing previous sighting')
+      open.set(f.id,g)
+     }
+     const p=g.path[g.path.length-1]
+     if(p&&(p.tick+1!==f.tick||p.x!==f.x0||p.y!==f.y0||p.energy!==f.e0||
+        p.health!==f.hp0||p.held!==f.held0||p.age+1!==f.age))throw Error('Discontinuous journey')
+     g.path.push(f)
+     if(dead)finish(f.id,'death',null)
+    }
+    if(dead){last.delete(f.id);life.body=null}
+   }
+  }
+  sense(b){
+   const sensed=super.sense(b),f=frames.get(b.id)
+   // Ignore the counterfactual position tested by a remembered search.
+   if(this.byId.get(b.id)!==b)return sensed
+   if(!f||f.acted)throw Error('Missing or repeated subject')
+   f.acted=true
+   f.rain=!!this.precip
+   f.sees=(sensed.attention?.options||[]).filter(q=>q.id).map(q=>q.id)
+   if(check){
+    const ids=this.view.filter(o=>o.id!==b.id&&
+     (o.x-f.x0)**2+(o.y-f.y0)**2<=(f.rain?16:36)&&this.visible(f.x0,f.y0,o.x,o.y))
+     .map(o=>o.id).sort((x,y)=>x-y)
+    if(ids.join()!==f.sees.join())throw Error('Visibility mismatch')
+   }
+   for(const id of f.sees)frames.get(id).seenBy.push(b.id)
+   if(sensed.other)frames.get(sensed.other.id).watchedBy.push(b.id)
+   return sensed
+  }
+  readHealth(b,before,healing,hunger,cold,fire,water,food){
+   const f=frames.get(b.id)
+   f.losses={hunger,cold,fire,water,food:Math.round(food)}
+   f.recovery=clamp(b.hp-before+hunger+cold+fire+water+food,0,healing)
+  }
+  readScene(b,bias,ear){
+   const f=frames.get(b.id)
+   f.heard=ear?.source?.id||0
+   f.masked=!!ear?.masked
+   // A sound heard now was launched one step ago. The caller might
+   // already be dead. Only attach receipts to a living subject.
+   if(f.heard)frames.get(f.heard)?.heardBy.push(b.id)
+  }
+  stepBeing(b,observer){
+   const f=frames.get(b.id)
+   super.stepBeing(b,observer)
+   Object.assign(f,{x:b.x,y:b.y,energy:b.e,health:b.hp,action:b.action,tone:b.tone,
+    child:b.action===8?this.serial:0})
+  }
+ }
+ function episodes(){
+  const active=[...open.values()].filter(g=>g.path.length>=minimum).map(g=>({...g,reason:'open',after:null}))
+  return [...records,...active].sort((a,b)=>b.path.length-a.path.length||a.start-b.start||a.id-b.id)
+ }
+ return {Model,episodes,totals,observe(){},get pending(){
+  return [...open.values()].reduce((n,g)=>n+(g.path.length<minimum?g.path.length:0),0)
+ }}
+}
 // Only the hunger contribution to eating varies. Keep the probabilities
 // in motor order and the pre-sampled draw, just as in the live decision.
 function hungerChoice(event,energy){
@@ -2335,6 +2478,8 @@ function hungerChoice(event,energy){
 }
 // Rebuild both directions from actual item histories in an observer.
 // The past map is never part of the world or of a being's memory.
+// Follow physical items in a fresh replay only. All identities and records
+// belong to the observer. Neither the food nor the being gains a label.
 function exchangeTrail(){
  const past=new Map(),choices=new Map(),meals=[],returns=[],opportunities=[]
  const groups=[true,false].map(same=>({same,available:0,given:0,meals:0,returns:0}))
@@ -3369,6 +3514,198 @@ function mealExample(){
  }
  frame()
 }
+function traceAbsence(example=false){
+ freeze();stopAudio()
+ const birth=example===2,trace=absenceReplay({check:true}),seed=birth?19102:example?19001:world.seed
+ const version=example?17:modelVersion(world),until=birth?417:example?150:world.t
+ const a=replay(seed,example?0:book.since,version,trace),ref=example?replay(seed,0,version):null
+ const state=example?null:JSON.stringify(world.save()),history=example?null:JSON.stringify(book)
+ dialog('Out of sight','<p>Rebuilding positions, lines of sight and heard calls. Your island stays paused.</p>'+
+  '<progress id="sightProgress" max="'+Math.max(until,1)+'"></progress><p id="sightStatus" role="status"></p>')
+ const bar=$('#sightProgress'),status=$('#sightStatus')
+ function advance(){
+  if(!bar.isConnected||!modal.open)return
+  const end=performance.now()+12
+  while(a.copy.t<until&&performance.now()<end){a.step();if(ref)ref.step()}
+  bar.value=a.copy.t;status.textContent='Tick '+a.copy.t+' of '+until+' · Close to cancel'
+  if(a.copy.t<until){requestAnimationFrame(advance);return}
+  if(!a.matches(ref?JSON.stringify(ref.copy.save()):state,ref?JSON.stringify(ref.book):history)){
+   status.textContent='History did not match. Routes withheld.'
+   return
+  }
+  const paths=trace.episodes()
+  if(example&&!paths.some(g=>g.reason==='return'&&(birth?
+    g.id===31&&g.start===170&&g.path.length===247&&g.after.people.includes(46):
+    g.id===5&&g.start===40&&g.path.length===76))){
+   status.textContent='Example did not match. Routes withheld.'
+   return
+  }
+  let surface=paper
+  if(example&&world.seed!==seed){
+   surface=document.createElement('canvas')
+   surface.width=paper.width;surface.height=paper.height
+   paintIsland(a.copy,Math.floor(until%YEAR/(YEAR/4)),surface)
+  }
+  sightGallery(paths,seed,version,until,surface,example)
+ }
+ advance()
+}
+function sightGallery(paths,seed,version,until,surface,example,restore=null){
+ const groups=[['Back in view',paths.filter(g=>g.reason==='return')],['Died',paths.filter(g=>g.reason==='death')],
+  ['Other',paths.filter(g=>g.reason==='first'||g.reason==='open')]]
+ let group=restore?.group??Math.max(0,groups.findIndex(g=>g[1].length)),index=restore?.index??0,animation=0
+ dialog('Out of sight','<section id="absenceView"><div class="row between"><small>'+
+  (example?'Example · ':'')+'Seed '+seed+' · v'+version+' · Through '+until+'</small><small class="verified">Verified</small></div>'+
+  '<p>At least one day beyond every other being’s sight. The longest stretches appear first.</p>'+
+  '<div class="switches">'+groups.map(([k,g],i)=>'<button id="sightSet'+i+'">'+k+' · '+g.length+'</button>').join('')+'</div>'+
+  '<div id="sightStory"></div><details><summary>What did the replay check?</summary>'+
+  '<p>Before each move we check everyone’s view, including people who looked elsewhere. Rain reduces sight from six to four units. Terrain can block the view. Calls travel farther and arrive one tick after emission.</p>'+
+  '<p>Returned means someone could see this being again. A new witness, a birth or a change in weather may explain it. Other includes first sightings and stretches still open when observation ended.</p>'+
+  '<p>Gold follows the actual steps, dots mark meals, and a cross marks death. The terrain is a backdrop. The details use conditions on the selected tick. The replay checks every action, age and position against a continuous life and compares the final world and archive with the original.</p></details>'+
+  (example===2?'':'<button id="sightBirth" class="wide">See #31 and the newborn ›</button>')+
+  (example===true?'':'<button id="sightExample" class="wide">See #5 and #23 · separate island ›</button>')+'</section>')
+ const story=$('#sightStory')
+ const label=ids=>ids.length?ids.map(id=>'#'+id).join(', '):'nobody'
+ function display(){
+  animation++
+  modal.scrollTop=0
+  groups.forEach(([,rows],i)=>{
+   const b=$('#sightSet'+i)
+   b.setAttribute('aria-pressed',String(group===i));b.disabled=!rows.length
+   b.onclick=()=>{group=i;index=0;display()}
+  })
+  const rows=groups[group][1],e=rows[index]
+  if(!e){story.innerHTML='<p>No complete day out of sight through tick '+until+'.</p>';return}
+  const path=e.path,first=path[0],last=path[path.length-1]
+  const moving=path.reduce((s,f)=>s+Math.hypot(f.x-f.x0,f.y-f.y0),0)
+  const meals=path.filter(f=>f.action===5)
+  const calls=path.filter(f=>f.heard),heard=calls.length,received=path.filter(f=>f.heardBy.length).length
+  const start=e.before?'Visible to '+label(e.before.people)+' at tick '+e.before.tick+'.':'No earlier sighting in this life.'
+  const finish=e.after?'Visible to '+label(e.after.people)+' at tick '+e.after.tick+'. '+(e.after.watching.length?'Watched by '+label(e.after.watching)+'.':'Nobody watched.'):
+   last.death?'Died at '+last.tick+' · '+last.death+'.':'Still out of sight at tick '+until+'.'
+  const child=last.child&&e.after?.people.includes(last.child)
+  const probe=e.after?.probe
+  const comparison=probe?'<details><summary id="sightCompare">What made sight possible?</summary>'+
+   '<p>Who could see #'+e.id+' at tick '+e.after.tick+' if we changed one thing? Each line checks every potential witness.</p>'+
+   '<p>Actual view · '+label(probe.actual)+
+   '<br>#'+e.id+' stays put · '+label(probe.subjectStill)+
+   '<br>Others stay put · '+label(probe.othersStill)+
+   '<br>Previous weather · '+label(probe.oldWeather)+
+   '<br>Exclude newborns · '+label(probe.withoutNewborns)+'</p>'+
+   '<p>Staying put uses positions before tick '+last.tick+'. Newborns stay at their birth sites unless excluded. This tests lines of sight, without changing decisions or the future.</p></details>':''
+  story.innerHTML='<div class="row between"><button id="sightPrev" aria-label="Previous journey">‹</button>'+
+   '<b>#'+e.id+' · '+(path.length/DAY).toFixed(2)+' days</b><small>'+(index+1)+' / '+rows.length+'</small>'+
+   '<button id="sightNext" aria-label="Next journey">›</button></div>'+
+   '<canvas id="sightMap" width="880" height="434" aria-label="Recorded journey of #'+e.id+' from tick '+e.start+' to '+last.tick+'"></canvas>'+
+   '<div class="row between"><button id="sightPlay">Play</button><b id="sightTime"></b><small>'+moving.toFixed(2)+' units</small></div>'+
+   '<input id="sightTimebar" type="range" aria-label="Tick on the unseen route" min="0" max="'+(path.length-1)+'" step="1">'+
+   '<div class="switches"><button id="sightStart">First</button><button id="sightEat">Meal · '+meals.length+'</button><button id="sightHear">Heard · '+heard+'</button><button id="sightEnd">Last</button></div>'+
+   '<article id="sightStep"></article><button id="sightWhy" class="wide">Why this action? ›</button>'+
+   '<p>'+start+' '+finish+(child?' Newborn #'+last.child+' was among the witnesses.':'')+'</p>'+comparison+
+   '<details><summary>Food, family and calls</summary><p>'+path.filter(f=>f.action===4).length+' gathers · '+meals.length+' meals · '+
+   path.filter(f=>f.child).length+' births · '+path.filter(f=>f.solo).length+' ticks as the only being</p>'+
+   '<p>Heard a caller on '+heard+' ticks. Called on '+path.filter(f=>f.tone>=0).length+' ticks. Someone heard this being on '+received+
+   ' ticks during the gap. This includes sounds sent one tick before the gap and excludes receipts after it.</p></details>'+
+   '<button id="sightSave" class="wide">Export all '+path.length+' steps · JSON</button>'
+  $('#sightPrev').disabled=!index;$('#sightNext').disabled=index===rows.length-1
+  $('#sightPrev').onclick=()=>{index--;display()}
+  $('#sightNext').onclick=()=>{index++;display()}
+  const slider=$('#sightTimebar'),play=$('#sightPlay')
+  const c=$('#sightMap'),g=c.getContext('2d')
+  const startPos={x:first.x0,y:first.y0}
+  let x0=first.x0,x1=x0,y0=first.y0,y1=y0
+  for(const p of path){
+   x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)
+  }
+  const z=Math.min(170,727/Math.max(.1,x1-x0),312/Math.max(.1,y1-y0))
+  const pos=p=>[440+(p.x-(x0+x1)/2)*z,212+(p.y-(y0+y1)/2)*z]
+  function dot(p,r,color){
+   g.beginPath();g.arc(...pos(p),r,0,2*Math.PI);g.fillStyle=color;g.fill()
+   g.lineWidth=4;g.strokeStyle='#0d2026';g.stroke()
+  }
+  function draw(i){
+   const f=path[i],now=f.tick
+   slider.value=i
+   $('#sightTime').textContent='Tick '+now
+   const injuries=Object.entries(f.losses).filter(([,v])=>v>0).map(([k,v])=>
+    ({food:'Unsafe food',cold:'Cold',fire:'Fire',hunger:'Starvation',water:'Water'})[k]+' −'+v)
+   $('#sightStep').innerHTML='<b>'+acts[f.action]+(f.child?' · #'+f.child+' born':'')+'</b>'+
+    '<small>Energy '+f.e0.toFixed(1)+' → '+f.energy.toFixed(1)+' · Health '+f.hp0.toFixed(1)+' → '+Math.max(0,f.health).toFixed(1)+'</small>'+
+    '<small>'+(f.held?'Carrying food':'Empty hands')+' · '+(f.rain?'Precipitation':'Dry weather')+
+    (f.heard?' · Heard #'+f.heard:f.masked?' · Calls masked':' · No call heard')+'</small>'+
+    (injuries.length?'<small>'+injuries.join(' · ')+'</small>':'')+
+    (f.death?'<small>Died · '+f.death+'</small>':'')
+   g.fillStyle='#123345';g.fillRect(0,0,c.width,c.height)
+   g.drawImage(surface,...pos({x:0,y:0}),W*z,H*z)
+   g.fillStyle='#071d2799';g.fillRect(0,0,c.width,c.height)
+   g.lineJoin=g.lineCap='round'
+   function route(stop,color,width){
+    g.beginPath();g.moveTo(...pos(startPos))
+    for(let j=0;j<=stop;j++)g.lineTo(...pos(path[j]))
+    g.lineWidth=width;g.strokeStyle=color;g.stroke()
+   }
+   route(path.length-1,'#c9f1df66',5)
+   route(i,'#122129',12);route(i,'#ffcb7e',6)
+   dot(startPos,9,'#fff')
+   for(const m of meals)if(m.tick<=now)dot(m,10,'#8bdfbc')
+   dot(f,15,'#ffce86')
+   if(f.death){
+    const [x,y]=pos(f)
+    g.beginPath();g.moveTo(x-15,y-15);g.lineTo(x+15,y+15);g.moveTo(x-15,y+15);g.lineTo(x+15,y-15)
+    g.strokeStyle='#fb6975';g.lineWidth=7;g.stroke()
+   }
+   g.font='bold 29px system-ui';g.fillStyle='#f0eddc'
+   const units=[.5,1,2,5,10].filter(n=>n*z<146).pop()||.5
+   g.fillRect(24,403,units*z,4);g.fillText(units+(units===1?' unit':' units'),24,390)
+   g.fillText('#'+e.id+' · '+(i+1)+' / '+path.length,21,36)
+  }
+  let running=false
+  function stop(){running=false;animation++;play.textContent='Play'}
+  function jump(i){stop();draw(i)}
+  slider.oninput=()=>jump(+slider.value)
+  $('#sightStart').onclick=()=>jump(0)
+  $('#sightEnd').onclick=()=>jump(path.length-1)
+  $('#sightHear').disabled=!heard
+  $('#sightHear').onclick=()=>jump((calls.find(m=>m.tick>path[+slider.value].tick)||calls[0]).tick-e.start)
+  $('#sightEat').disabled=!meals.length
+  $('#sightEat').onclick=()=>jump((meals.find(m=>m.tick>path[+slider.value].tick)||meals[0]).tick-e.start)
+  play.onclick=()=>{
+   if(running){stop();return}
+   if(+slider.value===path.length-1)draw(0)
+   running=true;play.textContent='Pause'
+   const token=++animation
+   let at=0
+   function advance(now){
+    if(token!==animation||!slider.isConnected||!modal.open)return
+    if(now>=at){
+     draw(+slider.value+1);at=now+145
+     if(+slider.value===path.length-1){stop();return}
+    }
+    requestAnimationFrame(advance)
+   }
+   requestAnimationFrame(advance)
+  }
+  $('#sightSave').onclick=()=>{
+   const a=document.createElement('a')
+   const file=absenceFile(seed,version,until,e)
+   a.href=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}))
+   a.download='inlet-'+seed+'-'+e.id+'-'+e.start+'.json'
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+  }
+  $('#sightWhy').onclick=()=>{
+   stop()
+   const step=+slider.value,tick=path[step].tick
+   const back=()=>sightGallery(paths,seed,version,until,surface,example,{group,index,step})
+   if(example)decisionExample(false,{seed,id:e.id,tick,version,back,action:path[step].action})
+   else verify(e.id,tick,false,null,{kind:'decision',back})
+  }
+  draw(restore?.step??(path.length-1))
+  restore=null
+ }
+ if(example!==2)$('#sightBirth').onclick=()=>traceAbsence(2)
+ if(example!==true)$('#sightExample').onclick=()=>traceAbsence(true)
+ display()
+}
 // All eight completed two-way meals in the first v17 study. Include
 // every case, with precise ticks so later events cannot overwrite a pair.
 const exchangeCases=[
@@ -4087,6 +4424,7 @@ function summary(){
  '<button class="wide" data-call-example>'+icon('wave')+'Replay a call · #19 ›</button>'+
  '<button class="wide" data-example>'+icon('eye')+'Replay a meal · #29 ›</button>'+
  (w.hiddenLineage?'<p>Family lines are hidden from the beings.</p>':'')+
+ '<button class="wide" data-away>'+icon('eye')+(w.attending?'Out of sight ›':'Out of sight · #5 ›')+'</button>'+
  (w.openExchange?'<button class="wide" data-exchanges>'+icon('book')+'Two-way meals ›</button>':'<button class="wide" data-exchange-example>'+icon('book')+'Two-way meals · #53 ›</button>')+
  (w.attending?'<button class="wide" data-food>'+icon('book')+'Food trails · '+w.encounters.shares+' transfers ›</button>':'')+
  (w.attending?'<button class="wide" data-attend>'+icon('eye')+'Attention · '+w.attending.swaps+' switches ›</button>':'')+
@@ -4526,6 +4864,7 @@ $('#info').onclick=e=>{
  if(b.hasAttribute('data-call-example'))decisionExample()
  if(b.hasAttribute('data-why'))verify(selected,world.t,false,null,{kind:'decision'})
  if(b.hasAttribute('data-example'))mealExample()
+ if(b.hasAttribute('data-away'))traceAbsence(!world.attending)
  if(b.hasAttribute('data-exchange-example'))exchangeExample()
  if(b.hasAttribute('data-exchanges'))verify(0,null,false,null,{kind:'exchanges'})
  if(b.hasAttribute('data-food'))openFood()
@@ -4856,7 +5195,7 @@ function boot(){
 function freeze(){
  account();paused=true;controls();save()
 }
-function showDecision(f,version,example=false,windowData=null,selectedCode=null){
+function showDecision(f,version,example=false,windowData=null,selectedCode=null,routeBack=null){
  const labels={offer:'Remove the starting score for sharing',family:'Remove family sharing preference',needs:'Remove direct needs',traits:'Remove direct inherited preferences',bias:'Remove all built-in action scores',
   neural:'Remove neural output',updates:'Restore initial output weights',examples:'Remove observed examples',
   silent:'Silence this call',pair:'Remove the last learned pair',fragment:'Drop the familiar fragment',
@@ -4896,8 +5235,8 @@ function showDecision(f,version,example=false,windowData=null,selectedCode=null)
   Object.entries(f.voice).map(([key,v])=>v?pair(({actual:'Recorded',drive:'No inherited drive',audience:'No solitude penalty',continuation:'No continuation bonus'})[key],describe(v)):'').join('')+
   '<p>Voice uses its own draw. These comparisons only change the chance of calling.</p></details>'+
   '<p>One choice at a time. Earlier experience stays fixed. Several influences can change the same decision. The odds describe the model’s actions and cannot establish intent.</p>'+
-  (example?'<button class="wide" id="nextDecision">'+callExample(f.id)[5]+' ›</button>':'')+
-  '<button class="wide" id="backDecision">'+(example?'Close example':'‹ Life of #'+f.id+' at tick '+f.tick)+'</button></section>')
+  (example&&!routeBack?'<button class="wide" id="nextDecision">'+callExample(f.id)[5]+' ›</button>':'')+
+  '<button class="wide" id="backDecision">'+(routeBack?'‹ Return to tick '+f.tick:example?'Close example':'‹ Life of #'+f.id+' at tick '+f.tick)+'</button></section>')
  modal.scrollTop=0
  const menu=$('#contrast')
  function compare(){
@@ -4923,7 +5262,7 @@ function showDecision(f,version,example=false,windowData=null,selectedCode=null)
    const inspect=$('#followCall')
    inspect.hidden=!['pair','fragment'].includes(alt.code)
    inspect.textContent=!example&&windowData.end===f.tick?'Compare the first step ›':'Follow both paths ›'
-   inspect.onclick=()=>followCall(f,version,example,windowData,alt.code)
+   inspect.onclick=()=>followCall(f,version,example,windowData,alt.code,routeBack)
   }
   const diff=alt.action!==actual.action
   function range(row){
@@ -4940,11 +5279,12 @@ function showDecision(f,version,example=false,windowData=null,selectedCode=null)
  }
  menu.onchange=compare
  compare()
- if(example)$('#nextDecision').onclick=()=>decisionExample(callExample(f.id)[4])
+ if(example&&!routeBack)$('#nextDecision').onclick=()=>decisionExample(callExample(f.id)[4])
  if(f.caller)$('#playDecision').onclick=()=>sing(f.ending,$('#heardClip .phrase'))
  $('#backDecision').onclick=()=>{
   stopAudio()
-  if(example)modal.close()
+  if(routeBack)routeBack()
+  else if(example)modal.close()
   else if(book.lives[f.id]&&book.lives[f.id].start<=f.tick)lives(f.id,f.tick)
   else verify(f.id,f.tick)
  }
@@ -4961,10 +5301,10 @@ function callExample(id){
 }
 // Show only ticks already observed in a live island. The isolated examples
 // advance their own independent control alongside the three copies.
-function followCall(frame,version,example,windowData,code){
+function followCall(frame,version,example,windowData,code,routeBack=null){
  stopAudio()
  const {id,tick,seed}=frame
- const back=()=>showDecision(frame,version,example,windowData,code)
+ const back=()=>showDecision(frame,version,example,windowData,code,routeBack)
  const base=new World(seed,windowData.before)
  const trial=callFutures(base,id,code)
  const end=example?tick+2*DAY:windowData.end
@@ -5073,11 +5413,11 @@ function callPaths(trial,surface,back,example){
  slider.oninput=()=>show(+slider.value)
  show(0)
 }
-function decisionExample(novel=false){
+function decisionExample(novel=false,route=null){
  freeze();stopAudio()
- const [seed,id,tick,version]=callExample(novel==='blend'?24:novel===true?49:novel||19)
- const track=decisionReplay(id,tick,tick),a=replay(seed,0,version,track),b=replay(seed,0,version)
- dialog('One listener','<p>Replaying #'+id+' on seed '+seed+'. Your island stays paused.</p><progress id="decisionProgress" max="'+tick+'"></progress>')
+ const [seed,id,tick,version]=route?[route.seed,route.id,route.tick,route.version]:callExample(novel==='blend'?24:novel===true?49:novel||19)
+ const track=decisionReplay(id,tick,route?null:tick),a=replay(seed,0,version,track),b=replay(seed,0,version)
+ dialog(route?'Recorded action':'One listener','<p>Replaying #'+id+' on seed '+seed+'. Your island stays paused.</p><progress id="decisionProgress" max="'+tick+'"></progress>')
  const bar=$('#decisionProgress')
  function step(){
   if(!modal.open||!bar.isConnected)return
@@ -5085,10 +5425,10 @@ function decisionExample(novel=false){
   while(a.copy.t<tick&&performance.now()<end){a.step();b.step()}
   bar.value=a.copy.t
   if(a.copy.t<tick){requestAnimationFrame(step);return}
-  if(!track.frame||!a.matches(JSON.stringify(b.copy.save()),JSON.stringify(b.book))){
+  if(!track.frame||(route&&track.frame.cases[0].action!==acts[route.action])||!a.matches(JSON.stringify(b.copy.save()),JSON.stringify(b.book))){
    dialog('Replay mismatch','<p>Could not verify this example.</p>');return
   }
-  showDecision(track.frame,version,true,track.windowData)
+  showDecision(track.frame,version,true,track.windowData,route?'silent':null,route?.back)
  }
  step()
 }
@@ -5125,7 +5465,7 @@ function verify(id=0,at=null,exchange=false,pairRequest=null,turn=null,returnToF
   let ok=trial.matches(state,records)
   if(ok&&track){
    if(turn.kind==='decision'){
-    if(track.frame)showDecision(track.frame,modelVersion(world),false,track.windowData)
+    if(track.frame)showDecision(track.frame,modelVersion(world),false,track.windowData,turn.back?'silent':null,turn.back)
     else info.textContent='No action recorded for this being at that tick.'
     return
    }

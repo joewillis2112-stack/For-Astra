@@ -4,6 +4,14 @@ Eighteen founders on a wooded island. A stream bends around a ridge, opens into 
 
 [Research logbook](research/logbook/README.md) · [Review checklist](research/logbook/checklist.md) · [Read-only MCP tools](research/tools/README.md)
 
+## Out of sight
+
+[Download The Inlet](https://github.com/joewillis2112-stack/For-Astra/raw/refs/heads/main/index.html) and open it in a browser. Choose **World → Out of sight · #5** on the starter island. Scrub the route, jump to a meal or a heard call, then open **Why this action?**. On a v13–17 island the viewer starts with your own history. You can export a journey and verify every step independently.
+
+Choose **See #31 and the newborn** for the route below. After more than twelve days out of sight, the only witness was #31’s newborn. [See what happened in 2,324 returns and 383 deaths out of sight](research/absence/README.md).
+
+![Being 31's route along the coast, with energy, meals and calls heard](research/absence/journey.svg)
+
 ## Eat or share?
 
 In the starter island, choose **World → Two-way meals · #53 → Eat or share?**. Slide the hunger contribution to eating and watch the same random draw land on different actions. The body and its memories stay fixed. Choose **See the interval move · #5** for a case where sharing became more likely and still lost the draw.

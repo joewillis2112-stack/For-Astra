@@ -1,6 +1,9 @@
 // One request over stdin. No shell commands, caller-provided paths or saved worlds.
 import {readFileSync} from 'node:fs'
 import {runs,tables,find} from '../logbook/catalog.mjs'
+import {reconstruct} from '../absence/verify.mjs'
+import {summarize} from '../absence/observe.mjs'
+import {acts} from '../attention/engine.mjs'
 import {follow} from '../consequences/follow.mjs'
 import {inspect} from '../logbook/observe.mjs'
 import {names} from '../logbook/topics.mjs'
@@ -11,6 +14,14 @@ function execute({tool,filters={}}){
   if(seed!==undefined)assert.ok(bounded(seed,0,4294967295),'Invalid seed')
   if(being!==undefined)assert.ok(bounded(being,1,1e9)&&seed!==undefined,'Give a seed with each being')
   if(tick!==undefined)assert.ok(bounded(tick,0,1e9),'Invalid tick')
+  if(tool==='absence'){
+    assert.ok(seed!==undefined&&being!==undefined&&bounded(tick,1,8000)&&bounded(fields.until,tick,8000)&&
+      bounded(offset,0,8000)&&bounded(limit,1,20)&&Object.keys(fields).length===1,'Invalid journey or page')
+    const {episode:g}=reconstruct(seed,being,tick,version,fields.until)
+    const steps=g.path.slice(offset,offset+limit).map(p=>({...p,task:acts[p.action]}))
+    return {version,until:fields.until,verified:true,summary:summarize(seed,g),before:g.before,after:g.after,
+      offset,steps,next:offset+steps.length<g.path.length?offset+steps.length:null}
+  }
   if(tool==='follow'){
     assert.ok(seed!==undefined&&being!==undefined&&Object.keys(fields).every(k=>['omit','horizon'].includes(k)),'Invalid comparison')
     return follow(seed,being,tick,version,fields.omit,fields.horizon)

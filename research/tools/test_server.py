@@ -15,7 +15,7 @@ class LogbookTools(unittest.IsolatedAsyncioTestCase):
         async with stdio_client(args) as pipes, ClientSession(*pipes) as client:
             await client.initialize()
             tools = (await client.list_tools()).tools
-            self.assertEqual({t.name for t in tools}, {"research_index", "find_evidence", "inspect_life", "follow_call"})
+            self.assertEqual({t.name for t in tools}, {"research_index", "find_evidence", "inspect_life", "follow_call", "unseen_journey"})
             self.assertTrue(all(t.annotations.readOnlyHint for t in tools))
 
             async def ask(name, **values):
@@ -73,6 +73,11 @@ class LogbookTools(unittest.IsolatedAsyncioTestCase):
             self.assertLess(high["share"], full["share"])
             entry = await ask("find_evidence", study="energy", seed=18001, being=48, tick=436)
             self.assertTrue(any("being=5 " in r["detail"] for r in entry["rows"]))
+            trace = await ask("unseen_journey", seed=19001, being=23, tick=40, version=17,
+                              until=150, offset=55, limit=2)
+            self.assertEqual(trace["summary"]["end"], "death")
+            self.assertEqual(trace["steps"][-1]["losses"]["food"], 14)
+            self.assertIsNone(trace["next"])
             missing = await ask("find_evidence", study="reunions", seed=73421)
             self.assertEqual(missing["matches"], 0)
             self.assertIn("selective", missing["coverage"])
